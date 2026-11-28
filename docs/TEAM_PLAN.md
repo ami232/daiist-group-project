@@ -4,68 +4,78 @@ Guía interna para trabajar en paralelo sin pisarnos. El plan completo está en 
 
 Entrega: **lunes 30 nov, 23:59**. App: https://maintai-238a.onrender.com
 
-## 0. Estado real del proyecto (actualizado el sábado 28 nov, 10:45)
+## 0. Estado real del proyecto (actualizado el sábado 28 nov, 15:00)
+
+> **Actualización del sábado 28 nov, 21:30 (cierre).** Lo que sigue en 0.1–0.7 es de las 15:00; donde no coincida, manda este bloque.
+>
+> - **Integración.** `main` = `2061162`: PR #22 (agent-v2) fusionado y desplegado (*Live* a las 20:49). Abiertos: #21 (WP2; conflicto solo en `CONTRIBUTIONS.md`, lo resuelve Marta) y #23 (esta rama, con `main` ya fusionado y todas las filas conservadas). Las correcciones de cierre (REPORT consolidado, SETUP, etiquetas de la interfaz, evaluación de agent-v2) están en la rama `chore/final-closure`, pendientes de aprobación.
+> - **Evaluación de agent-v2** (`docs/AGENT_V2_EVALUATION.md`): 39/41 correctos, 34/34 órdenes válidas y fundamentadas, 17/17 revisiones obligatorias, 7/7 fuera de alcance, juez **79,4 %** (plantilla 61,8 %), p95 en vivo **3,7 s**, 0,0013 € por petición. Criterios 3, 4, 6 y 7 ✅; **criterio 5 ❌** (79,4 % < 80 %; kappa pendiente de etiquetas nuevas para agent-v2). La corrección del estilo `cost` funciona: ninguna de las 9 notas de riesgo bajo con ese estilo cita ratios ni horas de parada.
+> - **Criterio 5 con agent-v1** (cifras finales de WP4 tras la revisión de Beatriz): juez 67,6 % frente a 61,8 %, kappa **0,49** con 30 etiquetas. Sustituye a los 0,588 y 0,627 de la tabla 0.7.
+> - **PostgreSQL:** persistencia comprobada tras tres redespliegues (PASS; `INTEGRATION_CHECKLIST.md`, 6.6).
+> - **Campaña (reducida, desviación D1):** 6 miembros del equipo × 5 lecturas = 30 valoraciones, turnos de 22:00 a 22:30; estado inicial exportado (0 valoraciones elegibles, Beta(1, 1)). Todo en `RL_CAMPAIGN_KIT.md`, sección 0.
+> - **Etiquetas humanas de agent-v2:** dos libros de Excel de 17 órdenes cada uno (`eval/agent_v2/labels/`), se importan con `eval/import_labels_v2.py`. Requisito del profesor (20+ etiquetas) ya cubierto con las 30 de agent-v1.
+> - **Pendiente:** etiquetas humanas de agent-v2 (validación adicional), la rejilla de sensibilidad en test (WP2), los datos de equipo y grupo en la cabecera del REPORT, si se reutilizó algo de los assignments 1–3, y la entrega (`docs/SUBMISSION_CHECKLIST.md`).
 
 Fase actual: **documentación, integración y validación**. Ya no se añaden funcionalidades nuevas: solo lo necesario para cumplir los requisitos del profesor y conseguir evidencia sólida. El orden de integración, las pruebas tras cada merge y la checklist de entrega están en [`docs/INTEGRATION_CHECKLIST.md`](INTEGRATION_CHECKLIST.md).
 
-### 0.1 Estado por paquete (`main` = commit `2e9893f`)
+**Agent-v1 frente a agent-v2.** Todos los resultados del componente B que hay hoy (evaluación de WP4, juez, etiquetas humanas, validación controlada y las 2 peticiones de producción) son de **`agent-v1`**. `agent-v2` (la corrección de las cifras inventadas en las notas de riesgo bajo) **todavía no existe**: la rama de WP3 no tiene commits desde el 27 nov y `main` sigue con `PROMPT_VERSION = "agent-v1"`. Lo que dependa del texto del agente habrá que volver a validarlo con `agent-v2` (columna «¿Revalidar?» en 0.7).
+
+### 0.1 Estado por paquete (`main` = commit `6a5ce52`)
 
 | WP | Responsable | Estado | Qué hay | Qué falta |
 |---|---|---|---|---|
 | WP0 · Base | Manuela | ✅ En `main` | Contratos (`schemas.py`), `render.yaml`, Render + PostgreSQL | — |
-| WP1 · Componente A | Ignacio (GitHub `94921234`) | ✅ En `main` (PR #9) y **desplegado en Render** | Gradient Boosting con features derivadas y calibración sigmoide (`maintai-gb-sigmoid-v1`), umbral 0,19 elegido con el modelo económico **en validación**, banda de incertidumbre, 4 clasificadores de modo de fallo, `models/model_card.json`. En validación: recall 0,81, precisión 0,93, PR-AUC 0,883. **El test aún no se ha usado** (`test_evaluated: false`) | Evaluación final en test (una sola vez, la hace WP4). El docstring de `component_a.py` todavía dice "STUB" (avisar a Ignacio). Su rama tiene 3 commits más sin PR, con unas 2.400 palabras para el REPORT (ver 0.5) |
-| WP2 · Herramientas y economía | Marta (`martabermejo`) | ✅ En `main` (PR #8) | `maintai/data/*.json`, herramientas completas, modelo de costes con bootstrap, `eval/economics_sensitivity.py`, 26 tests (14 + 12) | Usar las herramientas desde el agente real (WP3) |
-| WP3 · Agente | Jacobo | ✅ En `main` (PR #12) y **desplegado en Render** | Cliente Gemini (`gemini-3.5-flash-lite`), agente `agent-v1` con 1 llamada en riesgo bajo y 3 en el resto, decisión sin estilo y guardrails que rechazan diferencias, presupuesto diario reconstruido desde los logs, límite por minuto, reintentos, modo degradado, caché (`off` en Render), 26 tests con Gemini simulado | Validación con Gemini real del equipo (invariancia, coste, latencia, memoria en Render); caché de la evaluación (`eval/llm_cache/`) tras ejecutar WP4 |
-| WP4 · Evaluación | Ana Maria (rama `feat/wp4-evaluation`) | 🟡 Terminado en su rama `feat/wp4-evaluation`, **sin PR todavía** | 41 casos (16 normal, 10 hard, 8 review, 7 out_of_scope), baselines B1/B2 ajustados con train + validación, juez LLM con rúbrica de 4 puntos y caché, herramienta de etiquetado, `evaluate.py` completo, 8 tests | Abrir el PR; `eval/human_labels.csv` sigue vacío (el profesor y check.py exigen al menos 20 etiquetas propias para medir el acuerdo del juez; nuestro objetivo interno es 30); ejecutar la evaluación **cuando el agente real esté**, porque usa el test (una vez) y gasta cuota del juez |
-| WP5 · Operación | Por confirmar | 🔴 No empezado | `monitor.py` (PSI, alertas) de la plantilla | `eval/reference.csv` y `eval/shifted.csv` (**check.py se para en el paso 2 por esto**), `main.py reference` → `monitoring/reference_features.csv` (paso 4), umbral de drift |
-| WP6 · Bandit | Manuela | ✅ En `main` y desplegado (sin evidencia real) | Bandit, simulador, calibración, métricas de feedback, límites por sesión, exportación, 41 tests; escenarios de la campaña ya **definitivos** con el modelo real | Campaña real, cuando WP3 esté desplegado: [`docs/RL_FEEDBACK_PROTOCOL.md`](RL_FEEDBACK_PROTOCOL.md) |
-| WP7 · Interfaz | Manuela | ✅ En `main` | App y Monitoring, accesible, 375 px, `/run` único endpoint; compatible con WP1, WP2 y WP3 (comprobado con Gemini simulado) | Correcciones de integración en `fix/integration-polish` (umbral frente a break-even, modos de fallo independientes, etiqueta `part_out_of_stock`) |
-| WP8 · Informe | Manuela + todos | 🟡 En curso | Business case y RL resumidos | Ver presupuesto en 0.5 |
+| WP1 · Componente A | Ignacio (GitHub `94921234`) | ✅ En `main` y desplegado | `maintai-gb-sigmoid-v1`, umbral 0,19 elegido en validación. **Evaluado una vez en test por WP4** (2.000 filas, 68 fallos): recall 0,868, precisión 0,881, PR-AUC 0,926, Brier 0,0058 | `models/model_card.json` sigue con `test_evaluated: false` y el docstring de `component_a.py` todavía dice «STUB»: avisar a Ignacio. Texto del REPORT recortado |
+| WP2 · Herramientas y economía | Marta (`martabermejo`) | ✅ En `main` | Herramientas, modelo de costes con bootstrap, `eval/economics_sensitivity.py`, 26 tests | **La rejilla de sensibilidad del criterio 1 no tiene resultados en el repo.** El script usa el test: decidir con WP4 quién lo ejecuta (una vez) |
+| WP3 · Agente | Jacobo | ✅ `agent-v1` en `main` y desplegado · 🔴 `agent-v2` sin empezar | Cliente Gemini, agente de 1 o 3 llamadas, decisión sin estilo, guardrails, presupuesto diario, caché | **Corregir las cifras inventadas en riesgo bajo y subir a `agent-v2`**: es la causa principal del criterio 5 no cumplido y bloquea la campaña. Texto de Architecture |
+| WP4 · Evaluación | Ana Maria | ✅ En `main` (PR #14 y #15) | 41 casos, baselines B0–B2, resultados en `eval/summary.json`, juez (68 notas), **30 etiquetas humanas**, kappa 0,627 | Texto de Evaluation, Failures y Decision (siguen en plantilla). Reevaluar el componente B con `agent-v2` **sin repetir el test del componente A** |
+| WP5 · Operación | Beatriz (`beatrizcrucesalv`) | ✅ En `main` (PR #16) · PR #17 y #18 abiertos | Referencia de drift (300), conjunto desplazado (15), regla calibrada en validación, `operations()`, alertas de cuota, degradado y revisión, sección Operations | Cifras en vivo de la campaña en Operations (hueco «[Add here]» en `docs/WP5_OPERATIONS.md`); evidencias de Render (ver 0.2) |
+| WP6 · Bandit | Manuela | ✅ En `main` y desplegado (sin evidencia real) | Bandit, simulador, kit de campaña, validación controlada | Campaña real, en cuanto exista `agent-v2` |
+| WP7 · Interfaz | Manuela | ✅ En `main` (PR #13) · PR #18 abierto | App y Monitoring; panel de WP5 integrado en el PR #18 (drift solo con tráfico real, tarjeta Operations) | Fusionar el PR #18 |
+| WP8 · Informe | Manuela + todos | 🟡 | Unas **4.600 palabras** sin tablas en `main` (límite de unas 3.000) y faltan Evaluation, Failures y Decision | Ver 0.5 |
 
-*"Por confirmar": todavía no hay commits de ese WP. Cada persona confirma su WP en el chat del equipo y añade su fila en `CONTRIBUTIONS.md` (Ignacio y Ana Maria aún no tienen fila de miembro; check.py avisa de filas vacías).*
+### 0.2 Render y PostgreSQL (28 nov)
 
-### 0.2 Render y PostgreSQL (comprobado el 27–28 nov)
+- La app responde con el modelo real y `agent-v1`. `/run` sigue siendo el único endpoint.
+- **Producción en PostgreSQL** (exportación del 28 nov): 6 peticiones y 2 valoraciones. 4 peticiones son pruebas con el agente stub (25–27 nov). **2 son reales con `agent-v1`** (28 nov): latencia 11,0 s y 13,1 s, coste medio 0,0016 €, 1 reintento y ninguna degradada. Las 2 valoraciones son las pruebas stub del 25 nov (no elegibles). Ninguna alerta activa.
+- **Memoria y CPU:** el plan gratuito **no muestra Metrics** (solo existe en planes de pago) y el equipo ha decidido no pagar. No hay medición de producción. Medición local: 205–210 MB **con stubs**. Estimación: unos 315 MB con el modelo real y el cliente Gemini. La estabilidad se comprueba con Events y Logs (`INTEGRATION_CHECKLIST.md`, 6.1). Beatriz lo ha documentado en el PR #17.
+- **Persistencia tras un reinicio:** procedimiento en `INTEGRATION_CHECKLIST.md`, 6.6 (pendiente, Manuela).
+- **Incidencia del 28 nov:** una medición local de memoria gastó por error **27 peticiones de Gemini** de la clave local (sin tocar PostgreSQL, la caché ni el bandit). Detalle y lección en `INTEGRATION_CHECKLIST.md`, 6.5.
 
-- La app responde (HTTP 200) y `/run` sigue siendo el único endpoint, con el parámetro `raw_input`.
-- Render sirve ya el modelo real (WP1) y el **agente real (WP3)**: el banner de stubs ha desaparecido. **Desde ahora, cada petición online puede gastar cuota de Gemini.**
-- **Persistencia en PostgreSQL verificada** (exportación del 27 nov, 21:24, 4 peticiones): la petición hecha desde la App tras el hardening guarda `session_tag` (16 caracteres), `bandit_policy_from = logs`, los `arm_probs` de `ts-v1` y las versiones reales. No es elegible para RL (agente stub en ese momento, orden degradada y sin valorar), como se esperaba. Detalle en `INTEGRATION_CHECKLIST.md`, secciones 6.4 y 6.5.
-- **Pendiente (Manuela, manual):** memoria y CPU en Render Metrics con el modelo y el agente reales (estimación local: unos 315 MB de pico).
+### 0.3 check.py hoy (`main` = `6a5ce52`)
 
-### 0.3 check.py hoy
+| Paso | Estado | Nota |
+|---|---|---|
+| 1 · Variables de entorno | ✅ | — |
+| 2 · Archivos de evaluación | ✅ | 41 casos (16 normal, 10 hard, 8 review, 7 out_of_scope), `reference.csv` 300, `shifted.csv` 15 |
+| 3 · App y logs | Sin ejecutar hoy | Llama a `app.serve()`: con `LLM_CACHE=readonly` debería salir de la caché, pero puede gastar cuota. Solo en la prueba final en un clon limpio, con autorización |
+| 4 · Drift | ✅ | Tranquilo con los casos normales; alerta con los desplazados (temperatura del aire 2,21, de proceso 2,33, `p_fail` 1,51) |
+| 5 · Repositorio | ✅ | 3,5 MB, App URL presente, sin avisos |
+| 6 · `--url` (Render) | Sin ejecutar | Escribe una petición real en PostgreSQL y gasta Gemini: solo al final |
 
-| Paso | Estado en `main` | Con WP4 fusionado | Bloqueado por |
-|---|---|---|---|
-| 1 · Variables de entorno | ✅ | ✅ | — |
-| 2 · Archivos de evaluación | ❌ `cases.csv` vacío | ⚠️ `cases.csv` pasa (41), falla `reference.csv` (0 de 30) | WP4 (PR) y WP5 (`reference.csv`, `shifted.csv`) |
-| 3 · App y logs | No se llega (check.py se para en el 2) | ✅ Simulado aparte (27 nov): registro válido con todos los campos y 9 features; en local, sin caché, el agente pasa a modo degradado sin llamar a Gemini | — |
-| 4 · Drift | No se llega | ❌ Falta `monitoring/reference_features.csv` | WP5 (después de WP1, porque `p_fail` es una feature de drift) |
-| 5 · Repositorio | No se llega | Avisos: filas de miembros vacías; `human_labels.csv` vacío | Todos (CONTRIBUTIONS), WP4 (etiquetas) |
-| 6 · `--url` (Render) | Sin probar hoy | — | Se hace al final; escribe una petición real en PostgreSQL |
-
-### 0.4 Dependencias y tareas pendientes
+### 0.4 Dependencias y tareas pendientes (entrega: lunes 30, 23:59)
 
 ```
-WP1 ✅ ──┬──► WP5 (referencia de drift)          ──► check.py pasos 2 y 4
-WP2 ✅ ──┤
-         └──► WP3 ✅ (agente real) ┬──► WP4: evaluación end-to-end y test (una vez) ──► Evaluation, Failures, Decision
-                                   └──► WP6: campaña de feedback (prompts congelados) ──► bonus
-WP4 (PR) ── ya se puede fusionar: no depende del agente para pasar sus tests
+WP3 agent-v2 ──┬──► WP4: reevaluar el componente B (casos + juez, sin test) ──► criterio 5, Evaluation, Decision
+               └──► WP6: campaña de feedback ──► bonus de RL y cifras en vivo de Operations (WP5) y del criterio 7
+PR #18 (panel WP5) ──► PR #17 (recursos Render, WP5) ──► docs/campaign-prep (conflicto en CONTRIBUTIONS.md)
 ```
 
 | # | Tarea | Responsable | Límite propuesto | Bloquea |
 |---|---|---|---|---|
-| 1 | ~~Agente real~~ ✅ fusionado (PR #12). Queda: validación con Gemini real y caché de la evaluación | WP3 | Sáb 28, 14:00 | Evaluación, campaña |
-| 2 | `eval/reference.csv`, `eval/shifted.csv`, `main.py reference`, umbral de drift | WP5 | Sáb 28, 14:00 | check.py pasos 2 y 4 |
-| 3 | Abrir el PR de WP4 (resolver el conflicto trivial de `CONTRIBUTIONS.md`) y etiquetar órdenes en `human_labels.csv` (mínimo obligatorio 20, objetivo interno 30) | WP4 | Sáb 28, 12:00 | Acuerdo del juez |
-| 4 | PR con el texto de WP1 para el REPORT, **recortado** (ver 0.5) | WP1 | Sáb 28, 18:00 | Informe |
-| 5 | Ejecutar `evaluate.py` con el sistema final (test una vez, cuota del juez autorizada) | WP4 | Dom 29, 12:00 | Evaluation, Decision |
-| 6 | Campaña de feedback real (150 valoraciones si hay cuota; puede no alcanzarse) | Manuela + todos | Dom 29, 18:00 | Bonus |
-| 7 | Secciones del REPORT de cada WP | Cada responsable | Dom 29, 20:00 | Entrega |
-| 8 | Congelación, check.py en un clon limpio, tag `final`, PR al profesor, Blackboard | Manuela | Dom 29, 22:00 / lun 30 | Entrega |
+| 1 | Corregir las notas de riesgo bajo y subir a **`agent-v2`**; desplegar | WP3 (Jacobo) | **Sáb 28, noche** | Criterio 5, campaña |
+| 2 | Fusionar en este orden: PR #18, PR #17 y después `docs/campaign-prep` (fusionando antes `main` en la rama) | Manuela | Sáb 28 | Sección de Beatriz |
+| 3 | Persistencia tras un reinicio y revisión de Events y Logs, con capturas para Beatriz | Manuela | Sáb 28 | Operations |
+| 4 | Reevaluar el componente B con `agent-v2`: casos y juez (cuota del juez autorizada), **sin volver a evaluar el componente A en test** | WP4 | Dom 29, 12:00 | Criterio 5 |
+| 5 | Rejilla de sensibilidad del criterio 1 (usa el test: una sola vez y con permiso del equipo) | WP2 + WP4 | Dom 29, 12:00 | Criterio 1 completo |
+| 6 | Campaña de feedback con `agent-v2` (`docs/RL_CAMPAIGN_KIT.md`; el sábado solo si `agent-v2` está desplegado) | Manuela + todos | Dom 29, 18:00 | Bonus, criterio 7 en vivo |
+| 7 | Secciones del REPORT y recorte a unas 3.000 palabras | Cada responsable | Dom 29, 20:00 | Entrega |
+| 8 | `model_card.json` (`test_evaluated`) y docstring de `component_a.py` | WP1 | Dom 29 | Coherencia |
+| 9 | check.py completo en un clon limpio, tag `final`, PR al profesor, Blackboard | Manuela | Dom 29, 22:00 / lun 30 | Entrega |
 
 ### 0.5 Presupuesto de palabras del REPORT (unas 3.000 sin tablas)
 
-**Aviso:** el texto que WP1 tiene en su rama (sin PR) se fusiona sin conflictos con el nuestro, pero lleva el total a **unas 4.360 palabras**, y todavía faltan WP3, WP4 y WP5. Cada sección debe ajustarse a su presupuesto; los detalles van a `docs/` (como ya hemos hecho con el business case y el RL).
+**Hoy (28 nov):** `main` tiene unas **4.600 palabras** sin tablas: Component A ocupa mucho y Evaluation, Failures y Decision siguen en plantilla. Cada sección debe ajustarse a su presupuesto; los detalles van a `docs/` (como el business case y el RL). La tabla de abajo es del 27 nov y sirve como objetivo.
 
 | Sección | En `main` | Rama de WP1 | Objetivo | Quién |
 |---|---|---|---|---|
@@ -83,6 +93,42 @@ WP4 (PR) ── ya se puede fusionar: no depende del agente para pasar sus tests
 | **Total** | **unas 1.930** | **unas 4.360** | **unas 3.020** | |
 
 Los textos largos que se han quitado del REPORT están completos en [`docs/BUSINESS_CASE.md`](BUSINESS_CASE.md) y en el apéndice de [`docs/WP6_BANDIT.md`](WP6_BANDIT.md).
+
+### 0.6 Auditoría de la rúbrica (28 nov, 15:00)
+
+Leyenda: ✅ hecho y con evidencia · 🟡 implementado o parcialmente validado · ❌ pendiente. «v1» = evidencia con `agent-v1`.
+
+| Requisito del profesor | Estado | Evidencia que ya existe | Qué falta |
+|---|---|---|---|
+| 1 · Caso de negocio, baseline, éxito y valor en € | ✅ | Criterios preregistrados en `1d0135f`, sin cambios; ahorro medido frente a B2 (0.7) | Rejilla de sensibilidad; texto de Decision |
+| 2 · Dos componentes encadenados (ML tabular → agente LLM) | ✅ | Desplegado sin stubs; tests 26 + 41 + 12 + 14 + 22; evaluación de WP4 (v1) | `agent-v2` |
+| 3 · App pública en Render con App y Monitoring, claves en Render | ✅ | https://maintai-238a.onrender.com; clave solo en Render | Estabilidad con Events y Logs (sin Metrics en el plan gratuito) |
+| 4 · Log de cada petición sin datos personales | ✅ | PostgreSQL con 2 peticiones reales de v1 (tokens, coste, latencia, `session_tag`) | Persistencia tras un reinicio (6.6); valoraciones reales (campaña) |
+| 5a · Señal de calidad en el tiempo y regla de alerta | ✅ implementado · 🟡 validado | Revisión y 👎 por hora con denominadores; alertas de revisión, cuota y degradado razonadas en `docs/WP5_OPERATIONS.md` | El umbral de 👎 no está calibrado (limitación declarada); cifras en vivo |
+| 5b · Comprobación de drift y `drift-demo` | ✅ | Regla calibrada solo en validación (0–1 % de falsas alarmas); demo tranquila con los normales y con alerta en los desplazados; check.py paso 4 | — |
+| 6a · Evaluación de cada componente | ✅ A · 🟡 B | A en test (recall 0,868, PR-AUC 0,926); B: 34 órdenes, validez y grounding 100 % (v1) | B con `agent-v2` |
+| 6b · Producto entero en 30+ casos frente al baseline | ✅ (v1) | 41 casos, acierto end to end 0,951 (2 errores del componente A en casos hard) | Repetir los casos con `agent-v2` |
+| 6c · Juez LLM contrastado con 20+ etiquetas propias | ✅ | 30 etiquetas, acuerdo 83 %, kappa 0,627 (≥ 0,6) | Comprobar el límite diario del modelo del juez antes de reevaluar |
+| 6d · Coste por petición (tokens, €, segundos) | 🟡 | Coste en vivo: 0,0016 € de media en producción (2 peticiones) y ≤ 0,0028 € en la validación controlada. **La latencia de la evaluación (p95 0,009 s) sale de la caché y no vale como medida en vivo** | Latencia p95 en vivo con más tráfico (campaña) y coste mensual al volumen del caso de negocio |
+| 7 · Decisión (revisión humana, casos/día, go / no-go) | 🟡 | Hoy el resultado es **go con condiciones** (criterio 5 no cumplido con v1; criterio 7 incompleto) | Texto de Decision con las cifras finales |
+| 8 · REPORT de unas 3.000 palabras, entrega y presentación | ❌ | Unas 4.600 palabras en `main`; criterios intactos | Evaluation, Failures, Decision, Architecture; recorte; tag `final`, PR y Blackboard |
+| Bonus de RL | 🟡 | Bucle, recompensa, exploración y riesgos implementados y documentados; persistencia y elegibilidad comprobadas; campaña preparada | **Valoraciones reales** con `agent-v2`: sin campaña no hay bonus |
+
+### 0.7 Criterios preregistrados: resultados reales hasta hoy
+
+Fuente: `eval/summary.json` (WP4, 28 nov; test con 2.000 filas para los criterios 1–2, `eval/cases.csv` con 41 casos para los demás), los logs de producción y `docs/GEMINI_VALIDATION.md`. Los umbrales son los de `1d0135f` y no se han cambiado.
+
+| Criterio | Resultado real | Objetivo | Estado | ¿Revalidar con `agent-v2`? |
+|---|---|---|---|---|
+| 1 · Coste | MaintAI 52.183 € por 1.000 procesos frente a 90.250 € de B2 (baseline principal): **ahorro del 42,2 %**, IC 95 % [25.895; 50.791] € | ≥ 10 % más barato, IC por encima de 0, y rejilla de sensibilidad | ✅ en los valores de trabajo · 🟡 falta la rejilla | No (solo depende del componente A; el coste del LLM, unos 3 € por 1.000 peticiones, no cambia la conclusión) |
+| 2 · Recall | **0,868** (B2: 0,794) | ≥ 0,80 y no inferior al baseline | ✅ | No |
+| 3 · Reglas de revisión | 17 casos que exigen revisión, **0 incumplimientos** | 100 % | ✅ (v1) | Sí (sale gratis al repetir los casos) |
+| 4 · Grounding | 34 órdenes, **0 sin fundamento** | 0 | ✅ (v1) | Sí |
+| 5 · Calidad | Juez: agente **0,588** (20 de 34) frente a plantilla 0,618; kappa **0,627** con 30 etiquetas; las etiquetas humanas aprueban el 0,767 | Juez ≥ 0,80 y mejor que la plantilla; kappa ≥ 0,6 | ❌ juez · ✅ kappa | **Sí: es el motivo principal.** 10 de los 12 fallos de fidelidad (R3) son notas de riesgo bajo con coste o parada inventados, el error ya detectado en `agent-v1`; otros 2 (c07, c10) son errores del juez al leer porcentajes, y las personas los aprobaron |
+| 6 · Fuera de alcance | 7 de 7 rechazados antes de llamar a un modelo | Todos | ✅ | No (es determinista) |
+| 7 · Operación | Drift: ✅ (demo). Coste: ✅ en vivo (≤ 0,003 € por petición). Latencia: la de la evaluación es de caché; en vivo, 1,2–5,5 s en local, **31 s** tras un 429 y 11,0 / 13,1 s en Render (solo 2 peticiones) | p95 < 15 s, < 0,01 € por petición, alerta de drift | 🟡 latencia sin medir con tráfico suficiente; cerca del límite en Render | Sí (latencia p95 de la campaña, tarjeta Operations) |
+
+**Resultado según la tabla go / no-go:** ningún criterio de no-go falla (3, 4, 6, 2 y 1 se cumplen). El peor resultado es **go con condiciones**: criterio 5, «cada orden aprobada por una persona, o usar la plantilla»; criterio 7, «corregir antes de un piloto» si la latencia supera los 15 s. Además, por usar datos sintéticos, siempre es go con condiciones (piloto en la sombra). Si `agent-v2` alcanza ≥ 0,80 en el juez y supera a la plantilla, el criterio 5 pasaría a cumplido. **Eso no se puede afirmar hasta medirlo.**
 
 ## 1. Cómo empezar (cada persona, una vez)
 
@@ -170,7 +216,7 @@ Contraste medido con la fórmula WCAG 2.1. Para texto normal, AA exige 4,5:1.
 
 Restricciones técnicas para WP7:
 - Mantener `serve()` y un único campo de texto para el endpoint `/run`: `check.py` envía un solo argumento. El formulario visible construye ese JSON.
-- Recursos de Render: 512 MB de memoria y 0,15 CPU. El consumo real **todavía no está medido**: las gráficas de *Metrics* no mostraban datos el 25 nov. Se mide cuando entren los modelos definitivos (WP1 y WP3) y después de cada dependencia nueva. Preferir los gráficos nativos de Gradio antes que añadir librerías pesadas.
+- Recursos de Render: 512 MB de memoria y 0,15 CPU. El consumo real **no se puede medir**: las gráficas de *Metrics* solo existen en los planes de pago, y el equipo ha decidido no pagar (28 nov). La estabilidad se comprueba con Events y Logs (`INTEGRATION_CHECKLIST.md`, 6.1). Preferir los gráficos nativos de Gradio antes que añadir librerías pesadas.
 - Colores semánticos (bajo / medio / alto / crítico, o revisión) independientes del acento de marca.
 - Logo y favicon originales en SVG dentro de `assets/`. Nada que imite marcas existentes.
 - Hallazgo de la plantilla: en Gradio 6.31, los handlers con `api_name=False` aparecen publicados como endpoints llamados `false`, `false_1`... (lo hemos visto en `/config` de la app online). Hay que comprobar en la documentación de Gradio cuál es la forma actual de ocultarlos.

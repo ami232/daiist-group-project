@@ -1,0 +1,31 @@
+participant,short_row,original_row,band_group
+P01,1,1,not low
+P01,2,3,low
+P01,3,10,low
+P01,4,11,not low
+P01,5,13,low
+P02,1,3,low
+P02,2,4,not low
+P02,3,7,low
+P02,4,10,not low
+P02,5,15,low
+P03,1,4,low
+P03,2,9,low
+P03,3,10,not low
+P03,4,12,not low
+P03,5,14,low
+P04,1,1,not low
+P04,2,6,not low
+P04,3,8,low
+P04,4,11,low
+P04,5,14,low
+P05,1,8,low
+P05,2,9,not low
+P05,3,11,not low
+P05,4,13,low
+P05,5,15,low
+P06,1,1,low
+P06,2,2,not low
+P06,3,4,not low
+P06,4,7,low
+P06,5,14,low
