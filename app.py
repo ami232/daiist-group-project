@@ -20,8 +20,8 @@ import pipeline
 env.load_env()
 LOG_TARGET = logbook.start()
 
-TITLE = "Your product's name"  # TODO
-DESCRIPTION = "One sentence: who it is for and what it does."  # TODO
+TITLE = "Maintenance Triage"
+DESCRIPTION = "Screen a machine reading and get a suggested queue for the maintenance planner."
 
 
 def serve(raw_input: str) -> dict:
@@ -38,10 +38,18 @@ def on_run(raw_input):
         raise gr.Error("Give me an input first.")
     record = serve(raw_input)
     outputs = record["outputs"]
-    status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
+    route = outputs["component_b"]
+    if route["action"] == "out_of_scope":
+        status = "**Check the input.**"
+    elif route["status"] != "agent":
+        status = "**Manual review suggested.** The Gemini agent could not complete the request."
+    elif record["review"]:
+        status = "**Planner review suggested.**"
+    else:
+        status = "**Routine monitoring suggested.**"
     return (
         outputs["component_a"],
-        outputs["component_b"]["reply"],
+        route["reply"],
         f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
         record["id"],
     )
@@ -61,17 +69,22 @@ def on_refresh():
     logs = logbook.load()
     reference = monitor.load_reference()
     fired = monitor.alerts(logs, reference) if not logs.empty else []
+    notices = []
+    drift_table = None
     if reference is None:
-        alert_text = "No reference set yet: run `uv run python main.py reference` and commit `monitoring/`."
-    elif fired:
-        alert_text = "### 🚨 Alerts\n" + "\n".join(f"- {message}" for message in fired)
+        notices.append("Drift monitoring needs a reference set.")
+    elif len(logs) < monitor.MIN_WINDOW:
+        notices.append(
+            f"Drift monitoring needs {monitor.MIN_WINDOW} requests. "
+            f"{len(logs)} recorded so far."
+        )
     else:
-        alert_text = "### ✅ No alerts"
-    if reference is not None and len(logs) >= monitor.MIN_WINDOW:
         drift_table = monitor.drift(reference, monitor.live_features(logs))
-    else:
-        drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
-    return alert_text, monitor.summary(logs), monitor.quality(logs), drift_table
+    if fired:
+        notices.append("### 🚨 Alerts\n" + "\n".join(f"- {message}" for message in fired))
+    elif not notices:
+        notices.append("### ✅ No alerts")
+    return "\n\n".join(notices), monitor.summary(logs), monitor.quality(logs), drift_table
 
 
 with gr.Blocks(title=TITLE) as demo:
@@ -81,12 +94,16 @@ with gr.Blocks(title=TITLE) as demo:
 
     with gr.Tab("App"):
         request_id = gr.State("")
-        # TODO: your input. For images: gr.Image(type="filepath"); for files: gr.File(type="filepath").
-        raw_input = gr.Textbox(label="Customer message", lines=4)
-        run_button = gr.Button("Run", variant="primary")
+        raw_input = gr.Textbox(
+            label="Machine readings",
+            info="Enter six comma-separated fields: variant (L, M or H), air temperature (K), "
+                 "process temperature (K), speed (rpm), torque (Nm), and tool wear (min). "
+                 "Optionally add no_history, recent_service, or repeat_alert as a seventh field.",
+        )
+        run_button = gr.Button("Assess reading", variant="primary")
         with gr.Row():
-            out_a = gr.JSON(label="Component A")
-            out_b = gr.Textbox(label="Component B", lines=4)
+            out_a = gr.JSON(label="Model assessment")
+            out_b = gr.Textbox(label="Suggested queue", lines=2)
         status = gr.Markdown()
         with gr.Row():
             up = gr.Button("👍")
