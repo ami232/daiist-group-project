@@ -96,9 +96,10 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Done 2026-11-28:** `call(model, contents, config, cache_key, component, check)` → `(response, usage, seconds, cache_hit)`. Retries once on 408/429/5xx, timeouts and network errors (2–3 s wait, or the 429's own `retryDelay` if ≤20 s); 400s are not retried. `check` (e.g. Pydantic) makes invalid JSON a failed attempt: retried once, billed, never cached. After the retry it raises `LLMError` carrying the tokens and € spent, for `TOOL_ERROR`. Output tokens include thinking. A cache hit costs €0 and needs no key; `usage["live"]` keeps the original tokens, € and seconds so 5.6 works on cached runs. The model is always in the key; `make_key(*parts)` hashes the rest. `DISABLE_CACHE=1` neither reads nor writes the cache. 16 unit tests in `tests/test_llm.py`; live check: 1,095 tokens in, €0.00033, 2.1 s, then 0.01 s from cache
     - _Requirements: REQ-3.3, REQ-17, REQ-18.4_ · _Depends on: 0.3, 0.4_ · ~1.5 h
 
-  - [ ] 2.2 Quality gate (`receipts/quality.py`)
+  - [x] 2.2 Quality gate (`receipts/quality.py`)
     - EXIF orientation; brightness, contrast, blur (Laplacian in numpy), size; resize to ≤1,600 px
     - Placeholder thresholds
+    - **Done 2026-11-28:** `check(path)` → `Quality(passed, failed, stats, jpeg, source_sha256)`; `summary()` is the log entry. Statistics on a grey copy ≤1,000 px; width and height are the original's after the EXIF rotation; transparency → white; a file that isn't an image → `failed=["unreadable"]`, empty stats (never NaN). Gemini gets an RGB JPEG ≤1,600 px, quality 85; small photos are not upscaled. **The vision cache must use `source_sha256` (the uploaded file), not the re-encoded JPEG, which can change between Pillow versions.** Placeholders (`placeholder-v0`): brightness 40, contrast 15, blur 20, shorter side 200 px. With them 0/32 reference and 0/33 case inputs fail, and 7/15 shifted do (3 dark ones on contrast, 3 blurred on blur, the dark+blurred photocopy on both). Reference: brightness min 69 / median 135, contrast 22 / 51, blur 160 / 616, shorter side min 252 px. ~35 ms per photo; a 12 MP photo 0.34 s, process peak 166 MB. 13 unit tests in `tests/test_quality.py`
     - _Requirements: REQ-2_ · ~1 h
 
   - [ ] 2.3 Vision extractor (`receipts/vision.py`, `prompts/vision_v1.txt`)
