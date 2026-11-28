@@ -1,0 +1,17 @@
+trip_id,employee_id,origin,destination,start_date,end_date,overnight,transport
+T-101,E-017,Valencia,Madrid,2026-11-25,2026-11-27,true,company_car
+T-102,E-023,Valencia,Malaga,2026-11-25,2026-11-27,true,plane
+T-103,E-031,Valencia,Madrid,2026-11-05,2026-11-05,false,train
+T-104,E-008,Valencia,Madrid,2026-11-14,2026-11-14,false,train
+T-105,E-012,Valencia,Madrid,2026-11-23,2026-11-24,true,train
+T-106,E-017,Valencia,Madrid,2026-10-05,2026-10-07,true,train
+T-107,E-023,Valencia,Paris,2026-11-08,2026-11-10,true,plane
+T-108,E-044,Valencia,Boadilla del Monte,2026-05-31,2026-06-04,true,company_car
+T-109,E-044,Valencia,Boadilla del Monte,2026-10-08,2026-10-09,true,company_car
+T-110,E-031,Valencia,Pozuelo de Alarcon,2026-07-31,2026-08-01,true,train
+T-111,E-012,Valencia,Madrid,2026-10-23,2026-10-25,true,train
+T-112,E-008,Valencia,New York,2026-09-14,2026-09-20,true,plane
+T-113,E-051,Valencia,Boadilla del Monte,2026-05-31,2026-06-02,true,train
+T-114,E-017,Valencia,Madrid,2026-11-26,2026-11-26,false,train
+T-115,E-023,Valencia,Malaga,2026-11-27,2026-11-29,true,plane
+T-116,E-031,Valencia,Madrid,2026-11-02,2026-11-03,true,train

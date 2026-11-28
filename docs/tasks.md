@@ -60,10 +60,11 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - Encoding: `review_above` = 0 means always review (`unknown`); the €40 parking cap covers the whole `parking_tolls` category
     - _Requirements: REQ-6_ · ~0.5 h
 
-  - [ ] 1.4 Write the trip register and the paid ledger
+  - [x] 1.4 Write the trip register and the paid ledger
     - `data/trips.csv`, written around the receipts: for each receipt, 1 trip that fits it, and 1–2 that don't (dates shifted, train instead of car, a day trip for a big dinner)
     - Include one 1-day client trip, one 3-day trip by car, one 1-week trip to New York (non-EUR)
     - `data/paid_receipts.csv` with ≥2 receipts that will be resubmitted as duplicates
+    - **Done 2026-11-28:** 16 trips (T-101–T-116), all from Valencia so that Madrid receipts are away from home. 3-day car trip T-101, 1-day client trip T-104, New York week T-112; decoys: train instead of car (T-113), day trip for a big dinner (T-114), one day off (T-115), dates shifted (T-116). Ledger: r02 Galp and r09 Beata Pasta are the duplicates; Galp 2 Jun and Goiko 24 Nov are near-duplicate traps (same merchant, other date)
     - _Requirements: REQ-5, REQ-6_ · _Depends on: 1.2_ · ~1.5 h
 
   - [ ] 1.5 Write the end-to-end cases
