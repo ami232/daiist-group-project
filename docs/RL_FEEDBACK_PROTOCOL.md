@@ -153,4 +153,12 @@ In every case we report the 95% credible intervals, the response rate, the rewar
 
 ## Deviations
 
-*None yet.*
+**D1 (28 Nov 2026, 21:45, before any eligible rating was collected): smaller campaign.** Written before the campaign started and without reading any reward or rating (the start export shows 0 eligible ratings).
+
+- **What changes.** Six participants, all members of the development team (Manuela included), rate **5 readings each**, for an operational target of **30 eligible ratings** instead of 150. No external participants.
+- **Why.** Time before the submission (Monday 30 Nov) and availability: no external participants could be scheduled, and the team could not spend 15–20 minutes each.
+- **Which readings.** A reproducible subset of the original sheets P01–P06, fixed by `eval/rl_campaign/make_short_sheets.py` before the campaign: from each participant's 15 readings, 2 not-low and 3 low-risk readings drawn with `random.Random(1000 + n)` from component A's stored band, in their original relative order (`eval/rl_campaign/sheets_short/`, `selection.csv`). The original sheets and `eval/rl_scenarios.csv` are unchanged. 12 of the 30 readings are not low (40%).
+- **What does not change.** The algorithm, the neutral prior, the reward, the eligibility and exclusion rules (section 6), the 15-ratings-per-session cap, the pause rules, the stop at the deadline, and the pre-registered reading of section 11. The 150 ratings remain the reference size of the original design.
+- **Consequences, stated in advance.** (1) The "clear preference" reading needs at least 30 counted ratings for one style, which 30 ratings in total cannot reach unless one style gets all of them; the expected result is **no clear preference**, which section 1 accepts as valid. (2) The campaign can show that real ratings **update the policy** (posteriors and selection probabilities move with each eligible rating, `policy_history.csv`); it cannot show statistically that one style is better. (3) All raters built or know the system, so they do not represent maintenance technicians and may favour a style; all sessions are in the team window. (4) Members who also label agent-v2 orders for the judge rate in the campaign first and label afterwards, because the labelling shows orders in all three styles; the labelled orders come from `eval/cases.csv`, not from the campaign readings, so neither task changes the other's data.
+- **Gemini budget.** 30 requests: 18 low-risk (1 call) and 12 not-low (3 calls) = **54 calls**, about 60 with a 10% retry margin and at most 162 if every call needed two retries. Render's budget is 400 a day (5 used on the Pacific day of 28 Nov, which ends at 09:00 Madrid time); the protocol's cap of 300 campaign calls a day is not approached.
+

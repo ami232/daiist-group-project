@@ -2,7 +2,58 @@
 
 Guía operativa para Manuela. Aplica el protocolo preregistrado [`docs/RL_FEEDBACK_PROTOCOL.md`](RL_FEEDBACK_PROTOCOL.md) sin cambiar sus reglas: objetivo de 150 valoraciones elegibles, lecturas solo de validación, como máximo 15 valoraciones por sesión, parada fijada de antemano y aceptación de que puede no haber un estilo ganador.
 
-**Estado (28 nov, mañana): no iniciada.** Empieza solo cuando se cumpla la sección 5 ("Checklist de lanzamiento"), y en particular cuando `agent-v2` esté desplegado ([`docs/GEMINI_VALIDATION.md`](GEMINI_VALIDATION.md), problema 1).
+**Estado (28 nov, 21:50): campaña reducida lista, no iniciada.** `agent-v2` desplegado (commit `2061162`, *Live* desde las 20:49). Política inicial: 0 valoraciones elegibles, Beta(1, 1) en los tres estilos, unos 33 % de selección cada uno (`eval/rl_evidence/start`, exportado a las 21:14 con los registros de producción).
+
+## 0. Campaña reducida (definitiva, desviación D1 del protocolo)
+
+Por falta de tiempo: **6 miembros del equipo × 5 lecturas = 30 valoraciones** (objetivo operativo). Las 150 del diseño original siguen como referencia. Las reglas de elegibilidad, pausa y cierre y la lectura preregistrada no cambian ([`RL_FEEDBACK_PROTOCOL.md`](RL_FEEDBACK_PROTOCOL.md), *Deviations*, D1).
+
+**Hojas.** `eval/rl_campaign/sheets_short/P01.md` … `P06.md`: 5 lecturas de las hojas originales P01–P06, elegidas por `eval/rl_campaign/make_short_sheets.py` (2 de riesgo no bajo y 3 de riesgo bajo, en su orden original), antes de recoger ningún feedback. Los PDF para enviar están en `logs/campaign-sheets-5/` (fuera de GitHub). Abrir la carpeta:
+
+```bash
+open /Users/manueladominguez/Desktop/daiist-group-project/logs/campaign-sheets-5
+```
+
+**Cuota.** 18 órdenes de riesgo bajo × 1 llamada + 12 de riesgo no bajo × 3 llamadas = **54 llamadas a Gemini** en Render (unas 60 con margen; como mucho 162 si todo necesitara reintentos). El presupuesto de Render es de 400 al día y lleva 5 usadas en el día del Pacífico del 28 (hasta el domingo a las 09:00). No se puede comprobar desde aquí si la clave de Render y la local son del mismo proyecto de Google: se ve en AI Studio → *API keys* (columna *Project*). Aunque lo fueran, el modelo del agente (`gemini-3.5-flash-lite`, 500 al día) lleva hoy unas 105 peticiones (100 en local: 27 del incidente, 60 de la evaluación y 13 de las mediciones; 5 en Render); con la campaña serían unas 165. Las 52 del juez son de otro modelo, con su propio límite.
+
+**Turnos (sábado 28, hora de Madrid; 2 personas a la vez).**
+
+| Turno | Participantes | Llamadas aprox. |
+|---|---|---|
+| 22:00–22:10 | P01 + P02 | 18 |
+| 22:10–22:20 | P03 + P04 | 18 |
+| 22:20–22:30 | P05 + P06 (Manuela, la última, tras comprobar la primera valoración) | 18 |
+
+**Mensaje (copiar y pegar; adjuntar el PDF de cada persona).**
+
+> ¡Hola! ¿Me ayudas con **5 minutos** para la campaña de feedback de MaintAI, hoy a las **[hora]**?
+> 1. Abre https://maintai-238a.onrender.com (si tarda, espera un minuto: se está despertando).
+> 2. En la pestaña **App**, introduce una a una las 5 lecturas de la hoja adjunta, **en ese orden**, y pulsa **Analyse machine**.
+> 3. Lee cada orden como si fueras el responsable de mantenimiento y vota con sinceridad: 👍 **Useful** o 👎 **Not useful**. **Vota las 5.**
+> 4. Una sola ventana y sin recargar. No comentes las órdenes con nadie hasta que terminemos todos.
+>
+> No se guarda ningún dato personal: solo un identificador temporal y aleatorio. ¡Gracias!
+
+**Durante.**
+1. Cuando P01 haya votado su primera orden: Monitoring → **Refresh** → *Adaptive Intelligence*. *Eligible real ratings* debe pasar de 0 a 1, y el α o el β de un estilo, de 1 a 2. Si sigue en 0 tras dos votos, **pausa** y revisa.
+2. Tras cada turno, apunta en la tabla de control las *Eligible real ratings* (deberían subir unas 10 por turno).
+3. Pausa si una orden sale degradada en más de 1 de cada 5, si aparece un error o si los votos dejan de contar.
+
+**Después (al terminar el último turno o el domingo a las 18:00, lo que ocurra antes).**
+
+```bash
+uv run python main.py export-logs
+```
+```bash
+uv run python eval/export_rl_evidence.py --logs-dir logs --out eval/rl_evidence/end
+```
+```bash
+uv run python eval/rl_campaign/analyse_campaign.py
+```
+
+El último comando escribe `eval/rl_evidence/analysis.md` con las tablas para el REPORT: si la política se actualizó con valoraciones reales (pregunta 1) y la lectura preregistrada (pregunta 2: con 30 valoraciones, lo esperable es «sin preferencia clara», que es un resultado válido). Se suben solo las carpetas agregadas `eval/rl_evidence/start`, `end` y `analysis.md`, nunca `logs/`.
+
+**Lo que sigue (secciones 1–6)** es el plan original de 150 valoraciones, que se conserva como referencia.
 
 ## 1. Material preparado
 
@@ -45,7 +96,7 @@ Cada hoja reproduce exactamente `uv run python eval/select_rl_scenarios.py --ord
 - El protocolo permite como máximo **300 llamadas de campaña al día** y deja 100 de reserva en Render (pruebas, profesor, demos).
 - **Como máximo 2 participantes a la vez:** el 28 nov apareció un error 429 con unas 13 llamadas en un minuto, y esa petición tardó 31 s.
 
-**Margen para WP4.** La evaluación de WP4 se ejecuta en local con la clave de quien la lance y su propia caché: **no** consume el presupuesto de 400 de Render. Pero el límite gratuito de Google es **por proyecto** (unas 500 llamadas al día con Flash-Lite, según nuestra suposición, no confirmada en AI Studio). Si la clave de WP4 es del mismo proyecto que la de Render, comparten ese límite. El juez de WP4 usa otro modelo (`gemini-3.8-flash`), con su propio límite diario, que el plan estimaba en unas 20 llamadas: WP4 debe comprobarlo en AI Studio, porque no alcanzaría para juzgar 41 órdenes en un solo día.
+**Margen para WP4.** La evaluación de WP4 se ejecuta en local con la clave de quien la lance y su propia caché: **no** consume el presupuesto de 400 de Render. Pero el límite gratuito de Google es **por proyecto** (unas 500 llamadas al día con Flash-Lite, según nuestra suposición, no confirmada en AI Studio). Si la clave de WP4 es del mismo proyecto que la de Render, comparten ese límite. El juez de WP4 usa otro modelo (`gemini-3.1-flash-lite`), con su propio límite diario, que no comparte con el agente. La campaña no usa el juez.
 
 | Plan | Día del presupuesto | Campaña | Quedan en Render (de 400) | Margen del proyecto si WP4 comparte proyecto (unas 500) |
 |---|---|---|---|---|
@@ -53,7 +104,18 @@ Cada hoja reproduce exactamente `uv run python eval/select_rl_scenarios.py --ord
 | A | Domingo 29 | P06–P10: unas 145 (+57 si hay reservas) | unas 198–255 | unas 298–355 |
 | B (todo el domingo) | Domingo 29 | P01–P10: unas 287 (hasta 300) | unas 100–113 | unas 200–213: **la evaluación de WP4 debe hacerse el sábado o con una clave de otro proyecto** |
 
-**Turnos propuestos** (ya están en la tabla de control):
+**Reparto definitivo (28–29 nov).** La reevaluación de `agent-v2` (unas 60 llamadas del agente y 52 del juez, con la clave local) va antes que la campaña. El presupuesto de Render del día del Pacífico del sábado (hasta el domingo a las 09:00) tenía usadas 5 de 400.
+
+| Día del presupuesto | Turno (hora de Madrid) | Participantes | Llamadas aprox. |
+|---|---|---|---|
+| Sábado 28 (hasta el domingo a las 09:00) | 21:45–22:15 · 22:15–22:45 · 22:45–23:15 | P01 + P02 · P03 + P04 · P05 (equipo) | 142 |
+| Domingo 29 | 10:00–10:30 · 10:30–11:00 · 11:00–11:30 | P06 + P07 · P08 + P09 · P10 (externos) | 145 |
+| Domingo 29 | 12:00–13:30 | P11–P12 (solo si falta alguien) | hasta 57 |
+
+- Si el equipo no puede esta noche, todo pasa al domingo (plan B, abajo).
+- Si la reevaluación necesitara repetirse, va antes que cualquier turno.
+
+**Turnos de la propuesta inicial** (sustituidos por la tabla anterior):
 
 | Día del presupuesto | Turno | Participantes | Llamadas aprox. |
 |---|---|---|---|
@@ -86,16 +148,12 @@ Adjunta la hoja `Pxx.md` del participante (como captura o PDF). Si alguien no pu
    - `uv run python tests/test_agent.py`;
    - `uv run python tests/test_bandit.py`;
    - comprueba que `agent.PROMPT_VERSION` es `agent-v2`.
-3. Comprobación real de la corrección (**1 llamada a Gemini**, necesita tu autorización):
-   ```bash
-   uv run python eval/controlled_validation/controlled_gemini_validation.py --i-authorise-gemini-calls --only B_low_cost
-   ```
-   La justificación ya no debe citar un ratio de costes ni horas de parada. Opcional, si Jacobo cambió algo sobre la revisión variable: `--only C_high_checklist,C_high_cost,C_high_root_cause` (9 llamadas).
+3. Comprobación real de la corrección del estilo `cost`: **no hace falta ninguna llamada aparte**. La reevaluación de `agent-v2` incluye 9 órdenes de riesgo bajo con estilo `cost` (estilo fijo por lectura, `bandit.offline_arm`). En `eval/agent_v2/judge.csv`, sus justificaciones no deben citar ratios de costes ni horas de parada, y R3 debe aprobarlas. Si alguna falla, no se lanza la campaña y se avisa a WP3.
 
 **B. Render: memoria, CPU y errores**
 
-4. Render → servicio **maintai** → **Metrics**: anota la memoria en reposo.
-5. Haz **una** petición en la app online (muestra *Heat dissipation*, sin valorarla). Gasta 3 llamadas y queda como tráfico real sin valorar. Mira en Metrics el pico de memoria y CPU. Mi estimación es de unos 315 MB, con un límite de 512 MB.
+4. Render → servicio **maintai** → **Events**: anota los reinicios y comprueba que no hay ningún fallo por memoria (el plan gratuito no muestra Metrics; ver `INTEGRATION_CHECKLIST.md`, 6.1).
+5. Haz **una** petición en la app online (muestra *Heat dissipation*, sin valorarla). Gasta 3 llamadas y queda como tráfico real sin valorar. Después mira **Logs**: no debe aparecer ningún error de memoria. La memoria de producción no se puede medir en el plan gratuito; unos 315 MB es una estimación local, no una medición.
 6. Render → **Logs**: busca `Traceback`, `429`, `llm_unavailable`, `budget` y `memory`. Si hay errores, **no lances la campaña**.
 
 **C. Estado inicial de la política (exportación de inicio)**
