@@ -127,8 +127,9 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **3. Agent and guardrails** — *Sat 28*
 
-  - [ ] 3.1 Policy data and tools (`receipts/policy.py`)
+  - [x] 3.1 Policy data and tools (`receipts/policy.py`)
     - Load the CSVs; `get_trip`, `get_policy`, `check_duplicate`; cap lookup
+    - **Done 2026-11-28:** the CSVs load once (`reload()` to re-read). The 3 tools return JSON-ready dicts; `run_tool(name, args)` never raises, so a bad call comes back to the agent as `{"error": ...}`. `get_trip` never shows the employee ID. `get_policy` also gives the rules for every receipt (€150, 00:00–05:59, ±1 day, EUR only, no tips). `check_duplicate` = same merchant (case, accents and S.L. ignored; "Galp" = "Galp Energia") + same date + same total to the cent; same merchant on another date or total is listed apart and is **not** a duplicate (Galp 2 Jun, Goiko 24 Nov). Code helpers for 3.2: `trip()`, `rule()`, `cap(category, trip)` (overnight → €53.34, day trip → €26.67, parking €40, no trip → the stricter cap), `find_duplicates()`, and the constants `AUTO_LIMIT_EUR`, `ODD_HOURS`, `DATE_TOLERANCE_DAYS`. A test keeps the policy categories equal to the vision schema's. `FunctionDeclaration.from_callable` builds the 3 Gemini declarations from the functions as they are. 35 unit tests in `tests/test_policy.py`
     - _Requirements: REQ-5.2_ · _Depends on: 1.3, 1.4_ · ~1 h
 
   - [ ] 3.2 Guardrails (`receipts/rules.py`)
