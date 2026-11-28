@@ -2,18 +2,28 @@
 
 import json
 import math
+import struct
 from functools import lru_cache
 from pathlib import Path
 
 MODEL_FILE = Path(__file__).parent / "data" / "risk_tree.json"
-MODEL_VERSION = "ai4i-tree-v1"
+MODEL_VERSION = "ai4i-tree-v2"
 FEATURES = ("air_k", "process_k", "speed_rpm", "torque_nm", "wear_min", "type_m", "type_h")
+DERIVED_FEATURES = ("temperature_gap_k", "mechanical_power_w", "torque_times_wear")
 VARIANTS = {"L", "M", "H"}
 MAINTENANCE_CONTEXTS = {"no_history", "recent_service", "repeat_alert"}
 
 
 def feature_vector(variant, air, process, speed, torque, wear):
     return [air, process, speed, torque, wear, int(variant == "M"), int(variant == "H")]
+
+
+def model_features(values, feature_names):
+    """Select and order the features recorded in the fitted model."""
+    air, process, speed, torque, wear = values[:5]
+    by_name = dict(zip(FEATURES, values, strict=True))
+    by_name.update(zip(DERIVED_FEATURES, (process - air, torque * speed * math.tau / 60, torque * wear)))
+    return [by_name[name] for name in feature_names]
 
 
 def parse_readings(raw):
@@ -39,18 +49,23 @@ def load_tree():
     return json.loads(MODEL_FILE.read_text(encoding="utf-8"))
 
 
-def assess(values):
-    model = load_tree()
-    outside_training_range = any(
-        value < low or value > high
-        for value, (low, high) in zip(values[:5], model["ranges"], strict=True)
-    )
+def tree_score(values, model):
+    """Score one reading with the exported tree, using sklearn's input precision."""
+    vector = model_features(values, model["features"])
+    vector = [struct.unpack("!f", struct.pack("!f", value))[0] for value in vector]
     nodes = model["nodes"]
     index = 0
     while "feature" in nodes[index]:
         node = nodes[index]
-        index = node["left"] if values[node["feature"]] <= node["threshold"] else node["right"]
+        index = node["left"] if vector[node["feature"]] <= node["threshold"] else node["right"]
+    return nodes[index]["score"]
+
+
+def assess(values):
+    model = load_tree()
+    # Route unsupported readings for review and keep their model features inside the fitted ranges.
+    bounded = [min(max(value, low), high) for value, (low, high) in zip(values[:5], model["ranges"], strict=True)]
     return {
-        "fault_score": nodes[index]["score"],
-        "outside_training_range": outside_training_range,
+        "fault_score": tree_score(bounded + list(values[5:]), model),
+        "outside_training_range": bounded != list(values[:5]),
     }
