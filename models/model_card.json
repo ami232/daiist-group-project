@@ -189,6 +189,7 @@
         "RNF": "Excluded: random by design"
     },
     "test_evaluated": false,
+    "test_evaluated_note": "false when the model was exported: the model, threshold and bands were frozen on validation before the test split was used. The single test evaluation was run afterwards by WP4 (evaluate.py, results in eval/summary.json under component_a, commit 5afadb0). Nothing above was changed after it.",
     "limitations": [
         "Synthetic dataset",
         "Highly imbalanced target",

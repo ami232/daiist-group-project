@@ -52,8 +52,11 @@ REVIEW_REASONS = {
     "out_of_training_range": "Reading outside the training range",
     "uncertain_prediction": "Prediction close to the decision threshold",
     "failed_validation": "The order failed a grounding check",
-    "agent_requested": "The agent asked for a review",
+    "p1_supervisor_approval": "A P1 order needs the maintenance supervisor's approval",
+    "rules_fallback": "The AI decision was invalid, so the fixed rules decided",
+    "agent_requested": "The agent asked for a review",  # agent-v1 records only; agent-v2 rules ignore the LLM's request
     "part_out_of_stock": "A chosen spare part is out of stock",
+    "no_maintenance_window": "Urgent order with no maintenance window on the calendar",
 }
 
 OUT_OF_SCOPE = {

@@ -1,0 +1,4 @@
+block,first_request,last_request,n,eligible,p_checklist,p_cost,p_root_cause,data_type
+0,1,1,1,0,0.3483,0.3365,0.3152,measured
+1,2,2,1,0,0.327,0.3272,0.3458,measured
+2,3,3,1,0,0.3282,0.3403,0.3315,measured

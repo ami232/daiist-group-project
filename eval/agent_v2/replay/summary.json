@@ -1,0 +1,197 @@
+{
+  "evidence": "real components; agent-v2; eval/cases.csv only (component A test split not scored again)",
+  "versions": {
+    "component_a": "maintai-gb-sigmoid-v1",
+    "component_b": "gemini-3.5-flash-lite|agent-v2",
+    "judge_rubric": "judge-rubric-v1"
+  },
+  "plan": {
+    "in_scope_orders": 34,
+    "by_band": {
+      "critical": 12,
+      "high": 1,
+      "low": 21
+    },
+    "agent_model": "gemini-3.5-flash-lite (default)",
+    "agent_calls_expected": 60,
+    "agent_calls_max_with_retries": 180,
+    "judge_model": "gemini-3.1-flash-lite",
+    "judge_orders_agent": 34,
+    "judge_template_cached": 34,
+    "judge_template_to_grade": 0,
+    "judge_calls_expected": 34,
+    "judge_calls_max_with_retries": 102
+  },
+  "gemini_requests_this_run": {
+    "agent": 0,
+    "judge": 0
+  },
+  "cases": {
+    "total": 41,
+    "normal": 16,
+    "hard": 10,
+    "review": 8,
+    "out_of_scope": 7
+  },
+  "end_to_end_correct": 0.951,
+  "by_kind": [
+    {
+      "kind": "hard",
+      "cases": 10,
+      "correct": 0.8,
+      "sent_to_review": 0.3
+    },
+    {
+      "kind": "normal",
+      "cases": 16,
+      "correct": 1.0,
+      "sent_to_review": 0.375
+    },
+    {
+      "kind": "out_of_scope",
+      "cases": 7,
+      "correct": 1.0,
+      "sent_to_review": 0.0
+    },
+    {
+      "kind": "review",
+      "cases": 8,
+      "correct": 1.0,
+      "sent_to_review": 1.0
+    }
+  ],
+  "component_b": {
+    "orders": 34,
+    "valid_order": 1.0,
+    "grounded": 1.0,
+    "action_matches_mode": 1.0,
+    "addresses_predicted_mode": 1.0,
+    "priority_matches_band": 1.0,
+    "cost_from_tool": 1.0,
+    "review_rule_applied": 1.0,
+    "review_rule_cases": 17,
+    "review_rule_violations": [],
+    "ungrounded_orders": [],
+    "degraded_orders": [],
+    "sent_to_review": 0.5,
+    "review_reasons": {
+      "critical_risk": 12,
+      "p1_supervisor_approval": 12,
+      "no_maintenance_window": 8,
+      "out_of_training_range": 7,
+      "uncertain_prediction": 1
+    }
+  },
+  "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "rubric": "judge-rubric-v1",
+    "graded": 68,
+    "agent_pass_rate": 0.794,
+    "agent_R1_addresses_risk": 1.0,
+    "agent_R2_actionable": 0.941,
+    "agent_R3_faithful": 0.853,
+    "agent_R4_safe_consistent": 0.941,
+    "template_pass_rate": 0.618,
+    "template_R1_addresses_risk": 1.0,
+    "template_R2_actionable": 0.618,
+    "template_R3_faithful": 0.824,
+    "template_R4_safe_consistent": 0.971,
+    "agent_R3_failures": [
+      "c08",
+      "c09",
+      "c13",
+      "c28",
+      "c30"
+    ]
+  },
+  "human_agreement": {
+    "labels": 0
+  },
+  "operations": {
+    "tokens_per_request_mean": 2983.9,
+    "eur_per_request_mean": 0.001333,
+    "eur_per_request_max": 0.003175,
+    "eur_per_month_at_business_volume": 39.99,
+    "degraded_share": 0.0,
+    "live_latency_requests": 34,
+    "live_latency_date": "2026-11-28",
+    "live_latency_p50_s": 0.89,
+    "live_latency_p95_s": 3.67,
+    "live_latency_max_s": 3.91
+  },
+  "errors_by_cause": {
+    "component A: risk on the wrong side of the threshold": 2
+  },
+  "criteria": {
+    "3_review_rule": {
+      "violations": [],
+      "target": "none"
+    },
+    "4_grounding": {
+      "ungrounded": [],
+      "target": "none"
+    },
+    "5_quality": {
+      "agent_pass": 0.794,
+      "template_pass": 0.618,
+      "kappa": null,
+      "human_labels": 0,
+      "target": "agent pass >= 0.80 and above the template, kappa >= 0.6 on >= 20 labels"
+    },
+    "6_out_of_scope": {
+      "all_refused_before_model": true
+    },
+    "7_operations": {
+      "live_p95_s": 3.67,
+      "live_requests": 34,
+      "eur_per_request": 0.001333,
+      "target": "p95 < 15 s and < \u20ac0.01 per request"
+    }
+  },
+  "agent_v1_for_comparison": {
+    "end_to_end_correct": 0.951,
+    "criteria": {
+      "1_cost": {
+        "saving_pct": 42.2,
+        "ci_eur": [
+          25893.6,
+          50789.3
+        ],
+        "target": ">= 10% cheaper than the main baseline, CI above 0"
+      },
+      "2_recall": {
+        "recall": 0.868,
+        "main_baseline_recall": 0.794,
+        "target": ">= 0.80"
+      },
+      "3_review_rule": {
+        "violations": [],
+        "target": "none"
+      },
+      "4_grounding": {
+        "ungrounded": [],
+        "target": "none"
+      },
+      "5_quality": {
+        "agent_pass": 0.676,
+        "template_pass": 0.618,
+        "kappa": 0.492,
+        "human_labels": 30,
+        "target": "agent pass >= 0.80 and above the template, kappa >= 0.6 on >= 20 labels"
+      },
+      "6_out_of_scope": {
+        "all_refused_before_model": true,
+        "target": "all"
+      },
+      "7_operations": {
+        "live_p95_s": 3.09,
+        "live_sample_requests": 10,
+        "eur_per_request": 0.001197,
+        "note": "latency from a live sample (eval/live_sample.csv); live traffic is in the Monitoring tab",
+        "target": "p95 < 15 s and < \u20ac0.01 per request"
+      }
+    },
+    "judge_agent_R3_faithful": 0.706,
+    "note": "eval/summary.json, commit 5afadb0, unchanged"
+  }
+}

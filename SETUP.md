@@ -12,6 +12,33 @@ uv run python app.py
 
 You should see the template's placeholder app at <http://127.0.0.1:7860>, with its App and Monitoring tabs.
 
+## MaintAI with your own key
+
+MaintAI needs **one key**: `GEMINI_API_KEY` (free at <https://aistudio.google.com/apikey>). Component A (the risk model) runs locally from `models/` and needs no key or download.
+
+```bash
+cp .env.example .env    # then set GEMINI_API_KEY=<your key> and, to see the live agent, LLM_CACHE=off
+uv run python app.py    # http://127.0.0.1:7860
+```
+
+**`LLM_CACHE` decides whether the agent calls Gemini.**
+
+| Value | What happens | Use it for |
+|---|---|---|
+| `readonly` (default on a laptop) | Calls already saved in `eval/llm_cache/` are replayed; a new reading is **not** sent to Gemini and the order comes from the fixed rules (the app shows the degraded-mode banner) | Re-running the saved evaluation with no quota |
+| `off` (Render uses it) | Every request calls Gemini live with your key (1 call for a low-risk reading, 3 otherwise) | Trying the real agent on a new reading |
+| `readwrite` | Live calls are also saved in the cache | Only for producing a new evaluation |
+
+So, to see the real agent on your laptop, put `LLM_CACHE=off` in `.env`. Without it, every reading that is not in the cache gets the rule-based order, which is correct but is not the agent.
+
+**Reproducing the evaluation without spending quota** (everything comes from the caches):
+
+- Agent-v2, the deployed version, on the 41 cases of `eval/cases.csv`: `uv run python eval/evaluate_agent_v2.py --run`. It writes `eval/agent_v2/` and stops, with nothing written, if a call is missing from the cache.
+- Agent-v1 and the component A and economics results on the test split (`eval/summary.json`): `git switch --detach 5afadb0`, then `uv run python main.py evaluate`. Come back with `git switch main`.
+- On `main`, do not run `main.py evaluate` to check agent-v2: it would pair agent-v2 orders with the agent-v1 human labels. Use the agent-v2 script above.
+
+Logs from a laptop go to `logs/` (or to a temporary folder in `check.py`), never to the online database, as long as `DATABASE_URL` stays empty.
+
 ## API keys
 
 You may use these services. If you need another one, ask first: the professor has to run your app with his own keys.

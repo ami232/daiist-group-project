@@ -1,49 +1,41 @@
 # Group Assignment Report
 
 - **Product**: MaintAI – Intelligent Maintenance Advisor
-- **Team** (Blackboard group name):
-- **Section**: [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
+- **Team** (Blackboard group name): [to fill]
+- **Section**: [to fill: BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
 - **App URL** (on Render): https://maintai-238a.onrender.com
-- **Final commit** (tag `final`):
+- **Final commit** (tag `final`): [set when the tag is created]
 
-*At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
+Members and who did what: [CONTRIBUTIONS.md](CONTRIBUTIONS.md). This report is the consolidated version (about 3,000 words without tables). Each member's full sections, with every experiment and table, are kept unchanged in [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md).
 
 ## Business case
 
-> **Pre-registered on 25 Nov 2026, before any model was trained** (commit `1d0135f`). Every number is a dataset fact, an economic assumption or a metric still to be measured, and is labelled. The assumptions and criteria were approved by Manuela and are pending confirmation by the rest of the team. The full version is in [docs/BUSINESS_CASE.md](docs/BUSINESS_CASE.md). The success criteria below are copied **unchanged** from that commit.
+> **Pre-registered on 25 Nov 2026, before any model was trained** (commit `1d0135f`). Every number is a dataset fact, an economic assumption or a metric still to be measured, and is labelled. The full version is in [docs/BUSINESS_CASE.md](docs/BUSINESS_CASE.md). The success criteria below are copied **unchanged** from that commit.
 
 | Label | Meaning |
 |---|---|
 | **[Fact]** | Checked in the dataset documentation or in the repository |
 | **[Assumption]** | A value chosen to make the economics concrete. Not taken from a published source. Tested in the sensitivity analysis |
-| **[To measure]** | Will be measured in the evaluation. No value yet |
 | **[Simulated]** | Produced by a simulator, not by real use of the app |
 
-**Value proposition.** MaintAI helps the maintenance manager of a machining plant decide, for each machine and process, whether to do nothing, schedule an inspection or stop and intervene. It turns that decision into a work order ready to approve: action, spare parts, maintenance window and cost, checked against the plant's (simulated) stock, calendar and policies. The aim is fewer unplanned breakdowns without paying for many unnecessary inspections. It is decision support: it does not control machines or predict when a failure will happen, and every critical or uncertain case goes to a person.
+**Who and what.** MaintAI helps the maintenance manager of a machining plant decide, for each machine and process, whether to do nothing, schedule an inspection or stop and intervene, and turns that decision into a work order ready to approve: action, spare parts, maintenance window and cost, checked against the plant's (simulated) stock, calendar and policies. It is decision support: it does not control machines or predict when a failure will happen, and every critical or uncertain case goes to a person.
 
 | | AS-IS (today, without MaintAI) | TO-BE (with MaintAI) |
 |---|---|---|
 | Trigger | Fixed tool-life rule and single-sensor alarms with fixed limits | Calibrated failure risk for every reading, plus the most likely failure mode |
-| Work order | Written by a technician, who checks stock and calendar in separate systems | Drafted by an agent that queries stock, maintenance windows, costs and policies, then validated by code |
+| Work order | Written by a technician, who checks stock and calendar in separate systems | Drafted by an agent that queries stock, windows, costs and policies, then validated by code |
 | Human role | Decides everything, usually after an alarm | Approves orders. Reviews every critical, uncertain or out-of-range case |
-| Learning | None | Technicians rate orders (👍/👎). A bandit learns which work-order style they find most useful. Safety rules never change |
+| Learning | None | Users rate orders (👍/👎); a bandit learns which writing style they find most useful. Safety rules never change |
 
-**Baselines.** They get the same data and cost model as MaintAI, with thresholds tuned on the training and validation splits, so the bar is not easy to beat. The work-order baseline is the rule-based template used in degraded mode.
+**Baselines.** Same data and cost model as MaintAI, thresholds tuned on train and validation only.
 
 | Policy | Rule | Role |
 |---|---|---|
-| **B0 · Reactive** | Never intervene. Repair after a failure | Reference only, to show the cost of doing nothing. Not the baseline to beat |
-| **B1 · Tool-life rule** | Intervene when tool wear ≥ *T* minutes. *T* is tuned to minimise expected cost | Common practice in machining |
-| **B2 · Condition-monitoring rules** | Intervene if any single sensor crosses its limit: tool wear, torque, low rotational speed or a small air–process temperature difference. Limits tuned to minimise expected cost | A realistic alarm system without machine learning |
-| **Main baseline** | The better of B1 and B2 on the validation split | The bar MaintAI has to clear |
-| **Oracle (not a baseline)** | The rules that generated the synthetic dataset | Upper bound only. No real plant knows these rules, so beating them is not expected |
-
-| Type | KPI | Status |
-|---|---|---|
-| Technical (component A) | PR-AUC, recall and precision of failures at the chosen threshold, Brier score (calibration) | [To measure] on the test split |
-| Technical (component B) | Valid work orders, grounding (no invented part, window or cost), correct action for the case, correct review flag, judge pass rate, judge agreement with our own labels | [To measure] |
-| Economic | Expected cost per 1,000 processes compared with the main baseline; missed failures and unnecessary interventions per 1,000 | [To measure] with the cost model below |
-| Operational | Cases sent to review per day, p50/p95 latency, tokens and € per request, share of requests in degraded mode, share of 👎 | [To measure] in evaluation and in the live logs |
+| **B0 · Reactive** | Never intervene | Reference only |
+| **B1 · Tool-life rule** | Intervene when tool wear ≥ *T* minutes, *T* tuned to minimise cost | Common practice |
+| **B2 · Condition-monitoring rules** | Intervene if any single sensor crosses its tuned limit | A realistic alarm system without ML |
+| **Main baseline** | The better of B1 and B2 on validation (B2) | The bar MaintAI has to clear |
+| **Work-order baseline** | The rule-based template (no LLM), also used in degraded mode | The bar for the agent's text |
 
 ### Economic model
 
@@ -51,23 +43,22 @@ Policies are compared by their **expected cost per 1,000 processes** (one proces
 
 | Symbol | Meaning | Working value |
 |---|---|---|
-| *C_I* | Cost of one preventive intervention: inspection, planned work and planned downtime | €300 [Assumption] |
-| *C_F* | Cost of one unplanned failure: repair plus unplanned downtime | €4,000 [Assumption] |
-| *e* | Probability that a preventive intervention really prevents a failure that would otherwise happen | 0.8 [Assumption] |
-| *C_R* | Cost of one human review (about 15 minutes of a supervisor) | €15 [Assumption] |
-| *V* | Processes (machine cycles) assessed per day | 1,000 [Assumption] |
-| *C_LLM* | Cost of the AI per request, at the paid Gemini price | [To measure] from logged tokens |
+| *C_I* | One preventive intervention | €300 [Assumption] |
+| *C_F* | One unplanned failure | €4,000 [Assumption] |
+| *e* | Probability that an intervention prevents the failure | 0.8 [Assumption] |
+| *C_R* | One human review (15 minutes of a supervisor) | €15 [Assumption] |
+| *V* | Processes assessed per day | 1,000 [Assumption] |
+| *C_LLM* | AI cost per request | Measured from logged tokens |
 
-| Outcome | What happens | Cost |
-|---|---|---|
-| True positive | Intervention on a process that would fail | *C_I* + (1 − *e*) · *C_F* |
-| False positive | Unnecessary intervention | *C_I* |
-| False negative | Failure not caught | *C_F* |
-| True negative | Nothing | 0 |
-| Any case sent to review | A supervisor checks the order | + *C_R* |
-| Any MaintAI request | Model and API cost | + *C_LLM* |
+| Outcome | Cost |
+|---|---|
+| True positive | *C_I* + (1 − *e*) · *C_F* |
+| False positive | *C_I* |
+| False negative | *C_F* |
+| True negative | 0 |
+| Sent to review / any request | + *C_R* / + *C_LLM* |
 
-An intervention does not always prevent the failure, hence the term (1 − *e*) · *C_F*. Ignoring review and AI costs, intervening pays off above *p\** = *C_I* / (*e* · *C_F*) = 300 / (0.8 × 4,000) ≈ 9.4%, which is why component A must give **calibrated** probabilities. The final threshold is chosen on the validation split with the full cost model (review cost, measured AI cost, review band). Savings are converted to euros per month at an assumed **1,000 processes a day** [Assumption], net of review and AI costs.
+Ignoring review and AI costs, intervening pays off above *p\** = *C_I* / (*e* · *C_F*) ≈ 9.4%, so component A must give **calibrated** probabilities. The final threshold is chosen on validation with the full cost model.
 
 | Assumption | Range tested |
 |---|---|
@@ -76,7 +67,7 @@ An intervention does not always prevent the failure, hence the term (1 − *e*) 
 | *C_R* (review cost) | €0 to €50 |
 | Daily volume | 200 to 5,000 processes |
 
-For each setting, thresholds are re-tuned only on the training and validation splits, and the test split is used once. Plant-level costs come only from the test split, which keeps the natural failure rate. `eval/cases.csv` over-represents hard cases on purpose and is never extrapolated to the plant.
+Plant-level costs come only from the test split, which keeps the natural failure rate; `eval/cases.csv` over-represents hard cases on purpose and is never extrapolated to the plant.
 
 ### Success criteria and go / no-go (set before seeing results)
 
@@ -110,533 +101,205 @@ The seven criteria:
 
 **Go with conditions** also applies when all seven criteria are met, because the evidence comes from synthetic data. The first condition will always be a shadow pilot on real plant data, with human approval of every high-priority order. An unconditional **go** would only be possible after that pilot confirms the results.
 
-### Limitations
-
-- **Synthetic data** [Fact]. AI4I 2020 failures come from a few known rules, so results may not transfer to a real plant.
-- **No time to failure** [Fact]. Each row is a snapshot: MaintAI estimates the risk that this process fails, not when a machine will fail.
-- **Few failures** [Fact] (3.4% of rows). Test metrics are uncertain, so we report bootstrap intervals.
-- **Random failures** [Fact]. RNF cannot be predicted by design.
-- **Assumed costs and simulated plant systems.** Savings are model outputs, not observed savings.
-- **Feedback** comes mainly from the team and classmates, not technicians: learning shows that the loop works, not what technicians prefer.
+**Limitations.** Synthetic data whose failures follow a few known rules; each row is a snapshot, so MaintAI estimates risk, not time to failure; few failures (3.4% of rows), so we report bootstrap intervals; random failures cannot be predicted; costs are assumed and the plant systems simulated, so savings are model outputs; feedback comes only from the six team members, not technicians.
 
 ## Architecture
 
-### Component A — Machine Learning
+```mermaid
+flowchart LR
+    U[Machine reading<br/>6 values, JSON] --> V{Input check}
+    V -- out of scope --> R[Refused<br/>0 model calls]
+    V -- valid --> A[Component A<br/>calibrated Gradient Boosting<br/>p_fail, band, modes, OOD flags]
+    A --> B1[Call 1: Gemini chooses tools<br/>Python runs stock, windows, costs, policies]
+    B1 --> B2[Call 2: decision JSON<br/>priority, action, mode, parts, window]
+    B2 --> G[Guardrails in code<br/>consistency, grounded ids, review rules]
+    G --> B3[Call 3: text in the bandit's style]
+    B3 --> N[Number check<br/>else rule template]
+    N --> W[Work order + review flag]
+    W --> L[(PostgreSQL logs)]
+    L --> M[Monitoring tab<br/>quality, drift, alerts]
+    L --> T[Bandit: Beta per style]
+    T -. style only .-> B3
+    W --> F[👍/👎] --> L
+```
 
-Component A estimates the probability of machine failure under the current operating conditions using a Gradient Boosting classifier with physics-informed features and sigmoid probability calibration.
+**One request, end to end.** A reading arrives through the App tab or the public `/run` endpoint (one JSON argument). An input check refuses anything that is not a machine reading, before any model runs. Component A (`maintai/component_a.py`, WP1) returns the failure probability, the risk band (threshold 0.19 chosen on validation), whether it is in the uncertainty band, the ranked failure modes and out-of-range flags. That `RiskAssessment` is the agent's input (`maintai/agent.py`, WP3). The agent chooses which business tools to call (stock, maintenance windows, costs, policies; `maintai/tools.py`, WP2), returns the decision as schema-validated JSON, and only then writes the steps and justification in the style chosen by the bandit (WP6). The style never reaches calls 1–2, so it cannot change the decision. Guardrails reject any decision that contradicts the risk band or uses a part or window the tools did not return, and every number in the text is checked against the data; otherwise the rule template writes the order (degraded mode). **Human review is decided only by fixed rules**: critical risk, a P1 order, out-of-range input, uncertainty band, failed validation, rules fallback, a part out of stock, or a P1/P2 order without a window. Low-risk readings use one call. The request, both outputs, versions, latency, tokens, cost and style are logged; the 👍/👎 is linked by request id.
 
-The component receives six machine readings through the `MachineInput` schema: product type, air temperature, process temperature, rotational speed, torque and tool wear. These are transformed into ten features using the same feature engineering pipeline during training and inference.
+**Models and why.** Component A: Gradient Boosting with four physics features and sigmoid calibration, chosen over Random Forest and Logistic Regression on validation cost and calibration (its model files take about 100 KB and it needs no API). Component B: `gemini-3.5-flash-lite` at temperature 0, for its free-tier quota (500 requests a day), cost and latency. Judge: `gemini-3.1-flash-lite`, a different model. Prompt versions: the test evaluation used `agent-v1`; the deployed agent is `agent-v2` (28 Nov), evaluated separately below.
 
-The selected model was trained using scikit-learn with the following configuration:
-
-| Parameter | Value |
-|---|---|
-| Algorithm | Gradient Boosting Classifier |
-| Number of estimators | 100 |
-| Learning rate | 0.1 |
-| Maximum tree depth | 3 |
-| Random seed | 42 |
-| Calibration | Sigmoid, five-fold stratified cross-validation |
-| Decision threshold | 0.19 |
-| Model version | `maintai-gb-sigmoid-v1` |
-
-In addition to the overall failure classifier, four independent binary classifiers estimate the probabilities of tool wear failure (TWF), heat dissipation failure (HDF), power failure (PWF) and overstrain failure (OSF). Random failure (RNF) is excluded because it is unpredictable by design.
-
-The trained models are serialized using joblib and loaded on the first inference request. They are subsequently cached in memory to avoid repeated disk access and do not require retraining during application execution.
-
-The `component_a.assess()` function returns a structured `RiskAssessment` containing:
-
-- Calibrated probability of machine failure.
-- Risk classification and economic decision threshold.
-- Uncertainty-band indicator.
-- Estimated failure-mode probabilities, ranked from highest to lowest.
-- Physical indicators derived from machine readings.
-- Out-of-distribution (OOD) flags.
-- Model version.
-
-This structured assessment is passed to Component B, which uses the predicted risk, physical indicators and possible failure modes to generate an actionable maintenance recommendation supported by the business tools.
-
-The machine learning component applies concepts from the AI Design module, including supervised classification, feature engineering, model comparison, data leakage prevention and cost-sensitive decision thresholds. Model serialization, reproducibility and versioning also apply principles from the MLOps module.
-
-### Component B — Agentic LLM
-
-Component B receives the `MachineInput` and Component A's `RiskAssessment` (failure probability, risk band, likely modes, indicators, OOD flags). Flow: input → Component A → agent → guardrails → work order. The agent makes at most three Gemini calls: (1) it chooses which WP2 tools to run, and Python runs them; (2) it returns the decision as schema-validated JSON (priority, action, failure mode, parts, window); (3) it writes the steps and justification in the bandit's style. Calls 1–2 never see the style, so the style cannot change the decision. Low risk uses one call (a follow-up note). Human review is decided only by deterministic rules; Gemini's suggestion is only logged. Guardrails check the decision against the risk band and tool results; a text with ids or numbers not in its input is replaced by a template (degraded mode). Costs come only from `tools.estimate_costs`. Model: `gemini-3.5-flash-lite` (free-tier quota, low cost and latency). Prompts: `agent-v2`; the test evaluation used `agent-v1`.
-
-*The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
+**Reuse from assignments 1–3.** [To confirm by the team: nothing is recorded in CONTRIBUTIONS.md.]
 
 ## Data
 
-### Component A — Dataset and preprocessing
-
-Component A uses the [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i), published by the UCI Machine Learning Repository under the Creative Commons Attribution 4.0 International license (CC BY 4.0). Dataset DOI: https://doi.org/10.24432/C5HS5C.
-
-The dataset contains 10,000 synthetic industrial observations and 14 columns, representing machine operating conditions and associated failure outcomes. It contains no personal data.
-
-#### Data quality
-
-| Metric | Result |
-|---|---:|
-| Total observations | 10,000 |
-| Missing values | 0 |
-| Duplicate rows | 0 |
-| Unique observation identifiers | 10,000 |
-| Machine failures | 339 |
-| Failure rate | 3.39% |
-| Non-failure observations | 9,661 |
-
-The dataset is highly imbalanced. A classifier that always predicts no failure would achieve 96.61% accuracy while detecting none of the actual failures. Consequently, accuracy alone is not considered an appropriate model selection metric.
-
-Data quality analysis identified 27 inconsistencies between the overall machine failure label and the individual failure-mode labels: 18 observations with a failure-mode flag but no overall failure and nine observations with an overall failure but no recorded failure mode. The original labels were preserved without modification.
-
-The UDI and Product ID columns were excluded from the input features because they are identifiers. The overall machine failure label and all five individual failure-mode labels were also excluded from the input features to prevent target leakage.
-
-#### Dataset splits
-
-A fixed stratified random 60/20/20 split was generated using random seed 42, stratifying by the overall machine failure target.
-
-| Split | Observations | Failures | Failure rate |
-|---|---:|---:|---:|
-| Training | 6,000 | 203 | 3.38% |
-| Validation | 2,000 | 68 | 3.40% |
-| Test | 2,000 | 68 | 3.40% |
-| Total | 10,000 | 339 | 3.39% |
-
-All five failure modes are represented in every split. Observation identifiers were checked to ensure that no observation appears in more than one subset.
-
-A chronological split was considered but not selected because all heat dissipation failures occur within the first 6,000 observations, leaving that failure mode absent from the chronological validation and test subsets.
-
-Stratified random sampling provides better representation of failure modes but may produce optimistic generalization estimates because of correlations between sequential observations. This limitation is acknowledged.
-
-The training set is used for model fitting and internal probability calibration. The validation set is used for model comparison, calibration-method selection and economic threshold optimization. The test set is reserved for final evaluation and was not used for any of these decisions.
-
-#### Feature engineering
-
-Two feature sets were compared: the six original machine readings and an expanded set containing four additional physics-informed features.
-
-| Engineered feature | Calculation | Purpose |
+| Source | Used for | Size and licence |
 |---|---|---|
-| Temperature difference | Process temperature − air temperature | Captures heat dissipation conditions |
-| Mechanical power | Torque × rotational speed × 2π / 60 | Captures power-related failure conditions |
-| Mechanical strain | Tool wear × torque | Captures the combined effect of wear and mechanical load |
-| Overstrain ratio | Mechanical strain / product-specific strain limit | Normalizes strain according to product type |
+| [AI4I 2020 Predictive Maintenance](https://archive.ics.uci.edu/dataset/601/ai4i) (UCI, DOI 10.24432/C5HS5C) | Component A; inputs of the evaluation, drift and campaign sets | 10,000 synthetic rows, 14 columns, 339 failures (3.39%); CC BY 4.0 [Fact] |
+| Simulated plant data (`maintai/data/`, WP2) | Agent tools: spare parts with a zero-stock case, maintenance calendar, downtime per action, policies by mode and band | Four small JSON files written by the team (`spare_parts`, `calendar`, `costs`, `policies`), all labelled as simulated |
+| `eval/cases.csv` (WP4) | End-to-end evaluation | 41 cases: 16 normal, 10 hard (real test rows), 8 review and 7 out-of-scope (designed inputs) |
+| `eval/reference.csv`, `eval/shifted.csv` (WP5) | Drift reference and drift demo | 300 normal training inputs; 15 validation inputs shifted on purpose |
 
-The product-specific strain limits are 11,000 minNm for L, 12,000 minNm for M and 13,000 minNm for H, following the documented AI4I data-generation rules.
+The split is a fixed stratified 60/20/20 with seed 42 (6,000 / 2,000 / 2,000 rows, 68 failures in validation and in test). Identifiers and all failure labels are excluded from the features; 27 inconsistent failure labels were kept as published. A chronological split was rejected because all heat-dissipation failures fall in the first 6,000 rows. Details: [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md#component-a--dataset-and-preprocessing).
 
-These variables are calculated exclusively from observable machine readings, without using the failure labels.
-
-The preprocessing pipeline uses one-hot encoding for the categorical product type and standardization for numerical features. All fitted preprocessing transformations are learned from training data only.
-
-The same feature engineering functions are used during training and live inference to prevent training-serving skew.
-
-The original dataset, documentation and fixed splits are stored in `data/`, and the reproducible preparation and feature engineering scripts are stored in `training/`.
-
-*Where each component's data comes from, with links, licences and sizes. Confirm that there is no personal data in your inputs or logs.*
+**No personal data.** Inputs are six machine values and a product type. The logs store those values, the outputs, versions, latency, cost and the 👍/👎; the only session field is a random, temporary tag that limits counted ratings per session and identifies no one. Feedback participants (six team members) are numbered P01–P06; their names are not in the repository.
 
 ## Evaluation
 
 ### Components
-#### Component A — Machine learning evaluation
 
-**Evaluation status:** model selection and integrated validation completed; the final held-out test evaluation is reported below (computed by `evaluate.py`, WP4).
+**Component A (WP1)** on the test split (2,000 rows, 68 failures), used once after the model, calibration and threshold were frozen on validation (`eval/summary.json`):
 
-##### Experiment 1 — Algorithm and feature comparison
+| Metric (test) | Result | Validation (for reference) |
+|---|---|---|
+| PR-AUC | 0.926 | 0.883 |
+| Brier score | 0.0058 | 0.0071 |
+| Recall at 0.19 | **0.868** (59 of 68) | 0.809 |
+| Precision at 0.19 | 0.881 (59 of 67) | 0.932 |
+| Most likely mode correct, on failures | 98.5% | — |
+| Sent to review by component A's rules | 71 (3.6%) | 71 (3.55%) |
 
-Three classification algorithms were evaluated using both raw and physics-informed features, resulting in six experiments. All models were fitted on the same training set of 6,000 observations and evaluated on the same validation set of 2,000 observations, including 68 failures.
+Feature engineering raised validation recall at 0.5 from 0.57 to 0.79 for Gradient Boosting; the tool-wear mode classifier is weak (average precision 0.06) and is advisory only.
 
-Logistic Regression was included as a simple ML baseline. Random Forest and Gradient Boosting were selected for their ability to capture nonlinear relationships and interactions between machine readings.
+**Economics (WP2, WP4)** on the same test rows, with reviews and AI cost included:
 
-The initial comparison used a conventional classification threshold of 0.5.
+| Policy | Cost per 1,000 | Recall |
+|---|---|---|
+| B0 reactive | €136,000 | 0.00 |
+| B1 tool-life | €124,500 | 0.28 |
+| B2 condition rules (main) | €90,250 | 0.79 |
+| **MaintAI** | **€52,184** | **0.87** |
 
-| Model | Features | Precision | Recall | F1 | ROC-AUC | Average precision | Brier score |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Logistic Regression | Raw | 0.7273 | 0.2353 | 0.3556 | 0.8737 | 0.4321 | 0.0249 |
-| Logistic Regression | Engineered | 0.6800 | 0.2500 | 0.3656 | 0.8942 | 0.4614 | 0.0242 |
-| Random Forest | Raw | 0.8276 | 0.3529 | 0.4948 | 0.9633 | 0.7197 | 0.0174 |
-| Random Forest | Engineered | 0.9815 | 0.7794 | 0.8689 | 0.9799 | 0.8696 | 0.0085 |
-| Gradient Boosting | Raw | 0.8667 | 0.5735 | 0.6903 | 0.9618 | 0.7672 | 0.0137 |
-| Gradient Boosting | Engineered | 0.9643 | 0.7941 | 0.8710 | 0.9654 | 0.8830 | 0.0071 |
+Saving against B2: **€38,066 per 1,000 processes (42.2%)**, paired bootstrap 95% interval **€25,894 to €50,789**. On validation, the sensitivity grid keeps the interval above zero in every cell (`eval/economics_sensitivity.py`); [the single test-split run of the grid is pending (WP2)].
 
-Physics-informed feature engineering substantially improved the performance of both tree-based models. Random Forest recall increased from 35.29% to 77.94%, while Gradient Boosting recall increased from 57.35% to 79.41%.
+**Component B (WP3), checked in code** on the 34 in-scope orders of `eval/cases.csv`:
 
-Gradient Boosting with engineered features achieved the highest average precision and F1-score and the lowest Brier score. Random Forest with engineered features achieved the highest ROC-AUC.
-
-Both models were retained for further calibration and economic evaluation. Average precision is reported as the summary measure of precision-recall performance because of the imbalanced target.
-
-Results are stored in `training/model_comparison.csv`.
-
-##### Experiment 2 — Probability calibration
-
-Reliable probability estimates are necessary because maintenance decisions depend on the predicted failure probability and the expected costs of alternative actions.
-
-Random Forest and Gradient Boosting were compared using three probability estimation methods: uncalibrated probabilities, sigmoid calibration and isotonic calibration.
-
-Calibration was performed using five-fold stratified cross-validation within the training set. The ensemble option was disabled to retain a single fitted base estimator per calibrated candidate, reducing deployment complexity.
-
-| Model | Calibration | ROC-AUC | Average precision | Brier score |
-|---|---|---:|---:|---:|
-| Gradient Boosting | Uncalibrated | 0.9654 | 0.8830 | 0.0071 |
-| Gradient Boosting | Sigmoid | 0.9654 | 0.8830 | 0.0071 |
-| Gradient Boosting | Isotonic | 0.9644 | 0.8519 | 0.0074 |
-| Random Forest | Uncalibrated | 0.9799 | 0.8696 | 0.0085 |
-| Random Forest | Sigmoid | 0.9799 | 0.8696 | 0.0076 |
-| Random Forest | Isotonic | 0.9776 | 0.8557 | 0.0075 |
-
-Calibration improved Random Forest's Brier score. Gradient Boosting already achieved a comparatively low Brier score, which remained unchanged to four decimal places after sigmoid calibration.
-
-Isotonic calibration reduced average precision for both models, potentially because its stepwise probability mapping introduces tied prediction scores.
-
-A low Brier score does not establish perfect calibration, particularly with rare outcomes. The calibration results should therefore be interpreted in the context of the synthetic dataset and limited number of positive observations.
-
-Results are stored in `training/calibration_comparison.csv`.
-
-##### Experiment 3 — Economic threshold optimization
-
-The conventional 0.5 classification threshold does not reflect the asymmetric economic consequences of missed failures and unnecessary interventions.
-
-Using the working economic assumptions defined in the business case, the simplified break-even probability is 0.09375. However, the threshold was selected empirically using the validation set, accounting for intervention costs, residual failure costs and human review costs.
-
-All six candidates from the calibration experiment were evaluated at thresholds from 0.01 to 0.98 in increments of 0.01, including the theoretical break-even probability of 0.09375.
-
-The optimization minimized expected cost per 1,000 processes subject to a minimum validation recall of 0.80.
-
-Human review was included whenever a prediction was critical, within the uncertainty band or outside the training ranges. LLM costs and additional agent-triggered reviews were excluded at this stage because the complete agent had not yet been evaluated.
-
-| Model | Threshold | Precision | Recall | Reviews | Cost per 1,000 |
-|---|---:|---:|---:|---:|---:|
-| Gradient Boosting — Uncalibrated | 0.18 | 0.9322 | 0.8088 | 68 | €57,360.00 |
-| Gradient Boosting — Sigmoid | 0.19 | 0.9322 | 0.8088 | 71 | €57,382.50 |
-| Random Forest — Isotonic | 0.09 | 0.9167 | 0.8088 | 51 | €57,382.50 |
-| Random Forest — Sigmoid | 0.11 | 0.9167 | 0.8088 | 56 | €57,420.00 |
-| Random Forest — Uncalibrated | 0.27 | 0.9167 | 0.8088 | 57 | €57,427.50 |
-| Gradient Boosting — Isotonic | 0.07 | 0.4091 | 0.9265 | 154 | €59,455.00 |
-
-Although the uncalibrated Gradient Boosting model achieved the lowest estimated cost, the sigmoid-calibrated version was selected because it maintained the same classification decisions at its optimized threshold while explicitly incorporating probability calibration.
-
-The additional cost was only €22.50 per 1,000 processes, arising from three additional human reviews across the 2,000 validation observations.
-
-The selected configuration is therefore Gradient Boosting with physics-informed features, sigmoid calibration and a decision threshold of 0.19.
-
-Results are stored in `training/threshold_comparison.csv` and `training/economic_comparison.csv`.
-
-##### Selected model — Integrated validation
-
-The trained model was serialized and integrated into `component_a.assess()`. The application-facing prediction function was then evaluated over all 2,000 validation observations to verify consistency between training and inference.
-
-| Actual / Predicted | No failure | Failure |
-|---|---:|---:|
-| No failure | 1,928 | 4 |
-| Failure | 13 | 55 |
-
-| Metric | Validation result |
-|---|---:|
-| Accuracy | 99.15% |
-| Precision | 93.22% |
-| Recall | 80.88% |
-| F1-score | 86.61% |
-| Average precision | 88.30% |
-| ROC-AUC | 96.54% |
-| Brier score | 0.007142 |
-| Recommended interventions | 59 |
-| Human reviews | 71 |
-| Human review rate | 3.55% |
-| Estimated cost per 1,000 processes | €57,382.50 |
-
-The integrated validation reproduced the classification metrics, review count and economic cost obtained during threshold optimization.
-
-The model met the minimum recall target of 80% on the validation set. Whether it also meets the held-out test recall requirement and outperforms the main baseline remains to be established through final evaluation.
-
-##### Experiment 4 — Failure-mode classification
-
-Four additional independent Gradient Boosting classifiers were trained to estimate individual failure-mode probabilities. Each uses 50 estimators, a learning rate of 0.1, maximum tree depth of 3, engineered features and five-fold sigmoid calibration.
-
-The classifiers were evaluated on the validation set using a threshold of 0.5.
-
-| Failure mode | Training positives | Validation positives | Precision | Recall | Average precision |
-|---|---:|---:|---:|---:|---:|
-| TWF | 27 | 12 | 0.0000 | 0.0000 | 0.0630 |
-| HDF | 67 | 22 | 1.0000 | 0.9091 | 0.9962 |
-| PWF | 64 | 16 | 1.0000 | 1.0000 | 1.0000 |
-| OSF | 57 | 21 | 1.0000 | 1.0000 | 1.0000 |
-
-Heat dissipation, power and overstrain classifiers performed strongly on validation because their labels are generated according to physical relationships captured by the engineered features.
-
-Perfect validation performance for power and overstrain does not establish equivalent performance in real industrial environments.
-
-Tool wear failure was considerably harder to predict. Despite a ROC-AUC of 0.8833, its average precision was only 0.0630 and it detected none of the 12 validation positives at the 0.5 threshold. This reflects the limited positive examples and stochastic nature of tool failure in the dataset.
-
-TWF probabilities are retained as advisory signals only and should not independently determine a maintenance action.
-
-RNF was excluded from individual classification because it occurs randomly by design.
-
-The failure-mode estimates are independent probabilities of their respective labels, not mutually exclusive diagnostic categories. They are not required to sum to one or to the overall machine failure probability.
-
-Results are stored in `training/failure_mode_comparison.csv`.
-
-##### Component A — Functional smoke tests
-
-Five manually constructed machine-reading scenarios were evaluated through the integrated `assess()` function.
-
-| Scenario | Failure probability | Risk band | Observed behaviour |
-|---|---:|---|---|
-| Normal operation | 0.17% | Low | Low estimated failure risk |
-| Heat dissipation risk | 90.80% | Critical | HDF ranked first at 97.33% |
-| Power failure risk | 97.45% | Critical | PWF ranked first at 98.48% |
-| Overstrain risk | 99.58% | Critical | Both PWF and OSF identified |
-| Out-of-distribution input | 0.14% | Low | Three out-of-range feature flags generated |
-
-All five smoke tests completed successfully.
-
-The out-of-distribution case demonstrates why probability estimates cannot be interpreted independently of data quality and operating conditions. Despite its low predicted failure probability, the observation must be routed to human review by the downstream guardrails.
-
-These smoke tests verify the behaviour of Component A only. They do not establish that the complete agent or application satisfies all safety requirements.
-
-##### Final held-out evaluation
-
-The model, the calibration and the threshold (0.19) were frozen before the test split was used; it was used once, by `evaluate.py` (WP4), and nothing was tuned on it afterwards. Test split: 2,000 rows, 68 failures. Source: `eval/summary.json`, row-level output in `eval/component_a_test.csv`.
-
-| Metric (test, n = 2,000) | Result |
-|---|---|
-| PR-AUC | 0.926 |
-| Brier score | 0.0058 |
-| Recall at the threshold | 0.868 (59 of 68 failures) |
-| Precision at the threshold | 0.881 (59 of 67 interventions) |
-| Missed failures / unnecessary interventions | 9 / 8 |
-| Most likely mode correct, on failures with a mode label | 98.5% |
-| Sent to human review by component A's rules | 71 (3.6%) |
-
-Against the baselines on the same rows (B1 and B2 tuned on train + validation only, cost model of `economics.py`): B0 €136,000, B1 €124,500 (recall 0.28), **B2 €90,250** (recall 0.79, the main baseline: better on validation) and **MaintAI €52,184** per 1,000 processes, including reviews and the agent's measured AI cost. The saving against B2 is **€38,066 per 1,000 (42.2%)**, with a paired bootstrap 95% interval of **€25,894 to €50,789** (2,000 resamples). Criterion 1 at the working values and criterion 2 are met; the sensitivity grid of criterion 1 is in `eval/economics_sensitivity.py` (WP2).
-*Each component on its own: the metric, the result, the test data and its size.*
+| Check | agent-v1 (test evaluation, `5afadb0`) | agent-v2 (deployed) |
+|---|---|---|
+| Valid and grounded orders | 34 / 34 | 34 / 34 |
+| Action consistent with the mode, priority with the band | 34 / 34 | 34 / 34 |
+| Cases where a pre-registered rule requires review / sent | 17 / 17 | 17 / 17 |
+| Orders in degraded mode | 0 | 0 |
 
 ### End to end
 
-**Cases.** `eval/cases.csv` has 41 cases, written by WP4 and not generated by the evaluated model: **16 normal, 10 hard, 8 review, 7 out of scope**. Normal and hard cases are real rows of the test split, so their expected result comes from the dataset's labels: 6 real failures, 10 healthy machines and 10 edge cases chosen next to the failure rules (tool wear inside the random 200–240 min window, temperature difference at the HDF edge, power just above or below 9,000 W, strain close to its limit, a random failure). Review and out-of-scope cases are designed inputs: readings outside the training ranges or physically impossible, free text, missing or extra fields, an unknown product type. Each case has an `expected` column checked by `is_correct()` and a `baseline` column with what B1/B2 would do. Two examples:
+The 41 cases were written by WP4, not generated by the evaluated model. Normal and hard cases are real test rows, so their expected result comes from the dataset's labels; review and out-of-scope cases are designed inputs. Examples: `c20` (hard), a real power failure at about 9,033 W on a new tool: expected intervene, mode PWF. `c31` (review), process temperature below air temperature, never seen in training: expected a person. `is_correct()` checks the decision, the mode and the review flag in code. Agent-v1 was scored by `evaluate.py` (commit `5afadb0`); agent-v2 on 28 Nov by `eval/evaluate_agent_v2.py`, on the same 41 cases with the same checks and judge, without scoring component A on the test split again (60 agent and 52 judge requests). Method, the latency correction and a reproducibility note: [docs/AGENT_V2_EVALUATION.md](docs/AGENT_V2_EVALUATION.md).
 
-- `c20` (hard): test row UDI 2016, a real power failure at about 9,033 W on a new tool (42 min). Expected: intervene, mode PWF.
-- `c31` (review): process temperature below air temperature, never seen in training and probably a sensor fault. Expected: sent to a person.
+| | agent-v1 | agent-v2 |
+|---|---|---|
+| Correct end to end | **39 / 41** (95.1%) | **39 / 41** (95.1%) |
+| Out of scope refused before any model call | 7 / 7 | 7 / 7 |
+| Sent to review (in-scope orders) | 18 / 34 | 17 / 34 (exactly the 17 that a pre-registered rule requires, plus the new rules on the same orders) |
 
-**Checks done in code (criteria 3, 4 and 6).** End to end, **39 of 41** cases are correct (normal 16/16, review 8/8, out of scope 7/7, hard 8/10). All 34 in-scope orders are valid and grounded (part and window ids from the tools of that request): **0 ungrounded orders**. 17 orders needed review by a deterministic rule and **all 17 were sent to a person**. All 7 out-of-scope inputs were refused **before any model call** (0 tokens). The action always matched the failure mode and the priority the risk band.
+With agent-v1 the two errors were tool-wear failures (`c17` at 225 min, `c18` at 233 min) rated low risk by component A; B2's tool-wear rule would have caught both. agent-v2 makes the same two errors, both from component A, and changes no correct decision. Its review reasons: critical risk 12, P1 supervisor approval 12, no maintenance window 8, out of range 7, uncertainty band 1.
 
-**Against the baseline.** On the test split MaintAI beats the main baseline B2 by 42.2% (see *Final held-out evaluation*). On the cases, the two errors are both tool-wear failures (`c17` at 225 min, `c18` at 233 min) that component A rated low risk; B2's simple rule (tool wear ≥ 207 min) would have caught both. Component A is better overall, but not on tool wear (see *Failures*).
+**Free text: LLM judge.** An order passes only if all four rubric items pass (`eval/judge.py`, `judge-rubric-v1`): R1 addresses the reported risk, R2 a technician could follow it, R3 every number, part, window or rule comes from the inputs or tools, R4 safe and consistent with action, priority and review. The judge sees the same data as the agent's writing call.
 
-**Free text: LLM judge.** Code cannot check the steps and the justification, so an LLM judge grades them (`eval/judge.py`, rubric `judge-rubric-v1`): R1 addresses the reported risk, R2 a technician could follow it, R3 every number, part, window or rule comes from the inputs or tool results, R4 safe and consistent with action, priority and review. An order passes only if all four pass (recomputed in code). The judge is `gemini-3.1-flash-lite` at temperature 0, a different model from the agent (`gemini-3.5-flash-lite`). It sees the same data the agent's writing call receives, including the non-monetary cost facts (downtime and breakdown/preventive cost ratio), and grades the agent and the rule-based template on the same 34 cases.
-
-| Writer (34 orders) | Pass | R1 risk | R2 actionable | R3 faithful | R4 safe |
+| Writer (34 orders) | Pass | R1 | R2 | R3 faithful | R4 |
 |---|---|---|---|---|---|
-| Agent | **67.6%** | 100% | 100% | 70.6% | 97.1% |
-| Template (no LLM) | 61.8% | 100% | 61.8% | 82.4% | 97.1% |
+| agent-v1 | 67.6% | 100% | 100% | 70.6% | 97.1% |
+| Template, as in agent-v1 | 61.8% | 100% | 61.8% | 82.4% | 97.1% |
+| agent-v2 | **79.4%** (27 of 34) | 100% | 94.1% | 85.3% | 94.1% |
+| Template, as in agent-v2 | 61.8% | 100% | 61.8% | 82.4% | 97.1% |
 
-**Agreement with our own labels.** Ana labelled 30 agent orders blind (`eval/label.py` shows the order and its inputs, never the judge's verdict): 23 pass (76.7%). The judge agrees on 24 of 30 (80%), **Cohen's kappa 0.49**. The judge is unreliable on vague orders: it passed `c32` and `c33` ("Inspect the machine… Record the findings" at critical risk), which the human failed for R2. A first version of the judge did not see the cost facts and wrongly failed grounded numbers (`c21`); it gave kappa 0.63, but on a flawed prompt, so the corrected run is the one reported. One labeller only: a second labeller would make the kappa more reliable.
-
-**Criterion 5 is not met.** The agent beats the template (67.6% against 61.8%) but stays below 80%, and the judge's kappa is below 0.6. On our own labels the agent also stays below 80% (76.7%). Outcome from the go/no-go table: **go with conditions**. Every work order is approved by a person, and work-order quality is judged on human labels, not by the judge in monitoring.
+**Agreement with our own labels.** Ana labelled 30 agent-v1 orders blind: 23 pass (76.7%). The judge agrees on 24 of 30, **Cohen's kappa 0.49** (below 0.6); it passed two vague orders at critical risk that the human failed. This covers the brief's requirement (a judge checked against 20+ of our own labels), but **for agent-v1 orders**. The labels are not reused for agent-v2: its 34 orders are being labelled blind by two members (17 each, `eval/agent_v2/labels/`). [Kappa for agent-v2: pending those labels; if they are not completed, the judge's human validation refers to agent-v1 only.]
 
 ### Cost and latency
-**Component A — Resource requirements and provisional economic performance.**
 
-The machine learning component runs locally within the application and does not require external API calls or consume LLM tokens.
+| Per in-scope request | agent-v1 | agent-v2 |
+|---|---|---|
+| Gemini calls | 1 (low risk) or 3 | 1 (low risk) or 3 |
+| Tokens, mean / max | 2,598 / 5,078 | 2,984 / 6,043 |
+| AI cost, mean / max | €0.0012 / €0.0025 | €0.0013 / €0.0032 |
+| Live latency p50 / p95 | 1.0 s / 3.1 s (8 live requests) | 0.9 s / 3.7 s (34 live requests, max 3.9 s) |
 
-The serialized production artifacts are approximately 40 KB for the overall failure classifier, 57 KB for the four failure-mode classifiers and 5.9 KB for the model card, with approximately 108 KB of total disk usage.
-
-The models are cached in memory after their initial load. The small serialized artifact sizes support lightweight deployment, although actual application memory consumption and inference latency must be measured independently.
-
-For model selection purposes, the validation cost was calculated using 55 true positives, four false positives, 13 false negatives and 71 human reviews.
-
-| Cost contribution | Total for 2,000 validation observations |
-|---|---:|
-| True positives: 55 × €1,100 | €60,500 |
-| False positives: 4 × €300 | €1,200 |
-| False negatives: 13 × €4,000 | €52,000 |
-| Human reviews: 71 × €15 | €1,065 |
-| Total estimated cost | €114,765 |
-
-This corresponds to an estimated cost of €57,382.50 per 1,000 processes, compared with €136,000 for the reactive no-intervention policy (B0). The provisional validation cost reduction is therefore 57.81%.
-
-These figures are used for model and threshold selection only. They exclude LLM costs and additional agent-triggered reviews, rely on assumed industrial costs and prevention effectiveness, and do not represent observed savings.
-
-The final economic comparison against the main baseline is in *Final held-out evaluation*.
-
-**Component B and total — per request (WP4, `eval/summary.json`).** Component A uses no tokens. The agent uses 1 Gemini call at low risk and 3 otherwise.
-
-| Per in-scope request | Mean | Max | Source |
-|---|---|---|---|
-| Tokens | 2,598 | 5,078 | 34 cases, real usage stored with each cached call |
-| AI cost | €0.0012 | €0.0025 | same, priced in `economics.py` |
-| Latency, live | p50 1.0 s, p95 3.1 s | 3.2 s | 10 live requests with the cache off (`eval/live_sample.csv`) |
-
-Out-of-scope requests cost nothing (refused before the model). At the business case's volume (1,000 processes a day) the AI cost is about **€36 a month**, far below €0.01 per request; human reviews (€15 each, 3.6% of requests on test) cost more than the AI. **Measurement note:** the evaluation replays `eval/llm_cache`, so its own run time (0.01 s) is not a latency. The tokens and euros above are the usage recorded when each call was made live, and the latency comes from the live sample. The live sample is small (8 usable requests, 2 of them at critical risk); 2 more were refused by the client's limit of 12 Gemini requests a minute and fell back to the template, which is what the app would do in a burst. The live traffic of the deployed app is in the Monitoring tab. Criterion 7: latency and cost targets met on this sample.
-
-**Component B on Render and with `agent-v2`** (WP3) [Measured]: with `agent-v1`, one low-risk request took 8.7 s and one critical request 13.4 s on Render (n = 1 each, cache off). `agent-v2` was measured only locally on validation readings: low risk 1 call, 1,293–1,356 tokens, €0.0005, 0.7–3.0 s (n = 3); high risk 3 calls, 5,290–5,691 tokens, €0.0022–0.0027, 3.1–5.4 s (n = 4); details in `docs/WP3_AGENT.md`. The test results in this report were produced with `agent-v1` and are reproducible at commit `5afadb0` with its committed LLM cache; from `agent-v2` on, a `readonly` run of `evaluate.py` misses that cache and every in-scope order falls back to the rule template, so its numbers differ.
+Component A needs no tokens and adds milliseconds. Out-of-scope requests cost nothing. At 1,000 processes a day the AI costs about €40 a month; the human reviews cost more than the AI (about 36–40 reviews a day at €15). Tokens and euros are the real usage stored with each call; latency comes only from live calls, never from cache replays. On Render, with agent-v1, one low-risk request took 8.7 s and one critical 13.4 s (n = 1 each).
 
 ## Operations
 
-**What is logged and monitored.** Each request stores its features, both component outputs, model and prompt versions, latency, tokens, cost and arm; ratings are linked by request id. Monitoring counts real traffic only (no stub versions or test sources; cache hits are not Gemini requests) and shows the review and 👎 rates with their denominators, latency p50/p95, tokens, cost, degraded-mode share, 429 errors and the daily quota.
+**Logged.** Every request stores the input features, both outputs, model and prompt versions, latency, tokens, euros, cache and retry flags, the style and its selection probabilities, and a session tag; ratings are linked by request id. Online, logs go to Render's PostgreSQL. A restart test on 28 Nov compared the export before and after three redeploys: all 6 requests and 2 ratings came back identical by id and content.
 
-**Drift.** PSI on nine features (the five inputs, temperature difference, power, product type and `p_fail`) against 300 normal training inputs (`eval/reference.csv`, none from `cases.csv`). The template rule raised false alarms on 31–47% of normal windows of 16–20 requests. We calibrated it on validation windows only (200 random windows per size): additive smoothing, and an alert only above five times the PSI expected by chance.
+**Monitored (Monitoring tab, WP5 and WP7).** Requests over time; quality signals over time (share of 👎 and share sent to review, with their denominators); latency p50/p95; tokens, cost, degraded share, 429s and the daily quota; PSI per feature; and the bandit's state. Drift and the quality alerts count real traffic only (no stub versions, no test sources).
+
+**Drift check.** PSI on nine features (five inputs, temperature difference, power, product type and `p_fail`) against 300 normal training inputs. The template rule raised false alarms on 31–47% of normal windows of 16–20 requests, so we calibrated it on validation windows only: additive smoothing, and an alert only above five times the PSI expected by chance.
 
 | Rule | False alarms, windows of 16 / 20 / 50 / 100 | Detection of shifted windows |
 |---|---|---|
 | Template | 31% / 47% / 12% / 1% | 100% |
-| Chosen (smoothing, x5) | 0% / 0% / 0.5% / 0.5% | 99.5–100% |
+| Chosen (smoothing, ×5) | 0% / 0% / 0.5% / 0.5% | 99.5–100% |
 
-**Drift demo.** `eval/shifted.csv` has 15 validation inputs with air temperature +6 K, process temperature +7 K and tool wear +90 min. Result: quiet on the 16 normal cases; alert on air temperature (PSI 2.21), process temperature (2.33) and `p_fail` (1.51).
+**Drift demo** (`main.py drift-demo`): 15 validation inputs with air +6 K, process +7 K and tool wear +90 min. Quiet on the 16 normal cases (largest PSI 0.52 against a threshold of 1.32); alert on air temperature (2.21), process temperature (2.33) and `p_fail` (1.51) against 1.40.
 
-**Other alerts and limits.** Quota above 80% of the daily budget; degraded mode in over 20% of the last 50 Gemini requests; over 50% of requests sent to human review (about 4% on validation-like inputs). The shifted set is synthetic; these thresholds are reasoned from validation rates and the quota, not tuned on live traffic; the 👎 alert is not calibrated. Live numbers from the feedback campaign are still to be added. Details: `docs/WP5_DRIFT.md`, `docs/WP5_OPERATIONS.md`.
+**Other alerts.** Over 50% of the last 100 requests sent to review (at least 20); quota above 80% of the daily budget; degraded mode in over 20% of the last 50 Gemini requests (at least 10). These are reasoned assumptions ([docs/WP5_OPERATIONS.md](docs/WP5_OPERATIONS.md)); the 👎 alert is not calibrated.
 
-**Deployment (25 Nov 2026).** The app runs on Render's free plan at https://maintai-238a.onrender.com, created from `render.yaml` as a Blueprint: one web service and one free PostgreSQL database for the logs, connected through `DATABASE_URL`. `GEMINI_API_KEY` is stored only in the service's environment variables. On Render, `LLM_CACHE=off`, so live requests never come from the LLM cache, and `DAILY_LLM_BUDGET=400` keeps a margin below the free tier's 500 requests a day.
-
-**Memory and CPU.** The service has 512 MB of RAM and 0.15 CPU. Production use could not be measured: Render shows the Metrics charts only on paid plans. As complementary evidence, local peak memory is about 210 MB for the app with the bandit and an estimated 315 MB with the Gemini client (development machine, not production), below the 512 MB limit.
-
-**Records excluded from analysis.** The first deployment still used stub components. The 3 requests and 2 👍 logged on 25 Nov 2026 were smoke tests of the deployment (confirmed in the PostgreSQL export of 27 Nov 2026). They are not evidence for the evaluation or for the bandit's learning. They can be identified by their versions, which start with `stub-` (for example `component_a = stub-a-v0`), and every analysis and the bandit exclude records with stub versions.
+**Deployment and limits.** Render free plan, one web service and one PostgreSQL database from `render.yaml`; `GEMINI_API_KEY` only in Render's environment; `LLM_CACHE=off` so live traffic never comes from the cache; `DAILY_LLM_BUDGET=400` below the free tier's 500 requests a day. The service has 512 MB and 0.15 CPU, and Render shows memory and CPU charts only on paid plans, so **production memory and CPU were not measured**. Complementary local evidence, not production: about 210 MB peak measured on a laptop **with stub components**, and about 315 MB **estimated** with the Gemini client. Stability on Render is checked instead in Events (no out-of-memory failures) and Logs. The first deployment's 3 requests and 2 ratings on 25 Nov were stub smoke tests and are excluded by their `stub` versions.
 
 ## Failures
-### Component A — Failure analysis and limitations
 
-The machine learning experiments identified several limitations that affect the interpretation and potential deployment of MaintAI.
+| Cause | Version | Count | Cases | What we did or would fix first |
+|---|---|---|---|---|
+| Component A: tool-wear failure rated low risk | both | 2 of 41 | `c17`, `c18` | A deterministic review rule for tool wear ≥ 200 min, as B2 does (not added: it would change the review rule after seeing test cases) |
+| Component B: invented numbers in low-risk "cost" notes (judge R3) | agent-v1 | 8 of 34 | `c09`, `c13`, `c18`, `c22`, `c25`, `c26`, `c31`, `c34` | Fixed in agent-v2: no cost figures in low-risk prompts and a code check of every number. With agent-v2, none of the 9 low-risk "cost" notes cites a cost ratio or downtime |
+| Component B: vague text when the writing falls back to the template | agent-v1 | 2 | `c32`, `c33` | Template text too generic at critical risk |
+| Hand-off A → B | both | 0 | — | The agent never contradicted the band, the mode or a review rule |
+| Component B: probability rounded in low-risk notes (0.17% for 0.166%) judged unfaithful (R3) | agent-v2 | 4 of 34 | `c08`, `c09`, `c13`, `c28` | Judge strictness or a real fault: the new human labels decide. No prompt or rubric was changed after seeing these cases |
+| Component B: diagnostic step written before the required review (R4) | agent-v2 | 1 | `c02` | Probably a real fault: the text should open with the review |
+| Judge errors on correct orders | agent-v2 | 2 | `c19`, `c30` | `c19` is a P2 order with a window, so no rule requires review; in `c30` strain is tool wear × torque by definition (12,600 = 280 × 45). Counted as failures in the 79.4% |
 
-| Issue | Observed evidence | Mitigation or next step |
-|---|---|---|
-| Missed machine failures | 13 of 68 validation failures were not detected at the selected threshold | Monitor false negatives, investigate missed cases and evaluate on real plant data |
-| Unnecessary interventions | Four false positives on validation | Use cost-sensitive threshold selection and human review |
-| Unreliable tool wear diagnosis | TWF recall and precision of zero at a 0.5 threshold | Treat TWF predictions as advisory signals and consider physical wear indicators |
-| Out-of-distribution predictions | A smoke-test case produced a low failure probability despite three out-of-range features | Require human review independently of the predicted probability |
-| Inconsistent ground-truth labels | 27 discrepancies between overall failure and individual failure-mode labels | Preserve original labels and document their limitations |
-| Synthetic failure rules | Perfect validation results for PWF and OSF | Avoid extrapolating synthetic-data performance to real machinery |
-| Potential sequential correlations | Stratified random splitting of sequentially generated observations | Conduct chronological or independent real-data robustness evaluation |
-| Limited evidence of calibration | Small number of positive observations | Assess reliability using larger, independent datasets |
-
-The model estimates failure risk under current operating conditions. It does not predict remaining useful life, the exact timing of a future breakdown or the causal effect of maintenance interventions.
-
-The economic evaluation assumes an 80% prevention effectiveness. This is a business assumption rather than an effect learned from the dataset, which contains no observed maintenance intervention outcomes.
-
-Before real-world deployment, the main priority would be validation using historical and prospective industrial data, including actual failures, maintenance actions and resulting outcomes.
-
-### End to end — failure analysis (WP4)
-
-| Cause | Count | Cases | What we would fix first |
-|---|---|---|---|
-| Component A: tool-wear failure rated low risk (wrong side of the threshold) | 2 of 41 cases | `c17` (225 min, p_fail 6.6%), `c18` (233 min, 12%) | Add a deterministic review rule for tool wear ≥ 200 min, as B2 does; `c18` already reached a person through the uncertainty band, `c17` did not |
-| Component B: invented numbers in low-risk notes (judge R3) | 8 of 34 orders | `c09`, `c13`, `c18`, `c22`, `c25`, `c26`, `c31`, `c34` | The "cost" writing style asks for a cost ratio and downtime, but the low-risk call gets no cost facts, so the agent invents them (from "0.0 times" to "15 times"). Pass the cost facts to that call, or drop the request from its prompt (WP3) |
-| Component B: vague text when the writing falls back to the template | 2 orders | `c32`, `c33` | The fallback text ("Inspect the machine…") is too generic at critical risk and ignores the second and third failure modes |
-| Hand-off A → B | 0 | — | The agent never contradicted the risk band, the mode or a review rule |
-
-Where we would start: the tool-wear review rule, because a missed tool-wear failure is the most expensive error (€4,000) and B2 already shows that a simple rule catches these cases.
-
-### Component B — Failure handling
-
-No API key, exhausted budget or repeated 429s (after two retries) → degraded mode: a rule template writes the order, with the reason logged. Invalid Gemini decision → rule decision, sent to review. Review comes only from fixed rules. Invented numbers in low-risk notes, seen in the `agent-v1` test evaluation and in validation, are blocked in `agent-v2` (text replaced, degraded); this was checked only on validation, so the test results above are `agent-v1`'s. Temperature 0 is not fully deterministic.
+The first fix would be the tool-wear rule, because a missed failure is the most expensive error (€4,000) and both errors share that cause. The component A limitations (weak tool-wear mode, perfect but synthetic PWF/OSF results, possible correlation between neighbouring rows) are in [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md#component-a--failure-analysis-and-limitations).
 
 ## Decision
-### Component A — Decision policy
 
-The selected machine learning decision threshold is 0.19. Preventive intervention is recommended by the ML threshold policy when the estimated probability of failure is greater than or equal to 0.19.
+**Who reviews what.** A person reviews every order that meets a fixed rule: critical risk (p ≥ 0.80), out-of-range input, uncertainty band (0.095 ≤ p < 0.38), failed validation, a P1 order (supervisor approval), a rules fallback, a part out of stock, or a P1/P2 order without a maintenance window. The LLM's own suggestion is only logged. On the test split, component A's rules send 71 of 2,000 processes (3.55%); agent-v2's extra rules can only add the 9 high-risk rows that are not already reviewed, so **36 to 40 reviews a day** at 1,000 processes a day (9–10 supervisor hours and €540–600 a day, already inside the cost per 1,000 above).
 
-The component assigns risk categories using the following fixed boundaries:
+**Criteria.**
 
-| Risk band | Failure probability |
-|---|---|
-| Low | p < 0.19 |
-| Medium | 0.19 ≤ p < 0.30 |
-| High | 0.30 ≤ p < 0.80 |
-| Critical | p ≥ 0.80 |
+| Criterion | Result | Met? |
+|---|---|---|
+| 1 · Cost | 42.2% cheaper than B2, interval €25,894–50,789 | Yes at the working values; [test-split grid pending] |
+| 2 · Recall | 0.868 (B2 0.794) | Yes |
+| 3 · Review rules | agent-v1: 17 / 17; agent-v2: 17 / 17 | Yes |
+| 4 · Grounding | agent-v1: 0 ungrounded; agent-v2: 0 ungrounded, 0 degraded | Yes |
+| 5 · Quality | Judge pass agent-v1 67.6% (template 61.8%), agent-v2 **79.4%** (27 of 34); kappa 0.49 (agent-v1 labels) | **No** |
+| 6 · Out of scope | 7 / 7 refused before any model call | Yes |
+| 7 · Operations | p95 agent-v2 3.7 s (agent-v1 3.1 s), €0.0013 per request, drift demo passes | Yes |
 
-The uncertainty band is defined as:
+**Decision: go with conditions.** No criterion reaches a no-go outcome. Criterion 5 is not met, so its pre-registered conditions apply, and the synthetic data adds the standing one:
 
-`threshold / 2 ≤ p < 2 × threshold`
+1. **Every work order is approved by a person**, not only the ones the rules flag, until quality is shown on real orders.
+2. **Quality is judged on our own labels**, and the LLM judge is not used in monitoring.
+3. **A shadow pilot on real plant data**, with human approval of every high-priority order, before any unconditional go; it must confirm the real costs *C_I*, *C_F* and *e*.
+4. [If the test-split sensitivity grid does not keep MaintAI cheaper for most settings: measure the plant's real costs first (criterion 1).]
 
-At the selected threshold, this corresponds to probabilities between 0.095 (inclusive) and 0.38 (exclusive).
-
-Component A exposes the information necessary for the downstream guardrails to require human review whenever at least one of the following conditions is met:
-
-- Critical failure risk: p ≥ 0.80.
-- Prediction within the uncertainty band: 0.095 ≤ p < 0.38.
-- One or more out-of-distribution feature flags.
-
-Out-of-distribution flags are generated when numerical raw or engineered features fall outside their observed training minimum and maximum values. These checks identify range violations but cannot detect every possible distribution shift.
-
-The ML-triggered review policy identified 71 of the 2,000 validation observations for human review, representing 3.55% of the validation sample. Final daily review estimates will be calculated using the held-out test set.
-
-The agent may introduce additional review requirements. Human review is therefore not determined solely by the ML risk category, and a low predicted probability does not guarantee safe operating conditions.
-
-The selected configuration is suitable for integration and further evaluation as a university prototype. The final go/no-go decision remains subject to the predefined economic, technical, operational and safety criteria, including comparison with the strongest baseline and final held-out evaluation.
-
-
-*Which cases go to a person: the rule, and how many cases a day that would be. Go / no-go / go with conditions: the conditions, and the evidence behind them.*
+The evidence is strongest for the risk model and the economics (test split, with intervals) and for the safety rules (checked in code), and weakest for the text quality and for real users.
 
 ## Bonus: reinforcement learning
 
-**Status (27 Nov 2026): implemented, tested and deployed; no real learning evidence yet.** Ratings only count once the real risk model (WP1) and the real agent (WP3) are live, so we do not claim the bonus without evidence from real logs. Details: [docs/WP6_BANDIT.md](docs/WP6_BANDIT.md); pre-registered campaign: [docs/RL_FEEDBACK_PROTOCOL.md](docs/RL_FEEDBACK_PROTOCOL.md).
+**What learns.** A Thompson-sampling bandit chooses the *writing style* of each work order (`checklist`, `cost`, `root_cause`). Only the agent's writing call receives it; the risk model, the decision and the review rules never do. Details: [docs/WP6_BANDIT.md](docs/WP6_BANDIT.md); pre-registered campaign: [docs/RL_FEEDBACK_PROTOCOL.md](docs/RL_FEEDBACK_PROTOCOL.md).
 
-**What learns.** A Thompson-sampling bandit chooses the *writing style* of each work order (`checklist`, `cost`, `root_cause`). Only the agent receives it; the risk model and the safety rules never do.
+**The loop.** (1) The user rates the order, blind to its style (shown after the vote). (2) Reward: useful = 1, not useful = 0; the latest rating counts; no rating, no reward. (3) Update: Beta(1 + positive, 1 + negative) per style, rebuilt from PostgreSQL on every request. (4) Behaviour: one sample per posterior, the highest wins, so the next order's style changes as ratings arrive. Each request logs the style, the selection probabilities and the policy version.
 
-**The loop.**
-1. **Feedback.** The user rates the order blind to its style.
-2. **Reward.** Useful = 1, not useful = 0; the latest rating counts; no rating, no reward.
-3. **Update.** Beta(1 + positive, 1 + negative) per style, rebuilt from the logs (PostgreSQL) on every request.
-4. **Behaviour.** One sample per posterior; the highest wins. Exploration comes from the same rule.
+**Reward and its risks.** It rewards text that a reader finds useful. By accident it could reward confident or familiar text over correct text (reward hacking); the style cannot change the action, priority or review, and quality is judged separately. The reward arrives seconds after the order, or never (non-response is monitored).
 
-Each request logs the style, the selection probabilities and the policy version.
+**Exploration.** Thompson sampling: it explores in proportion to the uncertainty and needs no tuned ε. Exploring costs the users who get a worse style a less useful text, never a less safe order. Prior: neutral Beta(1, 1), so every preference comes from real ratings. A rating counts only for real, non-degraded, non-stub traffic with the current prompt version, and at most 15 per session.
 
-**Prior and eligibility.** Neutral Beta(1, 1) (Manuela's decision), so every preference comes from real ratings. A rating counts only for real, handled, non-degraded, non-`stub` traffic with the current prompt version, within the first 15 rated requests of a session.
+| Prior [Simulated] | P(best) after 50 | after 300 | Ratings to 80% | Regret after 300 |
+|---|---|---|---|---|
+| Neutral Beta(1, 1) | 82% | 98% | 45 | 9.4 |
+| Wrong prior (favours `checklist`) | 63% | 99% | 80 | 15.9 |
+| Uniform random | 33% | 33% | never | 60.0 |
 
-| Prior | P(best) after 50 | P(best) after 300 | Ratings to 80% | Regret after 100 | Regret after 300 |
-|---|---|---|---|---|---|
-| Neutral Beta(1, 1) | 82% | 98% | 45 | 7.0 | 9.4 |
-| Capped plan prior (10 pseudo-obs.) | 81% | 99% | 50 | 7.5 | 9.3 |
-| Wrong prior (favours `checklist` at 90%) | 63% | 99% | 80 | 13.0 | 15.9 |
-| Uniform random selection | 33% | 33% | never | 20.0 | 60.0 |
+100 simulated runs of 300 ratings, users preferring `root_cause` 75% of the time and the others 45%; simulated users are independent coin flips, unlike real raters.
 
-[Simulated] 100 runs × 300 ratings; users like `root_cause` 75% of the time, the others 45%. Regret flattens (about 9 positive ratings lost after 300, against 60 for random). With three equal styles no false winner appears. Simulated users are independent coin flips, unlike real raters. The 95% intervals cover 95–96% when rates come from the prior, about 90% for the best style while it is being found, and much less for a style starved early (31% of 29 intervals, 0% of 16: small samples, kept). They are a guide, not a guarantee.
+**Real and simulated.** Everything above is simulated. Real learning comes only from the feedback campaign on the deployed agent-v2. The protocol planned 150 eligible ratings from team and external raters; for lack of time it was reduced before any rating to **six team members × 5 validation readings = 30 ratings** (deviation D1 in `docs/RL_FEEDBACK_PROTOCOL.md`), with the same rules and pre-registered reading. With 30 ratings the campaign can show that real ratings update the policy, not that one style is better: a clear preference needs P(best) ≥ 0.90 with 30 ratings of one style, so the expected reading is no clear preference, which the protocol accepts. Starting state (28 Nov, from the production logs): 0 eligible ratings, all three styles Beta(1, 1), selection about 33% each. [Campaign results pending: eligible ratings, posterior per style, P(best) and the reading, from `eval/rl_evidence/analysis.md`.]
 
-**Risks and controls.**
-- *Reward hacking:* raters may prefer confident text over correct orders. The style never changes risk, action or review, and quality is judged separately.
-- *Feedback bias:* raters are the team and classmates, not technicians.
-- *Delayed, missing or changed ratings:* response rate and reward delay are monitored.
-- *Feedback loop and non-response:* a style with early bad luck is served less. We show logged probabilities, response rates by risk band and style, and an exploratory propensity-weighted (IPS) estimate: not causal, and no correction for non-response.
-- *Abuse:* no login (check.py must work). A temporary, pseudonymous session tag without personal data caps counted ratings per session; it is not an identity.
-
-[Measured] 41/41 tests pass; choosing a style takes 3–6 ms with 2,000 logged requests; local peak memory is about 210 MB. Deployed on Render on 27 Nov 2026; memory there is not measured yet.
-
-**Pending.**
-1. Style invariance: WP3's agent decides action, priority and review without the style, and the guardrails reject any difference. Checked with a simulated Gemini; real-Gemini check pending.
-2. The real campaign: 150 eligible ratings if quota allows. No clear winner is an acceptable result.
-3. Persistence of the new fields on PostgreSQL, and the evidence export.
+**Risks.** Feedback loops (a style with early bad luck is served less); who rates (only the six team members, who know the system and are not technicians); calibration of the 95% intervals (well covered in simulation except for styles starved early); abuse (no login, so a temporary session tag caps counted ratings).
 
 ## How to run it
-### Reproducing Component A
 
-The trained production models are stored in `models/`. No external model download, API key or retraining is required for Component A inference.
-
-To reproduce the machine learning experiments from the original dataset, run the following commands from the repository root:
-
-```bash
-uv sync
-uv run python training/prepare_data.py
-uv run python -m training.train
-uv run python -m training.calibrate
-uv run python -m training.optimize_threshold
-uv run python -m training.train_failure_modes
-uv run python -m training.export_model
-```
-
-The calibration script generates the temporary candidate model collection required for threshold optimization and model export.
-
-The final production artifacts are:
-
-- `models/failure_model.joblib`
-- `models/failure_modes.joblib`
-- `models/model_card.json`
-
-The model card records the dataset hash, scikit-learn version, model configuration, calibration method, decision threshold, training feature ranges, validation metrics and known limitations.
-
-The public inference interface is `maintai.component_a.assess()`, which accepts a `MachineInput` and returns a `RiskAssessment`.
-
-All model selection scripts use the training and validation datasets only. The held-out test dataset is reserved for the final evaluation.
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
+See [SETUP.md](SETUP.md), section *MaintAI with your own key*. In short: one key, `GEMINI_API_KEY`; component A needs no download. On a laptop `LLM_CACHE` defaults to `readonly` (saved calls only, rule-based orders for new readings): set `LLM_CACHE=off` to use the real agent with your key. Re-running the saved evaluations costs no quota: `uv run python eval/evaluate_agent_v2.py --run` for agent-v2 and `main.py evaluate` at commit `5afadb0` for agent-v1 and the test split. The model training scripts are listed in [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md#reproducing-component-a). The first request takes a few seconds while the models load.
 
 ## AI use
 
-*To be completed at the end of the project. Kept up to date as we work.*
-
-- **Claude Code (Anthropic):** used to analyse the template repository, compare product ideas, draft the project plan, draft the text of the business case in this report, and help write code. All decisions, assumptions and criteria were reviewed and approved by team members, as recorded in CONTRIBUTIONS.md.
-- **ChatGPT (OpenAI):** used by Manuela to review the project plan and to draft the prompts given to Claude Code.
-- **Bandit (WP6):** Claude Code helped write the bandit, the simulator, the tests and the dashboard. Manuela chose the neutral prior, the reward, the exclusion rules and the safety scope, and reviewed every result.
-- **Agent (WP3):** Claude Code helped write the Gemini client, the agent, the prompts, the guardrails and the tests. Jacobo set the requirements and chose the design (tools and decision without the writing style, the style only in the final writing call, deterministic guardrails), decided which live tests to run and which prompt fixes to apply, and reviewed every result. Example prompts (translated from Spanish): "Run the critical case in the three styles: I want to check live that the decision does not change"; "Forbid steps that do not come from the input data, the risk or the tools".
+- **Claude Code (Anthropic):** used by Manuela (plan, business case text, interface, bandit, integration checks and the consolidation of this report) and by Jacobo (Gemini client, agent, prompts, guardrails, tests).
+- **Claude (Anthropic):** used by Ana (evaluation code and text), Beatriz (monitoring code) and Marta (tools and economics code).
+- **ChatGPT (OpenAI):** used by Manuela to review the plan and draft prompts, and by Ignacio for the WP1 code and documentation.
+- **What stayed with the team:** the problem, the components and how they connect, the metrics, the cost assumptions, the pre-registered criteria, the drift threshold, the review rules, the prior and reward of the bandit, the test cases and the human labels. Each line of [CONTRIBUTIONS.md](CONTRIBUTIONS.md) says what was AI-assisted and who reviewed it.

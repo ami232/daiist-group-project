@@ -61,25 +61,28 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Blind human labels for the work orders.")
     ap.add_argument("--start", type=int, default=0, help="first order of the shuffled list (to split the work)")
     ap.add_argument("--count", type=int, default=1000, help="how many orders to show")
+    ap.add_argument("--to-label", type=Path, default=TO_LABEL, help="orders to label (agent-v2: eval/agent_v2/to_label.csv)")
+    ap.add_argument("--labels", type=Path, default=LABELS, help="where labels go (agent-v2: eval/agent_v2/human_labels.csv)")
     args = ap.parse_args()
+    to_label, labels_file = args.to_label.resolve(), args.labels.resolve()
 
-    if not TO_LABEL.is_file():
-        raise SystemExit("eval/to_label.csv is missing: run `uv run python main.py evaluate` first.")
-    with TO_LABEL.open(newline="", encoding="utf-8") as f:
+    if not to_label.is_file():
+        raise SystemExit(f"{to_label} is missing: run the evaluation first.")
+    with to_label.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     random.Random(0).shuffle(rows)  # same order for everyone, so --start/--count split it cleanly
     rows = rows[args.start:args.start + args.count]
 
     done = set()
-    if LABELS.is_file():
-        with LABELS.open(newline="", encoding="utf-8") as f:
+    if labels_file.is_file():
+        with labels_file.open(newline="", encoding="utf-8") as f:
             done = {r["id"] for r in csv.DictReader(f) if (r.get("label") or "").strip() in ("0", "1")}
     else:
-        LABELS.write_text("id,label,comment\n", encoding="utf-8")
+        labels_file.write_text("id,label,comment\n", encoding="utf-8")
 
     todo = [r for r in rows if r["id"] not in done]
     print(RUBRIC)
-    print(f"\n{len(todo)} orders to label ({len(done)} already in human_labels.csv). q = stop, s = skip.")
+    print(f"\n{len(todo)} orders to label ({len(done)} already in {labels_file.name}). q = stop, s = skip.")
     for row in todo:
         show(row)
         answer = ""
@@ -90,9 +93,9 @@ def main() -> None:
         if answer == "s":
             continue
         comment = input("Short comment (what is wrong, or why it passes): ").strip()
-        with LABELS.open("a", newline="", encoding="utf-8") as f:
+        with labels_file.open("a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow([row["id"], answer, comment])
-    print(f"\nSaved in {LABELS.relative_to(EVAL.parent)}.")
+    print(f"\nSaved in {labels_file.relative_to(EVAL.parent)}.")
 
 
 if __name__ == "__main__":

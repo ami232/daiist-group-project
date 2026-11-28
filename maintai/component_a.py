@@ -1,8 +1,10 @@
 """Component A: failure-risk prediction (tabular ML).  OWNER: WP1.
 
-STUB. Returns a rough risk from the physical indicators so the app runs end to
-end. WP1 replaces `assess()` with the trained, calibrated scikit-learn model
-loaded from models/ (joblib), keeping the same signature and return type.
+Real model (maintai-gb-sigmoid-v1): a sigmoid-calibrated Gradient Boosting classifier for the
+probability of failure, plus four calibrated classifiers for the failure modes, loaded from
+models/ (joblib) and checked against models/model_card.json. `assess()` keeps the contract of
+schemas.RiskAssessment: probability, risk band, uncertainty band, likely modes, physical
+indicators and out-of-range flags. Training and selection: training/ and REPORT.md.
 """
 
 from pathlib import Path

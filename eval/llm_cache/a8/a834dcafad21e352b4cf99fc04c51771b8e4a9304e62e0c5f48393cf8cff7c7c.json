@@ -1,0 +1,17 @@
+{
+ "call": "write",
+ "created": "2026-11-28",
+ "format": "llm-cache-v1",
+ "model": "gemini-3.5-flash-lite",
+ "output": {
+  "function_calls": [],
+  "text": "{\n  \"steps\": [\n    \"Measure and inspect the mechanical power of 9456.2 W to confirm power failure.\",\n    \"A person must review the order. Reason: Review required: critical risk; a P1 order needs the maintenance supervisor's approval; urgent order without a maintenance window.\",\n    \"Reserve part P-PW-020 (Spindle drive fuse set).\",\n    \"Perform the power check and check the spindle drive and fuses before restarting.\"\n  ],\n  \"justification\": \"The failure probability of 98.87 % points to a power failure driven by a mechanical power of 9456.2 W. The decision mandates a power check and a review due to critical risk, with the maintenance supervisor's approval needed for this P1 order. We will perform the diagnostic check first, follow with the required human review, reserve the necessary parts, and execute the corrective action.\"\n}"
+ },
+ "prompt_version": "agent-v2",
+ "style": "root_cause",
+ "usage": {
+  "tokens_in": 1748,
+  "tokens_out": 201,
+  "tokens_thinking": 0
+ }
+}

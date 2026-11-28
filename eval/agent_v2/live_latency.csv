@@ -1,0 +1,35 @@
+id,risk_band,latency_s,live_tokens,live_cost_eur,degraded,cache_hit,date,measurement,first_run_latency_s
+c01,critical,3.718,5499,0.002504,False,False,2026-11-28,first run,
+c02,critical,2.836,5316,0.002514,False,False,2026-11-28,first run,
+c03,critical,2.819,5295,0.002491,False,False,2026-11-28,first run,
+c04,critical,3.14,5545,0.002797,False,False,2026-11-28,re-measured live: the first value included the evaluation pacing wait,57.013
+c05,critical,2.656,5176,0.00211,False,False,2026-11-28,first run,
+c06,critical,2.526,5371,0.002433,False,False,2026-11-28,first run,
+c07,low,0.906,1468,0.000605,False,False,2026-11-28,re-measured live: the first value included the evaluation pacing wait,54.526
+c08,low,0.817,1391,0.000518,False,False,2026-11-28,first run,
+c09,low,0.812,1431,0.000517,False,False,2026-11-28,first run,
+c10,low,0.691,1385,0.00051,False,False,2026-11-28,first run,
+c11,low,0.872,1431,0.000523,False,False,2026-11-28,first run,
+c12,low,0.874,1461,0.000589,False,False,2026-11-28,first run,
+c13,low,0.816,1448,0.000555,False,False,2026-11-28,first run,
+c14,low,0.752,1443,0.000554,False,False,2026-11-28,first run,
+c15,low,0.686,1463,0.000596,False,False,2026-11-28,re-measured live: the first value included the evaluation pacing wait,55.432
+c16,low,0.804,1430,0.000519,False,False,2026-11-28,first run,
+c17,low,1.044,1464,0.000594,False,False,2026-11-28,first run,
+c18,low,0.732,1489,0.000629,False,False,2026-11-28,first run,
+c19,high,2.754,5385,0.002293,False,False,2026-11-28,first run,
+c20,critical,2.653,5147,0.002294,False,False,2026-11-28,first run,
+c21,critical,3.146,5636,0.00272,False,False,2026-11-28,re-measured live: the first value included the evaluation pacing wait,56.784
+c22,low,0.815,1443,0.000552,False,False,2026-11-28,first run,
+c23,low,0.754,1391,0.000524,False,False,2026-11-28,first run,
+c24,low,0.635,1391,0.000518,False,False,2026-11-28,first run,
+c25,low,0.814,1461,0.000585,False,False,2026-11-28,first run,
+c26,low,0.755,1428,0.000518,False,False,2026-11-28,first run,
+c27,low,0.818,1544,0.000708,False,False,2026-11-28,re-measured live: the first value included the evaluation pacing wait,54.844
+c28,low,0.752,1392,0.00048,False,False,2026-11-28,first run,
+c29,critical,3.036,5477,0.00276,False,False,2026-11-28,first run,
+c30,critical,3.651,6043,0.003175,False,False,2026-11-28,first run,
+c31,low,3.079,1477,0.000561,False,False,2026-11-28,re-measured live: the first value included the evaluation pacing wait,53.38
+c32,critical,3.906,5635,0.002814,False,False,2026-11-28,first run,
+c33,critical,3.297,5618,0.002681,False,False,2026-11-28,first run,
+c34,low,0.947,1479,0.000564,False,False,2026-11-28,first run,
