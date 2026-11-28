@@ -45,6 +45,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - 15–20 Spanish receipts, **2 photos each** (different light, angle or phone): `eval/inputs/rNNa.jpg`, `rNNb.jpg`
     - Mix: meals (various hours), café, supermarket, fuel, parking, toll, taxi; plus a few to reject (pharmacy, clothes) and some non-receipts (a menu, a screenshot)
     - **Cover card digits, people's names and personal tax IDs before committing**
+    - **Added 2026-11-28:** 6 more receipts `r23`–`r28` (all personal: beauty salon, gift card, clothes) and a parking fine `n01` (not a receipt), each with `a` and `b`. Seller names, card digits, the gift-card number and the fine's plate, number and QR are covered. Labels: 45 rows
     - **Done 2026-11-27:** 22 receipts, 31 photos. `r01a`–`r13a` are old low-res photocopies with no second photo; `r14`–`r22` have `a` and `b`. No more photos are coming, so the gaps (supermarket, café, parking, toll, taxi, hotel/train, non-receipts) stay open. Waiter, cashier and customer names, card digits and one owner's NIF are covered with black boxes; no resizing, no EXIF data
     - _Requirements: REQ-4.4, REQ-19_ · ~3 h (team)
 
@@ -67,10 +68,11 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Done 2026-11-28:** 16 trips (T-101–T-116), all from Valencia so that Madrid receipts are away from home. 3-day car trip T-101, 1-day client trip T-104, New York week T-112; decoys: train instead of car (T-113), day trip for a big dinner (T-114), one day off (T-115), dates shifted (T-116). Ledger: r02 Galp and r09 Beata Pasta are the duplicates; Galp 2 Jun and Goiko 24 Nov are near-duplicate traps (same merchant, other date)
     - _Requirements: REQ-5, REQ-6_ · _Depends on: 1.2_ · ~1.5 h
 
-  - [ ] 1.5 Write the end-to-end cases
+  - [x] 1.5 Write the end-to-end cases
     - `eval/cases.csv`: 30+ cases, at least 10 `normal`, 5 `hard`, 5 `review` and 3 `out_of_scope`
     - Inputs are copies named `rNNa__T-xxx.jpg`
     - `expected` = `to_pay;<amount>` / `pending_review` / `rejected`; `baseline` = `to_pay;<total>`
+    - **Done 2026-11-28:** 33 cases (13 normal, 6 hard, 11 review, 3 out_of_scope; 5 to_pay, 12 pending_review, 16 rejected). Meals for 3+ diners or over €100 go to review (`CLIENT_MEAL_SUSPECTED`)
     - _Requirements: REQ-15, REQ-19.1, REQ-19.4_ · _Depends on: 1.4_ · ~2 h
 
   - [ ] 1.6 Write the reference set

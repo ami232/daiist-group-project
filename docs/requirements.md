@@ -111,7 +111,7 @@ Version 1 covers **receipts from Spain in euros** only.
    - `tool_calls`: the names of the tools it called
 4. THE agent SHALL use its judgment for:
    - whether a receipt from another city fits the trip's route (`CITY_MISMATCH`)
-   - suspected client meals (`CLIENT_MEAL_SUSPECTED`)
+   - suspected client or group meals: 3+ diners on the receipt, or a total over €100 (`CLIENT_MEAL_SUSPECTED`); a meal for 1–2 people is paid up to the cap
    - pre-bills that are not an invoice or simplified invoice: proforma, subtotal, table slip, provisional bill (`NOT_AN_INVOICE` → `pending_review`)
    - whether a supermarket receipt is a meal
    - category `unknown`

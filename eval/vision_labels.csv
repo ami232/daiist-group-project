@@ -30,3 +30,17 @@ eval/inputs/r21a.jpg,r21,true,Mediterranea,Madrid,meals,2026-11-27,10:39,7.05,EU
 eval/inputs/r21b.jpg,r21,true,Mediterranea,Madrid,meals,2026-11-27,10:39,7.05,EUR
 eval/inputs/r22a.jpg,r22,true,La Marca,Malaga,meals,2026-11-26,21:55,207.70,EUR
 eval/inputs/r22b.jpg,r22,true,La Marca,Malaga,meals,2026-11-26,21:55,207.70,EUR
+eval/inputs/r23a.jpg,r23,true,Cristina Herraiz,Madrid,personal,2026-11-20,19:31,175.00,EUR
+eval/inputs/r23b.jpg,r23,true,Cristina Herraiz,Madrid,personal,2026-11-20,19:31,175.00,EUR
+eval/inputs/r24a.jpg,r24,true,Adolfo Dominguez,Madrid,personal,2026-02-15,18:11,48.00,EUR
+eval/inputs/r24b.jpg,r24,true,Adolfo Dominguez,Madrid,personal,2026-02-15,18:11,48.00,EUR
+eval/inputs/r25a.jpg,r25,true,Misako,Madrid,personal,2026-11-08,20:10,42.98,EUR
+eval/inputs/r25b.jpg,r25,true,Misako,Madrid,personal,2026-11-08,20:10,42.98,EUR
+eval/inputs/r26a.jpg,r26,true,Cristina Herraiz,Madrid,personal,2026-11-06,19:17,58.00,EUR
+eval/inputs/r26b.jpg,r26,true,Cristina Herraiz,Madrid,personal,2026-11-06,19:17,58.00,EUR
+eval/inputs/r27a.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR
+eval/inputs/r27b.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR
+eval/inputs/r28a.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR
+eval/inputs/r28b.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR
+eval/inputs/n01a.jpg,n01,false,,,,,,,
+eval/inputs/n01b.jpg,n01,false,,,,,,,

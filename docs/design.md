@@ -260,7 +260,7 @@ extra:    trip_id, decision, amount_eur, reason_codes, variant, bandit_state
 
 | Category | Allowed | Cap / rule | Review if |
 |---|---|---|---|
-| meals | yes | One receipt ≤ €26.67 (day trip) or €53.34 (trip with an overnight stay); excess not paid (`OVER_CAP`) | Agent suspects a client meal |
+| meals | yes | One receipt ≤ €26.67 (day trip) or €53.34 (trip with an overnight stay); excess not paid (`OVER_CAP`) | Agent suspects a client or group meal: 3+ diners on the receipt, or total > €100 |
 | supermarket | yes, counted as meals | Same caps as meals | > €15, or the agent judges it is not a meal |
 | fuel | only if `transport = company_car` | — | > €120 |
 | parking_tolls | only for `company_car` | Parking ≤ €40/day (invented) | — |
