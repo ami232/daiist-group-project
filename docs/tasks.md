@@ -135,7 +135,9 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
   - [ ] 3.2 Guardrails (`receipts/rules.py`)
     - Hard rules and reason codes (design §7.4); precedence (§7.3); `min(total, cap)`
     - Unit tests: one per reason code, plus the precedence
-    - _Requirements: REQ-6_ · _Depends on: 3.1_ · ~2.5 h
+    - **Done 2026-11-28:** `apply(fields, quality_failed, trip_id, agent) → Decision(decision, amount_eur, reason_codes, hits, proposed_eur, ignored_agent_codes)`; `summary()` is `outputs["guardrails"]`. Follows §7.3: a confident hard rejection wins; one resting on a field below T goes to review with `LOW_CONFIDENCE`; then hard review rules; then the agent, which can't reject on its own (`AGENT_REQUESTED_REVIEW`). `amount_eur` = `min(total, cap)` only when paid, else 0; `proposed_eur` shows the reviewer what would be paid. Choices: `LOW_CONFIDENCE` checks is_receipt, category, date, total and currency (city, diners, vat are not used by any rule); `MISSING_FIELD` = no date, total or currency; for a non-receipt only `NOT_A_RECEIPT` is checked; `unknown` is always reviewed via `OVER_CATEGORY_THRESHOLD` (policy.csv `review_above` = 0); the agent's review codes (`CLIENT_MEAL_SUSPECTED`, `NOT_AN_INVOICE`, `NOT_A_MEAL`) force review even if it says `to_pay`; code-owned codes the agent writes (e.g. `DUPLICATE`) are ignored and recorded. **`CONFIDENCE_T = 0.6` is a placeholder** until 5.1
+    - 51 unit tests in `tests/test_rules.py`: one per code, the precedence, the cap, and a check that the codes match design §7.4
+    - **On the 33 cases with labelled fields and an agent that always says `to_pay`: 29/33 right.** The 4 misses are the agent's to catch, as designed: c19, c20 (group meals) and c22, c23 (pre-bills)
 
   - [ ] 3.3 Policy agent (`receipts/agent.py`, `prompts/agent_*_v1.txt`)
     - Our own tool-calling loop (≤4 rounds); output schema §7.2; the strict, balanced and lenient prompts
