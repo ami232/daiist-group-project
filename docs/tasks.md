@@ -39,7 +39,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Chose `gemini-3.5-flash-lite` for vision and agent** (<1 s; 3.6 Flash took 18–298 s on the free key). €0.27 / €2.28 per 1M tokens in/out, checked 2026-11-27. Revisit at 2.4 if it misreads receipts
     - _Requirements: REQ-17, NFR-2_ · ~0.5 h
 
-- [ ] **1. Data foundations** — *Fri 27 – Sat 28*
+- [x] **1. Data foundations** — *Fri 27 – Sat 28*
 
   - [x] 1.1 Collect the receipts
     - 15–20 Spanish receipts, **2 photos each** (different light, angle or phone): `eval/inputs/rNNa.jpg`, `rNNb.jpg`
@@ -82,10 +82,11 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - The photocopy variants are in on purpose: the quality-gate thresholds then let the readable photocopies through
     - _Requirements: REQ-19.2_ · _Depends on: 1.4_ · ~0.5 h
 
-  - [ ] 1.7 Build the shifted set
+  - [x] 1.7 Build the shifted set
     - `eval/make_shifted.py`: darkened, blurred and rotated copies of some `a` photos
     - Plus ≥4 foreign receipts from the Roboflow dataset (CC BY 4.0; credit in REPORT.md)
     - `eval/shifted.csv` with 10+ inputs
+    - **Done 2026-11-28:** 15 inputs. 10 synthetic (4 dark, 3 blurred, 1 sideways, 1 tilted 25°, 1 dark+blurred photocopy); median brightness 85 vs 135 in the reference, contrast 21 vs 51, blur 65 vs 549. 5 foreign receipts from receipt-rlnml v1 test split (US ×3, Malaysia, Indonesia), all on the New York trip T-112, names and card digits covered; provenance in `eval/inputs/foreign/SOURCE.md`
     - _Requirements: REQ-11.3, REQ-19.3_ · _Depends on: 1.1_ · ~1 h
 
 - [ ] **2. Vision component** — *Fri 27*
