@@ -53,9 +53,11 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Checked by the team 2026-11-28.** Galp date and time are taken from the bottom of the receipt; r06 and r10 are cut there, so they have none. Empty fields mean the value is not on the receipt
     - _Requirements: REQ-13.1_ · _Depends on: 1.1_ · ~1.5 h
 
-  - [ ] 1.3 Write the policy
+  - [x] 1.3 Write the policy
     - `data/policy.csv` from design §8
     - **Check €26.67 against art. 9 RIRPF**
+    - **Checked 2026-11-28 against the BOE consolidated text of RD 439/2007, art. 9.A.3.a:** €26.67 a day without an overnight stay and €53.34 with one, in Spain. These amounts are unchanged since RD 1804/2008 (in force 1 Jan 2008); the 2023 order changed only the mileage rate
+    - Encoding: `review_above` = 0 means always review (`unknown`); the €40 parking cap covers the whole `parking_tolls` category
     - _Requirements: REQ-6_ · ~0.5 h
 
   - [ ] 1.4 Write the trip register and the paid ledger

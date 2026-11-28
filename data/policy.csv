@@ -1,0 +1,10 @@
+category,allowed,daily_cap_day_trip,daily_cap_overnight,review_above,needs_car
+meals,true,26.67,53.34,,false
+supermarket,true,26.67,53.34,15,false
+fuel,true,,,120,true
+parking_tolls,true,40,40,,true
+taxi_transport,true,,,60,false
+hotel,false,,,,false
+train_flight,false,,,,false
+personal,false,,,,false
+unknown,true,,,0,false
