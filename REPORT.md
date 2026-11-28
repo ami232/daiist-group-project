@@ -158,6 +158,10 @@ This structured assessment is passed to Component B, which uses the predicted ri
 
 The machine learning component applies concepts from the AI Design module, including supervised classification, feature engineering, model comparison, data leakage prevention and cost-sensitive decision thresholds. Model serialization, reproducibility and versioning also apply principles from the MLOps module.
 
+### Component B — Agentic LLM
+
+Component B receives the `MachineInput` and Component A's `RiskAssessment` (failure probability, risk band, likely modes, indicators, OOD flags). Flow: input → Component A → agent → guardrails → work order. The agent makes at most three Gemini calls: (1) it chooses which WP2 tools to run, and Python runs them; (2) it returns the decision as schema-validated JSON (priority, action, failure mode, parts, window); (3) it writes the steps and justification in the bandit's style. Calls 1–2 never see the style, so the style cannot change the decision. Low risk uses one call (a follow-up note). Human review is decided only by deterministic rules; Gemini's suggestion is only logged. Guardrails check the decision against the risk band and tool results; a text with ids or numbers not in its input is replaced by a template (degraded mode). Costs come only from `tools.estimate_costs`. Model: `gemini-3.5-flash-lite` (free-tier quota, low cost and latency). Prompts: `agent-v2`; the test evaluation used `agent-v1`.
+
 *The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
 
 ## Data
@@ -460,6 +464,8 @@ The final economic comparison against the main baseline is in *Final held-out ev
 
 Out-of-scope requests cost nothing (refused before the model). At the business case's volume (1,000 processes a day) the AI cost is about **€36 a month**, far below €0.01 per request; human reviews (€15 each, 3.6% of requests on test) cost more than the AI. **Measurement note:** the evaluation replays `eval/llm_cache`, so its own run time (0.01 s) is not a latency. The tokens and euros above are the usage recorded when each call was made live, and the latency comes from the live sample. The live sample is small (8 usable requests, 2 of them at critical risk); 2 more were refused by the client's limit of 12 Gemini requests a minute and fell back to the template, which is what the app would do in a burst. The live traffic of the deployed app is in the Monitoring tab. Criterion 7: latency and cost targets met on this sample.
 
+**Component B on Render and with `agent-v2`** (WP3) [Measured]: with `agent-v1`, one low-risk request took 8.7 s and one critical request 13.4 s on Render (n = 1 each, cache off). `agent-v2` was measured only locally on validation readings: low risk 1 call, 1,293–1,356 tokens, €0.0005, 0.7–3.0 s (n = 3); high risk 3 calls, 5,290–5,691 tokens, €0.0022–0.0027, 3.1–5.4 s (n = 4); details in `docs/WP3_AGENT.md`. The test results in this report were produced with `agent-v1` and are reproducible at commit `5afadb0` with its committed LLM cache; from `agent-v2` on, a `readonly` run of `evaluate.py` misses that cache and every in-scope order falls back to the rule template, so its numbers differ.
+
 ## Operations
 
 **What is logged and monitored.** Each request stores its features, both component outputs, model and prompt versions, latency, tokens, cost and arm; ratings are linked by request id. Monitoring counts real traffic only (no stub versions or test sources; cache hits are not Gemini requests) and shows the review and 👎 rates with their denominators, latency p50/p95, tokens, cost, degraded-mode share, 429 errors and the daily quota.
@@ -513,6 +519,10 @@ Before real-world deployment, the main priority would be validation using histor
 | Hand-off A → B | 0 | — | The agent never contradicted the risk band, the mode or a review rule |
 
 Where we would start: the tool-wear review rule, because a missed tool-wear failure is the most expensive error (€4,000) and B2 already shows that a simple rule catches these cases.
+
+### Component B — Failure handling
+
+No API key, exhausted budget or repeated 429s (after two retries) → degraded mode: a rule template writes the order, with the reason logged. Invalid Gemini decision → rule decision, sent to review. Review comes only from fixed rules. Invented numbers in low-risk notes, seen in the `agent-v1` test evaluation and in validation, are blocked in `agent-v2` (text replaced, degraded); this was checked only on validation, so the test results above are `agent-v1`'s. Temperature 0 is not fully deterministic.
 
 ## Decision
 ### Component A — Decision policy
@@ -629,3 +639,4 @@ All model selection scripts use the training and validation datasets only. The h
 - **Claude Code (Anthropic):** used to analyse the template repository, compare product ideas, draft the project plan, draft the text of the business case in this report, and help write code. All decisions, assumptions and criteria were reviewed and approved by team members, as recorded in CONTRIBUTIONS.md.
 - **ChatGPT (OpenAI):** used by Manuela to review the project plan and to draft the prompts given to Claude Code.
 - **Bandit (WP6):** Claude Code helped write the bandit, the simulator, the tests and the dashboard. Manuela chose the neutral prior, the reward, the exclusion rules and the safety scope, and reviewed every result.
+- **Agent (WP3):** Claude Code helped write the Gemini client, the agent, the prompts, the guardrails and the tests. Jacobo set the requirements and chose the design (tools and decision without the writing style, the style only in the final writing call, deterministic guardrails), decided which live tests to run and which prompt fixes to apply, and reviewed every result. Example prompts (translated from Spanish): "Run the critical case in the three styles: I want to check live that the decision does not change"; "Forbid steps that do not come from the input data, the risk or the tools".
