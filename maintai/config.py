@@ -11,6 +11,8 @@ import os
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_JUDGE_MODEL = "gemini-3.1-flash-lite"  # WP4: fits the free-tier quota; different from the agent model
 DEFAULT_DAILY_BUDGET = 400  # of the 500 requests a day of the free tier
+DEFAULT_RATE_LIMIT_RPM = 12  # Gemini requests per minute, kept below the free tier's limit
+DEFAULT_REQUEST_DEADLINE_S = 40.0  # max seconds of Gemini work per request (normal critical order on Render ~13 s)
 CACHE_MODES = ("readwrite", "readonly", "off")
 
 
@@ -41,3 +43,21 @@ def daily_budget() -> int:
 def cache_mode() -> str:
     mode = _get("LLM_CACHE", "readonly").lower()
     return mode if mode in CACHE_MODES else "readonly"
+
+
+def rate_limit_rpm() -> int:
+    """Gemini requests allowed in any 60 s (LLM_RATE_LIMIT_RPM). Lower it if your project's quota is lower."""
+    try:
+        value = int(_get("LLM_RATE_LIMIT_RPM", str(DEFAULT_RATE_LIMIT_RPM)))
+    except ValueError:
+        return DEFAULT_RATE_LIMIT_RPM
+    return value if value > 0 else DEFAULT_RATE_LIMIT_RPM
+
+
+def request_deadline_s() -> float:
+    """Max seconds the agent may spend on Gemini for one request (LLM_REQUEST_DEADLINE_S, default 40)."""
+    try:
+        value = float(_get("LLM_REQUEST_DEADLINE_S", str(DEFAULT_REQUEST_DEADLINE_S)))
+    except ValueError:
+        return DEFAULT_REQUEST_DEADLINE_S
+    return value if value > 0 else DEFAULT_REQUEST_DEADLINE_S
