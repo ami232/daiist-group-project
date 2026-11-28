@@ -6,7 +6,7 @@
 
 | First name | GitHub username | Main areas |
 |---|---|---|
-| | | |
+| Yasmin | yastandon | Vision component, pipeline, app wiring, evaluation harness, datasets |
 | Manu | Manucallej | LLM component (decision + reply), LLM judge, review rule, cost tracking |
 | | | |
 | | | |
@@ -22,3 +22,7 @@
 | 2026-11-23 | Manu | Component B: Gemini decision (approve / deny / escalate) and customer reply, prompt `decision_v1`, with token and € cost per request (`decision.py`, `gemini.py`, `prompts/decision_v1.txt`). |
 | 2026-11-23 | Manu | LLM judge with a 5-criteria rubric and agreement with human labels (`judge.py`, `prompts/judge_v1.txt`). |
 | 2026-11-23 | Manu | Wired component B and the proposed review rule into `pipeline.py`; switched from gemini-2.5 (closed to new keys) to gemini-3.5-flash-lite with gemini-3.8-flash as backup. |
+| 2026-11-21 | Yasmin | Project plan and work division; business case draft in REPORT.md; chose and quality-checked the Roboflow datasets (damaged-box, CSC649 Damage Parcel); `compare_vision.py`; keys in `.env.example`. |
+| 2026-11-28 | Yasmin | Component A: Roboflow hosted damage classifier with cache and image drift features (`vision.py`); integrated both components in `pipeline.py` with the one-string input convention (photo \| claim). |
+| 2026-11-28 | Yasmin | App tab (photo upload, claim, order value, decision + reply view) keeping `/run` compatible with check.py; `render.yaml` service name; `make_shifted.py` and `sample_reference.py` for the eval files. |
+| 2026-11-29 | Yasmin | `evaluate.py`: component A accuracy, end-to-end correctness by kind, judge wiring and agreement with human labels, baseline cost comparison. |
