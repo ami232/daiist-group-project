@@ -29,6 +29,38 @@ BOOTSTRAP_BLOCK_ROWS = 100
 BOOTSTRAP_REPLICATES = 1000
 EXPERIMENTAL_WEAR_REVIEW_MINUTES = 200
 REPLAY_WARMUP_SHARE = 0.30
+SENSOR_LIMITS = {
+    "temperature_gap_k": "low",
+    "mechanical_power_w": "both",
+    "torque_times_wear": "high",
+    "wear_min": "high",
+}
+
+
+def sensor_rule_scores(fit_rows, fit_labels, readings):
+    """Rank by the rarest sensor tail, using nonfault training rows as reference."""
+    reference = np.array([
+        model_features(row, SENSOR_LIMITS)
+        for row, label in zip(fit_rows, fit_labels, strict=True) if label == 0
+    ])
+    current = np.array([model_features(row, SENSOR_LIMITS) for row in readings])
+    n_reference = len(reference)
+    if not n_reference:
+        raise ValueError("The sensor rule needs nonfault training examples.")
+
+    tail_scores = []
+    for column, direction in enumerate(SENSOR_LIMITS.values()):
+        values = np.sort(reference[:, column])
+        low = (1 + np.searchsorted(values, current[:, column], side="right")) / (n_reference + 1)
+        high = (1 + n_reference - np.searchsorted(values, current[:, column], side="left")) / (n_reference + 1)
+        if direction == "low":
+            tail = low
+        elif direction == "high":
+            tail = high
+        else:
+            tail = np.minimum(1, 2 * np.minimum(low, high))
+        tail_scores.append(1 - tail)
+    return np.max(tail_scores, axis=0)
 
 
 def at_capacity(labels, ranking_scores, capacity):
@@ -52,7 +84,7 @@ def at_capacity(labels, ranking_scores, capacity):
     }
 
 
-def ap_block_intervals(labels, model_scores, wear_scores):
+def ap_block_intervals(labels, model_scores, wear_scores, sensor_scores):
     """Resample contiguous blocks together so the AP comparison stays paired."""
     blocks = np.split(np.arange(len(labels)), np.arange(BOOTSTRAP_BLOCK_ROWS, len(labels), BOOTSTRAP_BLOCK_ROWS))
     rng = np.random.default_rng(42)
@@ -64,14 +96,16 @@ def ap_block_intervals(labels, model_scores, wear_scores):
             continue
         model_ap = average_precision_score(sample_labels, model_scores[sampled])
         wear_ap = average_precision_score(sample_labels, wear_scores[sampled])
-        estimates.append([model_ap, wear_ap, model_ap - wear_ap])
+        sensor_ap = average_precision_score(sample_labels, sensor_scores[sampled])
+        estimates.append([model_ap, wear_ap, model_ap - wear_ap, sensor_ap, model_ap - sensor_ap])
     if not estimates:
         raise ValueError("Cannot calculate average precision intervals without faults.")
     bounds = np.quantile(estimates, [0.025, 0.975], axis=0).T
+    metrics = ("model_ap", "wear_ap", "paired_ap_difference", "sensor_rule_ap", "model_minus_sensor_rule_ap")
     return {
         "block_rows": BOOTSTRAP_BLOCK_ROWS,
         "replicates_used": len(estimates),
-        "central_95_percent": dict(zip(("model_ap", "wear_ap", "paired_ap_difference"), bounds.tolist(), strict=True)),
+        "central_95_percent": dict(zip(metrics, bounds.tolist(), strict=True)),
     }
 
 
@@ -146,6 +180,9 @@ def audit(path):
     model_scores = np.array([result["fault_score"] for result in assessments])
     outside = np.array([result["outside_training_range"] for result in assessments])
     wear_scores = np.array([row[4] for row in readings])
+    sensor_scores = sensor_rule_scores(
+        all_readings[:first_holdout_row], all_labels[:first_holdout_row], readings,
+    )
     flagged = model_scores >= REVIEW_SCORE
     positive = labels == 1
     additional_wear_reviews = (wear_scores >= EXPERIMENTAL_WEAR_REVIEW_MINUTES) & ~flagged
@@ -162,6 +199,7 @@ def audit(path):
             "flagged_by_each_method": capacity,
             "model": at_capacity(labels, model_scores, capacity),
             "wear_only": at_capacity(labels, wear_scores, capacity),
+            "sensor_rule": at_capacity(labels, sensor_scores, capacity),
         })
 
     variants = {}
@@ -183,8 +221,13 @@ def audit(path):
         "export_sha256": hashlib.sha256(MODEL_FILE.read_bytes()).hexdigest(),
         "holdout": split_summary(labels),
         "diagnostic_score_threshold": REVIEW_SCORE,
+        "average_precision": {
+            "model": model_ap,
+            "wear_only": float(average_precision_score(labels, wear_scores)),
+            "sensor_rule": float(average_precision_score(labels, sensor_scores)),
+        },
         "matched_review_capacity": capacity_comparison,
-        "paired_average_precision_intervals": ap_block_intervals(labels, model_scores, wear_scores),
+        "paired_average_precision_intervals": ap_block_intervals(labels, model_scores, wear_scores, sensor_scores),
         "by_reported_failure_mode": fault_mode_results(metadata, positive, flagged),
         "earlier_expanding_window_replay": expanding_window_diagnostics(
             all_readings, all_labels, all_metadata,
@@ -208,7 +251,8 @@ def audit(path):
     AUDIT_FILE.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     for row in capacity_comparison:
         print(f"{row['flagged_by_each_method']} reviews each: model catches {row['model']['faults_caught']}, "
-              f"wear-only catches {row['wear_only']['faults_caught']} of {int(labels.sum())} faults.")
+              f"wear-only catches {row['wear_only']['faults_caught']}, and the sensor rule catches "
+              f"{row['sensor_rule']['faults_caught']} of {int(labels.sum())} faults.")
     print(f"Wrote {AUDIT_FILE.relative_to(MODEL_FILE.parent.parent)}.")
 
 

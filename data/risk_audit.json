@@ -8,6 +8,11 @@
     "fault_share": 0.02033333333333333
   },
   "diagnostic_score_threshold": 0.25,
+  "average_precision": {
+    "model": 0.8144797078953864,
+    "wear_only": 0.17405875248641214,
+    "sensor_rule": 0.6967863453286072
+  },
   "matched_review_capacity": [
     {
       "target_review_share": 0.01,
@@ -28,6 +33,15 @@
         "cutoff_tie_fault_bounds": [
           9,
           9
+        ]
+      },
+      "sensor_rule": {
+        "faults_caught": 27,
+        "nonfaults_flagged": 3,
+        "recall": 0.4426229508196721,
+        "cutoff_tie_fault_bounds": [
+          27,
+          29
         ]
       }
     },
@@ -51,6 +65,15 @@
           15,
           16
         ]
+      },
+      "sensor_rule": {
+        "faults_caught": 41,
+        "nonfaults_flagged": 19,
+        "recall": 0.6721311475409836,
+        "cutoff_tie_fault_bounds": [
+          39,
+          41
+        ]
       }
     },
     {
@@ -73,6 +96,15 @@
           31,
           31
         ]
+      },
+      "sensor_rule": {
+        "faults_caught": 50,
+        "nonfaults_flagged": 100,
+        "recall": 0.819672131147541,
+        "cutoff_tie_fault_bounds": [
+          50,
+          50
+        ]
       }
     }
   ],
@@ -91,6 +123,14 @@
       "paired_ap_difference": [
         0.49661340427408934,
         0.7234503550326398
+      ],
+      "sensor_rule_ap": [
+        0.6182415057060504,
+        0.7807795601072052
+      ],
+      "model_minus_sensor_rule_ap": [
+        0.04179730126836743,
+        0.19990956958300887
       ]
     }
   },

@@ -14,11 +14,11 @@ The three trees compare raw sensor inputs with a compact set of derived features
 
 Run `uv run python audit_risk.py /path/to/ai4i2020.csv` after training. It checks the CSV hash and verifies that the exported model, as loaded by the app, reproduces the holdout average precision. It writes [risk_audit.json](risk_audit.json).
 
-- `matched_review_capacity` ranks the same holdout twice and uses an equal number of reviews for the model and the wear-only benchmark. This is a retrospective batch comparison. Equal scores are ordered by source row order, and the output shows possible catches under different choices at the cutoff.
+- `matched_review_capacity` gives the tree, the wear-only benchmark and a rule based on sensor limits the same number of reviews on the holdout. The sensor rule uses the most unusual reading across low temperature gap, low or high mechanical power, high torque times wear and high tool wear. It learns nothing from the holdout labels. Its reference distributions use only nonfault rows in the training portion. This is a retrospective batch comparison. Equal scores are ordered by source row order, and the output shows possible catches under different choices at the cutoff.
 - `by_reported_failure_mode`, `by_product_variant` and `by_holdout_period` report denominators and catches at the prototype threshold. Some fault types overlap, so their counts cannot be added. A slice with no labeled faults has undefined recall. The failure mode flags are used for diagnosis after scoring.
 - `earlier_expanding_window_replay` fits on past rows and scores the next window four times. It provides an earlier view of modes missing from the last 3,000 rows. These are replay models built from successively larger prefixes, separate from the final deployed tree.
 - `experimental_wear_override` measures the cost of also reviewing readings at 200 minutes of wear or above. The cutoff is a synthetic-data experiment and is not part of the app’s queue policies.
-- `paired_average_precision_intervals` resamples contiguous blocks of 100 rows with the same draws for both methods. These intervals describe uncertainty within the synthetic holdout under that resampling scheme.
+- `paired_average_precision_intervals` resamples contiguous blocks of 100 rows with the same draws for each method and includes the difference between the tree and each benchmark. These intervals describe uncertainty within the synthetic holdout under that resampling scheme.
 
 The Gemini tool selects a queue ID from the policies allowed for the assessment. The display uses a fixed description for each queue. In the prototype the cost field assumes the Gemini free tier. Use a free-tier key for that assumption and have the team document the scenario it evaluates.
 
