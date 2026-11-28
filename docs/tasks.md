@@ -89,7 +89,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Done 2026-11-28:** 15 inputs. 10 synthetic (4 dark, 3 blurred, 1 sideways, 1 tilted 25°, 1 dark+blurred photocopy); median brightness 85 vs 135 in the reference, contrast 21 vs 51, blur 65 vs 549. 5 foreign receipts from receipt-rlnml v1 test split (US ×3, Malaysia, Indonesia), all on the New York trip T-112, names and card digits covered; provenance in `eval/inputs/foreign/SOURCE.md`
     - _Requirements: REQ-11.3, REQ-19.3_ · _Depends on: 1.1_ · ~1 h
 
-- [ ] **2. Vision component** — *Fri 27*
+- [x] **2. Vision component** — *Fri 27*
 
   - [x] 2.1 Gemini client (`receipts/llm.py`)
     - Calls, 1 retry with backoff, token → € accounting, disk cache (`eval/cache/`), `DISABLE_CACHE`
@@ -108,7 +108,21 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Live on 6 receipts:** all valid, ~2 s and ~2,300 tokens each. Totals, dates and times match the labels; the r05 tip left out; r13, r16, r17 → `pre_bill`; the fine n01 → `is_receipt=false`. **For 2.4:** r11 Goiko (c20) comes back with `diners=null` at confidence 1.0, although it lists 4 drinks and 4 burgers; merchants are often in capitals (normalise case in 5.1)
     - _Requirements: REQ-3, REQ-4.1_ · _Depends on: 2.1, 2.2_ · ~1.5 h
 
-  - [ ] 2.4 Try it on 5 receipts and adjust the prompt; write down what changed
+  - [x] 2.4 Try it on 5 receipts and adjust the prompt; write down what changed
+    - **Done 2026-11-28:** tried v1 on 17 photos (all 11 meal photos, the 3 pre-bills, the fine, 3 non-meals). New prompt `prompts/vision_v2.txt` (v1 kept for the record); `vision.PROMPT_VERSION = "vision_v2"`. What changed and why:
+
+      | Problem with v1 | Example | v2 rule | v2 result |
+      |---|---|---|---|
+      | `diners` only when printed; null at confidence 1.0 otherwise | r11 Goiko (c20): 4 drinks, 4 burgers → null; r05 "2 pan y servicio" → null | Steps: printed count → quantity of "pan / servicio / cubierto" → the **smaller** of drinks and main dishes → null (food by weight, takeaway, no drinks) | r11 → 4 (0.75), r05 → 2 (0.85); r15 bakery and r21 canteen stay null, so c01–c03 stay payable |
+      | Two photos of one bill disagree on `document_type` | r22a `invoice`, r22b `pre_bill` (La Marca: table no., "propina sugerida", no ticket no., no payment line) | Lists the signs of each type; a table bill with a suggested tip, or with no number and no payment line, is a pre-bill; printed words decide | r22a and r22b → `pre_bill` |
+      | Merchant made up from the web address | r12 "MAKOTO MADRID" (only "INTERNATIONAL MAKO MADRID SL." printed) | Only the legal name printed → give it without S.L./S.A.; never from a web or e-mail address | r12 "INTERNATIONAL MAKO MADRID", r21 "Mediterranea" |
+      | City of the head office, not of the outlet | r01 Galp → "Alcobendas" (registered office) instead of "E.S. Boadilla" | City where the purchase happened; the outlet's name helps | r01, r02, r06 → Boadilla del Monte |
+      | First of several times | r01 15:55 (transaction) vs 15:59 (payment, as labelled) | Several times → the last one | r01 → 15:59 |
+      | Black boxes | — | They hide personal data on purpose; not "missing" | — |
+
+    - Cost: the prompt grew from ~2,300 to ~2,800 tokens per call: about €0.001 per receipt for vision at paid prices, still well under NFR-2 (€0.01); 1.1–2.4 s per call
+    - Left for 5.1: r02 time 18:01 vs 18:08 (one digit misread; c11 is rejected as a duplicate anyway); merchants in capitals ("GOIKO") → compare without case or accents; r20 card slip read as `invoice` with merchant "Óptica" (c15 is rejected as personal either way)
+    - These runs used a scratchpad cache, not `eval/cache/`; the committed cache is filled by the evaluation runs in phase 5
     - _Requirements: REQ-3_ · _Depends on: 1.1, 2.3_ · ~0.5 h
 
 - [ ] **3. Agent and guardrails** — *Sat 28*

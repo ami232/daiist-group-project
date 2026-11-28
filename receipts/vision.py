@@ -32,7 +32,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from receipts import llm, quality
 
-PROMPT_VERSION = "vision_v1"
+PROMPT_VERSION = "vision_v2"  # v1 → v2 in task 2.4: diners, pre-bill signs, legal names (docs/tasks.md)
 PROMPT_FILE = Path(__file__).resolve().parent.parent / "prompts" / f"{PROMPT_VERSION}.txt"
 MODEL = llm.MODEL
 
