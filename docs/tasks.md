@@ -91,8 +91,9 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **2. Vision component** — *Fri 27*
 
-  - [ ] 2.1 Gemini client (`receipts/llm.py`)
+  - [x] 2.1 Gemini client (`receipts/llm.py`)
     - Calls, 1 retry with backoff, token → € accounting, disk cache (`eval/cache/`), `DISABLE_CACHE`
+    - **Done 2026-11-28:** `call(model, contents, config, cache_key, component, check)` → `(response, usage, seconds, cache_hit)`. Retries once on 408/429/5xx, timeouts and network errors (2–3 s wait, or the 429's own `retryDelay` if ≤20 s); 400s are not retried. `check` (e.g. Pydantic) makes invalid JSON a failed attempt: retried once, billed, never cached. After the retry it raises `LLMError` carrying the tokens and € spent, for `TOOL_ERROR`. Output tokens include thinking. A cache hit costs €0 and needs no key; `usage["live"]` keeps the original tokens, € and seconds so 5.6 works on cached runs. The model is always in the key; `make_key(*parts)` hashes the rest. `DISABLE_CACHE=1` neither reads nor writes the cache. 16 unit tests in `tests/test_llm.py`; live check: 1,095 tokens in, €0.00033, 2.1 s, then 0.01 s from cache
     - _Requirements: REQ-3.3, REQ-17, REQ-18.4_ · _Depends on: 0.3, 0.4_ · ~1.5 h
 
   - [ ] 2.2 Quality gate (`receipts/quality.py`)
