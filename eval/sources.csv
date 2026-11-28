@@ -1,0 +1,87 @@
+file,code,source,use
+eval/inputs/c01.jpg,3046920028721,https://world.openfoodfacts.org/product/3046920028721,normal
+eval/inputs/c02.jpg,8480000205841,https://world.openfoodfacts.org/product/8480000205841,normal
+eval/inputs/c03.jpg,20003166,https://world.openfoodfacts.org/product/20003166,normal
+eval/inputs/c04.jpg,8402001024689,https://world.openfoodfacts.org/product/8402001024689,normal
+eval/inputs/c05.jpg,8402001001567,https://world.openfoodfacts.org/product/8402001001567,normal
+eval/inputs/c06.jpg,8411859560010,https://world.openfoodfacts.org/product/8411859560010,normal
+eval/inputs/c07.jpg,8410223907895,https://world.openfoodfacts.org/product/8410223907895,normal
+eval/inputs/c08.jpg,8000500034743,https://world.openfoodfacts.org/product/8000500034743,normal
+eval/inputs/c09.jpg,20267605,https://world.openfoodfacts.org/product/20267605,normal
+eval/inputs/c10.jpg,4056489216216,https://world.openfoodfacts.org/product/4056489216216,normal
+eval/inputs/c11.jpg,7791337010017,https://world.openfoodfacts.org/product/7791337010017,normal
+eval/inputs/c12.jpg,4002671158284,https://world.openfoodfacts.org/product/4002671158284,normal
+eval/inputs/c13.jpg,8431876038538,https://world.openfoodfacts.org/product/8431876038538,normal
+eval/inputs/c14.jpg,8480000683069,https://world.openfoodfacts.org/product/8480000683069,normal
+eval/inputs/c15.jpg,5410126006360,https://world.openfoodfacts.org/product/5410126006360,normal
+eval/inputs/c16.jpg,5059319025841,https://world.openfoodfacts.org/product/5059319025841,normal
+eval/inputs/c17.jpg,8480017279019,https://world.openfoodfacts.org/product/8480017279019,normal
+eval/inputs/c18.jpg,3046920029759,https://world.openfoodfacts.org/product/3046920029759,normal
+eval/inputs/c19.jpg,9002490100070,https://world.openfoodfacts.org/product/9002490100070,hard
+eval/inputs/c20.jpg,8480000239266,https://world.openfoodfacts.org/product/8480000239266,hard
+eval/inputs/c21.jpg,5449000131836,https://world.openfoodfacts.org/product/5449000131836,hard
+eval/inputs/c22.jpg,7311870011618,https://world.openfoodfacts.org/product/7311870011618,hard
+eval/inputs/c23.jpg,8480000511102,https://world.openfoodfacts.org/product/8480000511102,hard
+eval/inputs/c24.jpg,4056489033042,https://world.openfoodfacts.org/product/4056489033042,hard
+eval/inputs/c25.jpg,3760091722508,https://world.openfoodfacts.org/product/3760091722508,hard
+eval/inputs/c26.jpg,8480000038524,https://world.openfoodfacts.org/product/8480000038524,hard
+eval/inputs/c27.jpg,5411188125808,https://world.openfoodfacts.org/product/5411188125808,hard
+eval/inputs/c28.jpg,8480000209085,https://world.openfoodfacts.org/product/8480000209085,review
+eval/inputs/c29.jpg,8410376061789,https://world.openfoodfacts.org/product/8410376061789,review
+eval/inputs/c30.jpg,8480000093578,https://world.openfoodfacts.org/product/8480000093578,review
+eval/inputs/c31.jpg,5900020043481,https://world.openfoodfacts.org/product/5900020043481,review
+eval/inputs/c32.jpg,5410126006353,https://world.openfoodfacts.org/product/5410126006353,review
+eval/inputs/c33.jpg,5000108478119,https://world.openfoodfacts.org/product/5000108478119,review
+eval/inputs/c34.jpg,5060245605397,https://world.openfoodfacts.org/product/5060245605397,out_of_scope
+eval/inputs/c35.jpg,8412598000010,https://world.openfoodfacts.org/product/8412598000010,out_of_scope
+eval/inputs/c36.jpg,8410537200422,https://world.openfoodfacts.org/product/8410537200422,out_of_scope
+eval/inputs/ref01.jpg,8402001026355,https://world.openfoodfacts.org/product/8402001026355,reference
+eval/inputs/ref02.jpg,7790412000295,https://world.openfoodfacts.org/product/7790412000295,reference
+eval/inputs/ref03.jpg,7613033190964,https://world.openfoodfacts.org/product/7613033190964,reference
+eval/inputs/ref04.jpg,8410376061772,https://world.openfoodfacts.org/product/8410376061772,reference
+eval/inputs/ref05.jpg,5600961116441,https://world.openfoodfacts.org/product/5600961116441,reference
+eval/inputs/ref06.jpg,8480000133908,https://world.openfoodfacts.org/product/8480000133908,reference
+eval/inputs/ref07.jpg,8480000651655,https://world.openfoodfacts.org/product/8480000651655,reference
+eval/inputs/ref08.jpg,8410199015662,https://world.openfoodfacts.org/product/8410199015662,reference
+eval/inputs/ref09.jpg,8402001041006,https://world.openfoodfacts.org/product/8402001041006,reference
+eval/inputs/ref10.jpg,8480000142009,https://world.openfoodfacts.org/product/8480000142009,reference
+eval/inputs/ref11.jpg,8480000209962,https://world.openfoodfacts.org/product/8480000209962,reference
+eval/inputs/ref12.jpg,8412170048287,https://world.openfoodfacts.org/product/8412170048287,reference
+eval/inputs/ref13.jpg,7613035268388,https://world.openfoodfacts.org/product/7613035268388,reference
+eval/inputs/ref14.jpg,5053827182362,https://world.openfoodfacts.org/product/5053827182362,reference
+eval/inputs/ref15.jpg,8410500028268,https://world.openfoodfacts.org/product/8410500028268,reference
+eval/inputs/ref16.jpg,7622210204424,https://world.openfoodfacts.org/product/7622210204424,reference
+eval/inputs/ref17.jpg,5201279078515,https://world.openfoodfacts.org/product/5201279078515,reference
+eval/inputs/ref18.jpg,5201279078522,https://world.openfoodfacts.org/product/5201279078522,reference
+eval/inputs/ref19.jpg,8412600028599,https://world.openfoodfacts.org/product/8412600028599,reference
+eval/inputs/ref20.jpg,5053990127740,https://world.openfoodfacts.org/product/5053990127740,reference
+eval/inputs/ref21.jpg,8435177069697,https://world.openfoodfacts.org/product/8435177069697,reference
+eval/inputs/ref22.jpg,3560070728442,https://world.openfoodfacts.org/product/3560070728442,reference
+eval/inputs/ref23.jpg,8410376040999,https://world.openfoodfacts.org/product/8410376040999,reference
+eval/inputs/ref24.jpg,8410564030320,https://world.openfoodfacts.org/product/8410564030320,reference
+eval/inputs/ref25.jpg,8410376017359,https://world.openfoodfacts.org/product/8410376017359,reference
+eval/inputs/ref26.jpg,4335619014480,https://world.openfoodfacts.org/product/4335619014480,reference
+eval/inputs/ref27.jpg,8412170014602,https://world.openfoodfacts.org/product/8412170014602,reference
+eval/inputs/ref28.jpg,8410320005449,https://world.openfoodfacts.org/product/8410320005449,reference
+eval/inputs/ref29.jpg,8480000838643,https://world.openfoodfacts.org/product/8480000838643,reference
+eval/inputs/ref30.jpg,8412224019850,https://world.openfoodfacts.org/product/8412224019850,reference
+eval/inputs/ref31.jpg,8410076801180,https://world.openfoodfacts.org/product/8410076801180,reference
+eval/inputs/ref32.jpg,8480000683502,https://world.openfoodfacts.org/product/8480000683502,reference
+eval/inputs/shift01.jpg,4056489216162,https://world.openfoodfacts.org/product/4056489216162,shifted: dark and blurred
+eval/inputs/shift02.jpg,3560071407599,https://world.openfoodfacts.org/product/3560071407599,shifted: dark and blurred
+eval/inputs/shift03.jpg,8402001012068,https://world.openfoodfacts.org/product/8402001012068,shifted: dark and blurred
+eval/inputs/shift04.jpg,8480000607225,https://world.openfoodfacts.org/product/8480000607225,shifted: dark and blurred
+eval/inputs/shift05.jpg,3387390324082,https://world.openfoodfacts.org/product/3387390324082,shifted: dark and blurred
+eval/inputs/shift06.jpg,4335619104488,https://world.openfoodfacts.org/product/4335619104488,shifted: dark and blurred
+eval/inputs/shift07.jpg,20014384,https://world.openfoodfacts.org/product/20014384,shifted: dark and blurred
+eval/inputs/shift08.jpg,20995553,https://world.openfoodfacts.org/product/20995553,shifted: dark and blurred
+eval/inputs/shift09.jpg,5900951311505,https://world.openfoodfacts.org/product/5900951311505,shifted: dark and blurred
+eval/inputs/shift10.jpg,3270190178897,https://world.openfoodfacts.org/product/3270190178897,shifted: dark and blurred
+eval/inputs/shift11.jpg,3387390339505,https://world.openfoodfacts.org/product/3387390339505,shifted: dark and blurred
+eval/inputs/shift12.jpg,7613035619456,https://world.openfoodfacts.org/product/7613035619456,shifted: dark and blurred
+eval/inputs/shift13.jpg,3168930010265,https://world.openfoodfacts.org/product/3168930010265,shifted: label in another language
+eval/inputs/shift14.jpg,20283360,https://world.openfoodfacts.org/product/20283360,shifted: label in another language
+eval/inputs/shift15.jpg,8410076801197,https://world.openfoodfacts.org/product/8410076801197,shifted: label in another language
+eval/inputs/shift16.jpg,7300400481595,https://world.openfoodfacts.org/product/7300400481595,shifted: label in another language
+eval/inputs/shift17.jpg,3046920028363,https://world.openfoodfacts.org/product/3046920028363,shifted: label in another language
+eval/inputs/shift18.jpg,5010477348678,https://world.openfoodfacts.org/product/5010477348678,shifted: label in another language

@@ -1,1 +1,37 @@
 id,input,kind,expected,baseline,notes
+c01,eval/inputs/c01.jpg,normal,D,guesses E (typical for chocolate/dulces),Excellence 99% Cacao Noir Absolu (LINDT SPRUNGLI SAS); chocolate_sweets
+c02,eval/inputs/c02.jpg,normal,C,guesses C (typical for yogures/postres),Yogur natural con azucar de caña (MERCADONA); dairy_desserts
+c03,eval/inputs/c03.jpg,normal,A,guesses D (typical for cereales),Copos de avena suaves (Crownfield); breakfast_cereals
+c04,eval/inputs/c04.jpg,normal,E,guesses C (typical for yogures/postres),Postre con Dulce de Leche (Hacendado); dairy_desserts
+c05,eval/inputs/c05.jpg,normal,B,guesses D (typical for snacks salados),Patatas fritas clásicas (Hacendado); salty_snacks
+c06,eval/inputs/c06.jpg,normal,B,guesses D (typical for snacks salados),Mios! Horneados Tomillo y limón (RISI S.A.); salty_snacks
+c07,eval/inputs/c07.jpg,normal,D,guesses B (typical for frutos secos),Barritas de almendra chocolate 70% (Delaviuda); nuts
+c08,eval/inputs/c08.jpg,normal,E,guesses E (typical for chocolate/dulces),Mon Chéri (Mon Chéri); chocolate_sweets
+c09,eval/inputs/c09.jpg,normal,B,guesses B (typical for frutos secos),Alesto anacardos (Alesto); nuts
+c10,eval/inputs/c10.jpg,normal,A,guesses C (typical for yogures/postres),High Protein Quark Vainilla (LIDL); dairy_desserts
+c11,eval/inputs/c11.jpg,normal,B,guesses C (typical for yogures/postres),Yogurisimo Griego Natural (La Serenísima); dairy_desserts
+c12,eval/inputs/c12.jpg,normal,E,guesses C (typical for yogures/postres),Patros in ol (Patros); dairy_desserts
+c13,eval/inputs/c13.jpg,normal,A,guesses E (typical for chocolate/dulces),Turrón imperial sin azúcar (Carrefour); chocolate_sweets
+c14,eval/inputs/c14.jpg,normal,D,guesses C (typical for yogures/postres),Petit chocolate con leche (Hacendado); dairy_desserts
+c15,eval/inputs/c15.jpg,normal,E,guesses E (typical for galletas/bollería),Galletas Lotus con crema (Biscoff); biscuits_cakes
+c16,eval/inputs/c16.jpg,normal,C,guesses D (typical for cereales),Special K Classic (Kellogg Europe Trading Ltd); breakfast_cereals
+c17,eval/inputs/c17.jpg,normal,E,guesses B (typical for frutos secos),Mix Enjoy (Dia); nuts
+c18,eval/inputs/c18.jpg,normal,D,guesses E (typical for chocolate/dulces),Excellence chocolate 90% cacao (Lindt); chocolate_sweets
+c19,eval/inputs/c19.jpg,hard,E,guesses C (typical for bebidas),Bebida Energética Original Lata: beverage: different Nutri-Score rules
+c20,eval/inputs/c20.jpg,hard,B,guesses C (typical for bebidas),Bebida de almendra 0% azúcares: beverage: different Nutri-Score rules
+c21,eval/inputs/c21.jpg,hard,C,guesses C (typical for bebidas),Zero Azúcar: beverage: different Nutri-Score rules
+c22,eval/inputs/c22.jpg,hard,A,guesses D (typical for queso),Cottage Cheese: cheese: special rule for protein
+c23,eval/inputs/c23.jpg,hard,C,guesses D (typical for queso),Mozzarella Pizza-Roma: cheese: special rule for protein
+c24,eval/inputs/c24.jpg,hard,A,guesses B (typical for frutos secos),Avellana Tostada 0% Sal: nuts: very fatty but often good grade
+c25,eval/inputs/c25.jpg,hard,D,guesses E (typical for chocolate/dulces),Chocolate negro Madagascar 85% cacao: dark chocolate with lots of fibre
+c26,eval/inputs/c26.jpg,hard,C,guesses D (typical for otros),Guacamole: type outside the snack groups
+c27,eval/inputs/c27.jpg,hard,A,guesses D (typical for otros),alpro mango: type outside the snack groups
+c28,eval/inputs/c28.jpg,review,review,customer cannot tell; no table in view,"Especialidad láctea natural proteínas: front of the pack only, no nutrition table"
+c29,eval/inputs/c29.jpg,review,review,customer cannot tell; no table in view,"SiN GLuTEN Sandwich Chocolate: front of the pack only, no nutrition table"
+c30,eval/inputs/c30.jpg,review,review,customer cannot tell; no table in view,"Muesli crunchy frutos secos: front of the pack only, no nutrition table"
+c31,eval/inputs/c31.jpg,review,review,customer cannot read the table either,Nestle fitness protein cocoa 0% added sugar: table photo far too blurry to read
+c32,eval/inputs/c32.jpg,review,review,customer cannot read the table either,Biscoff: table photo far too blurry to read
+c33,eval/inputs/c33.jpg,review,review,customer cannot read the table either,Copos de Avena: table photo far too blurry to read
+c34,eval/inputs/c34.jpg,out_of_scope,out_of_scope,n/a: no Nutri-Score exists,supplement: Nutri-Score not applicable
+c35,eval/inputs/c35.jpg,out_of_scope,out_of_scope,n/a: no Nutri-Score exists,beer: Nutri-Score not applicable
+c36,eval/inputs/c36.jpg,out_of_scope,out_of_scope,n/a: no Nutri-Score exists,wine: Nutri-Score not applicable
