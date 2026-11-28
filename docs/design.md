@@ -177,15 +177,18 @@ Pure functions over the trip, the policy and the ledger (§8). They return the h
 ### 7.1 Vision output
 ```json
 {
-  "is_receipt": true,
+  "is_receipt": true, "document_type": "invoice",
   "merchant": "Bar Casa Paco", "city": "Valencia", "category": "meals",
   "date": "2026-11-12", "time": "14:35",
-  "total": 23.50, "currency": "EUR", "vat": 2.14,
-  "confidence": {"is_receipt": 0.99, "merchant": 0.9, "city": 0.7, "category": 0.95,
-                 "date": 0.97, "time": 0.9, "total": 0.98, "currency": 0.99}
+  "total": 23.50, "currency": "EUR", "vat": 2.14, "diners": 2,
+  "confidence": {"is_receipt": 0.99, "document_type": 0.95, "merchant": 0.9, "city": 0.7,
+                 "category": 0.95, "date": 0.97, "time": 0.9, "total": 0.98,
+                 "currency": 0.99, "vat": 0.9, "diners": 0.8}
 }
 ```
 `total` is the amount before any tip: a tip line or a "total con propina" is ignored.
+
+`document_type` ∈ {`invoice`, `pre_bill`, `card_slip`, `other`} and `diners` (integer or null) were added on 2026-11-28 (task 2.3). The agent never sees the image, so without them it could not spot pre-bills (`NOT_AN_INVOICE`) or group meals under €100 (`CLIENT_MEAL_SUSPECTED`). Every key is required; null means not on the document. A badly formatted value (date, time, currency, a negative amount) becomes null with confidence 0, instead of failing the whole answer.
 
 `category` ∈ {`meals`, `supermarket`, `fuel`, `parking_tolls`, `taxi_transport`, `hotel`, `train_flight`, `personal`, `unknown`}.
 
