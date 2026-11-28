@@ -75,9 +75,10 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Done 2026-11-28:** 33 cases (13 normal, 6 hard, 11 review, 3 out_of_scope; 5 to_pay, 12 pending_review, 16 rejected). Meals for 3+ diners or over €100 go to review (`CLIENT_MEAL_SUSPECTED`)
     - _Requirements: REQ-15, REQ-19.1, REQ-19.4_ · _Depends on: 1.4_ · ~2 h
 
-  - [ ] 1.6 Write the reference set
+  - [x] 1.6 Write the reference set
     - `eval/make_variants.py`: one mild variant `rNNv.jpg` of each `a` photo (REQ-19.2); no downscaling
     - `eval/reference.csv`: the 9 real `b` photos + the 22 variants = 31, each named with its valid trip; none of them may appear in `cases.csv`
+    - **Done 2026-11-28:** 32 inputs = 12 real `b` photos + 20 variants (11 photocopies from `a`; 9 from `b`, so no variant is a near-copy of a case input). Óptica (r18–r20) and the out-of-scope r03/r08 are left out. Receipts no trip covers get the nearest trip in the same area; the trip does not change any drift feature. Fixed seed per photo, so the files are the same on every run
     - The photocopy variants are in on purpose: the quality-gate thresholds then let the readable photocopies through
     - _Requirements: REQ-19.2_ · _Depends on: 1.4_ · ~0.5 h
 
