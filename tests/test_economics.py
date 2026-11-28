@@ -93,6 +93,12 @@ def test_tune_cutoff_finds_the_rule_boundary():
     y = wear >= 200  # failures above 200 min
     assert eco.tune_cutoff(wear, y)["cutoff"] == 200.0
 
+def test_review_rule_matches_component_a_bands_and_ood():
+    p = np.array([0.05, 0.095, 0.19, 0.379, 0.38, 0.79, 0.8, 0.95])
+    r = eco.default_review_rule(p, 0.19)
+    assert list(r) == [False, True, True, True, False, False, True, True]  # band [0.095, 0.38) and p >= 0.8
+    ood = np.array([True] + [False] * 7)
+    assert eco.default_review_rule(p, 0.19, ood=ood)[0]  # out-of-range input is always reviewed
 
 def test_daily_load_and_monthly_value():
     load = eco.daily_load(0.05, 0.10, 2000)

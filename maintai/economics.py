@@ -128,15 +128,15 @@ def paired_saving(cost_baseline, cost_policy, n_boot: int = 2000, seed: int = 0)
             "relative_ci_low": float(rlo), "relative_ci_high": float(rhi), "n_boot": n_boot, "seed": seed}
 
 
-def default_review_rule(p, threshold: float, critical: float = 0.8):
-    """Which processes MaintAI sends to a person: critical risk or the uncertainty band around the threshold.
+def default_review_rule(p, threshold: float, critical: float = 0.8, ood=None):
+    """Which processes MaintAI sends to a person, as in component A (WP1).
 
-    Mirrors the band logic of component A (threshold / 2 <= p < 2 * threshold). WP1 owns the real bands:
-    pass the real rule to the functions below when it exists.
+    A review is needed when the risk is critical (p >= critical), when p falls in the uncertainty band
+    (threshold / 2 <= p < 2 * threshold), or when the input is out of the training range (`ood`, a boolean array).
     """
     p = np.asarray(p, dtype=float)
-    return (p >= critical) | ((p >= threshold / 2) & (p < threshold * 2))
-
+    review = (p >= critical) | ((p >= threshold / 2) & (p < threshold * 2))
+    return review if ood is None else review | np.asarray(ood, dtype=bool)
 
 def tune_threshold(p, y_true, a: CostAssumptions = DEFAULT, review_rule=default_review_rule, llm_eur: float = 0.0,
                    grid=None) -> dict:
