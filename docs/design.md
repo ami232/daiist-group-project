@@ -185,6 +185,8 @@ Pure functions over the trip, the policy and the ledger (§8). They return the h
                  "date": 0.97, "time": 0.9, "total": 0.98, "currency": 0.99}
 }
 ```
+`total` is the amount before any tip: a tip line or a "total con propina" is ignored.
+
 `category` ∈ {`meals`, `supermarket`, `fuel`, `parking_tolls`, `taxi_transport`, `hotel`, `train_flight`, `personal`, `unknown`}.
 
 ### 7.2 Agent output
@@ -228,6 +230,7 @@ else                                        → to_pay, amount = min(total, cap)
 | `OVER_CAP` | code | amount capped |
 | `CITY_MISMATCH` | agent | agent decides |
 | `CLIENT_MEAL_SUSPECTED` | agent | review |
+| `NOT_AN_INVOICE` (proforma, subtotal, table slip, provisional bill) | agent | review |
 | `NOT_A_MEAL` (supermarket) | agent | review |
 | `AGENT_REQUESTED_REVIEW` | code | review |
 
@@ -273,6 +276,8 @@ extra:    trip_id, decision, amount_eur, reason_codes, variant, bandit_state
 - > €150 → review.
 - Already in the paid ledger → rejected.
 - City differs from the destination → the agent judges whether it is on the route.
+- Tips are not reimbursed: the amount is the total before the tip. In Spain a tip is small and optional, unlike in the UK or the US, so the policy does not pay it.
+- A pre-bill (proforma, subtotal, table slip, provisional bill) is not proof of payment → the agent sends it to review (`NOT_AN_INVOICE`), so a person can ask for the real invoice.
 
 **Sources and status:**
 - €53.34 and €0.26/km are confirmed as the 2026 IRPF exempt amounts.

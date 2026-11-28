@@ -48,7 +48,7 @@ Version 1 covers **receipts from Spain in euros** only.
 - **Reviewer**: the finance person who checks decisions and gives 👍/👎. This is the only source of reward.
 - **Safe automation rate**: the share of receipts decided automatically (`to_pay` or `rejected`) *and* correctly.
 - **Leakage**: euros paid that the policy does not allow.
-- **Reference set**: `eval/reference.csv`, normal inputs (the second photo of each receipt) used as the base for drift.
+- **Reference set**: `eval/reference.csv`, normal inputs used as the base for drift: the real second photo of a receipt where there is one, otherwise a mild synthetic variant of its photo.
 - **Shifted set**: `eval/shifted.csv`, inputs shifted on purpose: dark, blurred or rotated copies, and foreign receipts.
 - **PSI**: Population Stability Index, the drift measure in `monitor.py`.
 
@@ -112,6 +112,7 @@ Version 1 covers **receipts from Spain in euros** only.
 4. THE agent SHALL use its judgment for:
    - whether a receipt from another city fits the trip's route (`CITY_MISMATCH`)
    - suspected client meals (`CLIENT_MEAL_SUSPECTED`)
+   - pre-bills that are not an invoice or simplified invoice: proforma, subtotal, table slip, provisional bill (`NOT_AN_INVOICE` → `pending_review`)
    - whether a supermarket receipt is a meal
    - category `unknown`
 5. THE agent SHALL make at most 4 tool-call rounds per request. IF the limit is reached, THEN THE guardrails SHALL send the receipt to `pending_review` with reason `TOOL_ERROR`.
@@ -280,7 +281,7 @@ Version 1 covers **receipts from Spain in euros** only.
 **User story:** As the team, I want realistic test data, so that the evaluation means something.
 
 1. `eval/cases.csv` SHALL have 30 or more cases: at least 10 `normal`, 5 `hard`, 5 `review` and 3 `out_of_scope`.
-2. `eval/reference.csv` SHALL have 30 or more inputs, none of which appears in `cases.csv`. These are the second photos of the receipts.
+2. `eval/reference.csv` SHALL have 30 or more inputs, none of which appears in `cases.csv`. They are the real second photos where they exist (9 receipts), and otherwise mild variants (small rotation and perspective, ±10 % light and contrast, small crop or margin, JPEG re-compression, no downscaling) made by a committed script, `eval/make_variants.py`. The team has no further photos of the receipts; REPORT.md states this as a limitation.
 3. `eval/shifted.csv` SHALL have 10 or more inputs:
    - darkened, blurred and rotated copies made by a script that is committed
    - receipts from outside Spain, from the Roboflow dataset (CC BY 4.0, credited in REPORT.md)

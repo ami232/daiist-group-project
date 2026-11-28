@@ -41,14 +41,16 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **1. Data foundations** — *Fri 27 – Sat 28*
 
-  - [ ] 1.1 Collect the receipts
+  - [x] 1.1 Collect the receipts
     - 15–20 Spanish receipts, **2 photos each** (different light, angle or phone): `eval/inputs/rNNa.jpg`, `rNNb.jpg`
     - Mix: meals (various hours), café, supermarket, fuel, parking, toll, taxi; plus a few to reject (pharmacy, clothes) and some non-receipts (a menu, a screenshot)
     - **Cover card digits, people's names and personal tax IDs before committing**
+    - **Done 2026-11-27:** 22 receipts, 31 photos. `r01a`–`r13a` are old low-res photocopies with no second photo; `r14`–`r22` have `a` and `b`. No more photos are coming, so the gaps (supermarket, café, parking, toll, taxi, hotel/train, non-receipts) stay open. Waiter, cashier and customer names, card digits and one owner's NIF are covered with black boxes; no resizing, no EXIF data
     - _Requirements: REQ-4.4, REQ-19_ · ~3 h (team)
 
-  - [ ] 1.2 Label the vision ground truth
+  - [x] 1.2 Label the vision ground truth
     - `eval/vision_labels.csv`, one row per image (both photos of a receipt share the same values)
+    - **Checked by the team 2026-11-28.** Galp date and time are taken from the bottom of the receipt; r06 and r10 are cut there, so they have none. Empty fields mean the value is not on the receipt
     - _Requirements: REQ-13.1_ · _Depends on: 1.1_ · ~1.5 h
 
   - [ ] 1.3 Write the policy
@@ -69,7 +71,9 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - _Requirements: REQ-15, REQ-19.1, REQ-19.4_ · _Depends on: 1.4_ · ~2 h
 
   - [ ] 1.6 Write the reference set
-    - `eval/reference.csv`: the `b` photos, each named with its valid trip; none of them may appear in `cases.csv`
+    - `eval/make_variants.py`: one mild variant `rNNv.jpg` of each `a` photo (REQ-19.2); no downscaling
+    - `eval/reference.csv`: the 9 real `b` photos + the 22 variants = 31, each named with its valid trip; none of them may appear in `cases.csv`
+    - The photocopy variants are in on purpose: the quality-gate thresholds then let the readable photocopies through
     - _Requirements: REQ-19.2_ · _Depends on: 1.4_ · ~0.5 h
 
   - [ ] 1.7 Build the shifted set
