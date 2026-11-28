@@ -22,6 +22,11 @@ Extra fields (arm, degraded, llm usage...) are added after these and are logged 
     decision_source              llm | rules_fallback | rules_low_risk | rules_degraded
     decision_errors              why call 2's decision was rejected (rules_fallback)
     writing_warnings             prompt rules the text broke (raw field names, steps not in the data...)
+    writing_errors               why Gemini's text was rejected (e.g. "number not in the data: 4.0")
+    agent_corrections            what Python fixed in Gemini's tool arguments or decision (window search, out-of-stock part)
+    agent_review_suggestion      Gemini's own review request; the review is decided by fixed rules
+    agent_review_agrees          does that suggestion match the final review? (None without one)
+    llm_wait_s                   seconds waited for the rate limiter and between retries
     llm                          schemas.LLMUsage of the request (all Gemini calls together)
     llm_calls, cache_hit, retries, rate_limited   copies of the main llm counters, for the dashboards
     llm_trace                    one entry per Gemini call (name, cache hit, tokens, error)
@@ -51,6 +56,7 @@ def run(raw_input: str, arm: str | None = None) -> dict:
     usage = result.usage
     decision = getattr(result, "decision", None)
     source = getattr(result, "decision_source", "unknown")
+    suggestion = getattr(result, "agent_review_suggestion", None)
     live = dict(getattr(result, "live_equivalent", {}) or {})
     live["cost_eur"] = economics.llm_cost_eur(usage.model, live.get("tokens_in", 0),
                                               live.get("tokens_out", 0) + live.get("tokens_thinking", 0))
@@ -90,6 +96,11 @@ def run(raw_input: str, arm: str | None = None) -> dict:
         "decision_source": source,
         "decision_errors": list(getattr(result, "decision_errors", []) or []),
         "writing_warnings": list(getattr(result, "writing_warnings", []) or []),
+        "writing_errors": list(getattr(result, "writing_errors", []) or []),
+        "agent_corrections": list(getattr(result, "corrections", []) or []),
+        "agent_review_suggestion": suggestion,
+        "agent_review_agrees": None if suggestion is None else bool(suggestion.get("requires_human_review")) == order.review,
+        "llm_wait_s": dict(getattr(result, "wait_s", {}) or {}),
         "llm_trace": list(getattr(result, "calls", []) or []),
         "llm_live_equivalent": live,
         "llm_budget": _budget(),
