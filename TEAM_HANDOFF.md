@@ -4,7 +4,7 @@ Use `maintenance-triage` as the project integration branch. Start one branch per
 
 | Work area | Files and responsibilities |
 | --- | --- |
-| Fault model | `maintenance_model.py`, `train_risk.py`, `data/risk_tree.json`, `data/risk_evaluation.json`. Current work is on `javier/fault-model`. |
+| Fault model | `maintenance_model.py`, `train_risk.py`, `audit_risk.py`, and the artifacts under `data/`. Current work is on `javier/fault-model`. |
 | Routing agent | `routing_agent.py`. Owns approved queue choices, the Gemini tool call, and agent evaluation. |
 | App and deployment | `app.py`, Render configuration, and the live demo. Keep `serve()` and the `/run` API endpoint. |
 | Monitoring | `monitor.py`, `monitoring/`, and reference and shifted inputs. Coordinate Monitoring tab edits with the app owner. |

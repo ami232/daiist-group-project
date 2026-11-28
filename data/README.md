@@ -10,6 +10,16 @@ To reproduce the tree, download and unzip the dataset from UCI and run `uv run p
 
 The three trees compare raw sensor inputs with a compact set of derived features: temperature gap, mechanical power and torque times wear. The wear-only score is a comparison for the fault model. The end-to-end business baseline is a separate team decision. The model thresholds in the output are options to assess, and the flagged share there covers only the score threshold, before Gemini and the out-of-range rule. The data are synthetic, with derived features that reflect the same physics as the data generator. An earlier prototype also used the last 30% for reporting. Treat these results as a benchmark on this dataset.
 
+## Model audit
+
+Run `uv run python audit_risk.py /path/to/ai4i2020.csv` after training. It checks the CSV hash and verifies that the exported model, as loaded by the app, reproduces the holdout average precision. It writes [risk_audit.json](risk_audit.json).
+
+- `matched_review_capacity` ranks the same holdout twice and uses an equal number of reviews for the model and the wear-only benchmark. This is a retrospective batch comparison. Equal scores are ordered by source row order, and the output shows possible catches under different choices at the cutoff.
+- `by_reported_failure_mode`, `by_product_variant` and `by_holdout_period` report denominators and catches at the prototype threshold. Some fault types overlap, so their counts cannot be added. A slice with no labeled faults has undefined recall. The failure mode flags are used for diagnosis after scoring.
+- `earlier_expanding_window_replay` fits on past rows and scores the next window four times. It provides an earlier view of modes missing from the last 3,000 rows. These are replay models built from successively larger prefixes, separate from the final deployed tree.
+- `experimental_wear_override` measures the cost of also reviewing readings at 200 minutes of wear or above. The cutoff is a synthetic-data experiment and is not part of the app’s queue policies.
+- `paired_average_precision_intervals` resamples contiguous blocks of 100 rows with the same draws for both methods. These intervals describe uncertainty within the synthetic holdout under that resampling scheme.
+
 The Gemini tool selects a queue ID from the policies allowed for the assessment. The display uses a fixed description for each queue. In the prototype the cost field assumes the Gemini free tier. Use a free-tier key for that assumption and have the team document the scenario it evaluates.
 
 The team should agree on its baseline, scoring rules, review thresholds and drift design. It should write the evaluation cases and report analysis, and disclose the AI coding assistance in the final report.
