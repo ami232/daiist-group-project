@@ -44,7 +44,7 @@ uv run python check.py
 | `check.py` | Steps that the merged packages make possible pass (step 2 needs WP4, step 4 needs WP5) | Fix before the next merge |
 | App starts: `uv run python app.py` | App and Monitoring tabs load; one sample reading gives an order | — |
 | Render redeploy | "Live" in the Render dashboard; the app opens; banner lists only the stubs still pending | Read the Render logs; revert the merge if the app does not start |
-| Render memory (section 6.1) | Below about 400 MB at rest and after a Monitoring refresh | See section 3, "Memory" |
+| Render stability (section 6.1) | Free plan: no Metrics charts. No out-of-memory event in Events, no memory error in Logs, Monitoring refresh works | See section 3, "Memory" |
 
 ## 3. Known incompatibilities to watch
 
@@ -79,24 +79,33 @@ uv run python check.py
 |---|---|---|
 | Contracts | `git diff <first-commit>..main -- maintai/schemas.py` reviewed by all owners | ☐ |
 | Dependencies | `uv lock --check`; `pyproject.toml` lists only what the code imports | ☐ |
-| Memory | Render → service → Metrics (section 6.1) | ☐ |
+| Memory | Free plan without Metrics: Events and Logs check (section 6.1) | ☐ |
 | API | `https://maintai-238a.onrender.com/?view=api`: only `/run`, parameter `raw_input` | ☐ |
 | Cache | Render → Environment: `LLM_CACHE=off`; logs show no cached live calls | ☐ |
 | Logs | Section 6.3: required fields, `session_tag`, `arm`, `arm_probs`, feedback rows | ☐ |
 
 ## 6. Render and PostgreSQL (manual steps)
 
-### 6.1 Memory and CPU in Render Metrics
+### 6.1 Memory and CPU on Render's free plan
 
-1. Open https://dashboard.render.com and sign in.
-2. Click the web service **maintai** (not the database).
-3. In the left menu, click **Metrics**.
-4. Choose the period that covers your test (for example, the last hour).
-5. **Memory:** read the line at rest, then open the app, run one reading in the App tab and press **Refresh** in Monitoring (this imports scipy). Note the highest value. The limit is 512 MB; keep a margin (below about 400 MB). Locally the app peaks at about 205–210 MB with the stubs.
-6. **CPU:** the free plan has 0.15 CPU. Expect short peaks during a request or a Monitoring refresh; a line stuck at the top means requests are queuing.
-7. Write down the date, the version (commit) and both values, and repeat after WP1 and after WP3 are merged. Put the final numbers in REPORT.md, "Cost and latency".
+**Limitation (checked by Manuela on 28 Nov 2026).** Render shows the Metrics charts (memory and CPU) only on paid plans. Our service uses the free plan: 512 MB of RAM and 0.15 CPU. The team decided not to pay for a plan. **Production memory and CPU are therefore not measured.** Three kinds of figures must never be mixed:
 
-If the charts are empty, the service may have been asleep: open the app, wait a minute and reload the Metrics page.
+| Kind | What we have | Where |
+|---|---|---|
+| Production measurement (Render) | **None** for memory and CPU. Latency, tokens and cost per request do come from production (PostgreSQL logs, Operations card) | — |
+| Local measurement (development Mac, arm64; not Render's Linux) | Peak 205–210 MB for the whole app **with the stub components** (26 Nov) | `docs/WP6_BANDIT.md`, "Latency and memory" |
+| Estimate (no measurement) | About 315 MB peak with the real model and the Gemini client (the 210 MB above plus about 43 MB for the client, with margin) | Section 6.5 |
+
+A local measurement with the real model and agent is still pending. Any such measurement must block Gemini in code, not only through the environment: `env.load_env()` fills an empty `GEMINI_API_KEY` from `.env` (see the note in section 6.5).
+
+**Alternative stability check (free plan, no Gemini, no new feature).**
+1. **Events** (service → Events): note every deploy, restart and spin-down since the agent went live (27 Nov). A memory problem appears as a failed-instance event that mentions memory, followed by an automatic restart. Expected: deploys and restarts we made ourselves, and nothing else.
+2. **Logs** (service → Logs): search for `memory`, `Killed`, `137`, `Traceback`, `MemoryError` and `429`. Expected: no out-of-memory message; after each restart, the normal startup lines (Gradio running on port `$PORT`).
+3. **The app works:** open the app, then Monitoring → Refresh (this loads scipy and the RL panel, the heaviest page, without Gemini). In the App tab, the **Out of range** sample is refused before any model call (0 Gemini requests). It writes one non-eligible record to PostgreSQL, so do it **after** the persistence check (section 6.6).
+4. **During the campaign:** check Events again at the end of each shift. Unexpected restarts, out-of-memory events or a long run of degraded orders would count as instability. The Operations card gives the production latency p50/p95.
+5. Free-plan spin-downs after 15 minutes without traffic are normal and appear in Events; the first request after one waits about a minute (cold start). They are not crashes.
+
+Screenshots for the report: the Events list for the campaign days (with a note saying no out-of-memory event appeared, if none did) and a Logs search for "memory" with no results. Each screenshot should be labelled "Render free plan, production, date".
 
 ### 6.2 LOGS_DATABASE_URL, safely
 
@@ -169,7 +178,30 @@ WP3 (PR #12) was merged on 27 Nov 2026 and Render now serves the real agent (`ag
 | Quota and cache | Daily budget rebuilt from the logs, at most 12 calls a minute, at most 2 retries on 429, degraded mode when exhausted; `LLM_CACHE=off` on Render, `readonly` locally (no calls on a cache miss) |
 | Memory | The Gemini client adds about 43 MB locally; estimated local peak about 315 MB (limit 512 MB) |
 
-**Pending:** validation with **real** Gemini (style invariance on live answers, latency, cost and memory on Render). WP3 reports three short live smoke tests of its own (14 calls, `docs/WP3_AGENT.md`); our team checks have not used Gemini.
+**Real Gemini (28 Nov 2026):** controlled validation with 16 Gemini requests, isolated from PostgreSQL and the bandit: [`docs/GEMINI_VALIDATION.md`](GEMINI_VALIDATION.md). Decisions identical across the three styles; three problems recorded (economic faithfulness in low-risk `cost` notes, variable agent review request across requests, 31 s latency after a 429). **Pending:** WP3's fix (`agent-v2`) and memory and CPU on Render with the real agent.
+
+**Unauthorised Gemini use (28 Nov 2026, about 14:33 Madrid).** A local memory measurement (by Claude Code for Manuela) was meant to run without Gemini. It set `GEMINI_API_KEY=` (empty) and `LLM_CACHE=off`, but `env.load_env()` treats an empty variable as missing and filled the key in from `.env`, so the agent called Gemini. Two runs of six samples spent **27 Gemini requests** (22 calls plus 5 retries after 429), about €0.013 at paid prices (free tier), on the local key's project. Isolation held: logs went to a temporary folder (`source = controlled_test`), not PostgreSQL. Nothing was cached, no rating was given and no data split was read. The memory figures were not obtained. **Lesson:** to prevent Gemini calls, block them in code (replace `llm._call_api`) or leave `LLM_CACHE=readonly` with no matching cache entry. An empty `GEMINI_API_KEY` set before the import is not enough.
+
+### 6.6 PostgreSQL logs persist after a restart
+
+The export (`main.py export-logs`) writes one JSON record per line: `logs/requests-export.jsonl` (the full request record, unique `id`) and `logs/feedback-export.jsonl` (`id` of the request, `timestamp`, `feedback` = +1/−1; one row per vote, so an `id` can repeat). Both files are git-ignored.
+
+1. **Before.** `uv run python main.py export-logs`, then copy both files to `logs/before-restart/` and note their SHA-256 (`shasum -a 256`).
+2. **Restart.** Render → service → **Restart service**. Do not change variables or deploy, and do not use the app until the service shows **Live** again.
+3. **After.** Export again and compare with `logs/compare_exports.py` (local, git-ignored; it prints only counts and the first 8 characters of ids). Requests are compared by `id` and full content; feedback rows by full content (`id`, `timestamp`, `feedback`).
+4. **Pass:** every request and every feedback row from before is present and identical (missing 0, changed 0); new 0 if nobody used the app in between.
+
+Screenshots for the report (no URLs with credentials, no record contents): the terminal with the counts and the comparison result; Render Events with the restart and its time; the Monitoring tab before and after with the same number of requests.
+
+**Result (28 Nov 2026): PASS.** Export before at 14:21 (Madrid), copied to `logs/before-restart/`. Three redeploys followed, each one a restart of the service (GitHub deployments of Render): #19 at 15:06, #20 at 16:05 and #22 at 20:48, *Live* at 20:49 (commit `2061162`). Export after at about 21:00:
+
+```
+requests  before=6 after=6 identical=6 missing=0 changed=0 new=0
+feedback  before=2 after=2 identical=2 missing=0 changed=0 new=0
+RESULT: PASS - every row from before the restart is still there, unchanged
+```
+
+A manual **Restart service** can be added as an extra check (steps 1–4 again); its screenshot of Render Events is the evidence that cannot be taken from GitHub.
 
 ## 7. Full check.py in a clean clone
 
@@ -199,7 +231,7 @@ uv run python check.py --url https://maintai-238a.onrender.com
 | 1 | All package PRs merged; `main` green in sections 2 and 7 | All | ☐ |
 | 2 | REPORT.md complete, about 3,000 words without tables; pre-registered criteria unchanged; App URL; final commit filled in after tagging | WP8 | ☐ |
 | 3 | CONTRIBUTIONS.md: every member's row (first name, GitHub username, areas), log complete | All | ☐ |
-| 4 | Render memory/CPU measured with the final version; app live | Manuela | ☐ |
+| 4 | Render stability checked with Events and Logs on the final version (memory and CPU charts need a paid plan); app live | Manuela | ☐ |
 | 5 | RL evidence exported (or "campaign not run" stated) | WP6 | ☐ |
 | 6 | Logs exported before the database expires; nothing from `logs/` committed | Manuela | ☐ |
 | 7 | Secret scan: no keys, database URLs or personal data in the repo (`git grep -nE "AIza|postgres(ql)?://" -- ':!docs/INTEGRATION_CHECKLIST.md'` returns nothing) | Manuela | ☐ |

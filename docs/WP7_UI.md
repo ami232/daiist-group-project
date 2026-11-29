@@ -1,6 +1,6 @@
 # WP7 · Interface (MaintAI)
 
-Owner: Manuela. Status: initial implementation done against the stub components. It still needs to be integrated with the real component A (WP1), agent (WP3), monitoring (WP5) and bandit (WP6).
+Owner: Manuela. Status at closure (28 Nov 2026): integrated with the real component A (WP1), agent-v2 (WP3), monitoring (WP5) and the bandit (WP6), deployed at https://maintai-238a.onrender.com (commit `2061162`). No new features after this point.
 
 ## Design
 
@@ -79,8 +79,9 @@ Patch written by Beatriz (WP5) and applied unchanged; review, adjustments and in
 ## Pending and limitations
 
 - **Integration.**
-  - Real outputs of WP1 and WP3: the "Stub output" badges and the degraded-mode banner disappear on their own when the versions no longer contain `stub`.
-  - WP6 posterior chart in the RL panel.
+  - Real outputs of WP1 and WP3: done; the "Stub output" badges and the degraded-mode banner no longer appear for real requests.
+  - Agent-v2 review reasons: labelled in the UI on 28 Nov (`p1_supervisor_approval`, `rules_fallback`, `no_maintenance_window`; `agent_requested` kept for agent-v1 records).
+  - WP6 posterior chart: done in `ui/rl_dashboard.py` (posterior density of the reward rate per style), next to the posterior mean, the 95% interval and the selection probability of each style.
   - WP5 monitoring: integrated on 28 Nov (section above). The p95 latency is in the Operations card.
 - **Coupling with WP5.** The dashboard reads the metric and signal names of `monitor.py`. If WP5 renames them, update the two label maps in `ui/dashboard.py`.
 - **Feedback reason.** A reason for a 👎 cannot be stored without changing `logbook.py`, which is a fixed template file.

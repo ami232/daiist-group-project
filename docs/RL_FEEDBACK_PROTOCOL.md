@@ -22,6 +22,7 @@
 | P6 | `check.py` passes on a clean clone; `check.py --url` passes against Render | All | `docs/INTEGRATION_CHECKLIST.md`, section 7 |
 | P7 | Gemini budget approved by Manuela (section 8) | Manuela | Written approval in the team chat |
 | P8 | Prompts frozen for the duration of the campaign | WP3 | A new prompt version starts a new policy and discards the earlier ratings |
+| P9 | The economic-faithfulness error found with real Gemini on 28 Nov 2026 is fixed (no invented cost ratio or downtime in low-risk notes) and the prompt version is bumped to `agent-v2` | WP3 | One controlled real call: `eval/controlled_validation/controlled_gemini_validation.py --only B_low_cost` (`docs/GEMINI_VALIDATION.md`) |
 
 ## 3. Participants
 
@@ -93,6 +94,7 @@ The free tier allows about **500 requests a day** to Gemini Flash-Lite; Render r
 | **Campaign calls** | 165 × *k* × 1.1 ≈ **182 (k = 1) to 545 (k = 3)**; about **330 with k ≈ 1.8** | Formula |
 | Reserve kept every day | 100 calls (check.py, professor, demo, evaluation re-runs) | Decision |
 | Campaign calls allowed per day | 400 − 100 = **300** | Formula |
+| Participants at the same time | at most 2 (a 429 appeared at about 13 requests a minute on 28 Nov 2026) | `docs/GEMINI_VALIDATION.md` |
 
 So with *k* = 1 the campaign would fit in one day; with the measured mix (*k* ≈ 1.8, about 330 calls) it needs two days (for example Saturday and Sunday morning). The evaluation (WP4) uses its own quota and is planned separately. Before starting, WP3 confirms *k* and the retry policy, and Manuela approves the number of days.
 
@@ -113,6 +115,8 @@ It is **paused** (and resumed only after the cause is fixed and noted under "Dev
 **If the target is not reached.** 150 is a target, not a requirement: quota, time or the number of participants may stop the campaign earlier. In that case we report the number of eligible ratings reached and the reason, and we run the same analysis (section 11) on what we have. With fewer ratings a "clear preference" is less likely, because it also needs at least 30 counted ratings for that style. We do not lower the thresholds, add simulated ratings or pool ratings from stub or degraded requests to make up the difference.
 
 It is **never** stopped or extended because a style looks better or worse. During the campaign the coordinator watches only the operational numbers (eligible ratings, response rate, degraded share, errors), not the per-style results.
+
+Operational details (participant sheets, message, shifts, tracking table, launch checklist): [`docs/RL_CAMPAIGN_KIT.md`](RL_CAMPAIGN_KIT.md).
 
 ## 10. Evidence to export
 
@@ -149,4 +153,12 @@ In every case we report the 95% credible intervals, the response rate, the rewar
 
 ## Deviations
 
-*None yet.*
+**D1 (28 Nov 2026, 21:45, before any eligible rating was collected): smaller campaign.** Written before the campaign started and without reading any reward or rating (the start export shows 0 eligible ratings).
+
+- **What changes.** Six participants, all members of the development team (Manuela included), rate **5 readings each**, for an operational target of **30 eligible ratings** instead of 150. No external participants.
+- **Why.** Time before the submission (Monday 30 Nov) and availability: no external participants could be scheduled, and the team could not spend 15–20 minutes each.
+- **Which readings.** A reproducible subset of the original sheets P01–P06, fixed by `eval/rl_campaign/make_short_sheets.py` before the campaign: from each participant's 15 readings, 2 not-low and 3 low-risk readings drawn with `random.Random(1000 + n)` from component A's stored band, in their original relative order (`eval/rl_campaign/sheets_short/`, `selection.csv`). The original sheets and `eval/rl_scenarios.csv` are unchanged. 12 of the 30 readings are not low (40%).
+- **What does not change.** The algorithm, the neutral prior, the reward, the eligibility and exclusion rules (section 6), the 15-ratings-per-session cap, the pause rules, the stop at the deadline, and the pre-registered reading of section 11. The 150 ratings remain the reference size of the original design.
+- **Consequences, stated in advance.** (1) The "clear preference" reading needs at least 30 counted ratings for one style, which 30 ratings in total cannot reach unless one style gets all of them; the expected result is **no clear preference**, which section 1 accepts as valid. (2) The campaign can show that real ratings **update the policy** (posteriors and selection probabilities move with each eligible rating, `policy_history.csv`); it cannot show statistically that one style is better. (3) All raters built or know the system, so they do not represent maintenance technicians and may favour a style; all sessions are in the team window. (4) Members who also label agent-v2 orders for the judge rate in the campaign first and label afterwards, because the labelling shows orders in all three styles; the labelled orders come from `eval/cases.csv`, not from the campaign readings, so neither task changes the other's data.
+- **Gemini budget.** 30 requests: 18 low-risk (1 call) and 12 not-low (3 calls) = **54 calls**, about 60 with a 10% retry margin and at most 162 if every call needed two retries. Render's budget is 400 a day (5 used on the Pacific day of 28 Nov, which ends at 09:00 Madrid time); the protocol's cap of 300 campaign calls a day is not approached.
+

@@ -1,0 +1,4 @@
+arm,served,eligible,rated,counted,positive,response_rate,share_of_counted,data_type
+checklist,1,1,1,1,0,1.0,0.2,measured
+cost,6,5,4,4,4,0.8,0.8,measured
+root_cause,2,0,0,0,0,,0.0,measured

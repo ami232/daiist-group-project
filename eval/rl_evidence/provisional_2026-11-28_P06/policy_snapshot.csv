@@ -1,0 +1,4 @@
+arm,alpha,beta,mean,ci_low,ci_high,n_real,n_prior,successes,failures,prior_alpha,prior_beta,p_select,data_type
+checklist,1.0,2.0,0.3333333333333333,0.01257911709342506,0.841886116991581,1,0.0,0,1,1.0,1.0,0.0338,measured
+cost,5.0,1.0,0.8333333333333334,0.47817624989501856,0.9949492366205319,4,0.0,4,0,1.0,1.0,0.8054,measured
+root_cause,1.0,1.0,0.5,0.025000000000000022,0.975,0,0.0,0,0,1.0,1.0,0.1608,measured

@@ -1,6 +1,8 @@
 # WP6 · Writing-style bandit (MaintAI)
 
-Owner: Manuela. Status: algorithm, simulator, tests, dashboard and hardening (session limits, feedback-quality metrics, interval calibration, evidence export) done. Real learning starts once WP1 (risk model) and WP3 (real agent with one prompt per style) are deployed.
+Owner: Manuela. Status: algorithm, simulator, tests, dashboard and hardening (session limits, feedback-quality metrics, interval calibration, evidence export) done.
+
+**Status at closure (28 Nov 2026, 22:20).** The real risk model (WP1) and agent-v2 (WP3) are deployed (commit `2061162`). The feedback campaign is running in its reduced form (deviation D1 in `docs/RL_FEEDBACK_PROTOCOL.md`: six team members × 5 readings, 30 ratings). Start state: 0 eligible ratings, Beta(1, 1) for all three styles (`eval/rl_evidence/start`). Provisional export after the first session (`eval/rl_evidence/provisional_2026-11-28_P06`, see its `NOTE.md`): 5 eligible real ratings; each moved the posterior of the rated style, and the selection probabilities logged with the next requests match `policy_history.csv` (`cost` 0.34 → 0.80). That session is the coordinator's and was partly informed by an AI assistant, so it shows that the loop works, not an independent preference. The final analysis is `eval/rl_campaign/analyse_campaign.py`. PostgreSQL persistence of the bandit fields is confirmed across three redeploys (`docs/INTEGRATION_CHECKLIST.md`, 6.6). Memory and CPU on Render cannot be measured on the free plan (same file, 6.1). Sections below marked "pending" are kept as written on 26–28 Nov; this block supersedes them.
 
 ## What it does
 
@@ -116,7 +118,7 @@ Monte Carlo error is about ±1 point (600 intervals per cell).
 
 ## Safety: what is guaranteed and what WP3 must guarantee
 
-**Status (28 Nov 2026).** WP3's agent (PR #12, `agent-v1`) implements points 1–3 below: the decision calls never see the style and the guardrails reject a draft that differs from the arm-free decision. Checked offline with a simulated Gemini (`tests/test_agent.py`, 26/26; this file's tests 41/41). Not yet checked with real Gemini answers. The original requirement is kept below for the record.
+**Status (28 Nov 2026, evening).** Agent-v2 (PR #22) also takes the review decision away from the LLM: it is decided only by fixed rules, and Gemini's suggestion is only logged. Jacobo checked with real Gemini on validation readings that the decision and the review stayed the same across runs of the same reading (4 of 4). **Earlier status (28 Nov, morning).** WP3's agent (PR #12, `agent-v1`) implements points 1–3 below: the decision calls never see the style and the guardrails reject a draft that differs from the arm-free decision. Checked offline with a simulated Gemini (`tests/test_agent.py`, 26/26; this file's tests 41/41). Not yet checked with real Gemini answers. The original requirement is kept below for the record.
 
 Guaranteed today, by construction: the arm never reaches component A or `guardrails.finalise()`. So the risk assessment and the deterministic review rules (critical risk, out of training range, uncertain prediction, failed grounding) cannot change with the style. A test with an adversarial fake agent, which writes a different order for each style, confirms it.
 
