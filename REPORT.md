@@ -31,11 +31,52 @@ The go/no-go decision in the last section returns to these numbers with the meas
 
 ## Architecture
 
-*The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
+```
+photo + claim text (+ order value)
+        │
+        ▼
+Component A: vision (Roboflow hosted classifier damaged-box-auh4b/1)
+        │  label damaged / undamaged + confidence, image features
+        ▼
+Component B: agentic LLM (Gemini gemini-3.5-flash-lite, backup gemini-3.8-flash)
+        │  decision approve / deny / escalate, in_scope, reason, customer reply
+        ▼
+Review rule (pipeline.py) ──► auto-resolved, or sent to a claims agent
+        │
+        ▼
+Log (Postgres on Render, logs/*.jsonl locally) ──► Monitoring tab
+```
+
+**One request.** The agent uploads the customer's photo and pastes the claim text (and, optionally, the order value) in the App tab.
+1. `pipeline.run()` sends the photo to component A, which returns a label (`damaged` / `undamaged`) and a confidence. It also computes three image features for the drift check: brightness, contrast and sharpness, on a 256 px thumbnail.
+2. Component B receives component A's output as JSON, together with the claim text and the value, and applies the claims policy in `prompts/decision_v1.txt`. It returns a structured answer: the decision, whether the request is a damage claim at all (`in_scope`), a one-sentence reason for the agent, and the customer reply.
+3. The review rule sends the case to a person when any of these holds: component A's confidence is below 0.7, the order is above €100, there is no photo, component B escalated or found the request out of scope, or either call failed.
+4. The app shows the result and logs the request: the input summary, both components' outputs, the model and prompt versions, latency, tokens and cost. The agent can then rate it 👍/👎.
+
+**Why these models.**
+- *Component A.* The Roboflow model is a ready, hosted classifier trained on exactly our input: photos of damaged and undamaged parcels. It needs no training and is free on the free tier. `compare_vision.py` compares it with Gemini Vision zero-shot on the same photos.
+- *Component B.* Gemini returns JSON that follows a schema (`decision.SCHEMA`), so the app never has to parse free text. Flash-lite is the cheapest model, and its free tier is the least congested. When it is overloaded or out of quota, `gemini.py` retries and then falls back to gemini-3.8-flash. The model that actually answered is logged in the request's versions.
+- *Robustness.* Both API calls retry with backoff and are cached by content, so evaluation re-runs cost nothing. A failed call never crashes the app: the case goes to review.
+
+*Reused from assignments 1–3 (whose, and where):*
 
 ## Data
 
-*Where each component's data comes from, with links, licences and sizes. Confirm that there is no personal data in your inputs or logs.*
+| Data | Used for | Source and licence | Size |
+|---|---|---|---|
+| damaged box | Component A's training data (hosted model), and `eval/reference.csv` (sampled by `sample_reference.py`) | [universe.roboflow.com/project-33xgh/damaged-box-auh4b](https://universe.roboflow.com/project-33xgh/damaged-box-auh4b), CC BY 4.0 | about 1,000 images, damaged vs. undamaged |
+| Our own photos | `eval/cases.csv`, and their darkened and blurred copies in `eval/shifted.csv` (`make_shifted.py`) | Taken by the team | |
+| Claim texts | `claim` column of `eval/cases.csv` | Written by the team | |
+
+Component B uses no training data: it is a pretrained LLM steered by the policy prompt.
+
+**Personal data.**
+- Some dataset images show people. We check the reference sample by hand and delete those images before `reference.csv` is written.
+- Our own photos are taken without faces, address labels or order numbers.
+- The log stores the photo's file name, never the image or the user's path, plus the first 120 characters of the claim text.
+- The prompt forbids personal data in the reply, even when the claim contains it.
+
+*Confirm once the data is in:*
 
 ## Evaluation
 
@@ -53,7 +94,35 @@ The go/no-go decision in the last section returns to these numbers with the meas
 
 ## Operations
 
-*What you log. The quality signal and the drift check you monitor, the reference set, and the alert threshold with its justification. The drift demo: what you shifted, and the result with the alert firing (screenshot or numbers). The rate of false alarms on normal inputs.*
+**What we log.** One record per request: in Postgres on Render, because the disk is wiped at every restart, and in `logs/*.jsonl` locally. Each record holds:
+- the input summary;
+- the image features;
+- both components' outputs;
+- the model and prompt versions, including the reply style;
+- whether the case went to review;
+- latency, tokens and cost per component;
+- the bandit's choice.
+
+The 👍/👎 goes to a separate feedback table, joined to its request.
+
+**Quality signals over time** (Monitoring tab): the share of 👎, the share of cases sent to review, component A's mean confidence, the decision mix (approve / deny / escalate), and the share escalated by the LLM.
+
+**Drift check.**
+- *Reference set.* 30+ images sampled from the damaged-box dataset (`eval/reference.csv`), not our test photos. Their features are stored in `monitoring/reference_features.csv`.
+- *Method.* For each feature, the last 100 requests are compared with the reference using PSI over 5 quantile bins of the reference. The features are `has_photo`, brightness, contrast and sharpness.
+- *Thumbnail.* The features are computed on a 256 px thumbnail, so a 12 MP phone photo and a 1024 px dataset image are comparable. An earlier `megapixels` feature fired on every normal phone photo, so we dropped it.
+- *Confidence.* It is shown, but it cannot fire the alert. The reference images come from the model's own training data, so the model is more confident on them than on any new photo.
+
+**Alert rules and thresholds.**
+- **Drift:** a feature's PSI is above 0.25, the usual "large shift" line. It must also be above twice the PSI expected by chance at these sample sizes (`monitor.psi_noise`). This second condition stops a 20-request window from raising false alarms. With fewer than 20 requests the check stays silent.
+- **Review rate above 60%:** the business case needs at least 50% of claims resolved automatically. With more than 60% sent to a person, the product no longer pays for itself.
+- **👎 above 40% of rated requests:** far above the ~10% error the business case accepts.
+
+An alert should only fire on a shift large enough to change the product's decisions, because a claims team stops reading an alert that cries wolf.
+
+**Drift demo.** `make_shifted.py` resizes each of our photos to 1024 px, like the reference, and makes two copies: a darkened one (brightness × 0.35) and a blurred one (Gaussian blur, radius 8).
+
+*Drift demo result, and the false-alarm rate on normal inputs:*
 
 ## Failures
 
@@ -65,11 +134,47 @@ The go/no-go decision in the last section returns to these numbers with the meas
 
 ## Bonus: reinforcement learning
 
-*Delete this section if you did not do it. The loop (feedback → reward → update → behaviour), the reward and what it could reward by accident, the exploration strategy and its cost, the evidence from real logs (and which part was simulated), the risks.*
+**What it learns.** Each time component B drafts a reply, an ε-greedy bandit (`bandit.py`) chooses one of three reply styles: formal, concise or empathetic. Each style is a prompt in `prompts/style_*.txt`, appended to the policy prompt. The bandit only chooses the wording. The decision, the claims policy and the review rule are the same for every style.
+
+**The loop.**
+1. *Feedback:* the agent clicks 👍 or 👎 in the App tab.
+2. *Reward:* 👍 = 1 and 👎 = 0. Unrated requests give no reward.
+3. *Update:* after every click, the policy is rebuilt from the logs. The estimate for each style is likes divided by requests. It is also rebuilt every 30 seconds, and because the logs live in Postgres it survives Render restarts.
+4. *Behaviour:* 80% of requests get the style with the best estimate. Every request logs the style chosen, whether it was exploration, and the estimates used.
+
+The Monitoring tab shows, for each style, its estimate, its simulated and real counts, and its share of recent requests. This makes the change in behaviour visible.
+
+**The reward, and what it could reward by accident.**
+- *What it measures:* whether the agent liked the reply, not whether the decision was right. If the style could change the decision, the bandit could learn that generous replies (approvals) get more 👍. That is reward hacking, and it is why the bandit only touches the wording.
+- *What it can still reward by accident:* a style that wins for reasons unrelated to quality, for example "concise" because it is faster to read.
+- *Delay:* the reward arrives when the agent clicks, usually within seconds.
+
+**Exploration.** We use ε-greedy with ε = 0.2.
+- *Why:* it is simple, easy to explain to a claims team, and robust with the very little traffic we have. UCB and Thompson sampling learn faster, but they rely on counts that a few dozen ratings cannot make reliable.
+- *Cost:* one reply in five gets a random style, which may be the worse one. With the simulated like-rates (55–70%), that costs at most about 0.2 × 15 percentage points, so about 3 points of 👍 rate.
+- *Low risk:* the decision itself is never explored.
+
+**What is simulated and what is real.**
+- *Simulated warm-up:* 1,000 requests from simulated agents, with assumed like-rates of 55% (formal), 60% (concise) and 70% (empathetic). These rates are an assumption, not data. The result is saved in `monitoring/bandit_warmup.json`.
+- *Down-weighted:* the warm-up counts as at most 10 requests per style, so a few dozen real ratings can overturn it.
+- *Real:* everything after the warm-up comes from 👍/👎 in the app's logs. The simulated and real counts are shown separately for each style.
+
+*Evidence from the real logs (counts per style, and whether the choice changed):*
+
+**Risks.**
+- *Feedback loops:* the style chosen most collects the most ratings. Exploration keeps the others measured.
+- *Who gives feedback:* agents rate a minority of requests, probably the ones that surprised them, often negatively. The estimates describe the rated requests, not all of them.
+- *Calibration:* with a handful of real ratings per style, the differences between estimates are mostly noise. The warm-up also anchors them to our assumptions until enough real data arrives. That is why we report counts next to the estimates.
+- *Off switch:* `BANDIT_ENABLED=0` turns it off. The evaluation and the drift demo never use it.
 
 ## How to run it
 
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
+- **Keys:** `GEMINI_API_KEY` for component B and the judge, and `ROBOFLOW_API_KEY` for component A, both on free tiers. Every other variable in `.env.example` is optional.
+- **No download step** for the app, the evaluation or the drift demo: the reference images, `monitoring/reference_features.csv` and the bandit warm-up are in the repo. `sample_reference.py`, which downloads the dataset from Roboflow, is only needed to rebuild the reference set.
+- **Extra commands:**
+  - after `main.py evaluate`, run `uv run python failures.py` to group the failed cases by cause;
+  - `uv run python bandit.py status` prints the bandit's current policy.
+- **Caching:** API responses are cached under `logs/`, so a second evaluation run makes no API calls. On the free tier, the first run may slow down when Gemini rate-limits it; the retries handle that.
 
 ## AI use
 

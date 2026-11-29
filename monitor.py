@@ -1,9 +1,9 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PROPOSED values. The team confirms them and justifies
-them in REPORT.md: how many false alarms on normal inputs you accept, and how
-big a shift has to be before it matters for the product.
+Thresholds, and why (also in REPORT.md, "Operations"): an alert should fire on a
+shift large enough to change the product's decisions, and almost never on normal
+traffic, because a claims team ignores an alert that cries wolf.
 
 Alerts: drift in an input feature (PSI, see `drift`), share of 👎, and share of
 requests sent to review.
@@ -18,12 +18,12 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PROPOSED: alert when a feature's PSI exceeds this (the usual "large shift" line)...
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds this (the usual "large shift" line)...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PROPOSED: alert when this share of rated requests is 👎
-# PROPOSED: alert when more than this share of recent requests goes to a person. The business
+THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎 (well above the ~10% error the business case accepts)
+# Alert when more than this share of recent requests goes to a person. The business
 # case needs >= 50% automation (REPORT.md), so a review rate above 60% means the product no
 # longer pays for itself; check it against the review rate measured in `main.py evaluate`.
 REVIEW_RATE_ALERT = 0.6

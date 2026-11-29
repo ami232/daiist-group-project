@@ -23,8 +23,8 @@ per arm, so a few dozen real ratings can overturn it. The Monitoring tab and the
 log of every request show which part is simulated (`n_sim`) and which is real
 (`n_real`).
 
-PROPOSED values (EPSILON, WARMUP_WEIGHT, the simulator's like-rates): the team
-decides and justifies them in REPORT.md, "Bonus: reinforcement learning".
+Why EPSILON, WARMUP_WEIGHT and the simulator's like-rates have these values:
+REPORT.md, "Bonus: reinforcement learning".
 
 Commands:
     uv run python bandit.py simulate [steps]   # (default 1000) simulated warm-up -> monitoring/bandit_warmup.json
@@ -47,8 +47,8 @@ ROOT = Path(__file__).resolve().parent
 WARMUP_FILE = ROOT / "monitoring" / "bandit_warmup.json"
 
 ARMS = list(decision.STYLES)
-EPSILON = 0.2          # PROPOSED: share of requests that explore a random style
-WARMUP_WEIGHT = 10     # PROPOSED: the simulated warm-up counts as at most this many requests per arm
+EPSILON = 0.2          # share of requests that explore a random style
+WARMUP_WEIGHT = 10     # the simulated warm-up counts as at most this many requests per arm
 REFRESH_SECONDS = 30   # how often the policy is rebuilt from the logs
 
 # The simulator's assumed share of 👍 per style. An ASSUMPTION, not data: it only
