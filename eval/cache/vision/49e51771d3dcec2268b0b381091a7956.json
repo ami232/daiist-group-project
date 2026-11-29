@@ -1,0 +1,69 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:17:37+00:00",
+ "live": {
+  "in": 2533,
+  "out": 243,
+  "eur": 0.0012457985999999998,
+  "seconds": 2.134
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"pre_bill\",\n  \"merchant\": \"LAS PIRAMIDES\",\n  \"city\": null,\n  \"category\": \"meals\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"21:01\",\n  \"total\": 6.40,\n  \"currency\": \"EUR\",\n  \"vat\": null,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.95,\n    \"document_type\": 0.9,\n    \"merchant\": 0.95,\n    \"city\": 0.0,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.9,\n    \"vat\": 1.0,\n    \"diners\": 0.95\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3ublA2t_hOxEXoProvPnuKs1vzA-o_v6QY6T2tK-qcwrxLPigxtM3EG4KzhARy3KsGWwr9qqhL1c-22VpIbKVC6USU2hWT2RumCN4Y0vqMA6MhP-0UvqP5AGbT4vzJ_tBRITK6joTI9CwiHfifmoYDXy2K_aOtXMNelfmvcl_vbn_UrWQxjdV0N78WPvYDZ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "H1AMa4HFJ73pnsEPptnFoQ8",
+  "usage_metadata": {
+   "candidates_token_count": 243,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    }
+   ],
+   "total_token_count": 2776
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "pre_bill",
+   "merchant": "LAS PIRAMIDES",
+   "category": "meals",
+   "date": "2026-11-26",
+   "time": "21:01",
+   "total": 6.4,
+   "currency": "EUR",
+   "confidence": {
+    "is_receipt": 0.95,
+    "document_type": 0.9,
+    "merchant": 0.95,
+    "city": 0.0,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.9,
+    "vat": 1.0,
+    "diners": 0.95
+   }
+  }
+ }
+}

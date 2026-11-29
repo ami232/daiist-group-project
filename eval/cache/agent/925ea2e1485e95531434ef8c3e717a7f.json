@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:23:01+00:00",
+ "live": {
+  "in": 1332,
+  "out": 78,
+  "eur": 0.0005417118,
+  "seconds": 1.255
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_6162070718022450624",
+        "args": {
+         "trip_id": "T-103"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3talUPR53yXw3_Bfm_HvcLGIdy25EMRM4AwUctCmQz-nqlJD7uRuWEDSuAtCnFPfihgGVbWNOMAHmih5pZkE0vvFePqX2GrdmlNwVuH0lyzZPMR7gKzJ1iGfmotH0OvEJOHPqNFjmgn9x1UY-IdoFsBOohMgOenrn7qt7ERRLb94lQ-d7-AH0lEtApPIL88"
+      },
+      {
+       "function_call": {
+        "id": "call_6162070718022450843",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_6162070718022451062",
+        "args": {
+         "total": 42.98,
+         "date": "2026-11-08",
+         "merchant": "Misako"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "ZFEMa4uuJcqS3boPj7TauQM",
+  "usage_metadata": {
+   "candidates_token_count": 78,
+   "prompt_token_count": 1332,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1332
+    }
+   ],
+   "total_token_count": 1410
+  }
+ }
+}

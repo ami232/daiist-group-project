@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:22:18+00:00",
+ "live": {
+  "in": 1704,
+  "out": 63,
+  "eur": 0.0006092109,
+  "seconds": 0.821
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip destination, dates, and policy limits for a valid meal invoice. The receipt is within policy rules and matches the trip details.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3ufWjcJ1a0cmdc7ZS6aboTFUTUQk033QAFMso0OikCEIFGCfQ09WILUiJRJYbEp3_0gz497ayItNGlqZvIhuJlSHcsOE6FCLE9asYsGPmRHbo3kENeNyO2VZ8FALqevUUfEKYDimG8HJAe1kjLkhPzV9X5pCZXymeWihA8k_0pjby2CPcJdRvNYma2cEpsl"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "OVEMa4jhJdHQvdIPprG7kAo",
+  "usage_metadata": {
+   "candidates_token_count": 63,
+   "prompt_token_count": 1704,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1704
+    }
+   ],
+   "total_token_count": 1767
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip destination, dates, and policy limits for a valid meal invoice. The receipt is within policy rules and matches the trip details."
+  }
+ }
+}

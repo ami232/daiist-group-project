@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:24:16+00:00",
+ "live": {
+  "in": 2561,
+  "out": 243,
+  "eur": 0.001253451,
+  "seconds": 1.631
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"El Corte Inglés\",\n  \"city\": \"Pozuelo\",\n  \"category\": \"personal\",\n  \"date\": \"2026-06-06\",\n  \"time\": \"15:56\",\n  \"total\": 46.96,\n  \"currency\": \"EUR\",\n  \"vat\": 8.15,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1,\n    \"document_type\": 0.95,\n    \"merchant\": 0.99,\n    \"city\": 0.9,\n    \"category\": 0.9,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.95,\n    \"vat\": 0.9,\n    \"diners\": 1\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vMVTaWjusIYRJh8Pdf5ED82YajJbpZo4VB6GRkTgORtOGWnt4Jgztx-Q5IGnkPHm-pV1DvKD32z4UYID7tdRH-5DbabyT3aSAEGz7ikto68JFIgbsc9-46c9qwCmz0OJrcDf38YHKoIyFI_V-sBkl91p9MJBorp9txuna8093CWDK66p2j_GSRrMuMMr0r"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "r1EMa9vpD4GJxN8P66On2AU",
+  "usage_metadata": {
+   "candidates_token_count": 243,
+   "prompt_token_count": 2561,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1092
+    }
+   ],
+   "total_token_count": 2804
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "El Corte Inglés",
+   "city": "Pozuelo",
+   "category": "personal",
+   "date": "2026-06-06",
+   "time": "15:56",
+   "total": 46.96,
+   "currency": "EUR",
+   "vat": 8.15,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 0.95,
+    "merchant": 0.99,
+    "city": 0.9,
+    "category": 0.9,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.95,
+    "vat": 0.9,
+    "diners": 1.0
+   }
+  }
+ }
+}

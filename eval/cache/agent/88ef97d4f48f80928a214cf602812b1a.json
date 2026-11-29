@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:20:18+00:00",
+ "live": {
+  "in": 1759,
+  "out": 62,
+  "eur": 0.0006219645,
+  "seconds": 0.978
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"MISSING_FIELD\"\n  ],\n  \"explanation\": \"The receipt date is missing and could not be verified against the trip dates. Checked category fuel and trip destination match.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3urZ__8r5LReRZz0QimRsMBiTOMbgPxfHMi4zRBo6dg_NMvX1jZTPcHZr2lrgwRXWvDSrImW-LKutR5VTCmIMd4dQSoYjICMBVtbN2VhxVooFWrAxdLQpZ-bB89Jl3hGlVDovnWyT_zi1jb7p75799RZPmw_qEZwcO1-78-6kAn0R1Z4YvYrWpCsBCOxL7s"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "wVAMa42ZK7OU3boPlrG6mAI",
+  "usage_metadata": {
+   "candidates_token_count": 62,
+   "prompt_token_count": 1759,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1759
+    }
+   ],
+   "total_token_count": 1821
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "MISSING_FIELD"
+   ],
+   "explanation": "The receipt date is missing and could not be verified against the trip dates. Checked category fuel and trip destination match."
+  }
+ }
+}

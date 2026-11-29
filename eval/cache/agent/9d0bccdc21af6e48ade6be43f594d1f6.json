@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:28:04+00:00",
+ "live": {
+  "in": 1339,
+  "out": 80,
+  "eur": 0.0005481806999999999,
+  "seconds": 0.962
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_13247034320900075731",
+        "args": {
+         "trip_id": "T-112"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3ucvfn2kXi_DuEr3o_KNNcgQIqBThUm3P0B3fE-78ga4whzVtqjv74oss9PZMYreo-N3koNTNkp4KgrZafAiGBUj-szP_3-wursNfKBpHG9f07L8Q6HQlN8A7n54ASJ4I2a6fRluPL0deIu5uNZnwbj0rxApW1889v0IEITiHiwWf_K9wZO3yZ9OtfTWp0h"
+      },
+      {
+       "function_call": {
+        "id": "call_13247034320900077766",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_13247034320900075705",
+        "args": {
+         "date": "2018-03-17",
+         "merchant": "RESTORAN WAN SHENG",
+         "total": 9.6
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "k1IMa737IYTj7M8P56-nqQM",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1339,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1339
+    }
+   ],
+   "total_token_count": 1419
+  }
+ }
+}

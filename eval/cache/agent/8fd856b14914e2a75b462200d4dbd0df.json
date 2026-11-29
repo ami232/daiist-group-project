@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:28:07+00:00",
+ "live": {
+  "in": 1339,
+  "out": 79,
+  "eur": 0.0005459028,
+  "seconds": 0.684
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_13023720898105375441",
+        "args": {
+         "trip_id": "T-112"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3vPxeKoXxbZ5P9uAdHoEbgv6EHy6FwPOHd0yq6JAI0MmgfBCBABSGrW-DsgXdW3rxlgxMY1TAGSzNg7hMHVhHDr9wjhzjRNq1eFVxr9__HiCFoKv2cNYOm9LkTl9JiyQI5fdAQaMXdz5HJ6JdQ3f0zAS9XQvpyGpNZtsSSFtEivkaIZIMVnV_5jNQd1irHj"
+      },
+      {
+       "function_call": {
+        "id": "call_13023720898105374930",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_13023720898105374419",
+        "args": {
+         "merchant": "Primo Family Restaurant",
+         "date": "2019-05-03",
+         "total": 52.47
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "l1IMa93qDZ-YkdUP4q_V4QE",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1339,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1339
+    }
+   ],
+   "total_token_count": 1418
+  }
+ }
+}

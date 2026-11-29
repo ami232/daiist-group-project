@@ -21,6 +21,7 @@ import env
 import logbook
 import monitor
 import pipeline
+from receipts import llm
 
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
@@ -122,5 +123,6 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["reference", "evaluate", "drift-demo", "export-logs"])
     args = parser.parse_args()
     env.load_env()
+    llm.PATIENT = True  # offline batch: wait out Gemini's free-tier quota instead of failing
     {"reference": reference, "evaluate": lambda: run_entrypoint("evaluate"), "drift-demo": drift_demo,
      "export-logs": export_logs}[args.command]()

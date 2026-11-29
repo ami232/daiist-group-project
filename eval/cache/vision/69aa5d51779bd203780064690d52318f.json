@@ -1,0 +1,72 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:20:11+00:00",
+ "live": {
+  "in": 2550,
+  "out": 248,
+  "eur": 0.0012618341999999997,
+  "seconds": 2.49
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"florentine\",\n  \"city\": \"Madrid\",\n  \"category\": \"meals\",\n  \"date\": \"2026-11-05\",\n  \"time\": \"18:59\",\n  \"total\": 59.5,\n  \"currency\": \"EUR\",\n  \"vat\": 5.41,\n  \"diners\": 2,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 0.9,\n    \"merchant\": 0.95,\n    \"city\": 0.95,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.95,\n    \"vat\": 0.95,\n    \"diners\": 0.85\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vCpC3MNr4K-EQShNi2RuLGal5kwtxvQPXI5GGmyG0zG46y_TMynsCRNduI_Dh5JD3YckiRrXL2kuq2_gF4e6vOa25qZjUxRS1CDlExYtOejkqKaFMn12h3Mt13gTfXPOvOFQ0hdNhm7KovC_saFKuwWfyarELCqvL1AZPuYgsbfg8Lri5x23C8Jl1reaZ2"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "uFAMa9XBNLXMvdIPnPGvuA8",
+  "usage_metadata": {
+   "candidates_token_count": 248,
+   "prompt_token_count": 2550,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1081
+    }
+   ],
+   "total_token_count": 2798
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "florentine",
+   "city": "Madrid",
+   "category": "meals",
+   "date": "2026-11-05",
+   "time": "18:59",
+   "total": 59.5,
+   "currency": "EUR",
+   "vat": 5.41,
+   "diners": 2,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 0.9,
+    "merchant": 0.95,
+    "city": 0.95,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.95,
+    "vat": 0.95,
+    "diners": 0.85
+   }
+  }
+ }
+}

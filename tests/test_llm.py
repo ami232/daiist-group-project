@@ -102,6 +102,28 @@ def test_retries_429_with_a_short_wait(monkeypatch):
     assert waits == [7.0]
 
 
+def test_patient_runs_wait_out_the_quota_without_using_the_retry(monkeypatch):
+    waits = []
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    monkeypatch.setattr(llm, "PATIENT", True)
+    quota = errors.ClientError(429, {"error": {"message": "quota", "details": [{"retryDelay": "45s"}]}})
+    busy = errors.ServerError(503, {"error": {"message": "busy"}})
+    client = use(monkeypatch, FakeClient(quota, quota, busy, reply()))
+    _, usage, seconds, _ = llm.call(llm.MODEL, "x")
+    assert client.calls == 4  # 2 quota waits, then the 503 still gets its one retry
+    assert waits[:2] == [46.0, 46.0] and usage["in"] == 1000
+    assert usage["live"]["seconds"] < 1  # the waits are not latency
+
+
+def test_patient_runs_give_up_after_too_many_quota_waits(monkeypatch):
+    monkeypatch.setattr(llm, "PATIENT", True)
+    quota = errors.ClientError(429, {"error": {"message": "daily quota"}})
+    client = use(monkeypatch, FakeClient(*[quota] * (llm.QUOTA_WAITS + 2)))
+    with pytest.raises(llm.LLMError, match="429"):
+        llm.call(llm.MODEL, "x")
+    assert client.calls == llm.QUOTA_WAITS + 2  # the waits, then the call and its one retry
+
+
 def test_invalid_json_is_retried_charged_and_not_cached(monkeypatch):
     client = use(monkeypatch, FakeClient(reply("not json"), reply()))
     _, usage, _, _ = llm.call(llm.MODEL, "x", cache_key="k", component="vision", check=must_be_json)

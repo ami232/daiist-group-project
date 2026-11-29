@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:20:07+00:00",
+ "live": {
+  "in": 1347,
+  "out": 85,
+  "eur": 0.0005617565999999999,
+  "seconds": 0.72
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_15825823258912543860",
+        "args": {
+         "trip_id": "T-110"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3t6Fh0TWyk9nlTT8JGPtenCxcXAtt2_3r7NvDENoFAPx17-mnKrE_pZv8028DRjfzMebB3alC29Q6DWzADS9usWS--uM--Gv40aX2GMJ_R5HT5CpCcoWOM6bsevruS9E1aD5BbgaJ7n55kfLVFY6xV6SBdMl-PEBo6R2S2CQsoh3-LZy5lmJtxW8v00De0R"
+      },
+      {
+       "function_call": {
+        "id": "call_15825823258912545189",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_15825823258912546518",
+        "args": {
+         "merchant": "PELUQUERIA POZUELO",
+         "total": 21.95,
+         "date": "2026-08-01"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "t1AMa8boF7ad3boP-6mcmAU",
+  "usage_metadata": {
+   "candidates_token_count": 85,
+   "prompt_token_count": 1347,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1347
+    }
+   ],
+   "total_token_count": 1432
+  }
+ }
+}

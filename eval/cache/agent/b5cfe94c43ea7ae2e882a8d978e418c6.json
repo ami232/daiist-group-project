@@ -1,0 +1,52 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:22+00:00",
+ "live": {
+  "in": 1720,
+  "out": 108,
+  "eur": 0.0007160891999999999,
+  "seconds": 0.841
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"CLIENT_MEAL_SUSPECTED\",\n    \"NOT_EUR\",\n    \"DATE_OUTSIDE_TRIP\",\n    \"CITY_MISMATCH\"\n  ],\n  \"explanation\": \"The document is a pre-bill in USD, outside the trip dates and city, and the meal total exceeds 100 EUR.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vd0Fi2sj-44Xd4MlCMZrCj6mOHrJwxXfv0c3m5GFiJ5KziKH5FbaLew9LmPwMGlGJBHtppJeuXQz1Ba0X5BCiVtlnIbJhp0PllgWnLwu3DjRD6mJ9kIegkc2MAJfcozzkWpCG_RI8CnJ0sToQFE79_4EkmodG6gSBEi2iySXiBVDJ1xhCynkg-avY13qAZ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "aVIMa7WjF86_nsEP_uba-Q8",
+  "usage_metadata": {
+   "candidates_token_count": 108,
+   "prompt_token_count": 1720,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1720
+    }
+   ],
+   "total_token_count": 1828
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "CLIENT_MEAL_SUSPECTED",
+    "NOT_EUR",
+    "DATE_OUTSIDE_TRIP",
+    "CITY_MISMATCH"
+   ],
+   "explanation": "The document is a pre-bill in USD, outside the trip dates and city, and the meal total exceeds 100 EUR."
+  }
+ }
+}

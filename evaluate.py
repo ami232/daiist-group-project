@@ -21,6 +21,7 @@ import pandas as pd
 
 import env
 import pipeline
+from receipts import llm
 
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
@@ -38,6 +39,7 @@ def is_correct(case: dict, result: dict) -> bool | None:
 
 def main() -> None:
     env.load_env()
+    llm.PATIENT = True  # offline batch: wait out Gemini's free-tier quota instead of failing
     with CASES.open(newline="", encoding="utf-8") as f:
         cases = [r for r in csv.DictReader(f) if (r.get("input") or "").strip()]
     rows = []

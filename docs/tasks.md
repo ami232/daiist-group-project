@@ -167,6 +167,10 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
   - [ ] 4.2 Extra log fields; `check.py` passes locally (with temporary eval files if needed)
     - _Requirements: REQ-8_ · _Depends on: 4.1_ · ~0.5 h
+    - **Status 2026-11-29: steps 1–3 of `check.py` pass; step 4 (drift demo) waits for 6.3.** The extra log fields (`trip_id`, `decision`, `amount_eur`, `reason_codes`, `variant`, `bandit_state`, `cache_hit`) are in the record since 3.4
+    - **Free-tier quota:** offline runs set `llm.PATIENT = True` (`main.py`, `evaluate.py`): a 429 then waits for the quota (the 429's own delay, ≤90 s, ≤8 times per call) without using up the one retry, and the waits are left out of the recorded latency. The live app still fails fast (→ `TOOL_ERROR` → review). `main.py reference` needed 6 waits, `drift-demo` 5; no input failed
+    - **Drift demo result: false alarm on the normal cases.** PSI on normal (threshold 0.865): brightness 3.47, contrast 1.96, blur 1.77, n_missing 1.10, log_total 1.46. On shifted (0.783): brightness 3.06, blur 2.06, is_eur 2.84, log_total 1.69 → fires, as it should. Medians and 10–90 % ranges of normal and reference are close (brightness 157 vs 135, blur 658 vs 616), so this is small-sample noise: 13 normal inputs (10 distinct photos: r15a ×3, r21a ×2) in 5 quantile bins leave bins empty, and `psi()` clips an empty share to 0.0001, so each empty bin adds ~1.5. One row per photo doesn't fix it (brightness still 3.44). **To fix in 6.3** (resampling, smoothing or fewer bins, more normal inputs), and justify in REPORT.md
+    - `eval/cache/` now holds every Gemini answer of the reference, normal and shifted runs (178 files, 788 KB), so `check.py`'s drift step replays them for free
 
   - [ ] 4.3 Deploy
     - `check.py --url`; check memory on Render's Metrics page (< 512 MB) and live latency
@@ -205,8 +209,9 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **6. Monitoring and drift** — *Sun 29*
 
-  - [ ] 6.1 `main.py reference` → commit `monitoring/reference_features.csv`
+  - [x] 6.1 `main.py reference` → commit `monitoring/reference_features.csv`
     - _Requirements: REQ-11.1_ · _Depends on: 1.6, 3.4, 5.7_ · ~0.25 h
+    - **Done early, 2026-11-29 (during 4.2):** 32 rows × 7 features, none missing. The dependency on 5.7 doesn't hold: the quality thresholds decide pass/fail, not the features, and vision runs either way. Reference: brightness 69–211 (median 135), contrast 22–77 (51), blur 160–1549 (616), min_confidence 0.80–1.00, n_missing 0–2, all EUR, log_total 0.56–5.34. Rerun (free, from the cache) if 6.3 changes the features
 
   - [ ] 6.2 Monitoring tab
     - Quality signals (review share, 👎 share, `min_confidence`, not-a-receipt share); queues per day; € auto-approved; alert thresholds

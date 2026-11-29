@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:18+00:00",
+ "live": {
+  "in": 1714,
+  "out": 85,
+  "eur": 0.0006620577,
+  "seconds": 1.053
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"NOT_EUR\",\n    \"DATE_OUTSIDE_TRIP\"\n  ],\n  \"explanation\": \"The document type is a pre_bill, currency is USD instead of EUR, and the date is outside the trip dates.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3som8wP53uYcNS76wJHi-fKccZsxo-CqtMi_wz7VpwhbBUnxJyXqAQpqPi5GRiPfRk5v92OU9IrLmTfe3cw7Ffl_ErnVZrIV7MZ4fbWNQEJcxf4HyqlRba_2DlCSQr4LN56P_cPzdcqvv5_tsFwYpcmKzu_3FOv2smS3j4eNqJ0vgAqDJL1MMgbGnIgZWhE"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "ZVIMa_6nF76SvdIPm4ju8Q4",
+  "usage_metadata": {
+   "candidates_token_count": 85,
+   "prompt_token_count": 1714,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1714
+    }
+   ],
+   "total_token_count": 1799
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "NOT_EUR",
+    "DATE_OUTSIDE_TRIP"
+   ],
+   "explanation": "The document type is a pre_bill, currency is USD instead of EUR, and the date is outside the trip dates."
+  }
+ }
+}

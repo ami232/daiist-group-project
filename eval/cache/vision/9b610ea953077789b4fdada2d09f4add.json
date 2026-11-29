@@ -1,0 +1,70 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:28:07+00:00",
+ "live": {
+  "in": 2558,
+  "out": 241,
+  "eur": 0.0012480753,
+  "seconds": 1.647
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Primo Family Restaurant\",\n  \"city\": null,\n  \"category\": \"meals\",\n  \"date\": \"2019-05-03\",\n  \"time\": \"20:14\",\n  \"total\": 52.47,\n  \"currency\": \"USD\",\n  \"vat\": 2.97,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1,\n    \"document_type\": 0.9,\n    \"merchant\": 0.95,\n    \"city\": 1,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.95,\n    \"vat\": 0.8,\n    \"diners\": 0.95\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3t8A-AHQdbj-zPx-DQENucu66BXy-OTw07QIK9cc41LcShy6sZ58w94GC6zad0ogO_xdHMmpDQobWQ9cdv-vDDr91P_Es-WdAqTAM0mfV7JNOPco-FcEfh3b6dxGlwa7Rt1H_QsMeB71787AXgoQ92Ye9KZTtMLXYMUy7ZShkTKkBRHyfhIP0xUfGp5MxA-"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "lVIMa6a6JqyM28oP_PP2kQs",
+  "usage_metadata": {
+   "candidates_token_count": 241,
+   "prompt_token_count": 2558,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1089
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2799
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Primo Family Restaurant",
+   "category": "meals",
+   "date": "2019-05-03",
+   "time": "20:14",
+   "total": 52.47,
+   "currency": "USD",
+   "vat": 2.97,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 0.9,
+    "merchant": 0.95,
+    "city": 1.0,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.95,
+    "vat": 0.8,
+    "diners": 0.95
+   }
+  }
+ }
+}

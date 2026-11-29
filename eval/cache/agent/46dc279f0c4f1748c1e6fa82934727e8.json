@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:22:21+00:00",
+ "live": {
+  "in": 1707,
+  "out": 92,
+  "eur": 0.0006760898999999999,
+  "seconds": 0.724
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CLIENT_MEAL_SUSPECTED\",\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"The document type is a pre_bill and the meal involves 3 diners with a total over €100. It requires a formal invoice and manual review for client/group dining.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vecFlVNJocWZCrhw33RU7REljL5cKkpUfkCTyCK180kohnms4i2pYmNnUNp8XmiqYbMaTiSUv_kYMepf_hP_deqfYa4cAYoCcZwxa2Xb3_RgqdM9xKX9R1-NtXnr8IyKY3aJxn7w9XhUjvkBt-EfrCuGoBElpyA3AwyoVVkGhSofPNBJydMRxJvDtZYjVI"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "PFEMa6zgKYiJkdUPxsrSuQI",
+  "usage_metadata": {
+   "candidates_token_count": 92,
+   "prompt_token_count": 1707,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1707
+    }
+   ],
+   "total_token_count": 1799
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CLIENT_MEAL_SUSPECTED",
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "The document type is a pre_bill and the meal involves 3 diners with a total over €100. It requires a formal invoice and manual review for client/group dining."
+  }
+ }
+}

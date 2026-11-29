@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:17:38+00:00",
+ "live": {
+  "in": 1336,
+  "out": 78,
+  "eur": 0.0005428049999999999,
+  "seconds": 0.693
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_1928166382885965507",
+        "args": {
+         "trip_id": "T-101"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3t97nwBIpwwhskigJ_GL5OxFPUJi8zA9u3-RNBlrjbnigO5kst2LCEqURCPm0QnzVb5sVfCtwWlGz2SPwQnRcQVR_QCZyCFnn2NFAcHXsfkIraGkX6cvD0B4xUpOEX2_9D5XWK2Y3jHNK5eXLNomGm7-4H5r2GFFWo8_w3akCURKODWldGeQuwj24x7kdCW"
+      },
+      {
+       "function_call": {
+        "id": "call_1928166382885964614",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_1928166382885963721",
+        "args": {
+         "merchant": "LAS PIRAMIDES",
+         "date": "2026-11-26",
+         "total": 6.4
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "IVAMa7rCKpr-vdIPqfD8qA8",
+  "usage_metadata": {
+   "candidates_token_count": 78,
+   "prompt_token_count": 1336,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1336
+    }
+   ],
+   "total_token_count": 1414
+  }
+ }
+}

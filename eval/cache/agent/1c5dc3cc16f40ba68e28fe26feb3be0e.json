@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:10+00:00",
+ "live": {
+  "in": 1702,
+  "out": 81,
+  "eur": 0.0006496665,
+  "seconds": 0.818
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\",\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The receipt date is outside the trip dates, and the meal total exceeds €100 requiring a review for a potential client meal.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uw5Ht2sJj4UyK4CHrZ6wEaPlqihOf5uly-IlqN7w2GU8L6xB5hB4ZXIZa3P-D4EOOFod4ZEO-FUIPepoJ2uqciP3YPjYUSZxEU80gCuOH4VVSm7E95BWutbabJ5yBGxLAFx4wG7fCOql6yljFF_dV_f-igc6ge_A65WVkrWLuIaMfBoRGhiVX3o34l75gu"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "XlIMa52kBeHm28oP9dW92Qs",
+  "usage_metadata": {
+   "candidates_token_count": 81,
+   "prompt_token_count": 1702,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1702
+    }
+   ],
+   "total_token_count": 1783
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The receipt date is outside the trip dates, and the meal total exceeds €100 requiring a review for a potential client meal."
+  }
+ }
+}

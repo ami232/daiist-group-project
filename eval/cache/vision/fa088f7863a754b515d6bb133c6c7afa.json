@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:25:18+00:00",
+ "live": {
+  "in": 2533,
+  "out": 246,
+  "eur": 0.0012526322999999997,
+  "seconds": 3.556
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Mediterranea\",\n  \"city\": \"Madrid\",\n  \"category\": \"meals\",\n  \"date\": \"2026-11-27\",\n  \"time\": \"10:39\",\n  \"total\": 7.05,\n  \"currency\": \"EUR\",\n  \"vat\": 0.64,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.95,\n    \"merchant\": 0.9,\n    \"city\": 0.99,\n    \"category\": 0.95,\n    \"date\": 0.99,\n    \"time\": 0.99,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.99,\n    \"diners\": 0.9\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uHK0tsxpQPZwR6i5gxLbkCEuVk6nlkcD3jvYagZ-m0J-5yGfxeHQfpYeC272vfjVbcHBIPCePDvS-MqeWsscSS6fmbYF0Jq6mBYmw37bveo0evpMJldfN3ijNdS4nj7kr20th_0JhplVPJ_hupKSKrwI3UY6AkvhNLewJpZF7v-CKM20NCNsOLWA6iBy5c"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "61EMa6LTC5WH28oPubiykQ0",
+  "usage_metadata": {
+   "candidates_token_count": 246,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2779
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Mediterranea",
+   "city": "Madrid",
+   "category": "meals",
+   "date": "2026-11-27",
+   "time": "10:39",
+   "total": 7.05,
+   "currency": "EUR",
+   "vat": 0.64,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.95,
+    "merchant": 0.9,
+    "city": 0.99,
+    "category": 0.95,
+    "date": 0.99,
+    "time": 0.99,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.99,
+    "diners": 0.9
+   }
+  }
+ }
+}

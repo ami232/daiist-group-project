@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:21+00:00",
+ "live": {
+  "in": 1351,
+  "out": 81,
+  "eur": 0.0005537382,
+  "seconds": 1.154
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_9821869642454839583",
+        "args": {
+         "trip_id": "T-112"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3saH_3VolyrD3kAlKYLulVFEDCRz0o0iH8lXg3uE0y8QjHs67z66rWDclhpJX3SMutmp1zEOQnHCk7ci-mHnYo3I9lmeKhRbLy_n7fJBDyYG8LXXnkLDc1RxOtWE4QAzwWdkefdAXAXCkw9Kzq63eMJB3CdLHwpJcLOIdhRnaM8sb-wLkhVj5Vu9uIhkNMW"
+      },
+      {
+       "function_call": {
+        "id": "call_9821869642454842980",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_9821869642454842281",
+        "args": {
+         "merchant": "E. BALDI",
+         "date": "2018-01-30",
+         "total": 146.73
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "aFIMa525B_GG28oPvfLr4AY",
+  "usage_metadata": {
+   "candidates_token_count": 81,
+   "prompt_token_count": 1351,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1351
+    }
+   ],
+   "total_token_count": 1432
+  }
+ }
+}

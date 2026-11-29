@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:26:15+00:00",
+ "live": {
+  "in": 1695,
+  "out": 76,
+  "eur": 0.0006363638999999999,
+  "seconds": 0.625
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\",\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"The receipt date is after the trip end date and the document type is a pre_bill rather than an invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3suIpI7VtXxbXdD4fTWAomEdzMXGtkDvimnfLXl-fcVy4i9UxEhL6tpI0ozwYM2eehGopaLJ8SZc3rjF9LEL0l3a6e1WWdCc7HO8u90bXngkPMTHV04UDrw2oZ55oJL_EmTYDWL-y7KQeeLYfwHHHWJF39Z76-VI3xHYqwAF1HPOtv0lVG3HHMYismnNN9E"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "J1IMa4ilAufnnsEP77yh6QU",
+  "usage_metadata": {
+   "candidates_token_count": 76,
+   "prompt_token_count": 1695,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1695
+    }
+   ],
+   "total_token_count": 1771
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP",
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "The receipt date is after the trip end date and the document type is a pre_bill rather than an invoice."
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:24+00:00",
+ "live": {
+  "in": 1346,
+  "out": 82,
+  "eur": 0.0005546495999999999,
+  "seconds": 0.644
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_1113908955961989117",
+        "args": {
+         "trip_id": "T-112"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tqf22NDvSN9LJjKRqm4TcM2xlOEKftBVQTVEOnDtJHe4niO6cZwawAZRXYgiDd5oEzlV6ICLt5x3lAh1ZFbLAcQ1eO1Ds7lxK-mGYpAwHW2Z0ZxvOZuPwM4SMmH-nTodxAB1WroQqscEAugWeuRSbqX1KmMMCbB4rhO3RGLar5tJWdAg7W_UlyaOEpfWoA"
+      },
+      {
+       "function_call": {
+        "id": "call_1113908955961989282",
+        "args": {
+         "category": "supermarket"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_1113908955961989447",
+        "args": {
+         "date": "2019-07-01",
+         "total": 10000,
+         "merchant": "SUPER INDO"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "a1IMa--lMvOp28oP9LXcyAw",
+  "usage_metadata": {
+   "candidates_token_count": 82,
+   "prompt_token_count": 1346,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1346
+    }
+   ],
+   "total_token_count": 1428
+  }
+ }
+}

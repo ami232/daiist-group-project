@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:17:39+00:00",
+ "live": {
+  "in": 1703,
+  "out": 67,
+  "eur": 0.0006180491999999999,
+  "seconds": 0.966
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"Checked the receipt and found it is a pre_bill document type. A provisional bill requires review to obtain the final invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3ua9DLyzRxExEioYBlord2EQF4JLJ711-NBo3l9UOyBZbsDnn1oNHzmD-zBtp00CYQ9Ig2NXAepTlHraL1Fq_NH-lfN4keez4MkAudgjPxWa31yjjY7oqjJPO91cAxJNhVc2Z37MxJKLFVd5BoCfFTHtyJ2zndwFrAEB1W9xFIbH9vbWav8hk08kCXf5b7L"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "IlAMa-_0Epjm28oP2rnymAs",
+  "usage_metadata": {
+   "candidates_token_count": 67,
+   "prompt_token_count": 1703,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1703
+    }
+   ],
+   "total_token_count": 1770
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "Checked the receipt and found it is a pre_bill document type. A provisional bill requires review to obtain the final invoice."
+  }
+ }
+}

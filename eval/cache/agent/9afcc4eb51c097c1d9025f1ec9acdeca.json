@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:22:13+00:00",
+ "live": {
+  "in": 1334,
+  "out": 79,
+  "eur": 0.0005445363,
+  "seconds": 0.799
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_12257845239402602476",
+        "args": {
+         "trip_id": "T-101"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3v2w5bRT4lgAWf8H4P3cvUI1atd0dmioRwYX1AeU0SfktoBTGdQtfO2dXSUCQfs_BA0esLg2qMOnq7AhJcobUtDsWFcqaYWLDBZrJ1UH_P1O7p6Q9G8mPwUTOxm5inpeUBIpFx986i7y2vaf1N85TscnTqv4v5r9qLbvUPICO4PNgrZgySyVD1B1_O-aK0p"
+      },
+      {
+       "function_call": {
+        "id": "call_12257845239402598859",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_12257845239402599338",
+        "args": {
+         "date": "2026-11-26",
+         "merchant": "EL CLAVAO",
+         "total": 71.2
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "NVEMa82oGqnr7M8PzvnpkAc",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1334,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1334
+    }
+   ],
+   "total_token_count": 1413
+  }
+ }
+}

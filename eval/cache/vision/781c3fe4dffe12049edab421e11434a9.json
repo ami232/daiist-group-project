@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:23:29+00:00",
+ "live": {
+  "in": 2533,
+  "out": 246,
+  "eur": 0.0012526322999999997,
+  "seconds": 1.836
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"HOME ASIA\",\n  \"city\": \"SAN SEBASTIAN DE LOS REY\",\n  \"category\": \"personal\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"18:15\",\n  \"total\": 0.75,\n  \"currency\": \"EUR\",\n  \"vat\": 0.13,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 1.0,\n    \"merchant\": 1.0,\n    \"city\": 0.9,\n    \"category\": 0.9,\n    \"date\": 1.0,\n    \"time\": 1.0,\n    \"total\": 1.0,\n    \"currency\": 1.0,\n    \"vat\": 1.0,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tZr4zBPrGFQvcxhAXw7S5HMvjgFLutORl1PwADF8Am3EV37LoHX3ZP6WqV3ABFV5qQJpeCQt33jLXl0M8RFk6czi-lxpqCTw6v9FIVkAbhe5294togwZw0O6yEZvps2pQaq2QQkh-znik8NRBwJskSBDh65JIpD7MsZ1tQ2MJ0xrPt4AxV3w2p3i7ws0mF"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "f1EMa8vIIaHq7M8P1JHWiQ0",
+  "usage_metadata": {
+   "candidates_token_count": 246,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    }
+   ],
+   "total_token_count": 2779
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "HOME ASIA",
+   "city": "SAN SEBASTIAN DE LOS REY",
+   "category": "personal",
+   "date": "2026-11-26",
+   "time": "18:15",
+   "total": 0.75,
+   "currency": "EUR",
+   "vat": 0.13,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 1.0,
+    "merchant": 1.0,
+    "city": 0.9,
+    "category": 0.9,
+    "date": 1.0,
+    "time": 1.0,
+    "total": 1.0,
+    "currency": 1.0,
+    "vat": 1.0,
+    "diners": 1.0
+   }
+  }
+ }
+}

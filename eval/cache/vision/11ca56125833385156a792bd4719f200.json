@@ -1,0 +1,72 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:21:14+00:00",
+ "live": {
+  "in": 2549,
+  "out": 248,
+  "eur": 0.0012615609,
+  "seconds": 1.524
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"INTERNATIONAL MAKO MADRID\",\n  \"city\": \"Madrid\",\n  \"category\": \"meals\",\n  \"date\": \"2026-11-14\",\n  \"time\": \"15:47\",\n  \"total\": 136.0,\n  \"currency\": \"EUR\",\n  \"vat\": 12.36,\n  \"diners\": 4,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 1.0,\n    \"merchant\": 0.9,\n    \"city\": 0.95,\n    \"category\": 1.0,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 1.0,\n    \"currency\": 1.0,\n    \"vat\": 0.95,\n    \"diners\": 0.75\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3u6szD-wZHf_kta2Msvx_t_rHfzr7HYOsJc2RVZu3uL8iIMe4Ocb3VgCFkqRqHjma3lxVAa0e2IEvybDw4SbxBk2KNx1B9Po8fWlVXDnVNwDNgfEhIr0ffcrSJWefD6-FPRMVMrSt1gPAsQzk0J9qXbywTO2c3R4tJwd02QL1iKwjrN7HdtMGANWJNdRkyg"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "-VAMa8q8Bp-YkdUP4q_V4QE",
+  "usage_metadata": {
+   "candidates_token_count": 248,
+   "prompt_token_count": 2549,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1080
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2797
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "INTERNATIONAL MAKO MADRID",
+   "city": "Madrid",
+   "category": "meals",
+   "date": "2026-11-14",
+   "time": "15:47",
+   "total": 136.0,
+   "currency": "EUR",
+   "vat": 12.36,
+   "diners": 4,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 1.0,
+    "merchant": 0.9,
+    "city": 0.95,
+    "category": 1.0,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 1.0,
+    "currency": 1.0,
+    "vat": 0.95,
+    "diners": 0.75
+   }
+  }
+ }
+}

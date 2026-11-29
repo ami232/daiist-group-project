@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:26:18+00:00",
+ "live": {
+  "in": 1335,
+  "out": 80,
+  "eur": 0.0005470875,
+  "seconds": 0.982
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_10471317821777956821",
+        "args": {
+         "trip_id": "T-105"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tPrtoHPzg7fxE1mz5ZfV226ZXfqyTWXozoqzMJre6uwmaNaCaDsRvbC6Glc5yp5Zy4xuArxabYTgG5p01L0_qBoIeNqhuSHBmkPuB2VUYOwludoWhWQIJiXpy8CZWylZ-hrYKPg-irKiF3DV6N1XyVNNDiBlccwnupq-DhzwHqPS8hMMbJSFsZ_UZ-Od71"
+      },
+      {
+       "function_call": {
+        "id": "call_10471317821777956696",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_10471317821777956571",
+        "args": {
+         "total": 175,
+         "merchant": "Cristina Oria",
+         "date": "2020-11-23"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "KVIMa578J4yU3boP7tirkAY",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1335,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1335
+    }
+   ],
+   "total_token_count": 1415
+  }
+ }
+}

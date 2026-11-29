@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:24:13+00:00",
+ "live": {
+  "in": 2549,
+  "out": 253,
+  "eur": 0.0012729504,
+  "seconds": 2.37
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"PELUQUERIA\",\n  \"city\": \"Pozuelo de Alarcón\",\n  \"category\": \"personal\",\n  \"date\": \"2026-08-01\",\n  \"time\": \"19:20\",\n  \"total\": 21.95,\n  \"currency\": \"EUR\",\n  \"vat\": 3.81,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.95,\n    \"merchant\": 0.9,\n    \"city\": 0.8,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.9,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sH9G7syBgt-u5drpB6Y7gWYI7y0DMJuAQfRzsDeJeFh7y_1cAh8IWHCgS3S9EdGyKYoPWB83ssvULOI1xkRzAg4SY0qHzMRqsR9Yau2Rv61qve4f5UBDuAE-DTtxrkX9Y7d3hXFh1AXOm1FIMOrMkyut26lkSRIgc0RkyMesay-LXqyYs6PU59e84ioc-G"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "q1EMa-q2GPGG28oPvfLr4AY",
+  "usage_metadata": {
+   "candidates_token_count": 253,
+   "prompt_token_count": 2549,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1080
+    }
+   ],
+   "total_token_count": 2802
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "PELUQUERIA",
+   "city": "Pozuelo de Alarcón",
+   "category": "personal",
+   "date": "2026-08-01",
+   "time": "19:20",
+   "total": 21.95,
+   "currency": "EUR",
+   "vat": 3.81,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.95,
+    "merchant": 0.9,
+    "city": 0.8,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.9,
+    "diners": 1.0
+   }
+  }
+ }
+}

@@ -55,6 +55,15 @@ BACKOFF_S = 2.0  # wait before the retry, plus up to 1 s of jitter
 MAX_BACKOFF_S = 20.0  # if a 429 asks us to wait longer than this, don't retry
 RETRY_CODES = {408, 429, 500, 502, 503, 504}
 
+# Offline runs (main.py reference / drift-demo, evaluate.py) set PATIENT = True: a 429 then
+# waits out the free tier's per-minute quota and tries again, without using up the retry.
+# The live app keeps failing fast (→ TOOL_ERROR → review). Quota waits are not counted in
+# the recorded latency.
+PATIENT = False
+QUOTA_WAITS = 8  # at most this many quota waits per call
+QUOTA_MAX_WAIT_S = 90.0
+QUOTA_DEFAULT_WAIT_S = 30.0  # when the 429 doesn't say how long
+
 
 class LLMError(Exception):
     """The call failed after the retry (or could not be made). Carries what it cost."""
@@ -124,14 +133,24 @@ def call(
         raise
 
     last_error = ""
-    for attempt in range(ATTEMPTS):
+    attempt = quota_waits = 0
+    waited = 0.0  # seconds spent waiting for the quota (left out of the latency)
+    while attempt < ATTEMPTS:
         wait = BACKOFF_S + random.random()
         try:
             response = client.models.generate_content(model=model, contents=contents, config=config)
         except Exception as error:  # noqa: BLE001 - sorted into retryable or not below
             retryable, server_wait = _retryable(error)
             last_error = _describe(error)
-            if not retryable or attempt == ATTEMPTS - 1:
+            if PATIENT and getattr(error, "code", None) == 429 and quota_waits < QUOTA_WAITS:
+                quota_waits += 1
+                pause = min(server_wait or QUOTA_DEFAULT_WAIT_S, QUOTA_MAX_WAIT_S) + 1.0
+                print(f"  Gemini quota reached: waiting {pause:.0f} s ({quota_waits}/{QUOTA_WAITS})", flush=True)
+                time.sleep(pause)
+                waited += pause
+                continue  # a quota wait is not an attempt
+            attempt += 1
+            if not retryable or attempt >= ATTEMPTS:
                 break
             if server_wait is not None:
                 if server_wait > MAX_BACKOFF_S:
@@ -148,12 +167,13 @@ def call(
                 check(response)
             except Exception as error:  # noqa: BLE001 - any validation failure
                 last_error = f"invalid response: {_describe(error)}"
-                if attempt < ATTEMPTS - 1:
+                attempt += 1
+                if attempt < ATTEMPTS:
                     time.sleep(wait)
                 continue
 
-        seconds = time.perf_counter() - started
-        live = {**spent, "seconds": round(seconds, 3)}  # retries and waits included
+        seconds = time.perf_counter() - started - waited
+        live = {**spent, "seconds": round(seconds, 3)}  # retries included, quota waits not
         if path is not None:
             _write_cache(path, model, component, response, live)
         return response, {**spent, "live": live}, seconds, False
