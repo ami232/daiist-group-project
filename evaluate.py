@@ -15,6 +15,9 @@ optional: "damaged/approve", "undamaged/deny", "damaged/escalate", "/escalate"
 (decision only), "damaged" (label only). For `review` and `out_of_scope` cases
 the case is correct when the product sends it to a person / refuses.
 
+The `input` column: `claim text | eval/inputs/<photo>.jpg` (claim text first, so
+check.py accepts it; see pipeline.py), a photo alone, or text alone.
+
 Everything is written to eval/results.csv (one row per case) and printed, so
 the numbers in REPORT.md can be traced back. Commit eval/results.csv.
 """

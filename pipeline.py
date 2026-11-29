@@ -23,8 +23,12 @@ check.py all read it:
 eval/cases.csv use the same convention):
 
     eval/inputs/c01.jpg                      a photo, no claim text
-    eval/inputs/c01.jpg | arrived crushed    a photo plus the claim text
+    arrived crushed | eval/inputs/c01.jpg    a photo plus the claim text (use this order in cases.csv)
+    eval/inputs/c01.jpg | arrived crushed    also accepted
     the box arrived crushed                  text only: no photo, so it goes to review
+
+In eval/cases.csv put the claim text FIRST: check.py treats any input that starts
+with `eval/` as a file path and fails if that whole string is not a file.
 """
 
 import decision
@@ -49,6 +53,9 @@ def parse_input(raw_input: str) -> tuple[str | None, str]:
     left, sep, right = raw.partition("|")
     if sep and vision.is_image(left.strip()):
         return left.strip(), right.strip()
+    claim, sep, photo = raw.rpartition("|")  # claim text first (the order check.py accepts)
+    if sep and vision.is_image(photo.strip()):
+        return photo.strip(), claim.strip()
     if vision.is_image(raw):
         return raw, ""
     return None, raw
