@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:13:11+00:00",
+ "live": {
+  "in": 1329,
+  "out": 78,
+  "eur": 0.0005408918999999999,
+  "seconds": 0.64
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_5638749360187904401",
+        "args": {
+         "trip_id": "T-106"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3uLSULYpwMFIOkoAZmBIel23EnUIzMVYJBXyCdz3xAxtCd-tH8V1zNWeN0oDLZjkeau-777lKKzYz9RnAXafUdMsRudoDyOBr9gP0YROoRbY-8Hjb6cH6gohJtuZlOjQXPo4Rcppmz6mDklMYvm7v-xMEA3OcKe0kRVTDfIbVwl4NvHghTXPw0ZylPhFpJM"
+      },
+      {
+       "function_call": {
+        "id": "call_5638749360187907134",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_5638749360187905771",
+        "args": {
+         "date": "2026-10-06",
+         "total": 35.7,
+         "merchant": "Beata Pasta"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "NmsMa6rqLqHq7M8P1JHWiQ0",
+  "usage_metadata": {
+   "candidates_token_count": 78,
+   "prompt_token_count": 1329,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1329
+    }
+   ],
+   "total_token_count": 1407
+  }
+ }
+}

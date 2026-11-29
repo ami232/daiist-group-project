@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:07:45+00:00",
+ "live": {
+  "in": 1632,
+  "out": 61,
+  "eur": 0.0005849774999999999,
+  "seconds": 0.729
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\"\n  ],\n  \"explanation\": \"Personal expenses are not allowed under the expense policy. The receipt is for a hair salon (Peluqueria).\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tHu72aL8Ik5rJ24-MMe8Y4OF__k8222uCG9RL1KA9qaTcD6OWdnacH3JMqa4FhSeKytz8_brvcSQ9EOA81hUHluecXrb6I74lU5FvuYP2f1rNDPnSX-RetOh6FXOg6mG87_fJJXXFhAnvcIsDGK-3jaC_9ZC72rIoM6aUQjDrv-bezYS-FkrJdjb6TGei9"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "8GkMa6C5L6-YvdIPx9zeYQ",
+  "usage_metadata": {
+   "candidates_token_count": 61,
+   "prompt_token_count": 1632,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1632
+    }
+   ],
+   "total_token_count": 1693
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED"
+   ],
+   "explanation": "Personal expenses are not allowed under the expense policy. The receipt is for a hair salon (Peluqueria)."
+  }
+ }
+}

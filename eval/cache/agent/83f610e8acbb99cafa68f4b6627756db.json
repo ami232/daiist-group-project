@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:18:04+00:00",
+ "live": {
+  "in": 1781,
+  "out": 57,
+  "eur": 0.0006165875999999999,
+  "seconds": 0.65
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DUPLICATE\"\n  ],\n  \"explanation\": \"Checked the receipt details against the paid ledger and found an exact duplicate. Sent to pending review.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3ug4CsUxNDdZ8UcAoKDdN2gx4dy5cK4AgGlahH3yxsr-w_PY-EyQsuaip9kumNHodvKM0UQwyOeqsOGjww8VQPb4LcidAidkG7Qi2LGamtReBUd0wetoCN-KzDmjcuYdyI6IGBk1ImGiwbo2pE4SucGhvmC57MdQ5EW-tcTACc8N_FWwToqvTSsFuJZFlZM"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "W2wMa_nPIOiT3boPnpiMuQM",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1781,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1781
+    }
+   ],
+   "total_token_count": 1838
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DUPLICATE"
+   ],
+   "explanation": "Checked the receipt details against the paid ledger and found an exact duplicate. Sent to pending review."
+  }
+ }
+}

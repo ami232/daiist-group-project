@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:11:11+00:00",
+ "live": {
+  "in": 1604,
+  "out": 79,
+  "eur": 0.0006183272999999999,
+  "seconds": 0.829
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_A_RECEIPT\",\n    \"MISSING_FIELD\",\n    \"AGENT_REQUESTED_REVIEW\"\n  ],\n  \"explanation\": \"The submitted document is marked as not a receipt and lacks all essential details. Manual review is required.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sWntIdtyfrLPh94lZxfKMBl2eRCsZeI_UrGDLoLSSJzRTx5rHFzd8-GY5lifdkwMaqtxSxB4Lm1dy29yv05ZFUTi8qnG9kAc5aRE5rrybvmsXTcqVOkLuzfyPNy66V4iWn0GYpR9keTZ8DuiQPSOkM2EVcxpTztQuagb9x32_a20RcMRPC5jgRQm4tyi3L"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "vmoMa6HwM8KQ3boPmu_GwAM",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1604,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1604
+    }
+   ],
+   "total_token_count": 1683
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_A_RECEIPT",
+    "MISSING_FIELD",
+    "AGENT_REQUESTED_REVIEW"
+   ],
+   "explanation": "The submitted document is marked as not a receipt and lacks all essential details. Manual review is required."
+  }
+ }
+}

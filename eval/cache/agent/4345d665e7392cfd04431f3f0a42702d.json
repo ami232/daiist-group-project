@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:12:10+00:00",
+ "live": {
+  "in": 1335,
+  "out": 80,
+  "eur": 0.0005470875,
+  "seconds": 0.644
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_7482888235603977036",
+        "args": {
+         "trip_id": "T-110"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3uKz257bg92xdC6AuzxjF--bd0wkO-Jx4ZPJSUAp17JeRTQwWhUNK7gUg-6rsskrhzBDlFNK3oHI2yqaGNuvbVnNS-QMrwCcqzI9eZhINPbvtTbsEmhLFmFE9eacPp7UHxl-MHVJZNLbIIbAHPz1Y0iFgxyTd9rVg7Vs_kCzsA-1Bma1u9LYaWgRaCKjswS"
+      },
+      {
+       "function_call": {
+        "id": "call_7482888235603978369",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_7482888235603979702",
+        "args": {
+         "merchant": "Peluqueria",
+         "date": "2026-08-01",
+         "total": 21.95
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "-WoMa7ubFL3mnsEP8rHskQM",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1335,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1335
+    }
+   ],
+   "total_token_count": 1415
+  }
+ }
+}

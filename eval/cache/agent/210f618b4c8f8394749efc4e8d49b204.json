@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:16:11+00:00",
+ "live": {
+  "in": 1376,
+  "out": 77,
+  "eur": 0.0005514591,
+  "seconds": 0.56
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_2325167199866294814",
+        "args": {
+         "trip_id": "T-101"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tGQQgx4fNiNt6yG1VibPxmg-bkfG11f39Qbod1oTnLJ8ncKcyEOtaRT9XwQnSDvdOaixxU_O0M04C81xGB5EEup30_oc4-t7eKcUw5Irpns9b2ufFqYpwHoc1wUfgNbIyIyTnCmENhjEFU5RjFzUEt-yi8NG-efey94QSzO-XDfHwAm7Iiikgn16GyHo05"
+      },
+      {
+       "function_call": {
+        "id": "call_2325167199866297513",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_2325167199866296116",
+        "args": {
+         "total": 0.75,
+         "merchant": "Home Asia",
+         "date": "2026-11-26"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "6msMa5SEK7KakdUPptC-uAI",
+  "usage_metadata": {
+   "candidates_token_count": 77,
+   "prompt_token_count": 1376,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1376
+    }
+   ],
+   "total_token_count": 1453
+  }
+ }
+}

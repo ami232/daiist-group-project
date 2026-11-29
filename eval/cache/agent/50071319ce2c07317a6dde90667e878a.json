@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:13:09+00:00",
+ "live": {
+  "in": 1694,
+  "out": 57,
+  "eur": 0.0005928104999999999,
+  "seconds": 0.755
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked meal receipt within trip dates and destination city, with valid diners and amount. No policy violations found.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3ssVOrZExVHmln8_arBXYqNaZZuyOw407IM2uTjBhnaGCxzmMfJWfXyoyTUh5wu4UTeVEM67hPt2nJ8d_tg6iebe15WZHjNwWyehCNzIPYbjSfBwu9s1yQGQXBGAnSSQkNI_Hf4PITBCfB5CRuJSlEi4bZ8vk61QE_keSY5XzYpBBjXwRMqtm4JSCUPrLvW"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "NGsMa42uINLOvdIPqLeo4QM",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1694,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1694
+    }
+   ],
+   "total_token_count": 1751
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked meal receipt within trip dates and destination city, with valid diners and amount. No policy violations found."
+  }
+ }
+}

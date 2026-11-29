@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:19:12+00:00",
+ "live": {
+  "in": 1744,
+  "out": 101,
+  "eur": 0.0007067031,
+  "seconds": 0.814
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CITY_MISMATCH\",\n    \"CLIENT_MEAL_SUSPECTED\",\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"The receipt is from Malaga while the trip destination is Madrid, it has 3 diners with a total over €100, and it is a pre-bill rather than a final invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uzGoxoICPG2bGVw67RogAR649A3AShRghht3ES0YSdjEzGgEX9s9vVvpyh6sqJR0TnDYbrtLqPqZ7XcspxdeV1xEvzpX-LvlV8-PY_pb76C7zgGqpTqJhwBBCkLQeYNIyQCXU3dryoQTRE8Ye45RUeHU3tMlNFtjGymgHyEogLQBqOxw8zkz5S7ctQemFn"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "n2wMa8XYLoPDvdIPsd2kqQ8",
+  "usage_metadata": {
+   "candidates_token_count": 101,
+   "prompt_token_count": 1744,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1744
+    }
+   ],
+   "total_token_count": 1845
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CITY_MISMATCH",
+    "CLIENT_MEAL_SUSPECTED",
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "The receipt is from Malaga while the trip destination is Madrid, it has 3 diners with a total over €100, and it is a pre-bill rather than a final invoice."
+  }
+ }
+}

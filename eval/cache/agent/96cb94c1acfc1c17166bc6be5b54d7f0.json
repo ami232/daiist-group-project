@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:17:13+00:00",
+ "live": {
+  "in": 1806,
+  "out": 57,
+  "eur": 0.0006234200999999999,
+  "seconds": 0.764
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked fuel expense for a company car trip matching the destination city and dates. All policy rules are met.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vNCxZqNiDio-KQ34gHvt62kvUCOBIpRTH5zbskXlKKO-oozBgLc520aZQNjZNHM3bmymPQYt8FJBJrzZc1hGBN1VD5qqcTXDBSljzFFw8OVhQ-nNiwVjl_eVBPUAtI-D2QqPyriZ-Yq7FbbM49jv9_0kyoqt69exKCRzVQ4tF0DbfwSuuNgsjs4FenXIMW"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "KGwMa92dK5iV3boP7-3MsQI",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1806,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1806
+    }
+   ],
+   "total_token_count": 1863
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked fuel expense for a company car trip matching the destination city and dates. All policy rules are met."
+  }
+ }
+}

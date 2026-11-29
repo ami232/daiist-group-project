@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:12:03+00:00",
+ "live": {
+  "in": 1693,
+  "out": 58,
+  "eur": 0.0005948151,
+  "seconds": 0.889
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"The meal receipt matches the trip destination and date, and is within policy limits. No client meal is suspected.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vQ6bHVYgYHkXq8J9PusEKYYtaVDMq1kcp5XMEe67JaaFtL6-xxpmfEv53t3XTH3V9IVSuacmywlDNKalamKctI6pR1PbZyyv2YxeI_i0XMsRbP4Lg0hiVxAVt0_ekcuvYf95u-5Swmb95Pm0Bkq_7EMuseQzA5EviAAXcCtPS4baa978J1RpOR-v41Tjja"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "8moMa6zlLvWHxN8Po63I8As",
+  "usage_metadata": {
+   "candidates_token_count": 58,
+   "prompt_token_count": 1693,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1693
+    }
+   ],
+   "total_token_count": 1751
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "The meal receipt matches the trip destination and date, and is within policy limits. No client meal is suspected."
+  }
+ }
+}

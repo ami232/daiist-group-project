@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:10:03+00:00",
+ "live": {
+  "in": 1742,
+  "out": 69,
+  "eur": 0.0006332636999999999,
+  "seconds": 0.624
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The meal has 4 diners and the total is over €100, which triggers a review for group or client meals.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uG5C7f1SgIM_2WFYGSi05gFpGRE2y54EeX6YCgQiLrNfn-DZRdXScMp84tuZp5d9dstGFyTdPkrwGK6GlyxhpexaMvIAU5xWLyYo2OLtHtjRxVcxbyzDcc3SmP9tL6wKydXz2rdcEZdKu0qgqCyQzY6uGN3NSlgHyL9Z8y9lbGjluXnHpKR_Dkw4t3n3uP"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "e2oMa9bsDtLykdUP-LOl2Ag",
+  "usage_metadata": {
+   "candidates_token_count": 69,
+   "prompt_token_count": 1742,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1742
+    }
+   ],
+   "total_token_count": 1811
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The meal has 4 diners and the total is over €100, which triggers a review for group or client meals."
+  }
+ }
+}

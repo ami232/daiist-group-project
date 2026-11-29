@@ -1,0 +1,56 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:10:12+00:00",
+ "live": {
+  "in": 1363,
+  "out": 38,
+  "eur": 0.0004590681,
+  "seconds": 0.573
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_17490866204714354069",
+        "args": {
+         "trip_id": "T-109"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3sK7wDtkFuiO8bs6UuLcsuuoaV7WHQ4OdBT79vq1Dz5JAdS5QBBkksh8FLBWA7bkrJn589d_N_SSRnDF5g60xVIEUz__dn_5tD4B1CIlYKeyEPgd-_OKIldY8L3LjRf7AE8evTbtllmzaE6-fZxuiYxm65nZyJ_uibXYFeNpPj0R2J0_tDyEoem_riBc5Aw"
+      },
+      {
+       "function_call": {
+        "id": "call_17490866204714354196",
+        "args": {
+         "category": "fuel"
+        },
+        "name": "get_policy"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "g2oMa9u4GL3mnsEP8rHskQM",
+  "usage_metadata": {
+   "candidates_token_count": 38,
+   "prompt_token_count": 1363,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1363
+    }
+   ],
+   "total_token_count": 1401
+  }
+ }
+}

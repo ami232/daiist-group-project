@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:15:10+00:00",
+ "live": {
+  "in": 1332,
+  "out": 78,
+  "eur": 0.0005417118,
+  "seconds": 0.656
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_2662871378234995143",
+        "args": {
+         "trip_id": "T-101"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3vtPTGXCo4FJqwlMhsCWsc0HcZdCwaZCcq61Bm2DwiqpKm1apXCs65b1TRL7qxoDX98X9vvVkqvooEJl63hy8q_kmbcCxFtHoxefW0EYwlV1yufOZMM4DvRvbfsX6CftoqqJo-HvobW1kd1Ty5Axlg7VOr0A3YdZZ4cgNFpUkgJcfq5OsyzPD1NmDyN8UXi"
+      },
+      {
+       "function_call": {
+        "id": "call_2662871378234997436",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_2662871378234995633",
+        "args": {
+         "total": 207.7,
+         "date": "2026-11-26",
+         "merchant": "La Marca"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "rWsMa5HAFO65kdUPkM-MoAY",
+  "usage_metadata": {
+   "candidates_token_count": 78,
+   "prompt_token_count": 1332,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1332
+    }
+   ],
+   "total_token_count": 1410
+  }
+ }
+}

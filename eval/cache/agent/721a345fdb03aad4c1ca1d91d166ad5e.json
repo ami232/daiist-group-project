@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:15:07+00:00",
+ "live": {
+  "in": 1759,
+  "out": 60,
+  "eur": 0.0006174087,
+  "seconds": 0.794
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"TRANSPORT_MISMATCH\"\n  ],\n  \"explanation\": \"Fuel was submitted for a trip that uses train transport, and policy requires a company car for fuel expenses.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3s9o-bASLSIZecov31dTJYFGgwBYuLSNpktMZwzht0DWmubeQmQvDoV5Y2Kj7VTv4B_sg8E5B3_TqFV6-yFXobZeix0DxePbuvvnuE4Dc5RQEJtBOxf0V2wwCA2_C_GxYmn2sshF1---TRPh3uiNTg6n1LDKaotQt-cn0rni1iqHdEKHpG6B-hAXpEGdwCC"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "qmsMa87cK8_-vdIPjrmgsA0",
+  "usage_metadata": {
+   "candidates_token_count": 60,
+   "prompt_token_count": 1759,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1759
+    }
+   ],
+   "total_token_count": 1819
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "TRANSPORT_MISMATCH"
+   ],
+   "explanation": "Fuel was submitted for a trip that uses train transport, and policy requires a company car for fuel expenses."
+  }
+ }
+}

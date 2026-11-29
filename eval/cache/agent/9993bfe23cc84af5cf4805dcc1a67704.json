@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:18:07+00:00",
+ "live": {
+  "in": 1376,
+  "out": 80,
+  "eur": 0.0005582927999999999,
+  "seconds": 0.603
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_15388618000547477475",
+        "args": {
+         "trip_id": "T-104"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tRG9L3lm7Dmofrcvq0DoIOq41K-7g30UU3WMhE7pvG6h6TOKz6fQ1HFP6QKX9iVWwaF6g_sk-U21BD3GdE50nEYoSeB55WvS6QrYa9-dAd1bEwogbeO02IIhIlQJaHNink-EnA879u7jl5tO8-2xjBu6z6c8xP04rORT4aCteIP7oeg69JtHhyZqZ9q52o"
+      },
+      {
+       "function_call": {
+        "id": "call_15388618000547478808",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_15388618000547476045",
+        "args": {
+         "merchant": "International Mako Madrid",
+         "date": "2026-11-14",
+         "total": 136
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "X2wMa-G1CcSwvdIPo9DCmQs",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1376,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1376
+    }
+   ],
+   "total_token_count": 1456
+  }
+ }
+}

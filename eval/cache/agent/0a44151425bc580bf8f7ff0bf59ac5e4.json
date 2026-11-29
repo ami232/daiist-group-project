@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:02+00:00",
+ "live": {
+  "in": 1737,
+  "out": 62,
+  "eur": 0.0006159518999999999,
+  "seconds": 0.838
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\"\n  ],\n  \"explanation\": \"The receipt date is outside the trip dates. A reviewer should check if this date discrepancy is valid.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sgLpWYHTVU0FzizVWRqMfcHnCOtxNSKIuA2X8syxavFQXx15yYdjgjGNNQpwpoeJXBbjVxj6Z8nQ8N6BqnLIGaSkOwnSybvbboE5O8BVEyXKzhvQdcr1M9v3w_OjrgJeJMiYLEXxa3nlMZtWR4BigJJafvAnuRSmUi-zSxyXQeQfFvZItruGkGPX4GAYTZ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "PWoMa6rPJYfBvdIP3IC-6AM",
+  "usage_metadata": {
+   "candidates_token_count": 62,
+   "prompt_token_count": 1737,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1737
+    }
+   ],
+   "total_token_count": 1799
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP"
+   ],
+   "explanation": "The receipt date is outside the trip dates. A reviewer should check if this date discrepancy is valid."
+  }
+ }
+}

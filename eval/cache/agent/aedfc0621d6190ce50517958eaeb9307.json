@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:16:10+00:00",
+ "live": {
+  "in": 1738,
+  "out": 63,
+  "eur": 0.0006185030999999999,
+  "seconds": 0.722
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip details, policy limits, and duplicates with no issues found. The meal is within the valid dates and city for the trip.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vGJrdlQjnmQ7rt0KDLi8sQG2KknP9TijoJJJV6fejQ9kKbSIi6i7ZyLiKTimmPr4COvPs5nqms-TbmcqqKgp0K6uWsmlrgrbl5vvXTSOplBq1yH057m-bOWoh9J76zbkS-5W51U4NDJqr7k08Wf1vXRdxVp7ANPXH1M3u4GHK85jgpQJHRpgsirh4fhsr0"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "6msMa6XiA6nr7M8PzvnpkAc",
+  "usage_metadata": {
+   "candidates_token_count": 63,
+   "prompt_token_count": 1738,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1738
+    }
+   ],
+   "total_token_count": 1801
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip details, policy limits, and duplicates with no issues found. The meal is within the valid dates and city for the trip."
+  }
+ }
+}

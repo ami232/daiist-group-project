@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:07:42+00:00",
+ "live": {
+  "in": 1716,
+  "out": 59,
+  "eur": 0.0006033788999999999,
+  "seconds": 0.642
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\"\n  ],\n  \"explanation\": \"Personal expenses are not allowed by company policy. The receipt is for an optician category which is prohibited.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sTGnZe0grkEO6gpB1ckmpJI_RukDwS1UhdjTlF_VrFub4hisuwrc_7hM4kK6jYmRx0mwxbrrKx-soQpoAH6jkFJYDcHCNc5pejT_53LNiPwOeX7WrJjvlTy-ibT0SLpmS5sR1wZsgF12jmvlnrSb1IXHiqrWbEQ26M8LVCpKaCYmaXTtR729G_1SoZ2PdH"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "7mkMa-TOCKGpvdIP5Len2QE",
+  "usage_metadata": {
+   "candidates_token_count": 59,
+   "prompt_token_count": 1716,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1716
+    }
+   ],
+   "total_token_count": 1775
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED"
+   ],
+   "explanation": "Personal expenses are not allowed by company policy. The receipt is for an optician category which is prohibited."
+  }
+ }
+}

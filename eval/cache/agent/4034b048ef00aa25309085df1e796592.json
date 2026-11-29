@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:13:10+00:00",
+ "live": {
+  "in": 1670,
+  "out": 66,
+  "eur": 0.0006067523999999999,
+  "seconds": 0.844
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\"\n  ],\n  \"explanation\": \"The personal category is not allowed by company policy. Optica 2000 is an optical store and personal expenses cannot be reimbursed.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vxNeUGtS5uEqkklCX-FemacQKAM7d_iDDBdidBZRjyjEBrUWpk6j_nhEUYGEZkfIsC7ZYICIO8dracFl1IW7_6Aefe1JisCnCbgSZfEEEm2xDuGW0sJRjm_Pb7iTr1RZzpzlAzyVIkRpQNRwUKF3AH284A38t0_w6nFlABtCNp8qHBKy_TZetlnfRcAvJ7"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "NWsMa-r6NoGJxN8Po76F6A4",
+  "usage_metadata": {
+   "candidates_token_count": 66,
+   "prompt_token_count": 1670,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1670
+    }
+   ],
+   "total_token_count": 1736
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED"
+   ],
+   "explanation": "The personal category is not allowed by company policy. Optica 2000 is an optical store and personal expenses cannot be reimbursed."
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:01+00:00",
+ "live": {
+  "in": 1373,
+  "out": 77,
+  "eur": 0.0005506392,
+  "seconds": 1.035
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_18014306665624204124",
+        "args": {
+         "trip_id": "T-105"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3snQvJcwyGKCtSF230kbjT-asHcAHXC8iuVRoaiSIQIQPlxj1JrisgrSXb-YNDOTYKXsShV4HMJSZXrwJekCmkc82-nXklrlIVafrARXiOXIFd3PObZNM982MsHzIbZz3l2glbeyLTWYYHV2gJUaU7d2Z1hQcoeebporLtMOx1dJy0C1K9dURo_5oihSU_y"
+      },
+      {
+       "function_call": {
+        "id": "call_18014306665624206467",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_18014306665624204714",
+        "args": {
+         "merchant": "Mediterranea",
+         "date": "2026-11-27",
+         "total": 7.05
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "PGoMa8uHLq-pkdUP68nHyAQ",
+  "usage_metadata": {
+   "candidates_token_count": 77,
+   "prompt_token_count": 1373,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1373
+    }
+   ],
+   "total_token_count": 1450
+  }
+ }
+}

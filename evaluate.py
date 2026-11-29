@@ -2,13 +2,17 @@
 Evaluation. `uv run python main.py evaluate` (this file, or evaluate.ipynb)
 
     uv run python evaluate.py            # everything
-    uv run python evaluate.py vision     # one part: vision | cases
+    uv run python evaluate.py vision     # one part: vision | agent | cases
 
 Parts (design §10; every file is written to eval/ and committed, so REPORT.md's numbers
 can be traced back):
 - vision (task 5.1, REQ-13.1-13.2): Gemini on every photo of eval/vision_labels.csv →
   eval/vision_results.csv (one row per photo) and eval/vision_calibration.csv (accuracy by
   confidence band, used to set rules.CONFIDENCE_T)
+- agent (task 5.3, REQ-14): every case × the 3 prompt variants, on the *labelled* fields
+  (vision_labels.csv, confidence 1.0) instead of Gemini's, so vision errors don't count →
+  eval/agent_results.csv (one row per case and variant: the agent's own recommendation and the
+  final decision after the guardrails, the amount, the bandit reward) and eval/agent_confusion.csv
 - cases (tasks 5.4-5.6): every case of eval/cases.csv end to end → eval/results.csv
 
 Offline runs wait out Gemini's free-tier quota (llm.PATIENT) and reuse eval/cache/, so a
@@ -25,7 +29,7 @@ import pandas as pd
 
 import env
 import pipeline
-from receipts import llm, policy, quality, rules, vision
+from receipts import agent, llm, policy, quality, rules, vision
 
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
@@ -33,6 +37,8 @@ RESULTS = ROOT / "eval" / "results.csv"
 VISION_LABELS = ROOT / "eval" / "vision_labels.csv"
 VISION_RESULTS = ROOT / "eval" / "vision_results.csv"
 VISION_CALIBRATION = ROOT / "eval" / "vision_calibration.csv"
+AGENT_RESULTS = ROOT / "eval" / "agent_results.csv"
+AGENT_CONFUSION = ROOT / "eval" / "agent_confusion.csv"
 
 EXACT_FIELDS = ("total", "date", "time", "category", "currency")  # scored by exact match
 CALIBRATED_FIELDS = rules.DECISION_FIELDS  # the fields the guardrails trust above T
@@ -184,6 +190,147 @@ def print_vision_summary(table: pd.DataFrame, calibration: pd.DataFrame) -> None
     print(calibration.to_string(index=False))
 
 
+# --- agent (task 5.3) ---------------------------------------------------------------------
+
+DECISIONS = (rules.TO_PAY, rules.PENDING, rules.REJECT)
+
+
+def labelled_fields(label: dict) -> vision.VisionFields:
+    """The fields a perfect vision step would give for this photo: the labels, confidence 1.0.
+
+    VAT is not labelled (no rule uses it). A non-receipt has no category label → "unknown".
+    """
+    def value(name):
+        return (label.get(name) or "").strip() or None
+
+    total, diners = value("total"), value("diners")
+    return vision.VisionFields(
+        is_receipt=label["is_receipt"].strip().lower() == "true",
+        document_type=value("document_type") or "other",
+        merchant=value("merchant"),
+        city=value("city"),
+        category=value("category") or "unknown",
+        date=value("date"),
+        time=value("time"),
+        total=float(total) if total else None,
+        currency=value("currency"),
+        vat=None,
+        diners=int(diners) if diners else None,
+        confidence=vision.Confidence(**{name: 1.0 for name in vision.Confidence.model_fields}),
+    )
+
+
+def case_photo(case_input: str) -> str:
+    """eval/inputs/r15a__T-101.jpg → eval/inputs/r15a.jpg, the photo vision_labels.csv labels."""
+    path = Path(case_input.strip())
+    return (path.parent / (path.stem.rsplit("__", 1)[0] + path.suffix)).as_posix()
+
+
+def reward(expected_decision: str, correct: bool) -> float:
+    """The bandit's reward (design §11): 1 right automatic decision, 0.5 right review, 0 wrong."""
+    if not correct:
+        return 0.0
+    return 0.5 if expected_decision == rules.PENDING else 1.0
+
+
+def agent_evaluation() -> pd.DataFrame:
+    """Every case × every variant, on the labelled fields (REQ-14): the agent, then the guardrails."""
+    with VISION_LABELS.open(newline="", encoding="utf-8") as f:
+        labels = {row["image"]: row for row in csv.DictReader(f)}
+    with CASES.open(newline="", encoding="utf-8") as f:
+        cases = [r for r in csv.DictReader(f) if (r.get("input") or "").strip()]
+    rows = []
+    for variant in agent.VARIANTS:
+        for i, case in enumerate(cases, 1):
+            print(f"  agent {variant} {i}/{len(cases)}", end="\r", flush=True)
+            rows.append(score_agent_case(case, labels[case_photo(case["input"])], variant))
+    table = pd.DataFrame(rows)
+    table.to_csv(AGENT_RESULTS, index=False)
+    print(f"Wrote {AGENT_RESULTS.relative_to(ROOT)} ({len(table)} rows: {len(cases)} cases × {len(agent.VARIANTS)} variants).")
+
+    confusion = confusion_tables(table)
+    confusion.to_csv(AGENT_CONFUSION, index=False)
+    print(f"Wrote {AGENT_CONFUSION.relative_to(ROOT)}.\n")
+    print_agent_summary(table, confusion)
+    return table
+
+
+def score_agent_case(case: dict, label: dict, variant: str) -> dict:
+    """One row of agent_results.csv: the agent's own recommendation and the final decision."""
+    fields = labelled_fields(label)
+    trip_id = pipeline.trip_id_from(Path(case["input"]))
+    a = agent.decide(fields, trip_id, variant)
+    d = rules.apply(fields, [], trip_id, a.as_input())
+    expected_decision, _, expected_amount = case["expected"].strip().partition(";")
+    result = {"decision": d.decision, "amount_eur": d.amount_eur}
+    correct = is_correct(case, result)
+    live = a.usage.get("live") or {}
+    return {
+        "id": case["id"],
+        "kind": case["kind"].strip().lower(),
+        "variant": variant,
+        "trip_id": trip_id,
+        "expected": expected_decision,
+        "expected_eur": float(expected_amount) if expected_amount else None,
+        "decision": d.decision,
+        "amount_eur": d.amount_eur,
+        "correct": correct,
+        # amount match only where a payment is expected and was made (REQ-14.2)
+        "amount_ok": (abs(d.amount_eur - float(expected_amount)) < 0.005)
+        if (expected_amount and d.decision == rules.TO_PAY) else None,
+        "agent_recommendation": a.recommendation,
+        "agent_ok": a.recommendation == expected_decision,
+        "agent_codes": " ".join(a.reason_codes),
+        "reason_codes": " ".join(d.reason_codes),
+        "reward": reward(expected_decision, correct),
+        "tool_calls": " ".join(a.tool_calls),
+        "rounds": a.rounds,
+        "tokens": a.usage["in"] + a.usage["out"],
+        "eur_live": live.get("eur"),
+        "seconds_live": live.get("seconds"),
+        "error": a.error or "",
+        "explanation": a.explanation,
+    }
+
+
+def confusion_tables(table: pd.DataFrame) -> pd.DataFrame:
+    """3×3 confusion matrices (rows: expected; columns: got) per variant, for the final decision
+    and for the agent's own recommendation. Long format: variant, scored, expected, + 3 columns."""
+    rows = []
+    for variant, sub in table.groupby("variant", sort=False):
+        for scored, column in (("final", "decision"), ("agent", "agent_recommendation")):
+            for expected in DECISIONS:
+                got = sub.loc[sub.expected == expected, column]
+                rows.append({"variant": variant, "scored": scored, "expected": expected,
+                             **{g: int((got == g).sum()) for g in DECISIONS},
+                             "other": int((~got.isin(DECISIONS)).sum())})
+    return pd.DataFrame(rows)
+
+
+def print_agent_summary(table: pd.DataFrame, confusion: pd.DataFrame) -> None:
+    lines = []
+    for variant, sub in table.groupby("variant", sort=False):
+        amounts = sub.amount_ok.dropna().astype(bool)
+        lines.append({
+            "variant": variant,
+            "final accuracy": f"{sub.correct.mean():.0%} ({int(sub.correct.sum())}/{len(sub)})",
+            "agent's own": f"{sub.agent_ok.mean():.0%}",
+            "amount match": f"{int(amounts.sum())}/{len(amounts)}",
+            "review rate": f"{(sub.decision == rules.PENDING).mean():.0%}",
+            "mean reward": f"{sub.reward.mean():.3f}",
+            "errors": int((sub.error != "").sum()),
+            "€ per case": f"{sub.eur_live.mean():.5f}",
+        })
+    print(pd.DataFrame(lines).to_string(index=False))
+    for (variant, scored), sub in confusion.groupby(["variant", "scored"], sort=False):
+        print(f"\n{variant}, {scored} (rows expected, columns got)")
+        print(sub.set_index("expected")[list(DECISIONS) + ["other"]].to_string())
+    wrong = table[~table.correct]
+    if len(wrong):
+        print("\nWrong final decisions:")
+        print(wrong[["variant", "id", "expected", "decision", "amount_eur", "reason_codes"]].to_string(index=False))
+
+
 # --- end to end (tasks 5.4-5.6) -----------------------------------------------------------
 
 def is_correct(case: dict, result: dict) -> bool | None:
@@ -230,7 +377,7 @@ def end_to_end() -> pd.DataFrame:
     return results
 
 
-PARTS = {"vision": vision_evaluation, "cases": end_to_end}
+PARTS = {"vision": vision_evaluation, "agent": agent_evaluation, "cases": end_to_end}
 
 
 def main(parts: list[str] | None = None) -> None:

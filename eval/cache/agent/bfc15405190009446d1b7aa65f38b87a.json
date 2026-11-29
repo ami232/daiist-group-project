@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:12:01+00:00",
+ "live": {
+  "in": 1695,
+  "out": 64,
+  "eur": 0.0006090291,
+  "seconds": 1.61
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"The meal receipt is within the trip dates and destination, and the amount is well below the cap. No policy violations or risk indicators found.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vM6MMl9NsCqChlMdN8MRtUvh6j_mLoV-atxe8_yEW-R3mFWk_KK0WWBVQLYAPWBdOkT_qMk8AHfX4GBXN60Kp0-Uoxu3__pHYtSViYBA82e9SlLSHfWqP69-lwsX2jP85QCKOUoB1kI_hJoyi6yXK8Oz7ONTn7SiSNPu-7yEn7McPsLXMYGx64ri93fjPl"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "8GoMa5mELu6Hxs0PoJj8gA8",
+  "usage_metadata": {
+   "candidates_token_count": 64,
+   "prompt_token_count": 1695,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1695
+    }
+   ],
+   "total_token_count": 1759
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "The meal receipt is within the trip dates and destination, and the amount is well below the cap. No policy violations or risk indicators found."
+  }
+ }
+}

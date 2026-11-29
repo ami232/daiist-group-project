@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:18:09+00:00",
+ "live": {
+  "in": 1778,
+  "out": 70,
+  "eur": 0.0006453804,
+  "seconds": 0.924
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The meal receipt lists 4 diners with high confidence, which triggers a review for group meals. Checked against the trip details and policy.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3v-xG84fe9telwdMa3ftm-omaskC2JXBYJOg-9mD61Wl0hlUJLSxO2FK8z3bnVrwV69N4nMN9GrJfpifc41kUXLXHaj8JIP78Op1aR_lpokjkSZ7E67T1H4cLkrBQCPlLhVMBJBz8L6GGoSL9Ch2PAn23o7DNh68rIX-duhToigO9w2c7RWDTitox0BkGnO"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "YWwMa_O-A5uV3boPoebauAI",
+  "usage_metadata": {
+   "candidates_token_count": 70,
+   "prompt_token_count": 1778,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1778
+    }
+   ],
+   "total_token_count": 1848
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The meal receipt lists 4 diners with high confidence, which triggers a review for group meals. Checked against the trip details and policy."
+  }
+ }
+}

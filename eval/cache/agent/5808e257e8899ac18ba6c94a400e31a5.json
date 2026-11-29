@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:11:01+00:00",
+ "live": {
+  "in": 1794,
+  "out": 40,
+  "eur": 0.0005814161999999999,
+  "seconds": 1.262
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"recommendation\": \"pending_review\", \"reason_codes\": [\"MISSING_FIELD\"], \"explanation\": \"The receipt date is missing. Manual review is required to verify the date.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3usPMUxIKr606nufhaE3bNlN07SpKIaGSZoSA_28JYiUgvJb30SMgXPnUb-XofRHV1TXft872QnQOA06ntdwI62zqDGFhjbvvEsE0MmqFMzseyc5ad6HK5aKkcJp91nsntRgEfEvpPg1R1w6Lc_DwHbuea0PwfPdDC0erQRBSIRA6qL5Yl2nJjHdG1CID8j"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "tGoMa8mXHp2LkdUP55ePqQI",
+  "usage_metadata": {
+   "candidates_token_count": 40,
+   "prompt_token_count": 1794,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1794
+    }
+   ],
+   "total_token_count": 1834
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "MISSING_FIELD"
+   ],
+   "explanation": "The receipt date is missing. Manual review is required to verify the date."
+  }
+ }
+}

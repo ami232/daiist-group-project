@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:12:04+00:00",
+ "live": {
+  "in": 1693,
+  "out": 57,
+  "eur": 0.0005925372,
+  "seconds": 0.651
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip dates, city match, duplicate status, and policy limits. All parameters are within allowed limits.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uhAEegC1Z0rkNt8aNMLj84-tfU9fJ80qKRcNw4_turAgFU8VPObokH3snKxVONMtnnIBeja8gZRaafYFnDSHpfD7TTSm4a8N5mvA7ImCJZKkvu5JAPBLjFxaMKrMO315IQxiufDV06H6Ij2XoWq2-EzcRw7lq1siRSTl0YQIUegNcGc6hNXO5UjDs7EFg3"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "9GoMa_ChB_b8vdIP4bqWwAU",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1693,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1693
+    }
+   ],
+   "total_token_count": 1750
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip dates, city match, duplicate status, and policy limits. All parameters are within allowed limits."
+  }
+ }
+}

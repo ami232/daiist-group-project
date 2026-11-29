@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:20:03+00:00",
+ "live": {
+  "in": 1374,
+  "out": 79,
+  "eur": 0.0005554683,
+  "seconds": 0.563
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_5304340089117963597",
+        "args": {
+         "trip_id": "T-101"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tBQsmDgyYHyJib_n6rJZdUTKL9VlcN1yn3-9THWm0GSTwtieYaaD4GexmGg90-4TvPB_rLV3gYhY_E-92gStr-vJpNTU0GfnnCmdhNcrmMVvYiQwqiTdu-fQgHVM2Chgjx8x4kqw_lTY9IO-7qRr8hnZWbclWUgbwX7brSTAyMbU61kLXw4PErPm6eXJEv"
+      },
+      {
+       "function_call": {
+        "id": "call_5304340089117965156",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_5304340089117962619",
+        "args": {
+         "date": "2026-11-27",
+         "total": 55.99,
+         "merchant": "El Corte Ingles"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "0mwMa8fPI4PDvdIPsd2kqQ8",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1374,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1374
+    }
+   ],
+   "total_token_count": 1453
+  }
+ }
+}

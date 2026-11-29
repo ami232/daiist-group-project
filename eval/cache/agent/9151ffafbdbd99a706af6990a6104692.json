@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:16:05+00:00",
+ "live": {
+  "in": 1558,
+  "out": 69,
+  "eur": 0.0005829765,
+  "seconds": 0.816
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_A_RECEIPT\",\n    \"MISSING_FIELD\"\n  ],\n  \"explanation\": \"The submitted document is not recognized as a receipt and lacks all necessary fields. Manual review is required.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tgcnFvqBohlEQn9iGHvC4iKELBrcr1VhxmR47n2dPXMncqcmm3W9H53zyTOrljvg6bXT0j5HOOC9X5Eg0x8-u3R3_XHpoln1xgWyJOLW6C_5w2dUl7UDYjxwfiCDPvNPk6DHm1SKz5K35fOoL60qy1kwhyh-eOLFIdqiZ4xynI0W11GxUoZsaHz8u5-6Zz"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "5WsMa83PCJyX3boP7Y_O6QE",
+  "usage_metadata": {
+   "candidates_token_count": 69,
+   "prompt_token_count": 1558,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1558
+    }
+   ],
+   "total_token_count": 1627
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_A_RECEIPT",
+    "MISSING_FIELD"
+   ],
+   "explanation": "The submitted document is not recognized as a receipt and lacks all necessary fields. Manual review is required."
+  }
+ }
+}

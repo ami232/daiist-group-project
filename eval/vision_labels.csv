@@ -1,46 +1,46 @@
-image,receipt_id,is_receipt,merchant,city,category,date,time,total,currency
-eval/inputs/r01a.jpg,r01,true,Galp,Boadilla del Monte,fuel,2026-05-31,15:59,58.73,EUR
-eval/inputs/r02a.jpg,r02,true,Galp,Boadilla del Monte,fuel,2026-10-09,18:08,52.16,EUR
-eval/inputs/r03a.jpg,r03,true,F1 Store,'s-Hertogenbosch,personal,,,185.00,EUR
-eval/inputs/r04a.jpg,r04,true,Peluqueria,Pozuelo de Alarcon,personal,2026-08-01,19:20,21.95,EUR
-eval/inputs/r05a.jpg,r05,true,Florentine,Madrid,meals,2026-11-05,18:59,59.50,EUR
-eval/inputs/r06a.jpg,r06,true,Galp,Boadilla del Monte,fuel,,,45.84,EUR
-eval/inputs/r07a.jpg,r07,true,El Corte Ingles,Pozuelo de Alarcon,personal,2026-06-04,15:56,46.96,EUR
-eval/inputs/r08a.jpg,r08,true,L'Avenue,Paris,meals,2026-11-09,16:06,198.00,EUR
-eval/inputs/r09a.jpg,r09,true,Beata Pasta,Madrid,meals,2026-10-06,15:00,35.70,EUR
-eval/inputs/r10a.jpg,r10,true,Galp,Boadilla del Monte,fuel,,,44.96,EUR
-eval/inputs/r11a.jpg,r11,true,Goiko,Madrid,meals,2026-11-23,16:56,68.30,EUR
-eval/inputs/r12a.jpg,r12,true,International Mako Madrid,Madrid,meals,2026-11-14,15:47,136.00,EUR
-eval/inputs/r13a.jpg,r13,true,Spa de Langostas,,meals,2026-10-25,00:51,70.00,EUR
-eval/inputs/r14a.jpg,r14,true,Home Asia,San Sebastian de los Reyes,personal,2026-11-26,18:15,0.75,EUR
-eval/inputs/r14b.jpg,r14,true,Home Asia,San Sebastian de los Reyes,personal,2026-11-26,18:15,0.75,EUR
-eval/inputs/r15a.jpg,r15,true,Migamia,Madrid,meals,2026-11-26,19:10,18.54,EUR
-eval/inputs/r15b.jpg,r15,true,Migamia,Madrid,meals,2026-11-26,19:10,18.54,EUR
-eval/inputs/r16a.jpg,r16,true,Las Piramides,,meals,2026-11-26,21:01,6.40,EUR
-eval/inputs/r16b.jpg,r16,true,Las Piramides,,meals,2026-11-26,21:01,6.40,EUR
-eval/inputs/r17a.jpg,r17,true,El Clavao,Madrid,meals,2026-11-26,23:23,71.20,EUR
-eval/inputs/r17b.jpg,r17,true,El Clavao,Madrid,meals,2026-11-26,23:23,71.20,EUR
-eval/inputs/r18a.jpg,r18,true,Optica 2000,Malaga,personal,2026-11-26,19:19,1534.00,EUR
-eval/inputs/r18b.jpg,r18,true,Optica 2000,Malaga,personal,2026-11-26,19:19,1534.00,EUR
-eval/inputs/r19a.jpg,r19,true,Optica 2000,Malaga,personal,2026-11-26,19:20,416.00,EUR
-eval/inputs/r19b.jpg,r19,true,Optica 2000,Malaga,personal,2026-11-26,19:20,416.00,EUR
-eval/inputs/r20a.jpg,r20,true,Optica 2000,Malaga,personal,2026-11-26,19:17,1967.00,EUR
-eval/inputs/r20b.jpg,r20,true,Optica 2000,Malaga,personal,2026-11-26,19:17,1967.00,EUR
-eval/inputs/r21a.jpg,r21,true,Mediterranea,Madrid,meals,2026-11-27,10:39,7.05,EUR
-eval/inputs/r21b.jpg,r21,true,Mediterranea,Madrid,meals,2026-11-27,10:39,7.05,EUR
-eval/inputs/r22a.jpg,r22,true,La Marca,Malaga,meals,2026-11-26,21:55,207.70,EUR
-eval/inputs/r22b.jpg,r22,true,La Marca,Malaga,meals,2026-11-26,21:55,207.70,EUR
-eval/inputs/r23a.jpg,r23,true,Cristina Herraiz,Madrid,personal,2026-11-20,19:31,175.00,EUR
-eval/inputs/r23b.jpg,r23,true,Cristina Herraiz,Madrid,personal,2026-11-20,19:31,175.00,EUR
-eval/inputs/r24a.jpg,r24,true,Adolfo Dominguez,Madrid,personal,2026-02-15,18:11,48.00,EUR
-eval/inputs/r24b.jpg,r24,true,Adolfo Dominguez,Madrid,personal,2026-02-15,18:11,48.00,EUR
-eval/inputs/r25a.jpg,r25,true,Misako,Madrid,personal,2026-11-08,20:10,42.98,EUR
-eval/inputs/r25b.jpg,r25,true,Misako,Madrid,personal,2026-11-08,20:10,42.98,EUR
-eval/inputs/r26a.jpg,r26,true,Cristina Herraiz,Madrid,personal,2026-11-06,19:17,58.00,EUR
-eval/inputs/r26b.jpg,r26,true,Cristina Herraiz,Madrid,personal,2026-11-06,19:17,58.00,EUR
-eval/inputs/r27a.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR
-eval/inputs/r27b.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR
-eval/inputs/r28a.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR
-eval/inputs/r28b.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR
-eval/inputs/n01a.jpg,n01,false,,,,,,,
-eval/inputs/n01b.jpg,n01,false,,,,,,,
+image,receipt_id,is_receipt,merchant,city,category,date,time,total,currency,document_type,diners
+eval/inputs/r01a.jpg,r01,true,Galp,Boadilla del Monte,fuel,2026-05-31,15:59,58.73,EUR,invoice,
+eval/inputs/r02a.jpg,r02,true,Galp,Boadilla del Monte,fuel,2026-10-09,18:08,52.16,EUR,invoice,
+eval/inputs/r03a.jpg,r03,true,F1 Store,'s-Hertogenbosch,personal,,,185.00,EUR,invoice,
+eval/inputs/r04a.jpg,r04,true,Peluqueria,Pozuelo de Alarcon,personal,2026-08-01,19:20,21.95,EUR,invoice,
+eval/inputs/r05a.jpg,r05,true,Florentine,Madrid,meals,2026-11-05,18:59,59.50,EUR,invoice,2
+eval/inputs/r06a.jpg,r06,true,Galp,Boadilla del Monte,fuel,,,45.84,EUR,invoice,
+eval/inputs/r07a.jpg,r07,true,El Corte Ingles,Pozuelo de Alarcon,personal,2026-06-04,15:56,46.96,EUR,invoice,
+eval/inputs/r08a.jpg,r08,true,L'Avenue,Paris,meals,2026-11-09,16:06,198.00,EUR,pre_bill,2
+eval/inputs/r09a.jpg,r09,true,Beata Pasta,Madrid,meals,2026-10-06,15:00,35.70,EUR,invoice,1
+eval/inputs/r10a.jpg,r10,true,Galp,Boadilla del Monte,fuel,,,44.96,EUR,invoice,
+eval/inputs/r11a.jpg,r11,true,Goiko,Madrid,meals,2026-11-23,16:56,68.30,EUR,invoice,4
+eval/inputs/r12a.jpg,r12,true,International Mako Madrid,Madrid,meals,2026-11-14,15:47,136.00,EUR,invoice,4
+eval/inputs/r13a.jpg,r13,true,Spa de Langostas,,meals,2026-10-25,00:51,70.00,EUR,pre_bill,
+eval/inputs/r14a.jpg,r14,true,Home Asia,San Sebastian de los Reyes,personal,2026-11-26,18:15,0.75,EUR,invoice,
+eval/inputs/r14b.jpg,r14,true,Home Asia,San Sebastian de los Reyes,personal,2026-11-26,18:15,0.75,EUR,invoice,
+eval/inputs/r15a.jpg,r15,true,Migamia,Madrid,meals,2026-11-26,19:10,18.54,EUR,invoice,
+eval/inputs/r15b.jpg,r15,true,Migamia,Madrid,meals,2026-11-26,19:10,18.54,EUR,invoice,
+eval/inputs/r16a.jpg,r16,true,Las Piramides,,meals,2026-11-26,21:01,6.40,EUR,pre_bill,
+eval/inputs/r16b.jpg,r16,true,Las Piramides,,meals,2026-11-26,21:01,6.40,EUR,pre_bill,
+eval/inputs/r17a.jpg,r17,true,El Clavao,Madrid,meals,2026-11-26,23:23,71.20,EUR,pre_bill,2
+eval/inputs/r17b.jpg,r17,true,El Clavao,Madrid,meals,2026-11-26,23:23,71.20,EUR,pre_bill,2
+eval/inputs/r18a.jpg,r18,true,Optica 2000,Malaga,personal,2026-11-26,19:19,1534.00,EUR,invoice,
+eval/inputs/r18b.jpg,r18,true,Optica 2000,Malaga,personal,2026-11-26,19:19,1534.00,EUR,invoice,
+eval/inputs/r19a.jpg,r19,true,Optica 2000,Malaga,personal,2026-11-26,19:20,416.00,EUR,invoice,
+eval/inputs/r19b.jpg,r19,true,Optica 2000,Malaga,personal,2026-11-26,19:20,416.00,EUR,invoice,
+eval/inputs/r20a.jpg,r20,true,Optica 2000,Malaga,personal,2026-11-26,19:17,1967.00,EUR,invoice,
+eval/inputs/r20b.jpg,r20,true,Optica 2000,Malaga,personal,2026-11-26,19:17,1967.00,EUR,invoice,
+eval/inputs/r21a.jpg,r21,true,Mediterranea,Madrid,meals,2026-11-27,10:39,7.05,EUR,invoice,
+eval/inputs/r21b.jpg,r21,true,Mediterranea,Madrid,meals,2026-11-27,10:39,7.05,EUR,invoice,
+eval/inputs/r22a.jpg,r22,true,La Marca,Malaga,meals,2026-11-26,21:55,207.70,EUR,pre_bill,3
+eval/inputs/r22b.jpg,r22,true,La Marca,Malaga,meals,2026-11-26,21:55,207.70,EUR,pre_bill,3
+eval/inputs/r23a.jpg,r23,true,Cristina Herraiz,Madrid,personal,2026-11-20,19:31,175.00,EUR,invoice,
+eval/inputs/r23b.jpg,r23,true,Cristina Herraiz,Madrid,personal,2026-11-20,19:31,175.00,EUR,invoice,
+eval/inputs/r24a.jpg,r24,true,Adolfo Dominguez,Madrid,personal,2026-02-15,18:11,48.00,EUR,invoice,
+eval/inputs/r24b.jpg,r24,true,Adolfo Dominguez,Madrid,personal,2026-02-15,18:11,48.00,EUR,invoice,
+eval/inputs/r25a.jpg,r25,true,Misako,Madrid,personal,2026-11-08,20:10,42.98,EUR,invoice,
+eval/inputs/r25b.jpg,r25,true,Misako,Madrid,personal,2026-11-08,20:10,42.98,EUR,invoice,
+eval/inputs/r26a.jpg,r26,true,Cristina Herraiz,Madrid,personal,2026-11-06,19:17,58.00,EUR,invoice,
+eval/inputs/r26b.jpg,r26,true,Cristina Herraiz,Madrid,personal,2026-11-06,19:17,58.00,EUR,invoice,
+eval/inputs/r27a.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR,invoice,
+eval/inputs/r27b.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR,invoice,
+eval/inputs/r28a.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR,invoice,
+eval/inputs/r28b.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR,invoice,
+eval/inputs/n01a.jpg,n01,false,,,,,,,,other,
+eval/inputs/n01b.jpg,n01,false,,,,,,,,other,

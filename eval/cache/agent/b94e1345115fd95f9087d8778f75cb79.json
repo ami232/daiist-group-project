@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:10:10+00:00",
+ "live": {
+  "in": 1740,
+  "out": 70,
+  "eur": 0.0006349949999999999,
+  "seconds": 0.886
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"Checked the receipt details against the trip and policy. The document type is pre_bill, so it requires review to obtain a proper invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3srmaV2B-Y_i89NBODI6KVZkyyJ3cmRDtC6myQr2f_Ph0qRS3_zKwpOPCGJ7M1QAnCbEnK_2LLHs1PSJydFZ25xv-FSJ1baoiNLakUWHGPD8Ob-95XVLwLERQFET74y840NL4X-T8BpcGFLIoHGQr7Tdc5JEVmHMO_hyM-igc6pbfT40J_FcXbgewA6tCW_"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "gWoMa_GCD8WU3boPlMvpuAI",
+  "usage_metadata": {
+   "candidates_token_count": 70,
+   "prompt_token_count": 1740,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1740
+    }
+   ],
+   "total_token_count": 1810
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "Checked the receipt details against the trip and policy. The document type is pre_bill, so it requires review to obtain a proper invoice."
+  }
+ }
+}

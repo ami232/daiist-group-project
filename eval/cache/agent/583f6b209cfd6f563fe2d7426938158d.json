@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:19:09+00:00",
+ "live": {
+  "in": 1804,
+  "out": 53,
+  "eur": 0.0006137619,
+  "seconds": 0.658
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"TRANSPORT_MISMATCH\"\n  ],\n  \"explanation\": \"Fuel is only allowed with a company car, but this trip uses train transport.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vLM_1PTnpwERUJnE3_m6DjSLjJDA_CsjI0k931nuEm310huYUBopgP6IxqRtMjlNsT1J00EoPTZT14edpyMjQBWRYU0B1zUbuyzsjEYuo2w2sU9PCvMHSyJa1H1caTjM-Mth7XEcYNH8JjUkzw9MHkdj_njd6QIvGS37fRTGcSShujZDdCe6L16DoofuVo"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "nGwMa4SnO7KakdUPptC-uAI",
+  "usage_metadata": {
+   "candidates_token_count": 53,
+   "prompt_token_count": 1804,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1804
+    }
+   ],
+   "total_token_count": 1857
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "TRANSPORT_MISMATCH"
+   ],
+   "explanation": "Fuel is only allowed with a company car, but this trip uses train transport."
+  }
+ }
+}

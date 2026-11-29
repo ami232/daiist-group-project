@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:15:01+00:00",
+ "live": {
+  "in": 1694,
+  "out": 65,
+  "eur": 0.0006110337,
+  "seconds": 1.076
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"Checked the meal receipt and found it is a pre_bill document type. A reviewer must verify the final invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vPMyU1bgl5qG0le-Q2zrM_YaLGZe2VACNiXLmrsqYtzbeD9R8JngWuczLz4zSgUO4mjXjZUsc8yFORq46ek7xutI6tIqk1zyxHAvaWV_tBC2Xr1Q3iD4l45p962IH7-L08VCcsroq6I4jIHrjRNX5YrZxkVBnu4OcsWprrQ3QapCAxlAMwCDUETMz8Ibko"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "pGsMa6LgIP_vxs0P4MLBuAE",
+  "usage_metadata": {
+   "candidates_token_count": 65,
+   "prompt_token_count": 1694,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1694
+    }
+   ],
+   "total_token_count": 1759
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "Checked the meal receipt and found it is a pre_bill document type. A reviewer must verify the final invoice."
+  }
+ }
+}
