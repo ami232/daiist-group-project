@@ -165,9 +165,9 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - 12 tests in `tests/test_app.py` (serve() replaced). **Tried locally:** `/run` via `gradio_client` with `r05a__T-103.jpg` → To pay €26.67, capped (c14); in the browser, the Goiko photo uploaded as `IMG_goiko.jpg` on trip T-105 → Pending review, `CLIENT_MEAL_SUSPECTED`, 4 diners, 4.1 s, €0.0024; 👍 reached the feedback log; no temp copy left behind. `.claude/launch.json` (not committed) starts the app for the browser preview
     - _Requirements: REQ-1, REQ-7, REQ-9_ · _Depends on: 3.4_ · ~2 h
 
-  - [ ] 4.2 Extra log fields; `check.py` passes locally (with temporary eval files if needed)
+  - [x] 4.2 Extra log fields; `check.py` passes locally (with temporary eval files if needed)
     - _Requirements: REQ-8_ · _Depends on: 4.1_ · ~0.5 h
-    - **Status 2026-11-29: steps 1–3 of `check.py` pass; step 4 (drift demo) waits for 6.3.** The extra log fields (`trip_id`, `decision`, `amount_eur`, `reason_codes`, `variant`, `bandit_state`, `cache_hit`) are in the record since 3.4
+    - **Done 2026-11-29: `check.py --url` passes all 6 steps** (after the 6.3 fix; warnings only for human labels, REPORT.md's App URL and CONTRIBUTIONS.md, which are later tasks). The extra log fields (`trip_id`, `decision`, `amount_eur`, `reason_codes`, `variant`, `bandit_state`, `cache_hit`) are in the record since 3.4
     - **Free-tier quota:** offline runs set `llm.PATIENT = True` (`main.py`, `evaluate.py`): a 429 then waits for the quota (the 429's own delay, ≤90 s, ≤8 times per call) without using up the one retry, and the waits are left out of the recorded latency. The live app still fails fast (→ `TOOL_ERROR` → review). `main.py reference` needed 6 waits, `drift-demo` 5; no input failed
     - **Drift demo result: false alarm on the normal cases.** PSI on normal (threshold 0.865): brightness 3.47, contrast 1.96, blur 1.77, n_missing 1.10, log_total 1.46. On shifted (0.783): brightness 3.06, blur 2.06, is_eur 2.84, log_total 1.69 → fires, as it should. Medians and 10–90 % ranges of normal and reference are close (brightness 157 vs 135, blur 658 vs 616), so this is small-sample noise: 13 normal inputs (10 distinct photos: r15a ×3, r21a ×2) in 5 quantile bins leave bins empty, and `psi()` clips an empty share to 0.0001, so each empty bin adds ~1.5. One row per photo doesn't fix it (brightness still 3.44). **To fix in 6.3** (resampling, smoothing or fewer bins, more normal inputs), and justify in REPORT.md
     - `eval/cache/` now holds every Gemini answer of the reference, normal and shifted runs (178 files, 788 KB), so `check.py`'s drift step replays them for free
@@ -175,6 +175,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
   - [ ] 4.3 Deploy
     - `check.py --url`; check memory on Render's Metrics page (< 512 MB) and live latency
     - _Requirements: REQ-18.1, NFR-1, NFR-3_ · _Depends on: 4.2_ · ~0.5 h
+    - **Status 2026-11-29:** pushed `f23ce1a`; Render redeployed on its own (`autoDeployTrigger: commit`). The live page has the new App tab. `/run` via `gradio_client`, as `check.py --url` does: `r05a__T-103.jpg` → To pay €26.67 `OVER_CAP` from the committed cache (3.4 s app latency, 4.1 s round trip); `r12a__T-104.jpg` → Pending review `CLIENT_MEAL_SUSPECTED`, agent called live from Render (€0.0012, 2.1 s, 2.5 s round trip). After 6.3, **`check.py --url` passes all 6 steps** (the deployed app answered c01 in 5.4 s). **Still open:** memory on Render's Metrics page (needs the team's login)
 
 - [ ] **5. Evaluation** — *Sun 29*
 
@@ -217,9 +218,12 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - Quality signals (review share, 👎 share, `min_confidence`, not-a-receipt share); queues per day; € auto-approved; alert thresholds
     - _Requirements: REQ-10.1, REQ-10.2, REQ-11.2, REQ-11.4_ · _Depends on: 4.1_ · ~2 h
 
-  - [ ] 6.3 Drift demo passes
+  - [x] 6.3 Drift demo passes
     - Estimate the false-alarm rate by resampling; adjust discrete features if they cause false alarms
     - _Requirements: REQ-11.3, REQ-11.5_ · _Depends on: 1.7, 6.1_ · ~1 h
+    - **Done 2026-11-29 (choices 1a, 2a, 3a, 4a, agreed with the team).** Measured by resampling the 32 reference photos (inputs with no drift): the template rule (an empty bin clipped to a share of 0.0001) raised an alert **72 %** of the time with 13 inputs; each empty bin added ~1.5 to the PSI. Alternatives tried: 3 bins (16 % false alarms, missed our own shifted photos), per-feature 99 % thresholds from resampling (5 %, still fired on normal brightness)
+    - **1a** `monitor.psi()`: half a count added to every bin (Jeffreys smoothing, `PSI_SMOOTHING = 0.5`); the rule stays PSI > 0.25 and > 2 × chance. `monitor.false_alarm_rate()` measures it: **0.6 % with 10 inputs** (printed by the drift demo; REPORT.md quotes it). **2a** `main.drift_demo()` counts each photo once (`one_per_photo`): 13 normal cases → 10 photos (r15a ×3, r21a ×2 were repeats with other trips)
+    - **Result:** normal quiet (highest: brightness 0.88 vs 1.05); shifted fires on `is_eur` 1.16 vs 0.78 (the 5 foreign receipts). **3a/4a, for REPORT.md:** our first photos (`a`) are brighter than the reference (second photos and variants): 8 of 13 normal photos are above the reference's 80th percentile. So brightness (0.783) and blur (0.768) on the shifted set land just at the threshold (0.783) without crossing it; the alarm rests on the foreign receipts. Without them, the 10 synthetic photos fire on blur alone in the resampling study. 7 tests in `tests/test_monitor.py`
 
 - [ ] **7. Bandit (RL bonus)** — *Sun 29*
 

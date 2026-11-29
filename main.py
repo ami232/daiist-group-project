@@ -61,6 +61,17 @@ def reference() -> None:
     print("Commit it: the app and the drift demo read it.")
 
 
+def one_per_photo(inputs: list[str]) -> list[str]:
+    """Keep the first input of each photo: `r15a__T-101.jpg` and `r15a__T-114.jpg` are one photo."""
+    seen, kept = set(), []
+    for raw in inputs:
+        photo = Path(raw).stem.rsplit("__", 1)[0]
+        if photo not in seen:
+            seen.add(photo)
+            kept.append(raw)
+    return kept
+
+
 def drift_demo() -> None:
     ref = monitor.load_reference()
     if ref is None:
@@ -68,6 +79,9 @@ def drift_demo() -> None:
     normal, shifted = read_inputs(CASES, kind="normal"), read_inputs(SHIFTED_INPUTS)
     if not normal or not shifted:
         raise SystemExit("Need `normal` cases in eval/cases.csv and inputs in eval/shifted.csv.")
+    # Task 6.3: several cases reuse one photo with another trip (r15a three times). Drift is
+    # about the images, so each photo counts once; repeats would pile into one PSI bin.
+    normal = one_per_photo(normal)
 
     results = {}
     for name, inputs in (("normal", normal), ("shifted", shifted)):
@@ -76,7 +90,10 @@ def drift_demo() -> None:
         print(report.to_string(index=False))
         results[name] = bool(report["alert"].any())
 
-    print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > {monitor.NOISE_MULTIPLE} x the PSI expected by chance")
+    print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > {monitor.NOISE_MULTIPLE} x the PSI expected by chance"
+          f" ({monitor.PSI_BINS} bins, {monitor.PSI_SMOOTHING} count added to each)")
+    rate = monitor.false_alarm_rate(ref, len(normal))
+    print(f"False-alarm rate on {len(normal)} inputs with no drift (resampled from the reference): {rate:.1%}")
     print(f"normal inputs : {'ALERT (false alarm)' if results['normal'] else 'quiet'}")
     print(f"shifted inputs: {'ALERT' if results['shifted'] else 'quiet (missed)'}")
     if results["normal"] or not results["shifted"]:
