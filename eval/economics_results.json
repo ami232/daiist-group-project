@@ -1,0 +1,125 @@
+{
+  "status": "FINAL run on the test split: model outputs under assumptions",
+  "label": "Simulated savings under assumptions. NOT observed savings.",
+  "report_split": "test",
+  "component_a_version": "maintai-gb-sigmoid-v1",
+  "assumptions": {
+    "intervention_eur": 300.0,
+    "failure_eur": 4000.0,
+    "prevention_effectiveness": 0.8,
+    "review_eur": 15.0,
+    "processes_per_day": 1000
+  },
+  "operating_days_per_month": 30,
+  "review_hours_per_review": 0.25,
+  "llm_eur_per_request": 0.0013,
+  "llm_cost_note": "measured value",
+  "fx": "ECB reference rate 1.0989 USD/EUR, 17 Nov 2026 (via Banca d'Italia)",
+  "gemini_prices": "Google AI for Developers pricing page, Standard tier, read 27 Nov 2026",
+  "tuning_data": {
+    "baselines": "train + validation (WP4, baselines.tuned)",
+    "maintai_threshold": "model card (WP1) for the headline; validation for the sensitivity settings"
+  },
+  "report_n": 2000,
+  "report_failures": 68,
+  "headline": {
+    "threshold": 0.19,
+    "threshold_retuned_on_validation": 0.19,
+    "main_baseline": "B2",
+    "baseline_rules": {
+      "B1": "intervene when tool wear >= 205 min",
+      "B2": "intervene if tool wear >= 207 min or torque >= 60.5 Nm or temperature difference <= 8.6 K"
+    },
+    "report": {
+      "B0": {
+        "n": 2000,
+        "failures": 68,
+        "tp": 0,
+        "fp": 0,
+        "fn": 68,
+        "tn": 1932,
+        "recall": 0.0,
+        "precision": null,
+        "cost_per_1000": 136000.0,
+        "interventions_per_1000": 0.0,
+        "reviews_per_1000": 0.0,
+        "missed_failures_per_1000": 34.0,
+        "unnecessary_interventions_per_1000": 0.0
+      },
+      "B1": {
+        "n": 2000,
+        "failures": 68,
+        "tp": 19,
+        "fp": 107,
+        "fn": 49,
+        "tn": 1825,
+        "recall": 0.27941176470588236,
+        "precision": 0.15079365079365079,
+        "cost_per_1000": 124500.0,
+        "interventions_per_1000": 63.0,
+        "reviews_per_1000": 0.0,
+        "missed_failures_per_1000": 24.5,
+        "unnecessary_interventions_per_1000": 53.5
+      },
+      "B2": {
+        "n": 2000,
+        "failures": 68,
+        "tp": 54,
+        "fp": 217,
+        "fn": 14,
+        "tn": 1715,
+        "recall": 0.7941176470588235,
+        "precision": 0.1992619926199262,
+        "cost_per_1000": 90250.0,
+        "interventions_per_1000": 135.5,
+        "reviews_per_1000": 0.0,
+        "missed_failures_per_1000": 7.0,
+        "unnecessary_interventions_per_1000": 108.5
+      },
+      "MaintAI": {
+        "n": 2000,
+        "failures": 68,
+        "tp": 59,
+        "fp": 8,
+        "fn": 9,
+        "tn": 1924,
+        "recall": 0.8676470588235294,
+        "precision": 0.8805970149253731,
+        "cost_per_1000": 52183.79999999997,
+        "interventions_per_1000": 33.5,
+        "reviews_per_1000": 35.5,
+        "missed_failures_per_1000": 4.5,
+        "unnecessary_interventions_per_1000": 4.0
+      }
+    },
+    "saving_vs_main_baseline": {
+      "saving_per_1000": 38066.20000000003,
+      "ci_low": 25893.45000000003,
+      "ci_high": 50789.200000000026,
+      "relative_saving": 0.42178614958448785,
+      "relative_ci_low": 0.3000040753193957,
+      "relative_ci_high": 0.5337180880171586,
+      "n_boot": 2000,
+      "seed": 0
+    },
+    "daily_load": {
+      "processes_per_day": 1000,
+      "reviews_per_day": 35.5,
+      "review_hours_per_day": 8.875,
+      "interventions_per_day": 33.5
+    },
+    "monthly_value_eur": 1141986.0000000007,
+    "saving_vs_b0": 83816.20000000004
+  },
+  "criterion_1_grid": {
+    "cells": 25,
+    "cells_with_ci_above_zero": 25,
+    "rule": "criterion 1 asks for most cells with e >= 0.6 and CF/CI >= 10 (REPORT.md)"
+  },
+  "limits": [
+    "Process-level bootstrap treats rows as independent; neighbouring rows are correlated.",
+    "Baselines need no review and no AI cost (agreed with WP4).",
+    "Few failures in the split, so intervals are wide.",
+    "Validation was used by WP1 to choose the model and the threshold: a validation run is optimistic."
+  ]
+}

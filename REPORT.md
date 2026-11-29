@@ -168,7 +168,7 @@ Feature engineering raised validation recall at 0.5 from 0.57 to 0.79 for Gradie
 | B2 condition rules (main) | €90,250 | 0.79 |
 | **MaintAI** | **€52,184** | **0.87** |
 
-Saving against B2: **€38,066 per 1,000 processes (42.2%)**, paired bootstrap 95% interval **€25,894 to €50,789**. On validation, the sensitivity grid keeps the interval above zero in every cell (`eval/economics_sensitivity.py`); [the single test-split run of the grid is pending (WP2)].
+Saving against B2: **€38,066 per 1,000 processes (42.2%)**, paired bootstrap 95% interval **€25,894 to €50,789**. On validation, the sensitivity grid keeps the interval above zero in every cell (`eval/economics_sensitivity.py`); On the test split, the sensitivity grid (C_F/C_I from 5 to 50 and e from 0.5 to 1.0, with the baselines and the MaintAI threshold re-tuned without the test split and the measured AI cost of €0.0013 per request) keeps the 95% interval of the saving above zero in all 36 cells, and the saving is at least 12% of the baseline cost in every cell (`eval/economics_sensitivity.csv`). One at a time, C_F/C_I from 5 to 50 moves the saving between €20,819 and €43,124 per 1,000 processes, e from 0.5 to 1.0 between €35,466 and €43,716, and the review cost from €0 to €50 between €36,824 and €38,299. For C_F/C_I of 20 or more, the threshold re-tuned on validation falls to 0.02 and rests on only 68 failures, so those cells are optimistic. [Simulated] These are model outputs under assumptions, not observed savings: at 1,000 processes per day, MaintAI would trigger about 36 reviews per day, roughly 9 hours of supervisor time at 15 minutes each.
 
 **Component B (WP3), checked in code** on the 34 in-scope orders of `eval/cases.csv`:
 
@@ -267,7 +267,6 @@ The first fix would be the tool-wear rule, because a missed failure is the most 
 1. **Every work order is approved by a person**, not only the ones the rules flag, until quality is shown on real orders.
 2. **Quality is judged on our own labels**, and the LLM judge is not used in monitoring.
 3. **A shadow pilot on real plant data**, with human approval of every high-priority order, before any unconditional go; it must confirm the real costs *C_I*, *C_F* and *e*.
-4. [If the test-split sensitivity grid does not keep MaintAI cheaper for most settings: measure the plant's real costs first (criterion 1).]
 
 The evidence is strongest for the risk model and the economics (test split, with intervals) and for the safety rules (checked in code), and weakest for the text quality and for real users.
 
