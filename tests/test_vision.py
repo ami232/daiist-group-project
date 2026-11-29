@@ -149,6 +149,8 @@ def test_summary_is_loggable_and_has_no_image(gemini):
 def test_min_confidence():
     f = vision.VisionFields.model_validate(answer(confidence={**CONF, "total": 0.4, "city": 0.1}))
     assert f.min_confidence() == 0.4  # city does not decide anything
+    cut = vision.VisionFields.model_validate(answer(date=None, confidence={**CONF, "date": 0.0}))
+    assert cut.min_confidence() == 0.9  # a missing date counts in n_missing, not here
 
 
 def test_cache_key_ignores_line_endings_and_changes_with_the_prompt():

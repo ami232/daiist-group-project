@@ -44,7 +44,7 @@ def features_of(inputs: list[str]) -> pd.DataFrame:
     rows = []
     for i, raw in enumerate(inputs, 1):
         print(f"  {i}/{len(inputs)}", end="\r", flush=True)
-        rows.append(pipeline.run(raw)["features"])
+        rows.append(pipeline.run(raw, variant=pipeline.EVAL_VARIANT)["features"])  # fixed variant (REQ-12.5)
     return pd.DataFrame(rows)
 
 

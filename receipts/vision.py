@@ -99,9 +99,13 @@ class VisionFields(BaseModel):
         return self
 
     def min_confidence(self) -> float:
-        """The lowest confidence over the fields the decision uses (a drift feature)."""
-        c = self.confidence
-        return min(c.is_receipt, c.document_type, c.category, c.date, c.total, c.currency)
+        """The lowest confidence over the values the decision uses (a drift feature).
+
+        Null fields are left out: their confidence means "how sure it is missing", and the
+        pipeline's n_missing feature already counts them.
+        """
+        names = ("is_receipt", "document_type", "category", "date", "total", "currency")
+        return min(getattr(self.confidence, n) for n in names if getattr(self, n) is not None)
 
 
 @dataclass

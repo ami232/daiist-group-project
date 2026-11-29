@@ -28,11 +28,12 @@ RESULTS = ROOT / "eval" / "results.csv"
 
 
 def is_correct(case: dict, result: dict) -> bool | None:
-    """TODO: is this end-to-end result correct for this case? None if code cannot tell (use the judge).
-
-    PLACEHOLDER: compares component A's label with `expected`.
-    """
-    return result["outputs"]["component_a"]["label"] == case["expected"].strip()
+    """Right decision, and for `to_pay` the right amount to the cent. (Task 5.4 adds € leaked etc.)"""
+    expected = case["expected"].strip()
+    decision, _, amount = expected.partition(";")
+    if result["decision"] != decision:
+        return False
+    return not amount or abs(result["amount_eur"] - float(amount)) < 0.005
 
 
 def main() -> None:
@@ -43,7 +44,7 @@ def main() -> None:
     for i, case in enumerate(cases, 1):
         print(f"  {i}/{len(cases)}", end="\r", flush=True)
         started = time.perf_counter()
-        result = pipeline.run(case["input"])
+        result = pipeline.run(case["input"], variant=pipeline.EVAL_VARIANT)  # fixed variant (REQ-12.5)
         rows.append({
             "id": case["id"],
             "kind": case["kind"].strip().lower(),

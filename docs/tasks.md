@@ -125,7 +125,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - These runs used a scratchpad cache, not `eval/cache/`; the committed cache is filled by the evaluation runs in phase 5
     - _Requirements: REQ-3_ · _Depends on: 1.1, 2.3_ · ~0.5 h
 
-- [ ] **3. Agent and guardrails** — *Sat 28*
+- [x] **3. Agent and guardrails** — *Sat 28*
 
   - [x] 3.1 Policy data and tools (`receipts/policy.py`)
     - Load the CSVs; `get_trip`, `get_policy`, `check_duplicate`; cap lookup
@@ -147,9 +147,12 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Free-tier quota:** after ~40 calls in a few minutes Gemini answered 429 "wait 38 s". The client doesn't wait that long (>20 s) → `TOOL_ERROR` → review, as designed, so nothing was paid wrongly. **The evaluation runs in phase 5 must pace their calls** (or split them across keys or days); finished rounds stay cached, so a rerun resumes
     - _Requirements: REQ-5_ · _Depends on: 2.1, 3.1_ · ~2.5 h
 
-  - [ ] 3.4 Wire up `pipeline.run(raw_input, variant=None)`
+  - [x] 3.4 Wire up `pipeline.run(raw_input, variant=None)`
     - Parse the trip ID → quality → vision → (bandit) → agent → guardrails → record (§7.5)
     - Features never NaN
+    - **Done 2026-11-29:** `pipeline.py` rewritten; the placeholder components are gone. The record has every `REQUIRED_FIELDS` field plus `trip_id`, `decision`, `amount_eur`, `reason_codes`, `variant`, `bandit_state`, `cache_hit`; `outputs` = quality, vision, agent, guardrails; `versions` = both models and prompts, variant, policy, rules, quality thresholds, bandit, price date. `input_summary` = `receipt image WxH, trip T-xxx`. Trip ID = after the last `__`, must match `T-\d{3}`, case ignored; none or unknown → `NO_TRIP`. Text, a missing file, a non-image or an unreadable image → `pipeline.InputError` (the app shows it, logs nothing). Vision runs even when the quality gate fails; the agent is skipped only without vision fields. `variant=None` → `choose_variant()`, which returns `balanced` / `not_built` until task 7; **`main.py` (reference, drift-demo) and `evaluate.py` now pass `EVAL_VARIANT`** (REQ-12.5). Features: brightness, contrast, blur, min_confidence, n_missing (of merchant, city, date, time, total, currency), is_eur, log_total (= log(1+total)); left out when missing. `vision.min_confidence()` now skips null fields (c25's missing date gave 0.0; `n_missing` counts it instead)
+    - Minimal fixes so nothing breaks before 4.1 and 5.4: the App tab shows the decision and the agent's explanation, and turns `InputError` into `gr.Error`; `evaluate.is_correct()` compares the decision and the amount to the cent
+    - 22 tests in `tests/test_pipeline.py`. Live on 6 cases (c01, c14, c20, c25, c27, c33): all right, every record passes `logbook.validate`. **`check.py` passes steps 1–3** (real request served in 5 s and logged with 7 features); step 4 waits for `monitoring/reference_features.csv` (task 6.1)
     - _Requirements: REQ-1.3, REQ-8, REQ-12.5_ · _Depends on: 2.3, 3.2, 3.3_ · ~1.5 h
 
 - [ ] **4. App and logging** — *Sat 28*

@@ -37,14 +37,19 @@ def serve(raw_input: str) -> dict:
 # --- App tab -----------------------------------------------------------------
 
 def on_run(raw_input):
+    # Minimal wiring for task 3.4; task 4.1 builds the real App tab (trip dropdown, fields, codes).
     if raw_input is None or not str(raw_input).strip():
-        raise gr.Error("Give me an input first.")
-    record = serve(raw_input)
+        raise gr.Error("Upload a receipt photo first.")
+    try:
+        record = serve(raw_input)
+    except pipeline.InputError as error:  # not a readable image: shown, not logged (design §12)
+        raise gr.Error(str(error)) from error
     outputs = record["outputs"]
     status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
     return (
-        outputs["component_a"],
-        outputs["component_b"]["reply"],
+        {k: outputs["guardrails"][k] for k in ("decision", "amount_eur", "reason_codes")}
+        | {"fields": outputs["vision"]["fields"]},
+        outputs["agent"]["explanation"] or outputs["agent"]["error"] or "",
         f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
         record["id"],
     )
@@ -88,8 +93,8 @@ with gr.Blocks(title=TITLE) as demo:
         raw_input = gr.Image(type="filepath", label="Receipt photo")
         run_button = gr.Button("Run", variant="primary")
         with gr.Row():
-            out_a = gr.JSON(label="Component A")
-            out_b = gr.Textbox(label="Component B", lines=4)
+            out_a = gr.JSON(label="Decision")
+            out_b = gr.Textbox(label="Agent's explanation", lines=4)
         status = gr.Markdown()
         with gr.Row():
             up = gr.Button("👍")
