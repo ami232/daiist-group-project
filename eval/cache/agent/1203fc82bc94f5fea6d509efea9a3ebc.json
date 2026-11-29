@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:34:25+00:00",
+ "live": {
+  "in": 1765,
+  "out": 56,
+  "eur": 0.0006099368999999999,
+  "seconds": 0.837
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked fuel policy, trip dates, transport mode, and city. Everything complies with the company rules.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tfFDtRi5QPmFn1mOJkmJGRnCoaJJD9wZWeTG4VjByuLkUbCTqJmE0mJqEntxYdhwqrfvJZ8SCqPMZXC0HeRICIeGhM5z1toORn1c0hfsn9ZBKlDA7N0Q1sRQ4ax9RFvz6eoSIJZk6p1aibc_LJSXosZ5bJNoemlbgBd1FCYXYQZs8oACk7uB8A5HaIv3-I"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "QX4Ma4bPBcPbxs0PtOKJoQs",
+  "usage_metadata": {
+   "candidates_token_count": 56,
+   "prompt_token_count": 1765,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1765
+    }
+   ],
+   "total_token_count": 1821
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked fuel policy, trip dates, transport mode, and city. Everything complies with the company rules."
+  }
+ }
+}

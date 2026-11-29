@@ -94,3 +94,47 @@ def test_same_value_diners_and_document_type():
     assert evaluate.same_value("diners", None, None) and not evaluate.same_value("diners", None, 2)
     assert evaluate.same_value("document_type", "pre_bill", "pre_bill")
     assert evaluate._label_value({"diners": "3"}, "diners") == 3
+
+
+# --- end to end (task 5.4) ----------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "expected, eur, decision, amount, leaked, unchecked, held",
+    [("to_pay", 26.67, "to_pay", 26.67, 0, 0, 0),
+     ("to_pay", 26.67, "to_pay", 59.50, 32.83, 0, 0),       # paid above the cap
+     ("to_pay", 26.67, "pending_review", 0.0, 0, 0, 26.67),  # held back
+     ("rejected", None, "to_pay", 136.0, 136.0, 0, 0),       # leaked
+     ("rejected", None, "pending_review", 0.0, 0, 0, 0),
+     ("pending_review", None, "to_pay", 207.7, 0, 207.7, 0)],  # unchecked, not leaked
+)
+def test_money(expected, eur, decision, amount, leaked, unchecked, held):
+    m = evaluate.money(expected, eur, decision, amount)
+    assert (m["leaked_eur"], m["unchecked_eur"], m["held_back_eur"]) == pytest.approx((leaked, unchecked, held))
+
+
+def test_score_decision_flags_wrong_auto_approvals():
+    case = {"expected": "to_pay;26.67"}
+    assert evaluate.score_decision(case, "to_pay", 26.67)["correct"]
+    s = evaluate.score_decision(case, "to_pay", 59.50)
+    assert not s["correct"] and s["wrong_auto_approval"] and s["automatic"]
+    r = evaluate.score_decision({"expected": "pending_review"}, "pending_review", 0.0)
+    assert r["correct"] and not r["automatic"] and not r["wrong_auto_approval"]
+
+
+def test_comparison_table():
+    results = pd.DataFrame({
+        "kind": ["normal", "review"],
+        "correct": [True, True], "automatic": [True, False], "wrong_auto_approval": [False, False],
+        "leaked_eur": [0.0, 0.0], "unchecked_eur": [0.0, 0.0], "held_back_eur": [0.0, 0.0],
+        "baseline_correct": [False, False], "baseline_automatic": [True, True],
+        "baseline_wrong_auto_approval": [True, True],
+        "baseline_leaked_eur": [10.0, 0.0], "baseline_unchecked_eur": [0.0, 50.0], "baseline_held_back_eur": [0.0, 0.0],
+    })
+    t = evaluate.comparison_table(results).set_index(["kind", "system"])
+    assert t.loc[("all", "product"), "safe_automation_rate"] == 0.5 and t.loc[("all", "product"), "review_rate"] == 0.5
+    assert t.loc[("all", "baseline"), "eur_leaked"] == 10.0 and t.loc[("all", "baseline"), "wrong_auto_approvals"] == 2
+    assert t.loc[("review", "baseline"), "eur_paid_unchecked"] == 50.0
+    md = evaluate.summary_markdown(results.assign(id=["c1", "c2"], expected=["to_pay", "pending_review"],
+                                                  expected_eur=[1.0, None], decision=["to_pay", "pending_review"],
+                                                  amount_eur=[1.0, 0.0], reason_codes=["OK", "X"]), evaluate.comparison_table(results))
+    assert "| all | product | 2 | 100% |" in md and "- none" in md

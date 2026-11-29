@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:34:27+00:00",
+ "live": {
+  "in": 1674,
+  "out": 57,
+  "eur": 0.0005873444999999999,
+  "seconds": 0.759
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\"\n  ],\n  \"explanation\": \"Checked the category policy which does not allow personal expenses. Therefore, the expense must be rejected.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3ukAwMCxtLLK4ksNcbv6cHRa-Yr49aAayEWaSnajrPsafFAi0o-1RorPStos-yYko6qLLECSdmUlWrolqll-48AiyvI-A5I9gtc9ntAQLbLNzRYpEMAKadoPuc7rybOwUBXyN-o1GFz7_5cz5Y1BHeNBDksVhFSPavJpvNHlRUXUviV2zUvC9MsZdeI4Ozc"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "Qn4Ma8WdJKS-vdIP0uCDCQ",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1674,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1674
+    }
+   ],
+   "total_token_count": 1731
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED"
+   ],
+   "explanation": "Checked the category policy which does not allow personal expenses. Therefore, the expense must be rejected."
+  }
+ }
+}

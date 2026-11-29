@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:36:10+00:00",
+ "live": {
+  "in": 1342,
+  "out": 81,
+  "eur": 0.0005512785,
+  "seconds": 0.623
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_7460238473918909559",
+        "args": {
+         "trip_id": "T-107"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tNWfgj_LkEk76-RuDk3TDRHJXytXdAvvqH2QouJYhg0qK9IFFT9mqiyIQ2lPU8UGffPewds_ani4RfLdfe5ceevEIQt_222aHks7jHjqq7nYD5TFhcRN4JFTgpkkaryt8UGD9d2wCJh_CkZrDJYN_H-jeS-ojWKztVjqt40Uhi_SaudFwI3H-gMf-aU_Bj"
+      },
+      {
+       "function_call": {
+        "id": "call_7460238473918910158",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_7460238473918906661",
+        "args": {
+         "total": 198,
+         "merchant": "L'AVENUE",
+         "date": "2026-11-09"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "qn4Ma6CNBozr7M8PkvvYoAI",
+  "usage_metadata": {
+   "candidates_token_count": 81,
+   "prompt_token_count": 1342,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1342
+    }
+   ],
+   "total_token_count": 1423
+  }
+ }
+}

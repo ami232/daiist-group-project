@@ -13,15 +13,16 @@ can be traced back):
   (vision_labels.csv, confidence 1.0) instead of Gemini's, so vision errors don't count →
   eval/agent_results.csv (one row per case and variant: the agent's own recommendation and the
   final decision after the guardrails, the amount, the bandit reward) and eval/agent_confusion.csv
-- cases (tasks 5.4-5.6): every case of eval/cases.csv end to end → eval/results.csv
+- cases (task 5.4, REQ-15): every case of eval/cases.csv end to end with the fixed variant, and
+  the baseline (approve everything at face value) → eval/results.csv and eval/summary.md
 
 Offline runs wait out Gemini's free-tier quota (llm.PATIENT) and reuse eval/cache/, so a
 rerun costs nothing.
 """
 
 import csv
+import json
 import sys
-import time
 import unicodedata
 from pathlib import Path
 
@@ -34,6 +35,7 @@ from receipts import agent, llm, policy, quality, rules, vision
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
 RESULTS = ROOT / "eval" / "results.csv"
+SUMMARY = ROOT / "eval" / "summary.md"
 VISION_LABELS = ROOT / "eval" / "vision_labels.csv"
 VISION_RESULTS = ROOT / "eval" / "vision_results.csv"
 VISION_CALIBRATION = ROOT / "eval" / "vision_calibration.csv"
@@ -337,48 +339,177 @@ def print_agent_summary(table: pd.DataFrame, confusion: pd.DataFrame) -> None:
 
 # --- end to end (tasks 5.4-5.6) -----------------------------------------------------------
 
-def is_correct(case: dict, result: dict) -> bool | None:
-    """Right decision, and for `to_pay` the right amount to the cent. (Task 5.4 adds € leaked etc.)"""
-    expected = case["expected"].strip()
-    decision, _, amount = expected.partition(";")
+def is_correct(case: dict, result: dict) -> bool:
+    """Right decision, and for `to_pay` the right amount to the cent (REQ-15.2)."""
+    decision, amount = parse_decision(case["expected"])
     if result["decision"] != decision:
         return False
-    return not amount or abs(result["amount_eur"] - float(amount)) < 0.005
+    return amount is None or abs(result["amount_eur"] - amount) < 0.005
+
+
+def parse_decision(text: str) -> tuple[str, float | None]:
+    """"to_pay;18.54" → ("to_pay", 18.54); "rejected" → ("rejected", None)."""
+    decision, _, amount = str(text).strip().partition(";")
+    return decision.strip(), (float(amount) if amount.strip() else None)
+
+
+def money(expected: str, expected_eur: float | None, decision: str, amount_eur: float) -> dict:
+    """Where the euros went on one case (agreed 2026-11-29).
+
+    - leaked: paid on a case that should be rejected, or paid above the right amount
+    - unchecked: paid on a case that should have gone to a person (kept apart from leaked,
+      because some of it would be paid after the check)
+    - held_back: the right amount of a payable case that was not paid (sent to review or rejected)
+    """
+    paid = amount_eur if decision == rules.TO_PAY else 0.0
+    allowed = (expected_eur or 0.0) if expected == rules.TO_PAY else 0.0
+    return {
+        "leaked_eur": round(max(0.0, paid - allowed), 2) if expected != rules.PENDING else 0.0,
+        "unchecked_eur": round(paid, 2) if expected == rules.PENDING else 0.0,
+        "held_back_eur": round(max(0.0, allowed - paid), 2),
+    }
+
+
+def score_decision(case: dict, decision: str, amount_eur: float) -> dict:
+    """Correctness and money for one system's answer on one case."""
+    expected, expected_eur = parse_decision(case["expected"])
+    correct = is_correct(case, {"decision": decision, "amount_eur": amount_eur})
+    return {
+        "decision": decision,
+        "amount_eur": round(amount_eur, 2),
+        "correct": correct,
+        "automatic": decision != rules.PENDING,
+        "wrong_auto_approval": decision == rules.TO_PAY and not correct,
+        **money(expected, expected_eur, decision, amount_eur),
+    }
 
 
 def end_to_end() -> pd.DataFrame:
+    """Every case through the whole pipeline with the fixed variant, and the baseline (REQ-15)."""
     with CASES.open(newline="", encoding="utf-8") as f:
         cases = [r for r in csv.DictReader(f) if (r.get("input") or "").strip()]
     rows = []
     for i, case in enumerate(cases, 1):
-        print(f"  {i}/{len(cases)}", end="\r", flush=True)
-        started = time.perf_counter()
+        print(f"  case {i}/{len(cases)}", end="\r", flush=True)
         result = pipeline.run(case["input"], variant=pipeline.EVAL_VARIANT)  # fixed variant (REQ-12.5)
-        rows.append({
-            "id": case["id"],
-            "kind": case["kind"].strip().lower(),
-            "review": result["review"],
-            "correct": is_correct(case, result),
-            "latency_s": round(time.perf_counter() - started, 3),
-            "tokens": result["tokens"],
-            "cost_eur": result["cost_eur"],
-            "outputs": result["outputs"],
-        })
+        rows.append(case_row(case, result))
     results = pd.DataFrame(rows)
     results.to_csv(RESULTS, index=False)
-    print(f"Wrote {RESULTS.relative_to(ROOT)} ({len(results)} cases).\n")
+    print(f"Wrote {RESULTS.relative_to(ROOT)} ({len(results)} cases).")
 
-    by_kind = results.groupby("kind").agg(
-        cases=("id", "count"),
-        sent_to_review=("review", "mean"),
-        correct=("correct", "mean"),
-        median_latency_s=("latency_s", "median"),
-        mean_cost_eur=("cost_eur", "mean"),
-    )
-    print(by_kind.round(3).to_string())
-    print(f"\nTotal cost of this run: €{results['cost_eur'].sum():.4f}, {results['tokens'].sum()} tokens.")
-    # TODO 5.4: the baseline, € leaked and held back; 5.5: the judge; 5.6: cost and latency
+    table = comparison_table(results)
+    SUMMARY.write_text(summary_markdown(results, table), encoding="utf-8")
+    print(f"Wrote {SUMMARY.relative_to(ROOT)}.\n")
+    print(table.to_string(index=False))
+    wrong = results[~results.correct]
+    if len(wrong):
+        print("\nWrong decisions:")
+        print(wrong[["id", "kind", "expected", "decision", "amount_eur", "reason_codes"]].to_string(index=False))
     return results
+
+
+def case_row(case: dict, result: dict) -> dict:
+    """One row of results.csv: the product's answer, the baseline's, and what each paid or held back."""
+    outputs = result["outputs"]
+    vision_live = outputs["vision"].get("live") or {}
+    agent_live = outputs["agent"].get("live") or {}
+    product = score_decision(case, result["decision"], result["amount_eur"])
+    base_decision, base_eur = parse_decision(case["baseline"])
+    baseline = score_decision(case, base_decision, base_eur or 0.0)
+    expected, expected_eur = parse_decision(case["expected"])
+    return {
+        "id": case["id"],
+        "kind": case["kind"].strip().lower(),
+        "input": case["input"],
+        "expected": expected,
+        "expected_eur": expected_eur,
+        **product,
+        "review": result["review"],
+        "reason_codes": " ".join(result["reason_codes"]),
+        "explanation": outputs["agent"].get("explanation") or "",
+        **{f"baseline_{k}": v for k, v in baseline.items()},
+        # what the answer cost when Gemini produced it (kept on cached runs, so 5.6 works offline)
+        "tokens": (vision_live.get("in", 0) + vision_live.get("out", 0)
+                   + agent_live.get("in", 0) + agent_live.get("out", 0)),
+        "cost_eur": round((vision_live.get("eur") or 0.0) + (agent_live.get("eur") or 0.0), 6),
+        "vision_s": vision_live.get("seconds"),
+        "agent_s": agent_live.get("seconds"),
+        "latency_s": round((vision_live.get("seconds") or 0.0) + (agent_live.get("seconds") or 0.0), 3),
+        "cache_hit": result["cache_hit"],
+        "outputs": json.dumps(outputs, ensure_ascii=False, default=str),
+    }
+
+
+KINDS = ("normal", "hard", "review", "out_of_scope")
+
+
+def comparison_table(results: pd.DataFrame) -> pd.DataFrame:
+    """Product against baseline, overall and by kind (REQ-15.3)."""
+    rows = []
+    for kind in ("all",) + KINDS:
+        sub = results if kind == "all" else results[results.kind == kind]
+        if not len(sub):
+            continue
+        for system, prefix in (("product", ""), ("baseline", "baseline_")):
+            correct = sub[f"{prefix}correct"].astype(bool)
+            automatic = sub[f"{prefix}automatic"].astype(bool)
+            rows.append({
+                "kind": kind,
+                "system": system,
+                "cases": len(sub),
+                "accuracy": round(correct.mean(), 3),
+                "eur_leaked": round(sub[f"{prefix}leaked_eur"].sum(), 2),
+                "eur_paid_unchecked": round(sub[f"{prefix}unchecked_eur"].sum(), 2),
+                "eur_held_back": round(sub[f"{prefix}held_back_eur"].sum(), 2),
+                "wrong_auto_approvals": int(sub[f"{prefix}wrong_auto_approval"].sum()),
+                "safe_automation_rate": round((correct & automatic).mean(), 3),
+                "review_rate": round((~automatic).mean(), 3),
+            })
+    return pd.DataFrame(rows)
+
+
+SUMMARY_DEFINITIONS = """Definitions:
+- **€ leaked**: paid on a case that should be rejected, plus anything paid above the right amount
+- **€ paid unchecked**: paid automatically on a case that should have gone to a person (kept apart from
+  leaked, because some of it would be paid after the check)
+- **€ held back**: the right amount of a payable case that was not paid automatically (review or rejection)
+- **Wrong auto-approval**: `to_pay` when the case is not a correct `to_pay` (wrong decision or wrong amount)
+- **Safe automation rate**: share of cases decided automatically (`to_pay` or `rejected`) and correctly
+- **Review rate**: share of cases sent to `pending_review`"""
+
+
+def summary_markdown(results: pd.DataFrame, table: pd.DataFrame) -> str:
+    """eval/summary.md: the numbers REPORT.md quotes, written by code so they can be traced."""
+    lines = [
+        "# End-to-end evaluation",
+        "",
+        "Generated by `uv run python evaluate.py cases` (task 5.4, REQ-15). Do not edit by hand.",
+        "",
+        f"- {len(results)} cases from `eval/cases.csv`; prompt variant `{pipeline.EVAL_VARIANT}` (fixed); "
+        f"vision `{vision.PROMPT_VERSION}`; agent `{agent.PROMPT_VERSION}`; confidence threshold T = {rules.CONFIDENCE_T}",
+        "- Baseline: approve every receipt at face value (the `baseline` column: `to_pay` with the printed total)",
+        "- A case is correct when the decision matches `expected` and, for `to_pay`, the amount is within €0.01",
+        "",
+        "## Product against baseline",
+        "",
+        "| Kind | System | Cases | Accuracy | € leaked | € paid unchecked | € held back "
+        "| Wrong auto-approvals | Safe automation | Review rate |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in table.itertuples():
+        lines.append(
+            f"| {r.kind} | {r.system} | {r.cases} | {r.accuracy:.0%} | €{r.eur_leaked:,.2f} | €{r.eur_paid_unchecked:,.2f} "
+            f"| €{r.eur_held_back:,.2f} | {r.wrong_auto_approvals} | {r.safe_automation_rate:.0%} | {r.review_rate:.0%} |"
+        )
+    lines += ["", SUMMARY_DEFINITIONS, "", "## Cases the product got wrong", ""]
+    wrong = results[~results.correct]
+    for r in wrong.itertuples():
+        want = r.expected + (f" €{r.expected_eur:.2f}" if pd.notna(r.expected_eur) else "")
+        got = r.decision + (f" €{r.amount_eur:.2f}" if r.decision == rules.TO_PAY else "")
+        lines.append(f"- {r.id} ({r.kind}): expected {want}, got {got} ({r.reason_codes})")
+    if not len(wrong):
+        lines.append("- none")
+    return "\n".join(lines) + "\n"
 
 
 PARTS = {"vision": vision_evaluation, "agent": agent_evaluation, "cases": end_to_end}
