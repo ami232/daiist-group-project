@@ -39,9 +39,9 @@ VERSIONS = {
 }
 
 # Review rule: a case goes to a person when ANY of these holds.
-# PROPOSED values, to be agreed by the team and justified in REPORT.md with the evaluation numbers.
+# Why these values: REPORT.md, "Decision".
 REVIEW_BELOW_CONFIDENCE = 0.7   # component A is unsure (same 0.7 as in prompts/decision_v1.txt)
-REVIEW_ABOVE_VALUE_EUR = 100.0  # a wrong approval above this costs more than an agent's review
+REVIEW_ABOVE_VALUE_EUR = 100.0  # a wrong approval above this costs more than 40 agent reviews (~€2 each)
 # ...or there is no photo, the vision call failed, component B chose "escalate",
 # said the request is out of scope, or the LLM call failed.
 

@@ -47,7 +47,7 @@ A_LABELS = {"damaged", "undamaged"}
 DECISIONS = {"approve", "deny", "escalate"}
 
 # The baseline (REPORT.md, "Business case"): an agent assesses every claim by hand.
-# PROPOSED assumptions, to be agreed by the team and sourced in REPORT.md.
+# Assumptions from REPORT.md, "Business case".
 BASELINE_MIN_PER_CLAIM = 5.0    # minutes of agent time per claim
 BASELINE_EUR_PER_HOUR = 25.0    # fully loaded agent cost
 BASELINE_EUR_PER_CLAIM = BASELINE_MIN_PER_CLAIM / 60 * BASELINE_EUR_PER_HOUR
