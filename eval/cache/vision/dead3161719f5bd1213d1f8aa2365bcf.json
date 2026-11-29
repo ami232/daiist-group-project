@@ -1,0 +1,70 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T17:25:08+00:00",
+ "live": {
+  "in": 2533,
+  "out": 246,
+  "eur": 0.0012526322999999997,
+  "seconds": 3.036
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": false,\n  \"document_type\": \"other\",\n  \"merchant\": \"Ayuntamiento de Madrid\",\n  \"city\": \"Madrid\",\n  \"category\": \"parking_tolls\",\n  \"date\": \"2026-10-19\",\n  \"time\": \"15:19\",\n  \"total\": 90,\n  \"currency\": \"EUR\",\n  \"vat\": null,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.99,\n    \"merchant\": 0.8,\n    \"city\": 0.99,\n    \"category\": 0.99,\n    \"date\": 0.99,\n    \"time\": 0.99,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.99,\n    \"diners\": 1.00\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3t4PKjswa7pXBrFDfggvabovnc_4Gq_NjrFVn1M2DJCzENcKWizgLj9Q8sqTGlc5PNPRva5uqYA_oxnOhVaVRPRhfi1XWU3bMz0SePRK1pTW3u4bquulSqw_aW8choLkzunJSwd6TxiO3Tp6nzDZE6vY4PlauqCImhMD__ZGo3jd5qdnIkVbohapd4GmPLs"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "8l8Ma6X7BOv-vdIP4raT6Qo",
+  "usage_metadata": {
+   "candidates_token_count": 246,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2779
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": false,
+   "document_type": "other",
+   "merchant": "Ayuntamiento de Madrid",
+   "city": "Madrid",
+   "category": "parking_tolls",
+   "date": "2026-10-19",
+   "time": "15:19",
+   "total": 90.0,
+   "currency": "EUR",
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.99,
+    "merchant": 0.8,
+    "city": 0.99,
+    "category": 0.99,
+    "date": 0.99,
+    "time": 0.99,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.99,
+    "diners": 1.0
+   }
+  }
+ }
+}

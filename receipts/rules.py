@@ -33,9 +33,12 @@ from receipts import policy
 
 RULES_VERSION = "rules-v1"
 
-# PLACEHOLDER (task 3.2). Task 5.1 sets T from the vision calibration (accuracy by
-# confidence band, REQ-13.2); REPORT.md justifies it.
-CONFIDENCE_T = 0.6
+# Set in task 5.1 from the vision calibration (REQ-13.2, eval/vision_calibration.csv), agreed
+# with the team: the [0.90, 0.95) band has 18 values, all right, and below 0.9 there are only
+# 3 values, too few to trust. On the 43 labelled receipts, T = 0.9 sends 2 to review. The 3
+# wrong values (photocopies r07a, r10a) were all read at 0.95: catching them needs T = 0.96,
+# which sends 33 of 43 receipts to review, so they are documented in REPORT.md instead.
+CONFIDENCE_T = 0.9
 
 # The fields the hard rules and the amount rely on. city and document_type are the agent's
 # to judge; merchant only matters for DUPLICATE, which lists it in its own fields.

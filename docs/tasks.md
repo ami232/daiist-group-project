@@ -179,9 +179,14 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **5. Evaluation** — *Sun 29*
 
-  - [ ] 5.1 Vision evaluation
+  - [x] 5.1 Vision evaluation
     - Exact match, category accuracy, merchant CER, `is_receipt`; accuracy by confidence band → choose the threshold T
     - _Requirements: REQ-13.1, REQ-13.2_ · _Depends on: 1.2, 2.3_ · ~1.5 h
+    - **Done 2026-11-29:** `evaluate.py vision` (also part of `main.py evaluate`) runs vision v2 on the 45 labelled photos → `eval/vision_results.csv` (label, prediction, confidence and score per field per photo) and `eval/vision_calibration.csv`. Null label = not on the receipt, so null = null is right; fields are scored only on receipts; merchant CER after `policy.normalise_merchant`. 15 tests in `tests/test_evaluate.py`
+    - **Results (43 receipts):** total 98 %, date 95 %, time 91 %, category 100 %, currency 100 %, city 91 %, merchant CER 0.07; `is_receipt` 100 % (both photos of the fine caught). Phone photos (30): total and date 100 %. Photocopies (13): total 92 %, date 85 %, city 77 %. 8 pre-bills spotted. Live cost €0.0012 median per photo, 2.2 s median, 5.3 s p95
+    - **Errors in the fields the rules use (3 of 216 values, all photocopies, all at confidence 0.95):** r07a total 46.96 for 46.86 and date 06-06 for 06-04 (c08 is rejected as personal anyway); **r10a: a made-up date (2020-10-25) on a photocopy whose date is cut off** → c26 would be rejected (date outside the trip) instead of reviewed for the missing date: no money paid wrongly, but a wrong rejection. Minor: times off by 1–2 min (r20b, r28a/b), city spellings, Alcobendas again on the cut r06a, no merchant on r24 (Adolfo Dominguez)
+    - **T = 0.9** (`rules.CONFIDENCE_T`, agreed with the team). Accuracy by band: phone photos 100 % in every band; photocopies 16/19 in (0.90, 0.95], 100 % elsewhere. [0.90, 0.95) holds 18 values, all right; below 0.9 only 3 values, too few to trust. Receipts sent to review with `LOW_CONFIDENCE`: T 0.6/0.8 → 0 of 43, **0.9 → 2**, 0.95 → 18, 0.96 → 33 (the first T that catches all 3 errors). **For REPORT.md:** confidence doesn't flag these photocopy errors; low-resolution photocopies (misread digits, a cut date made up) are the main known vision risk. A prompt fix (v3) would invalidate the vision cache and the reference features: left for Monday if there is time
+    - Note: the agent's balanced prompt says "trust a field read with a confidence of 0.6 or more"; that is the agent's own judgement and is left as it is (changing it would invalidate the agent cache). The guardrails apply T = 0.9 on their own
 
   - [ ] 5.2 Vision comparison (`eval/compare_vision.py`)
     - Roboflow over plain HTTP → `TotalPrice` box rate and confidence → crops → Gemini on the crop; Gemini on the full image
