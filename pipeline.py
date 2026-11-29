@@ -19,13 +19,16 @@ check.py all read it:
         "cost_eur": float,             # cost of this request in euros
     }
 
-`raw_input` is one string (the App tab's input and the `input` column of
-eval/cases.csv use the same convention):
+`raw_input` is one string (the App tab builds it this way; in eval/cases.csv keep
+`input` a bare photo path and put the text in the `claim` column, because check.py
+requires every `eval/...` input to be an existing file, see eval/README.md):
 
     eval/inputs/c01.jpg                      a photo, no claim text
     eval/inputs/c01.jpg | arrived crushed    a photo plus the claim text
     the box arrived crushed                  text only: no photo, so it goes to review
 """
+
+from pathlib import Path
 
 import decision
 import vision
@@ -62,16 +65,19 @@ def component_a(image_path: str | None) -> dict:
         result = vision.classify(image_path)
     except vision.VisionError as error:
         return {"label": "vision_error", "confidence": 0.0, "error": str(error)}
-    return {k: result[k] for k in ("label", "confidence", "model_label", "latency_s")}
+    return {k: result[k] for k in ("label", "confidence", "model_label", "latency_s", "cached")}
 
 
-def component_b(claim_text: str, a: dict, claim_value_eur: float | None = None) -> dict:
+def component_b(claim_text: str, a: dict, claim_value_eur: float | None = None, style: str | None = None) -> dict:
     """Component B (decision.py): Gemini drafts approve / deny / escalate and the customer reply from A's output.
 
     use_cache: identical photo + text give the identical answer anyway (temperature 0),
     and `main.py reference` and the evaluation re-run the same inputs often.
+
+    `style` is the reply style chosen by the bandit (bandit.py), or None for the
+    plain decision_v1 prompt (evaluation, drift demo, check.py).
     """
-    return decision.decide(a, claim_text, claim_value_eur, use_cache=True)
+    return decision.decide(a, claim_text, claim_value_eur, use_cache=True, style=style)
 
 
 def input_features(image_path: str | None, claim_text: str) -> dict[str, float]:
@@ -81,7 +87,7 @@ def input_features(image_path: str | None, claim_text: str) -> dict[str, float]:
     photos without claim text, so a text feature like word count would differ from
     real cases by construction and make the drift alert fire on normal traffic.
     """
-    photo = vision.features(image_path) if image_path else {"brightness": 0.0, "megapixels": 0.0}
+    photo = vision.features(image_path) if image_path else dict.fromkeys(vision.FEATURE_NAMES, 0.0)
     return {"has_photo": 1.0 if image_path else 0.0, **photo}
 
 
@@ -95,14 +101,21 @@ def needs_review(a: dict, b: dict, claim_value_eur: float | None = None) -> bool
     )
 
 
-def run(raw_input: str, claim_text: str | None = None, claim_value_eur: float | None = None) -> dict:
+def run(
+    raw_input: str,
+    claim_text: str | None = None,
+    claim_value_eur: float | None = None,
+    style: str | None = None,
+) -> dict:
     image_path, parsed_text = parse_input(raw_input)
     claim = parsed_text if claim_text is None else claim_text
     a = component_a(image_path)
-    b = component_b(claim, a, claim_value_eur)
+    b = component_b(claim, a, claim_value_eur, style=style)
     usage = {k: b.pop(k) for k in ("tokens", "input_tokens", "output_tokens", "cost_eur", "latency_s")}
+    # Per-component usage stays in B's output (logged), for the cost and latency table in REPORT.md.
+    b["usage"] = usage
     features = input_features(image_path, claim) | {"confidence": a["confidence"]}
-    photo_name = image_path.rsplit("/", 1)[-1] if image_path else "no photo"
+    photo_name = Path(image_path).name if image_path else "no photo"  # never the full (user) path
     return {
         "input_summary": f"[{photo_name}] {claim}"[:120],
         "features": features,

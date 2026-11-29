@@ -1,9 +1,12 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PLACEHOLDERS. Choose yours and justify them in
-REPORT.md: how many false alarms on normal inputs you accept, and how big a
-shift has to be before it matters for your product.
+The thresholds below are PROPOSED values. The team confirms them and justifies
+them in REPORT.md: how many false alarms on normal inputs you accept, and how
+big a shift has to be before it matters for the product.
+
+Alerts: drift in an input feature (PSI, see `drift`), share of 👎, and share of
+requests sent to review.
 """
 
 from pathlib import Path
@@ -15,11 +18,22 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
+PSI_ALERT = 0.25       # PROPOSED: alert when a feature's PSI exceeds this (the usual "large shift" line)...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+THUMBS_DOWN_ALERT = 0.4  # PROPOSED: alert when this share of rated requests is 👎
+# PROPOSED: alert when more than this share of recent requests goes to a person. The business
+# case needs >= 50% automation (REPORT.md), so a review rate above 60% means the product no
+# longer pays for itself; check it against the review rate measured in `main.py evaluate`.
+REVIEW_RATE_ALERT = 0.6
+
+# Features that can fire the drift alert. All features are still shown in the drift table.
+# `confidence` is shown but does not alert: the reference images come from the dataset the
+# Roboflow model was trained on, so its confidence on them is higher than on any new photo,
+# and a confidence alert would fire on perfectly normal traffic. Low confidence is already
+# handled per request by the review rule and tracked over time in the quality chart.
+ALERT_FEATURES = ("has_photo", "brightness", "contrast", "sharpness")
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -83,7 +97,8 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
             value = psi(reference[feature], current[feature])
             noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
             threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
-            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": bool(value > threshold)})
+            alert = bool(value > threshold) and feature in ALERT_FEATURES
+            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": alert})
     return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
 
 
@@ -99,9 +114,13 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
         return pd.DataFrame(columns=["time", "signal", "value"])
     df = logs.set_index("timestamp")
     rated = df["feedback"].dropna().astype(float)
+    decisions = df["outputs"].map(
+        lambda o: (o.get("component_b") or {}).get("decision") if isinstance(o, dict) else None
+    ) if "outputs" in df else pd.Series(index=df.index, dtype=object)
     signals = pd.DataFrame({
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
         "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
+        "share escalated by the LLM": (decisions == "escalate").astype(float).resample(freq).mean(),
     })
     if "f_confidence" in df:
         signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
@@ -136,4 +155,48 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
+    if len(window) >= MIN_WINDOW and window["review"].astype(float).mean() > REVIEW_RATE_ALERT:
+        fired.append(f"{window['review'].astype(float).mean():.0%} of the last {len(window)} requests went to a person "
+                     f"(> {REVIEW_RATE_ALERT:.0%}): the automation the business case relies on is gone.")
     return fired
+
+
+def feature_comparison(reference: pd.DataFrame, live: pd.DataFrame | None) -> pd.DataFrame:
+    """Mean and 10/50/90th percentiles of each feature, reference set vs recent requests.
+
+    Shows *how* a feature drifted (darker? blurrier?), which the PSI number alone does not.
+    """
+    rows = []
+    for name, frame in (("reference", reference), ("recent", live)):
+        if frame is None or frame.empty:
+            continue
+        for feature in reference.columns:
+            if feature not in frame.columns:
+                continue
+            values = pd.to_numeric(frame[feature], errors="coerce").dropna()
+            if values.empty:
+                continue
+            rows.append({
+                "feature": feature, "set": name, "n": len(values),
+                "mean": round(values.mean(), 3),
+                "p10": round(values.quantile(0.1), 3),
+                "p50": round(values.quantile(0.5), 3),
+                "p90": round(values.quantile(0.9), 3),
+            })
+    out = pd.DataFrame(rows, columns=["feature", "set", "n", "mean", "p10", "p50", "p90"])
+    return out.sort_values(["feature", "set"]).reset_index(drop=True)
+
+
+def decision_mix(logs: pd.DataFrame, recent: int = WINDOW) -> pd.DataFrame:
+    """Share of approve / deny / escalate, all time vs the last `recent` requests (long format, for a bar plot)."""
+    if logs.empty or "outputs" not in logs.columns:
+        return pd.DataFrame(columns=["decision", "share", "period"])
+    decisions = logs["outputs"].map(
+        lambda o: (o.get("component_b") or {}).get("decision") if isinstance(o, dict) else None
+    ).dropna()
+    rows = []
+    for period, values in (("all time", decisions), (f"last {min(recent, len(decisions))}", decisions.tail(recent))):
+        shares = values.value_counts(normalize=True)
+        rows += [{"decision": d, "share": round(float(shares.get(d, 0.0)), 3), "period": period}
+                 for d in ("approve", "deny", "escalate")]
+    return pd.DataFrame(rows)

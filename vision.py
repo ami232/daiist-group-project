@@ -51,15 +51,40 @@ def is_image(raw: str) -> bool:
     )
 
 
+FEATURE_SIZE = 256  # features are computed on a thumbnail of this size (longest side)
+FEATURE_NAMES = ("brightness", "contrast", "sharpness")
+
+
 def features(image_path: str) -> dict[str, float]:
-    """Numbers that describe the photo, for the drift check."""
+    """Numbers that describe the photo, for the drift check.
+
+    All three are computed on a FEATURE_SIZE thumbnail, so they do not depend on
+    the camera's resolution: the reference images are dataset images resized to
+    1024 px (sample_reference.py), while our own photos and app uploads come
+    straight from a phone. A resolution feature (megapixels) would make the drift
+    alert fire on perfectly normal phone photos.
+
+    - brightness: mean grey level, 0 (black) to 1 (white). Darker photos lower it.
+    - contrast:   standard deviation of the grey levels, 0 to ~0.5.
+    - sharpness:  mean absolute difference between neighbouring pixels (a cheap
+                  edge-energy measure). Blurred photos lower it.
+    """
     with Image.open(image_path) as im:
         gray = im.convert("L")
-        pixels = list(gray.getdata())
-        return {
-            "brightness": round(sum(pixels) / len(pixels) / 255, 3),
-            "megapixels": round(im.width * im.height / 1e6, 3),
-        }
+        gray.thumbnail((FEATURE_SIZE, FEATURE_SIZE))
+        w = gray.size[0]
+        px = list(gray.getdata())
+    n = len(px)
+    mean = sum(px) / n
+    std = (sum((p - mean) ** 2 for p in px) / n) ** 0.5
+    diffs = [abs(px[i] - px[i + 1]) for i in range(n - 1) if (i + 1) % w]  # horizontal neighbours
+    diffs += [abs(px[i] - px[i + w]) for i in range(n - w)]                 # vertical neighbours
+    sharp = sum(diffs) / len(diffs) if diffs else 0.0
+    return {
+        "brightness": round(mean / 255, 3),
+        "contrast": round(std / 255, 3),
+        "sharpness": round(sharp / 255, 4),
+    }
 
 
 def _load_cache() -> dict:
