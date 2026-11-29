@@ -28,6 +28,7 @@ eval/cases.csv use the same convention):
 """
 
 import decision
+import reply_styles
 import vision
 
 VERSIONS = {
@@ -95,20 +96,41 @@ def needs_review(a: dict, b: dict, claim_value_eur: float | None = None) -> bool
     )
 
 
-def run(raw_input: str, claim_text: str | None = None, claim_value_eur: float | None = None) -> dict:
+def apply_style(b: dict, style: str) -> dict:
+    """RL bonus: rewrite B's reply in the style the bandit chose (reply_styles.py).
+
+    Runs AFTER the decision and only touches the reply text, so the decision and the
+    review rule are the same whatever the style. If B already failed, nothing is rewritten.
+    """
+    if "error" in b:
+        style = reply_styles.DEFAULT
+    styled = reply_styles.restyle(b["decision"], b["reply"], style)
+    if styled["reply"] != b["reply"]:
+        b["reply_standard"] = b["reply"]  # B's original reply, kept for the judge and the logs
+    b["reply"], b["style"] = styled["reply"], styled["style"]
+    if "error" in styled:
+        b["style_error"] = styled["error"]
+    return styled
+
+
+def run(raw_input: str, claim_text: str | None = None, claim_value_eur: float | None = None,
+        style: str | None = None) -> dict:
+    """`style`: the reply style chosen by the RL bandit (app.py, App tab only). None = reply_styles.DEFAULT,
+    i.e. B's own reply with no extra call, which is what evaluate.py, check.py and /run use."""
     image_path, parsed_text = parse_input(raw_input)
     claim = parsed_text if claim_text is None else claim_text
     a = component_a(image_path)
     b = component_b(claim, a, claim_value_eur)
     usage = {k: b.pop(k) for k in ("tokens", "input_tokens", "output_tokens", "cost_eur", "latency_s")}
+    styled = apply_style(b, style or reply_styles.DEFAULT)
     features = input_features(image_path, claim) | {"confidence": a["confidence"]}
     photo_name = image_path.rsplit("/", 1)[-1] if image_path else "no photo"
     return {
         "input_summary": f"[{photo_name}] {claim}"[:120],
         "features": features,
         "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS | {"component_b": b["version"]},
+        "versions": VERSIONS | {"component_b": b["version"], "reply_style": reply_styles.version(b["style"])},
         "review": needs_review(a, b, claim_value_eur),
-        "tokens": usage["tokens"],
-        "cost_eur": usage["cost_eur"],
+        "tokens": usage["tokens"] + styled["tokens"],
+        "cost_eur": round(usage["cost_eur"] + styled["cost_eur"], 6),
     }

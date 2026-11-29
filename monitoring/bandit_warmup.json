@@ -1,0 +1,36 @@
+{
+  "simulated": true,
+  "generated_by": "uv run python bandit_sim.py warmup",
+  "created": "2026-11-28",
+  "assumptions": {
+    "thumbs_up_by_style": {
+      "standard": 0.6,
+      "concise": 0.66,
+      "empathetic": 0.72
+    },
+    "p_rated": 0.5,
+    "requests": 600,
+    "seed": 232
+  },
+  "prior_weight_cap": 10,
+  "styles": {
+    "standard": {
+      "sim_shown": 211,
+      "sim_ratings": 91,
+      "sim_ups": 58,
+      "mean": 0.6374
+    },
+    "concise": {
+      "sim_shown": 209,
+      "sim_ratings": 95,
+      "sim_ups": 68,
+      "mean": 0.7158
+    },
+    "empathetic": {
+      "sim_shown": 180,
+      "sim_ratings": 84,
+      "sim_ups": 61,
+      "mean": 0.7262
+    }
+  }
+}

@@ -8,7 +8,7 @@
 |---|---|---|
 | Yasmin | yastandon | Vision component, pipeline, app wiring, evaluation harness, datasets |
 | Manu | Manucallej | LLM component (decision + reply), LLM judge, review rule, cost tracking |
-| | | |
+| Jean | jeancarlosie | Reinforcement-learning bonus: reply-style bandit, simulator, RL monitoring, report section |
 | | | |
 | | | |
 
@@ -26,3 +26,6 @@
 | 2026-11-28 | Yasmin | Component A: Roboflow hosted damage classifier with cache and image drift features (`vision.py`); integrated both components in `pipeline.py` with the one-string input convention (photo \| claim). |
 | 2026-11-28 | Yasmin | App tab (photo upload, claim, order value, decision + reply view) keeping `/run` compatible with check.py; `render.yaml` service name; `make_shifted.py` and `sample_reference.py` for the eval files. |
 | 2026-11-29 | Yasmin | `evaluate.py`: component A accuracy, end-to-end correctness by kind, judge wiring and agreement with human labels, baseline cost comparison. |
+| 2026-11-25 | Jean | RL bonus: epsilon-greedy reply-style bandit rebuilt from the logs (`bandit.py`), simulator warm-up and exploration-strategy comparison (`bandit_sim.py`, `monitoring/bandit_warmup.json`, `eval/bandit_simulation.csv`). |
+| 2026-11-28 | Jean | RL bonus: ported onto the Gemini pipeline: reply styles as a rewrite step after component B, so the decision cannot change (`reply_styles.py`, `prompts/restyle_v1.txt`, `pipeline.py`); bandit on App-tab requests only, feedback → policy update, RL panel in Monitoring (`app.py`). |
+| 2026-11-28 | Jean | RL bonus: offline self-test, style audit with the LLM judge, evidence from the real logs, REPORT.md bonus section. |

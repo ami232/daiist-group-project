@@ -12,6 +12,7 @@ import time
 
 import gradio as gr
 
+import bandit
 import env
 import logbook
 import monitor
@@ -19,6 +20,7 @@ import pipeline
 
 env.load_env()
 LOG_TARGET = logbook.start()
+bandit.refresh()  # RL bonus: rebuild the reply-style policy from the logs (simulated prior + real feedback)
 
 TITLE = "Damage Claim Triage"
 DESCRIPTION = (
@@ -28,14 +30,23 @@ DESCRIPTION = (
 )
 
 
-def serve(raw_input: str, claim_value_eur: float | None = None) -> dict:
+def serve(raw_input: str, claim_value_eur: float | None = None, use_bandit: bool = False) -> dict:
     """Run one request through the pipeline, log it, and return the logged record.
 
     `raw_input` is one string: a photo path, `photo path | claim text`, or text only
     (the convention of pipeline.py and eval/cases.csv). check.py calls this directly.
+
+    RL bonus: `use_bandit=True` (App tab only) lets the bandit choose the reply style and
+    logs the choice and the policy state in `rl`. check.py and /run keep the default style.
     """
     started = time.perf_counter()
-    result = pipeline.run(raw_input, claim_value_eur=claim_value_eur)
+    choice = bandit.choose() if use_bandit else None
+    result = pipeline.run(raw_input, claim_value_eur=claim_value_eur, style=choice and choice["style"])
+    if choice:
+        served = result["outputs"]["component_b"]["style"]
+        if served != choice["style"]:  # the rewrite failed: credit the reward to what was shown
+            choice |= {"style": served, "chosen_style": choice["style"], "fallback": True}
+        result["rl"] = choice
     return logbook.log_request(result | {"latency_s": round(time.perf_counter() - started, 3)})
 
 
@@ -51,6 +62,7 @@ def _present(record: dict) -> tuple:
         b["reply"],
         f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
         record["id"],
+        bandit.describe(record["rl"]) if "rl" in record else "",
     )
 
 
@@ -58,7 +70,7 @@ def on_run(photo, claim, value):
     if photo is None and not str(claim or "").strip():
         raise gr.Error("Upload a photo of the parcel (and ideally the customer's message) first.")
     combined = f"{photo} | {claim or ''}" if photo else str(claim)
-    return _present(serve(combined, claim_value_eur=float(value) if value else None))
+    return _present(serve(combined, claim_value_eur=float(value) if value else None, use_bandit=True))
 
 
 def on_run_api(raw_input):
@@ -71,9 +83,10 @@ def on_run_api(raw_input):
 def on_feedback(request_id, value):
     if not request_id:
         gr.Warning("Run a request first.")
-        return
+        return gr.update()
     logbook.log_feedback(request_id, value)
     gr.Info("Thanks for the feedback.")
+    return bandit.after_feedback(request_id, value)  # RL bonus: reward -> policy update, shown under the reply
 
 
 # --- Monitoring tab ----------------------------------------------------------
@@ -113,14 +126,15 @@ with gr.Blocks(title=TITLE) as demo:
                 out_decision = gr.Markdown(label="Decision")
                 out_reply = gr.Textbox(label="Reply to the customer", lines=5)
                 status = gr.Markdown()
+                rl_note = gr.Markdown()  # RL bonus: which reply style the bandit chose, and what a rating changed
                 out_a = gr.JSON(label="What the vision model saw")
                 with gr.Row():
                     up = gr.Button("👍")
                     down = gr.Button("👎")
         run_button.click(on_run, [photo, claim, value],
-                         [out_a, out_decision, out_reply, status, request_id], api_name=False)
-        up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
-        down.click(lambda rid: on_feedback(rid, -1), request_id, None, api_name=False)
+                         [out_a, out_decision, out_reply, status, request_id, rl_note], api_name=False)
+        up.click(lambda rid: on_feedback(rid, +1), request_id, rl_note, api_name=False)
+        down.click(lambda rid: on_feedback(rid, -1), request_id, rl_note, api_name=False)
 
         # The /run endpoint for check.py: one input string, the whole logged record back.
         # The row is invisible but the endpoint is real.
@@ -140,6 +154,24 @@ with gr.Blocks(title=TITLE) as demo:
         outputs = [alert_box, summary_table, quality_plot, drift_table]
         refresh.click(on_refresh, None, outputs, api_name=False)
         demo.load(on_refresh, None, outputs, api_name=False)
+
+        # RL bonus: the reply-style bandit, rebuilt from the logs on every refresh.
+        with gr.Accordion("Reinforcement learning: reply-style bandit", open=True):
+            rl_status = gr.Markdown()
+            rl_table = gr.Dataframe(label="Policy now: simulated prior + real feedback", interactive=False)
+            rl_learning = gr.LinePlot(
+                x="rating", y="estimate", color="style", height=280, y_lim=[0, 1],
+                color_map=bandit.COLORS, colors_in_legend=bandit.STYLES,
+                label=f"Estimated 👍 rate per style after each real rating (0 = simulated prior only). {bandit.LEGEND}",
+            )
+            rl_traffic = gr.LinePlot(
+                x="request", y="share", color="style", height=280, y_lim=[0, 1],
+                color_map=bandit.COLORS, colors_in_legend=bandit.STYLES,
+                label=f"Behaviour: share of each style in the last 10 App-tab requests. {bandit.LEGEND}",
+            )
+        rl_outputs = [rl_status, rl_table, rl_learning, rl_traffic]
+        refresh.click(bandit.monitoring_views, None, rl_outputs, api_name=False)
+        demo.load(bandit.monitoring_views, None, rl_outputs, api_name=False)
 
 
 if __name__ == "__main__":
