@@ -17,6 +17,28 @@ Inputs are written the same way as in the App tab: text, or the path of a file u
 
 Include at least 5 `hard`, 5 `review` and 3 `out_of_scope` cases, and some `normal` ones: the drift demo uses them as normal traffic.
 
+Optional columns that `evaluate.py` reads (check.py ignores them):
+
+| Column | Content |
+|---|---|
+| `claim` | The customer's claim text for a photo case. |
+| `value_eur` | The order value, e.g. `150`, to test the high-value review rule. |
+
+**Keep `input` a bare photo path** (`eval/inputs/c01.jpg`) and put the text in `claim`. check.py checks that every input starting with `eval/` is an existing file, so `eval/inputs/c01.jpg | arrived crushed` would fail it. Text-only cases (no photo, e.g. out-of-scope questions) go in `input` as plain text.
+
+`expected` is read as `<label>/<decision>`: `damaged/approve`, `undamaged/deny`, `/escalate`, or just `damaged`. Every `normal` case should have a photo: the reference set is all photos, so a text-only `normal` case shifts `has_photo` and makes the drift demo raise a false alarm.
+
+Example rows:
+
+```csv
+id,input,kind,expected,baseline,notes,claim,value_eur
+c01,eval/inputs/c01.jpg,normal,damaged/approve,agent approves after ~5 min,crushed corner,The box arrived crushed and the mug inside is broken.,25
+c02,eval/inputs/c02.jpg,review,/escalate,agent escalates,high value,The laptop box is dented.,900
+c03,Can I change my delivery address?,out_of_scope,/escalate,agent redirects,not a damage claim,,
+```
+
+After `main.py evaluate`, run `uv run python failures.py` to group the failed cases by cause.
+
 ## `human_labels.csv`
 
 If you use an LLM judge: your own labels for 20+ cases (`id`, `label`, `comment`). Compute your agreement with the judge in code.
@@ -28,3 +50,5 @@ If you use an LLM judge: your own labels for 20+ cases (`id`, `label`, `comment`
 ## `shifted.csv`: the drift demo
 
 10 or more inputs that you shifted on purpose (one `input` column): darker photos, another language, another customer segment… `uv run python main.py drift-demo` checks that your alert fires on these and stays quiet on the `normal` cases.
+
+`uv run python make_shifted.py` builds them from the photos in `eval/inputs/`: a darkened copy (shifts `brightness`) and a blurred copy (shifts `sharpness`) of each. The photo features are computed on a 256 px thumbnail, so phone photos and the 1024 px reference images are comparable.

@@ -15,8 +15,16 @@ optional: "damaged/approve", "undamaged/deny", "damaged/escalate", "/escalate"
 (decision only), "damaged" (label only). For `review` and `out_of_scope` cases
 the case is correct when the product sends it to a person / refuses.
 
+Optional columns of cases.csv:
+
+    claim      the customer's claim text, when `input` is a photo path. Keep `input`
+               a bare path (`eval/inputs/c01.jpg`): check.py checks that every input
+               starting with `eval/` is an existing file, so `photo | text` fails there.
+    value_eur  the order value, to exercise the high-value review rule.
+
 Everything is written to eval/results.csv (one row per case) and printed, so
 the numbers in REPORT.md can be traced back. Commit eval/results.csv.
+Then `uv run python failures.py` groups the failed cases by cause.
 """
 
 import csv
@@ -26,6 +34,7 @@ from pathlib import Path
 import pandas as pd
 
 import env
+import failures
 import judge
 import pipeline
 
@@ -42,6 +51,22 @@ DECISIONS = {"approve", "deny", "escalate"}
 BASELINE_MIN_PER_CLAIM = 5.0    # minutes of agent time per claim
 BASELINE_EUR_PER_HOUR = 25.0    # fully loaded agent cost
 BASELINE_EUR_PER_CLAIM = BASELINE_MIN_PER_CLAIM / 60 * BASELINE_EUR_PER_HOUR
+CLAIMS_PER_DAY = 100            # volume in the business case
+WORKING_DAYS_PER_MONTH = 22
+
+
+def case_claim(case: dict) -> str | None:
+    """The `claim` column if filled, else None (the claim is then parsed from `input`)."""
+    text = (case.get("claim") or "").strip()
+    return text or None
+
+
+def case_value(case: dict) -> float | None:
+    raw = (case.get("value_eur") or "").strip().replace("€", "").replace(",", ".")
+    try:
+        return float(raw) if raw else None
+    except ValueError:
+        return None
 
 
 def parse_expected(expected: str) -> tuple[str | None, str | None]:
@@ -97,10 +122,13 @@ def main() -> None:
     for i, case in enumerate(cases, 1):
         print(f"  {i}/{len(cases)}", end="\r", flush=True)
         started = time.perf_counter()
-        result = pipeline.run(case["input"])
+        claim_override, value = case_claim(case), case_value(case)
+        result = pipeline.run(case["input"], claim_text=claim_override, claim_value_eur=value)
         a, b = result["outputs"]["component_a"], result["outputs"]["component_b"]
+        usage = b.get("usage", {})
 
         image_path, claim = pipeline.parse_input(case["input"])
+        claim = claim_override if claim_override is not None else claim
         try:
             graded = judge.grade(a, claim, b)
         except Exception as error:  # noqa: BLE001 - a failed judge call grades nothing
@@ -121,6 +149,17 @@ def main() -> None:
             "tokens": result["tokens"],
             "cost_eur": result["cost_eur"],
             "judge_cost_eur": graded["cost_eur"],
+            "value_eur": value,
+            # Per component, from the first (uncached) call: cached re-runs keep the original latency.
+            "a_latency_s": a.get("latency_s"),
+            "a_cached": a.get("cached"),
+            "b_latency_s": usage.get("latency_s"),
+            "b_input_tokens": usage.get("input_tokens"),
+            "b_output_tokens": usage.get("output_tokens"),
+            "b_cached": b.get("cached"),
+            "b_model": b.get("model"),
+            "judge_tokens": graded.get("tokens", 0),
+            "error": "; ".join(x for x in (a.get("error"), b.get("error")) if x),
             "reply": b["reply"],
         })
     results = pd.DataFrame(rows)
@@ -180,9 +219,53 @@ def main() -> None:
           f"{saved_share:.0%} of cases need no agent at all")
     print(f"saving per 100 claims: €{(saved_share * BASELINE_EUR_PER_CLAIM - product_cost) * 100:.0f} "
           f"(agent time on auto-resolved cases minus product cost)")
+    # --- 4. Cost and latency per component ---------------------------------------
+    print("\n=== Cost and latency per request, by component (REPORT.md, \"Cost and latency\") ===")
+    print(cost_table(results).to_string(index=False))
+    per_month = CLAIMS_PER_DAY * WORKING_DAYS_PER_MONTH
+    print(f"at {CLAIMS_PER_DAY} claims/day x {WORKING_DAYS_PER_MONTH} days = {per_month} claims/month: "
+          f"product €{product_cost * per_month:.2f}/month (API list prices; free tier costs €0), "
+          f"vs all-manual €{BASELINE_EUR_PER_CLAIM * per_month:,.0f}/month")
+
+    # --- 5. Review load ---------------------------------------------------------
+    print("\n=== Review load (REPORT.md, \"Decision\") ===")
+    review_share = results["review"].mean()
+    print(f"{review_share:.0%} of the test cases go to a person -> about {review_share * CLAIMS_PER_DAY:.0f} "
+          f"of {CLAIMS_PER_DAY} claims/day (note: the test set over-represents hard/review cases on purpose)")
+    normal = results[results["kind"] == "normal"]
+    if len(normal):
+        print(f"on `normal` cases only: {normal['review'].mean():.0%} -> about "
+              f"{normal['review'].mean() * CLAIMS_PER_DAY:.0f} claims/day")
+
+    # --- 6. Failures by cause ---------------------------------------------------
+    print("\n=== Failures by cause (failures.py) ===")
+    print(failures.analyse(results).to_string(index=False))
+
     total = results["cost_eur"].sum() + results["judge_cost_eur"].sum()
     print(f"\nTotal cost of this evaluation run: €{total:.4f} "
           f"({results['tokens'].sum()} pipeline tokens + judge), cached calls free on re-runs.")
+
+
+def cost_table(results: pd.DataFrame) -> pd.DataFrame:
+    """Mean tokens, euros and seconds per request for component A, component B, the pipeline, and the judge."""
+    def mean(column: str) -> float:
+        values = pd.to_numeric(results.get(column), errors="coerce").dropna() if column in results else pd.Series(dtype=float)
+        return round(float(values.mean()), 4) if len(values) else float("nan")
+
+    b_tokens = (pd.to_numeric(results.get("b_input_tokens"), errors="coerce")
+                + pd.to_numeric(results.get("b_output_tokens"), errors="coerce"))
+    rows = [
+        {"part": "A vision (Roboflow hosted)", "tokens": 0, "eur": 0.0, "seconds": mean("a_latency_s"),
+         "note": "free hosted inference, no per-call price"},
+        {"part": "B decision + reply (Gemini)", "tokens": round(float(b_tokens.mean()), 1) if b_tokens.notna().any() else float("nan"),
+         "eur": mean("cost_eur"), "seconds": mean("b_latency_s"),
+         "note": f"models used: {', '.join(sorted(results['b_model'].dropna().astype(str).unique())) or '-'}"},
+        {"part": "whole product (A + B, end to end)", "tokens": mean("tokens"), "eur": mean("cost_eur"),
+         "seconds": round(mean("a_latency_s") + mean("b_latency_s"), 3), "note": "what a claim costs in production"},
+        {"part": "LLM judge (evaluation only)", "tokens": mean("judge_tokens"), "eur": mean("judge_cost_eur"),
+         "seconds": float("nan"), "note": "not paid in production"},
+    ]
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":

@@ -5,10 +5,15 @@ Takes every image in eval/inputs/, saves a darkened and a blurred copy in
 eval/inputs_shifted/, and writes eval/shifted.csv pointing at the copies.
 Commit both: `main.py drift-demo` runs them through the pipeline, and the
 drift alert must fire on them (darker photos shift `brightness`, blurrier
-photos shift the vision model's `confidence`).
+photos shift `sharpness`; see vision.features).
+
+Every copy is first resized to at most MAX_SIDE px, like the reference images:
+it keeps the repo small, and it makes the blur radius mean the same thing for
+every photo (a radius-4 blur on a 12 MP phone photo vanishes once the features
+shrink it to 256 px).
 
 Usage:
-    uv run python make_shifted.py [--darken 0.35] [--blur 4]
+    uv run python make_shifted.py [--darken 0.35] [--blur 8]
 """
 
 import argparse
@@ -22,12 +27,13 @@ INPUTS = ROOT / "eval" / "inputs"
 OUT_DIR = ROOT / "eval" / "inputs_shifted"
 OUT_CSV = ROOT / "eval" / "shifted.csv"
 SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
+MAX_SIDE = 1024
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--darken", type=float, default=0.35, help="brightness factor (default 0.35)")
-    parser.add_argument("--blur", type=float, default=4.0, help="gaussian blur radius (default 4)")
+    parser.add_argument("--blur", type=float, default=8.0, help=f"gaussian blur radius in px at {MAX_SIDE} px (default 8)")
     args = parser.parse_args()
 
     photos = sorted(p for p in INPUTS.glob("*") if p.suffix.lower() in SUFFIXES)
@@ -40,11 +46,12 @@ def main() -> int:
     for photo in photos:
         with Image.open(photo) as im:
             im = im.convert("RGB")
+            im.thumbnail((MAX_SIDE, MAX_SIDE))
             dark = OUT_DIR / f"{photo.stem}_dark.jpg"
             ImageEnhance.Brightness(im).enhance(args.darken).save(dark, quality=85)
             blur = OUT_DIR / f"{photo.stem}_blur.jpg"
             im.filter(ImageFilter.GaussianBlur(args.blur)).save(blur, quality=85)
-        rows += [str(dark.relative_to(ROOT)), str(blur.relative_to(ROOT))]
+        rows += [dark.relative_to(ROOT).as_posix(), blur.relative_to(ROOT).as_posix()]  # / on every OS
 
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)

@@ -44,8 +44,23 @@ SCHEMA = {
 FALLBACK_REPLY = "Thank you for your claim. A member of our team will review it and get back to you."
 
 
-def system_prompt(version: str = PROMPT_VERSION) -> str:
-    return (ROOT / "prompts" / f"{version}.txt").read_text(encoding="utf-8")
+# Reply styles the bandit (bandit.py) chooses between. Each is a short extra
+# instruction appended to the decision prompt; it changes only the wording of the
+# reply, never the policy. Files: prompts/style_<name>.txt.
+STYLES = ["formal", "concise", "empathetic"]
+
+
+def system_prompt(version: str = PROMPT_VERSION, style: str | None = None) -> str:
+    text = (ROOT / "prompts" / f"{version}.txt").read_text(encoding="utf-8")
+    if style:
+        if style not in STYLES:
+            raise ValueError(f"Unknown reply style {style!r}; use one of {STYLES}.")
+        text += "\n\n" + (ROOT / "prompts" / f"style_{style}.txt").read_text(encoding="utf-8")
+    return text
+
+
+def version_of(model: str | None, style: str | None = None) -> str:
+    return f"{model or 'none'}+{PROMPT_VERSION}" + (f"+style_{style}" if style else "")
 
 
 def user_prompt(vision: dict, claim_text: str, claim_value_eur: float | None = None) -> str:
@@ -58,17 +73,24 @@ def user_prompt(vision: dict, claim_text: str, claim_value_eur: float | None = N
     )
 
 
-def decide(vision: dict, claim_text: str, claim_value_eur: float | None = None, use_cache: bool = False) -> dict:
+def decide(
+    vision: dict,
+    claim_text: str,
+    claim_value_eur: float | None = None,
+    use_cache: bool = False,
+    style: str | None = None,
+) -> dict:
     """Component B. Never raises: if Gemini fails, it escalates and says why in `error`."""
     try:
         result = gemini.generate_json(
-            MODELS, system_prompt(), user_prompt(vision, claim_text, claim_value_eur), SCHEMA, use_cache=use_cache
+            MODELS, system_prompt(style=style), user_prompt(vision, claim_text, claim_value_eur), SCHEMA,
+            use_cache=use_cache,
         )
     except gemini.GeminiError as error:
         return {
             "in_scope": True, "decision": "escalate", "reason": "LLM call failed.",
             "reply": FALLBACK_REPLY, "error": str(error),
-            "model": None, "version": f"none+{PROMPT_VERSION}",
+            "model": None, "version": version_of(None, style), "style": style, "cached": False,
             "tokens": 0, "input_tokens": 0, "output_tokens": 0, "cost_eur": 0.0, "latency_s": 0.0,
         }
     answer = result["answer"]
@@ -79,10 +101,12 @@ def decide(vision: dict, claim_text: str, claim_value_eur: float | None = None, 
         "reason": str(answer.get("reason", "")),
         "reply": str(answer.get("reply", "")).strip() or FALLBACK_REPLY,
         "model": result["model"],
-        "version": f"{result['model']}+{PROMPT_VERSION}",
+        "version": version_of(result["model"], style),
+        "style": style,
         "tokens": result["tokens"],
         "input_tokens": result["input_tokens"],
         "output_tokens": result["output_tokens"],
         "cost_eur": result["cost_eur"],
         "latency_s": result["latency_s"],
+        "cached": bool(result.get("cached", False)),
     }

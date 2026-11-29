@@ -12,6 +12,7 @@ import time
 
 import gradio as gr
 
+import bandit
 import env
 import logbook
 import monitor
@@ -35,8 +36,11 @@ def serve(raw_input: str, claim_value_eur: float | None = None) -> dict:
     (the convention of pipeline.py and eval/cases.csv). check.py calls this directly.
     """
     started = time.perf_counter()
-    result = pipeline.run(raw_input, claim_value_eur=claim_value_eur)
-    return logbook.log_request(result | {"latency_s": round(time.perf_counter() - started, 3)})
+    # RL bonus (bandit.py): pick the reply style from the policy learnt from 👍/👎.
+    choice = bandit.choose(bandit.current_policy(logbook.load)) if bandit.enabled() else None
+    result = pipeline.run(raw_input, claim_value_eur=claim_value_eur, style=choice["arm"] if choice else None)
+    extra = {"bandit": choice} if choice else {}
+    return logbook.log_request(result | extra | {"latency_s": round(time.perf_counter() - started, 3)})
 
 
 # --- App tab -----------------------------------------------------------------
@@ -44,6 +48,8 @@ def serve(raw_input: str, claim_value_eur: float | None = None) -> dict:
 def _present(record: dict) -> tuple:
     a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
     status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
+    if choice := record.get("bandit"):
+        status += f"  Reply style: *{choice['arm']}*{' (exploring)' if choice['explored'] else ''}."
     decision = f"**Decision: {b['decision'].upper()}**  \n{b.get('reason', '')}"
     return (
         a,
@@ -73,6 +79,7 @@ def on_feedback(request_id, value):
         gr.Warning("Run a request first.")
         return
     logbook.log_feedback(request_id, value)
+    bandit.invalidate()  # the next request uses the updated policy
     gr.Info("Thanks for the feedback.")
 
 
@@ -92,7 +99,10 @@ def on_refresh():
         drift_table = monitor.drift(reference, monitor.live_features(logs))
     else:
         drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
-    return alert_text, monitor.summary(logs), monitor.quality(logs), drift_table
+    live = monitor.live_features(logs) if not logs.empty else None
+    features_table = monitor.feature_comparison(reference, live) if reference is not None else None
+    return (alert_text, monitor.summary(logs), monitor.quality(logs), drift_table, features_table,
+            monitor.decision_mix(logs), bandit.table(logs))
 
 
 with gr.Blocks(title=TITLE) as demo:
@@ -136,8 +146,13 @@ with gr.Blocks(title=TITLE) as demo:
         summary_table = gr.Dataframe(label="Summary", interactive=False)
         quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=300)
         drift_table = gr.Dataframe(label=f"Drift: PSI of the last {monitor.WINDOW} requests against the reference set", interactive=False)
+        features_table = gr.Dataframe(label="Input features: reference set vs recent requests (mean and percentiles)", interactive=False)
+        mix_plot = gr.BarPlot(x="decision", y="share", color="period", label="Decisions: all time vs recent requests", height=250)
+        gr.Markdown("### Reply-style bandit (RL bonus)\nWhich reply style the app is learning to prefer from 👍/👎. "
+                    "`simulated n` is the down-weighted warm-up; `real ratings` come from this app's logs.")
+        bandit_table = gr.Dataframe(interactive=False)
         gr.Markdown(f"<small>{LOG_TARGET}</small>")
-        outputs = [alert_box, summary_table, quality_plot, drift_table]
+        outputs = [alert_box, summary_table, quality_plot, drift_table, features_table, mix_plot, bandit_table]
         refresh.click(on_refresh, None, outputs, api_name=False)
         demo.load(on_refresh, None, outputs, api_name=False)
 

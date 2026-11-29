@@ -46,7 +46,7 @@ def write_csv() -> None:
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["input"])
-        writer.writerows([str(p.relative_to(ROOT))] for p in images)
+        writer.writerows([p.relative_to(ROOT).as_posix()] for p in images)  # / on every OS, for the grader
     print(f"Wrote {OUT_CSV.relative_to(ROOT)}: {len(images)} inputs.")
     if len(images) < 30:
         print("WARNING: fewer than 30; eval/README.md asks for 30+.")
