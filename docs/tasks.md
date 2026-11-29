@@ -157,10 +157,12 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **4. App and logging** — *Sat 28*
 
-  - [ ] 4.1 App tab
+  - [x] 4.1 App tab
     - `gr.Image(type="filepath")` + trip dropdown; temp copy `upload__<trip>.<ext>`
     - Show fields, decision, amount, codes, explanation, variant, cost and latency
     - "Reviewer: was this decision correct?" 👍/👎; keep `serve()` and `api_name="run"`
+    - **Done 2026-11-29:** the "Check receipt" button takes the photo and the trip (dropdown of the 16 trips: `T-101 · Madrid · 2026-11-25 → 2026-11-27 · company car`), copies the photo byte for byte to a temporary `upload__<trip>.<ext>`, calls `serve()` and deletes the copy. `/run` is a separate event on the same image with one input, the photo whose name carries the trip, as `check.py --url` sends it. `image_mode=None` makes Gradio pass the upload through untouched, so the vision cache key matches the file on disk. Shown: a headline (✅ To pay €X, with the receipt total when capped / ⚠️ Pending review, "a person must check" + what would be paid / ❌ Rejected), each reason code with a plain-English line, the agent's explanation (plus any Gemini error, e.g. a missing `GEMINI_API_KEY`), the 11 fields with their confidences, and trip, variant, image check, latency, cost (vision and agent) and tokens. Feedback buttons "👍 Correct" / "👎 Not correct" under "Reviewer: was this decision correct?"; the last answer counts. The Monitoring tab is unchanged (6.2)
+    - 12 tests in `tests/test_app.py` (serve() replaced). **Tried locally:** `/run` via `gradio_client` with `r05a__T-103.jpg` → To pay €26.67, capped (c14); in the browser, the Goiko photo uploaded as `IMG_goiko.jpg` on trip T-105 → Pending review, `CLIENT_MEAL_SUSPECTED`, 4 diners, 4.1 s, €0.0024; 👍 reached the feedback log; no temp copy left behind. `.claude/launch.json` (not committed) starts the app for the browser preview
     - _Requirements: REQ-1, REQ-7, REQ-9_ · _Depends on: 3.4_ · ~2 h
 
   - [ ] 4.2 Extra log fields; `check.py` passes locally (with temporary eval files if needed)
