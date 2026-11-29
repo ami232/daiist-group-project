@@ -1,0 +1,26 @@
+{
+  "labels": 34,
+  "compared": 34,
+  "agreement": 0.765,
+  "cohen_kappa": 0.195,
+  "human_pass_rate": 0.853,
+  "judge_pass_rate": 0.794,
+  "disagreements": [
+    "c08",
+    "c02",
+    "c32",
+    "c31",
+    "c33",
+    "c19",
+    "c13",
+    "c09"
+  ],
+  "by_labeller": {
+    "A": 17,
+    "B": 17
+  },
+  "unlabelled": 0,
+  "judge_verdicts": "eval/agent_v2/judge.csv (live run)",
+  "criterion_5_target": "kappa >= 0.6 on >= 20 labels",
+  "meets_label_minimum": true
+}

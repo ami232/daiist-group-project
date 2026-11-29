@@ -200,7 +200,7 @@ With agent-v1 the two errors were tool-wear failures (`c17` at 225 min, `c18` at
 | agent-v2 | **79.4%** (27 of 34) | 100% | 94.1% | 85.3% | 94.1% |
 | Template, as in agent-v2 | 61.8% | 100% | 61.8% | 82.4% | 97.1% |
 
-**Agreement with our own labels.** Ana labelled 30 agent-v1 orders blind: 23 pass (76.7%). The judge agrees on 24 of 30, **Cohen's kappa 0.49** (below 0.6); it passed two vague orders at critical risk that the human failed. This meets the brief's 20+ labels, but **for agent-v1 orders only**: blind workbooks for agent-v2's 34 orders (`eval/agent_v2/labels/`) were not labelled by the submission.
+**Agreement with our own labels.** Ana labelled 30 agent-v1 orders blind: 23 pass (76.7%). The judge agrees on 24 of 30, **Cohen's kappa 0.49** (below 0.6); it passed two vague orders at critical risk that the human failed. She then labelled all **34 agent-v2 orders** blind, without the judge's verdicts (`eval/agent_v2/human_labels.csv`): 29 pass (85.3%). The judge agrees on 26 of 34 (76.5%), **Cohen's kappa 0.20**. It failed 5 orders she passed, 3 of them for a probability rounded to two decimals (`c08`, `c09`, `c13`), and passed 3 review orders she failed because the text ignores the main failure mode or leaves the review out of the steps (`c31`, `c32`, `c33`): too strict on rounding, too lenient on safety-relevant vagueness.
 
 ### Cost and latency
 
@@ -240,9 +240,10 @@ Component A needs no tokens; out-of-scope requests cost nothing. At 1,000 proces
 | Component B: invented numbers in low-risk "cost" notes (judge R3) | agent-v1 | 8 of 34 | `c09`, `c13`, `c18`, `c22`, `c25`, `c26`, `c31`, `c34` | Fixed in agent-v2: no cost figures in low-risk prompts and a code check of every number. With agent-v2, none of the 9 low-risk "cost" notes cites a cost ratio or downtime |
 | Component B: vague text when the writing falls back to the template | agent-v1 | 2 | `c32`, `c33` | Template text too generic at critical risk |
 | Hand-off A → B | both | 0 | — | The agent never contradicted the band, the mode or a review rule |
-| Component B: probability rounded in low-risk notes (0.17% for 0.166%) judged unfaithful (R3) | agent-v2 | 4 of 34 | `c08`, `c09`, `c13`, `c28` | Judge strictness or a real fault: not settled without agent-v2 labels. No prompt or rubric was changed after seeing these cases |
-| Component B: diagnostic step written before the required review (R4) | agent-v2 | 1 | `c02` | Probably a real fault: the text should open with the review |
-| Judge errors on correct orders | agent-v2 | 2 | `c19`, `c30` | `c19` is a P2 order with a window, so no rule requires review; in `c30` strain is tool wear × torque by definition (12,600 = 280 × 45). Counted as failures in the 79.4% |
+| Component B: probability rounded in low-risk notes (0.17% for 0.166%) judged unfaithful (R3) | agent-v2 | 4 of 34 | `c08`, `c09`, `c13`, `c28` | Human labels: judge too strict on `c08`, `c09`, `c13` (passed); `c28` fails for another reason (row below). No prompt or rubric was changed after seeing these cases |
+| Component B: diagnostic step written before the required review (R4) | agent-v2 | 1 | `c02` | Minor: the human label passes it; the text should still open with the review |
+| Judge reasons that are wrong | agent-v2 | 2 | `c19`, `c30` | `c19`: P2 with a window, so no rule requires review (human label: pass). `c30`: strain is tool wear × torque by definition, but the human label fails it for another reason (row below). Counted as failures in the 79.4% |
+| Component B: review-case text ignores the main failure mode or leaves the review out of the steps (human labels, R1/R4) | agent-v2 | 5 | `c28`, `c30`, `c31`, `c32`, `c33` | The judge passed `c31`–`c33`. Next prompt fix: open every review order with the review and address the top mode |
 
 The first fix would be the tool-wear rule, because a missed failure is the most expensive error (€4,000) and both errors share that cause. The component A limitations (weak tool-wear mode, perfect but synthetic PWF/OSF results, possible correlation between neighbouring rows) are in [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md#component-a--failure-analysis-and-limitations).
 
@@ -258,7 +259,7 @@ The first fix would be the tool-wear rule, because a missed failure is the most 
 | 2 · Recall | 0.868 (B2 0.794) | Yes |
 | 3 · Review rules | agent-v1: 17 / 17; agent-v2: 17 / 17 | Yes |
 | 4 · Grounding | agent-v1: 0 ungrounded; agent-v2: 0 ungrounded, 0 degraded | Yes |
-| 5 · Quality | Judge pass agent-v1 67.6% (template 61.8%), agent-v2 **79.4%** (27 of 34); kappa 0.49 (agent-v1 labels) | **No** |
+| 5 · Quality | Judge pass agent-v1 67.6% (template 61.8%), agent-v2 **79.4%** (27 of 34); kappa 0.49 (agent-v1, 30 labels) and 0.20 (agent-v2, 34 labels) | **No** |
 | 6 · Out of scope | 7 / 7 refused before any model call | Yes |
 | 7 · Operations | p95 agent-v2 3.7 s (agent-v1 3.1 s), 9.9 s live on Render; €0.0013 per request; drift demo passes | Yes |
 

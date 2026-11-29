@@ -106,7 +106,31 @@
     ]
   },
   "human_agreement": {
-    "labels": 0
+    "labels": 34,
+    "compared": 34,
+    "agreement": 0.765,
+    "cohen_kappa": 0.195,
+    "human_pass_rate": 0.853,
+    "judge_pass_rate": 0.794,
+    "disagreements": [
+      "c08",
+      "c02",
+      "c32",
+      "c31",
+      "c33",
+      "c19",
+      "c13",
+      "c09"
+    ],
+    "by_labeller": {
+      "A": 17,
+      "B": 17
+    },
+    "unlabelled": 0,
+    "judge_verdicts": "eval/agent_v2/judge.csv (live run)",
+    "criterion_5_target": "kappa >= 0.6 on >= 20 labels",
+    "meets_label_minimum": true,
+    "source": "eval/import_labels_v2.py on 29 Nov (34 blind labels by Ana); judge verdicts of the live run"
   },
   "operations": {
     "tokens_per_request_mean": 2983.9,
@@ -135,8 +159,8 @@
     "5_quality": {
       "agent_pass": 0.794,
       "template_pass": 0.618,
-      "kappa": null,
-      "human_labels": 0,
+      "kappa": 0.195,
+      "human_labels": 34,
       "target": "agent pass >= 0.80 and above the template, kappa >= 0.6 on >= 20 labels"
     },
     "6_out_of_scope": {

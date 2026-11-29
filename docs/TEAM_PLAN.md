@@ -4,6 +4,8 @@ Guía interna para trabajar en paralelo sin pisarnos. El plan completo está en 
 
 Entrega: **lunes 30 nov, 23:59**. App: https://maintai-238a.onrender.com
 
+> **Actualización del domingo 29 nov (cierre final).** WP4 terminado: Ana etiquetó a ciegas las 34 órdenes de agent-v2 (29 aprobadas, 85,3 %); acuerdo con el juez 26 de 34 (76,5 %), **kappa 0,20** (`eval/agent_v2/human_agreement.json`). Criterio 5 sigue sin cumplirse. WP2 terminado (rejilla en test: 36 de 36 celdas). Campaña RL terminada: 28 valoraciones, preferencia tentativa por `root_cause` (`eval/rl_evidence/analysis.md`). Queda solo la entrega (`docs/SUBMISSION_CHECKLIST.md`).
+
 ## 0. Estado real del proyecto (actualizado el sábado 28 nov, 15:00)
 
 > **Actualización del sábado 28 nov, 21:30 (cierre).** Lo que sigue en 0.1–0.7 es de las 15:00; donde no coincida, manda este bloque.
@@ -28,7 +30,7 @@ Fase actual: **documentación, integración y validación**. Ya no se añaden fu
 | WP1 · Componente A | Ignacio (GitHub `94921234`) | ✅ En `main` y desplegado | `maintai-gb-sigmoid-v1`, umbral 0,19 elegido en validación. **Evaluado una vez en test por WP4** (2.000 filas, 68 fallos): recall 0,868, precisión 0,881, PR-AUC 0,926, Brier 0,0058 | `models/model_card.json` sigue con `test_evaluated: false` y el docstring de `component_a.py` todavía dice «STUB»: avisar a Ignacio. Texto del REPORT recortado |
 | WP2 · Herramientas y economía | Marta (`martabermejo`) | ✅ En `main` | Herramientas, modelo de costes con bootstrap, `eval/economics_sensitivity.py`, 26 tests | **La rejilla de sensibilidad del criterio 1 no tiene resultados en el repo.** El script usa el test: decidir con WP4 quién lo ejecuta (una vez) |
 | WP3 · Agente | Jacobo | ✅ `agent-v1` en `main` y desplegado · 🔴 `agent-v2` sin empezar | Cliente Gemini, agente de 1 o 3 llamadas, decisión sin estilo, guardrails, presupuesto diario, caché | **Corregir las cifras inventadas en riesgo bajo y subir a `agent-v2`**: es la causa principal del criterio 5 no cumplido y bloquea la campaña. Texto de Architecture |
-| WP4 · Evaluación | Ana Maria | ✅ En `main` (PR #14 y #15) | 41 casos, baselines B0–B2, resultados en `eval/summary.json`, juez (68 notas), **30 etiquetas humanas**, kappa 0,627 | Texto de Evaluation, Failures y Decision (siguen en plantilla). Reevaluar el componente B con `agent-v2` **sin repetir el test del componente A** |
+| WP4 · Evaluación | Ana Maria | ✅ Terminado (29 nov) | 41 casos, baselines B0–B2, resultados en `eval/summary.json`, juez (68 notas), **30 etiquetas humanas de agent-v1** (kappa final 0,49) y **34 de agent-v2** (kappa 0,20) | Texto de Evaluation, Failures y Decision (siguen en plantilla). Reevaluar el componente B con `agent-v2` **sin repetir el test del componente A** |
 | WP5 · Operación | Beatriz (`beatrizcrucesalv`) | ✅ En `main` (PR #16) · PR #17 y #18 abiertos | Referencia de drift (300), conjunto desplazado (15), regla calibrada en validación, `operations()`, alertas de cuota, degradado y revisión, sección Operations | Cifras en vivo de la campaña en Operations (hueco «[Add here]» en `docs/WP5_OPERATIONS.md`); evidencias de Render (ver 0.2) |
 | WP6 · Bandit | Manuela | ✅ En `main` y desplegado (sin evidencia real) | Bandit, simulador, kit de campaña, validación controlada | Campaña real, en cuanto exista `agent-v2` |
 | WP7 · Interfaz | Manuela | ✅ En `main` (PR #13) · PR #18 abierto | App y Monitoring; panel de WP5 integrado en el PR #18 (drift solo con tráfico real, tarjeta Operations) | Fusionar el PR #18 |
