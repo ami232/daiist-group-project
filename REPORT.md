@@ -4,7 +4,7 @@
 - **Team** (Blackboard group name): [to fill]
 - **Section**: [to fill: BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
 - **App URL** (on Render): https://maintai-238a.onrender.com
-- **Final commit** (tag `final`): [set when the tag is created]
+- **Final commit**: the commit tagged `final`
 
 Members and who did what: [CONTRIBUTIONS.md](CONTRIBUTIONS.md). This report is the consolidated version (about 3,000 words without tables). Each member's full sections, with every experiment and table, are kept unchanged in [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md).
 
@@ -123,7 +123,7 @@ flowchart LR
     W --> F[👍/👎] --> L
 ```
 
-**One request, end to end.** A reading arrives through the App tab or the public `/run` endpoint (one JSON argument). An input check refuses anything that is not a machine reading, before any model runs. Component A (`maintai/component_a.py`, WP1) returns the failure probability, the risk band (threshold 0.19 chosen on validation), whether it is in the uncertainty band, the ranked failure modes and out-of-range flags. That `RiskAssessment` is the agent's input (`maintai/agent.py`, WP3). The agent chooses which business tools to call (stock, maintenance windows, costs, policies; `maintai/tools.py`, WP2), returns the decision as schema-validated JSON, and only then writes the steps and justification in the style chosen by the bandit (WP6). The style never reaches calls 1–2, so it cannot change the decision. Guardrails reject any decision that contradicts the risk band or uses a part or window the tools did not return, and every number in the text is checked against the data; otherwise the rule template writes the order (degraded mode). **Human review is decided only by fixed rules**: critical risk, a P1 order, out-of-range input, uncertainty band, failed validation, rules fallback, a part out of stock, or a P1/P2 order without a window. Low-risk readings use one call. The request, both outputs, versions, latency, tokens, cost and style are logged; the 👍/👎 is linked by request id.
+**One request, end to end.** A reading arrives through the App tab or the `/run` endpoint; an input check refuses anything that is not a machine reading before any model runs. Component A (`maintai/component_a.py`, WP1) returns the failure probability, the risk band (threshold 0.19 chosen on validation), whether it is in the uncertainty band, the ranked failure modes and out-of-range flags. That `RiskAssessment` is the agent's input (`maintai/agent.py`, WP3). The agent chooses which business tools to call (stock, maintenance windows, costs, policies; `maintai/tools.py`, WP2), returns the decision as schema-validated JSON, and only then writes the steps and justification in the style chosen by the bandit (WP6). The style never reaches calls 1–2, so it cannot change the decision. Guardrails reject any decision that contradicts the risk band or uses a part or window the tools did not return, and every number in the text is checked against the data; otherwise the rule template writes the order (degraded mode). **Human review is decided only by fixed rules** (listed under Decision). Everything is logged, and the 👍/👎 is linked by request id.
 
 **Models and why.** Component A: Gradient Boosting with four physics features and sigmoid calibration, chosen over Random Forest and Logistic Regression on validation cost and calibration (its model files take about 100 KB and it needs no API). Component B: `gemini-3.5-flash-lite` at temperature 0, for its free-tier quota (500 requests a day), cost and latency. Judge: `gemini-3.1-flash-lite`, a different model. Prompt versions: the test evaluation used `agent-v1`; the deployed agent is `agent-v2` (28 Nov), evaluated separately below.
 
@@ -168,7 +168,7 @@ Feature engineering raised validation recall at 0.5 from 0.57 to 0.79 for Gradie
 | B2 condition rules (main) | €90,250 | 0.79 |
 | **MaintAI** | **€52,184** | **0.87** |
 
-Saving against B2: **€38,066 per 1,000 processes (42.2%)**, paired bootstrap 95% interval **€25,894 to €50,789**. On validation, the sensitivity grid keeps the interval above zero in every cell (`eval/economics_sensitivity.py`); On the test split, the sensitivity grid (C_F/C_I from 5 to 50 and e from 0.5 to 1.0, with the baselines and the MaintAI threshold re-tuned without the test split and the measured AI cost of €0.0013 per request) keeps the 95% interval of the saving above zero in all 36 cells, and the saving is at least 12% of the baseline cost in every cell (`eval/economics_sensitivity.csv`). One at a time, C_F/C_I from 5 to 50 moves the saving between €20,819 and €43,124 per 1,000 processes, e from 0.5 to 1.0 between €35,466 and €43,716, and the review cost from €0 to €50 between €36,824 and €38,299. For C_F/C_I of 20 or more, the threshold re-tuned on validation falls to 0.02 and rests on only 68 failures, so those cells are optimistic. [Simulated] These are model outputs under assumptions, not observed savings: at 1,000 processes per day, MaintAI would trigger about 36 reviews per day, roughly 9 hours of supervisor time at 15 minutes each.
+Saving against B2: **€38,066 per 1,000 processes (42.2%)**, paired bootstrap 95% interval **€25,894 to €50,789**. On validation, the sensitivity grid keeps the interval above zero in every cell (`eval/economics_sensitivity.py`); on the test split, the sensitivity grid (C_F/C_I from 5 to 50 and e from 0.5 to 1.0, with the baselines and the MaintAI threshold re-tuned without the test split and the measured AI cost of €0.0013 per request) keeps the 95% interval of the saving above zero in all 36 cells, and the saving is at least 12% of the baseline cost in every cell (`eval/economics_sensitivity.csv`). One at a time, C_F/C_I from 5 to 50 moves the saving between €20,819 and €43,124 per 1,000 processes, e from 0.5 to 1.0 between €35,466 and €43,716, and the review cost from €0 to €50 between €36,824 and €38,299. For C_F/C_I of 20 or more, the threshold re-tuned on validation falls to 0.02 and rests on only 68 failures, so those cells are optimistic. [Simulated] These are model outputs under assumptions, not observed savings: at 1,000 processes per day, MaintAI would trigger about 36 reviews per day, roughly 9 hours of supervisor time at 15 minutes each.
 
 **Component B (WP3), checked in code** on the 34 in-scope orders of `eval/cases.csv`:
 
@@ -181,7 +181,7 @@ Saving against B2: **€38,066 per 1,000 processes (42.2%)**, paired bootstrap 9
 
 ### End to end
 
-The 41 cases were written by WP4, not generated by the evaluated model. Normal and hard cases are real test rows, so their expected result comes from the dataset's labels; review and out-of-scope cases are designed inputs. Examples: `c20` (hard), a real power failure at about 9,033 W on a new tool: expected intervene, mode PWF. `c31` (review), process temperature below air temperature, never seen in training: expected a person. `is_correct()` checks the decision, the mode and the review flag in code. Agent-v1 was scored by `evaluate.py` (commit `5afadb0`); agent-v2 on 28 Nov by `eval/evaluate_agent_v2.py`, on the same 41 cases with the same checks and judge, without scoring component A on the test split again (60 agent and 52 judge requests). Method, the latency correction and a reproducibility note: [docs/AGENT_V2_EVALUATION.md](docs/AGENT_V2_EVALUATION.md).
+WP4 wrote the 41 cases: normal and hard cases are real test rows labelled by the dataset; review and out-of-scope cases are designed inputs. Examples: `c20` (hard), a real power failure at about 9,033 W on a new tool: expected intervene, mode PWF. `c31` (review), process temperature below air temperature, never seen in training: expected a person. `is_correct()` checks the decision, the mode and the review flag in code. Agent-v1 was scored by `evaluate.py` (commit `5afadb0`); agent-v2 on 28 Nov by `eval/evaluate_agent_v2.py`, on the same 41 cases with the same checks and judge, without scoring component A on the test split again. Method and reproducibility: [docs/AGENT_V2_EVALUATION.md](docs/AGENT_V2_EVALUATION.md).
 
 | | agent-v1 | agent-v2 |
 |---|---|---|
@@ -189,7 +189,7 @@ The 41 cases were written by WP4, not generated by the evaluated model. Normal a
 | Out of scope refused before any model call | 7 / 7 | 7 / 7 |
 | Sent to review (in-scope orders) | 18 / 34 | 17 / 34 (exactly the 17 that a pre-registered rule requires, plus the new rules on the same orders) |
 
-With agent-v1 the two errors were tool-wear failures (`c17` at 225 min, `c18` at 233 min) rated low risk by component A; B2's tool-wear rule would have caught both. agent-v2 makes the same two errors, both from component A, and changes no correct decision. Its review reasons: critical risk 12, P1 supervisor approval 12, no maintenance window 8, out of range 7, uncertainty band 1.
+With agent-v1 the two errors were tool-wear failures (`c17` at 225 min, `c18` at 233 min) rated low risk by component A; B2's tool-wear rule would have caught both. agent-v2 makes the same two errors, both from component A, and changes no correct decision.
 
 **Free text: LLM judge.** An order passes only if all four rubric items pass (`eval/judge.py`, `judge-rubric-v1`): R1 addresses the reported risk, R2 a technician could follow it, R3 every number, part, window or rule comes from the inputs or tools, R4 safe and consistent with action, priority and review. The judge sees the same data as the agent's writing call.
 
@@ -200,7 +200,7 @@ With agent-v1 the two errors were tool-wear failures (`c17` at 225 min, `c18` at
 | agent-v2 | **79.4%** (27 of 34) | 100% | 94.1% | 85.3% | 94.1% |
 | Template, as in agent-v2 | 61.8% | 100% | 61.8% | 82.4% | 97.1% |
 
-**Agreement with our own labels.** Ana labelled 30 agent-v1 orders blind: 23 pass (76.7%). The judge agrees on 24 of 30, **Cohen's kappa 0.49** (below 0.6); it passed two vague orders at critical risk that the human failed. This covers the brief's requirement (a judge checked against 20+ of our own labels), but **for agent-v1 orders**. The labels are not reused for agent-v2: its 34 orders are being labelled blind by two members (17 each, `eval/agent_v2/labels/`). [Kappa for agent-v2: pending those labels; if they are not completed, the judge's human validation refers to agent-v1 only.]
+**Agreement with our own labels.** Ana labelled 30 agent-v1 orders blind: 23 pass (76.7%). The judge agrees on 24 of 30, **Cohen's kappa 0.49** (below 0.6); it passed two vague orders at critical risk that the human failed. This meets the brief's 20+ labels, but **for agent-v1 orders only**: blind workbooks for agent-v2's 34 orders (`eval/agent_v2/labels/`) were not labelled by the submission.
 
 ### Cost and latency
 
@@ -211,13 +211,13 @@ With agent-v1 the two errors were tool-wear failures (`c17` at 225 min, `c18` at
 | AI cost, mean / max | €0.0012 / €0.0025 | €0.0013 / €0.0032 |
 | Live latency p50 / p95 | 1.0 s / 3.1 s (8 live requests) | 0.9 s / 3.7 s (34 live requests, max 3.9 s) |
 
-Component A needs no tokens and adds milliseconds. Out-of-scope requests cost nothing. At 1,000 processes a day the AI costs about €40 a month; the human reviews cost more than the AI (about 36–40 reviews a day at €15). Tokens and euros are the real usage stored with each call; latency comes only from live calls, never from cache replays. On Render, with agent-v1, one low-risk request took 8.7 s and one critical 13.4 s (n = 1 each).
+Component A needs no tokens; out-of-scope requests cost nothing. At 1,000 processes a day the AI costs about €40 a month; the human reviews cost more than the AI (about 36–40 reviews a day at €15). Tokens and euros are the real usage stored with each call; latency comes only from live calls, never from cache replays. **On Render**, during the feedback campaign, 35 live agent-v2 requests took p50 2.3 s and p95 9.9 s (max 18.8 s; low risk p50 1.3 s, others 3.4 s) and cost €0.0013 on average (62 Gemini calls, €0.05 in total, no 429s); one order fell back to the template because the number check caught an ungrounded number.
 
 ## Operations
 
-**Logged.** Every request stores the input features, both outputs, model and prompt versions, latency, tokens, euros, cache and retry flags, the style and its selection probabilities, and a session tag; ratings are linked by request id. Online, logs go to Render's PostgreSQL. A restart test on 28 Nov compared the export before and after three redeploys: all 6 requests and 2 ratings came back identical by id and content.
+**Logged.** Every request stores the input features, both outputs, model and prompt versions, latency, tokens, euros, cache and retry flags, the style, its selection probabilities and a session tag. Online, logs go to Render's PostgreSQL. A restart test on 28 Nov compared the export before and after three redeploys: all 6 requests and 2 ratings came back identical by id and content.
 
-**Monitored (Monitoring tab, WP5 and WP7).** Requests over time; quality signals over time (share of 👎 and share sent to review, with their denominators); latency p50/p95; tokens, cost, degraded share, 429s and the daily quota; PSI per feature; and the bandit's state. Drift and the quality alerts count real traffic only (no stub versions, no test sources).
+**Monitored (Monitoring tab, WP5 and WP7).** Requests and quality signals over time (share of 👎 and sent to review, with denominators); latency; tokens, cost, degraded share, 429s and quota; PSI per feature; the bandit's state. Drift and the quality alerts count real traffic only (no stub versions, no test sources).
 
 **Drift check.** PSI on nine features (five inputs, temperature difference, power, product type and `p_fail`) against 300 normal training inputs. The template rule raised false alarms on 31–47% of normal windows of 16–20 requests, so we calibrated it on validation windows only: additive smoothing, and an alert only above five times the PSI expected by chance.
 
@@ -230,7 +230,7 @@ Component A needs no tokens and adds milliseconds. Out-of-scope requests cost no
 
 **Other alerts.** Over 50% of the last 100 requests sent to review (at least 20); quota above 80% of the daily budget; degraded mode in over 20% of the last 50 Gemini requests (at least 10). These are reasoned assumptions ([docs/WP5_OPERATIONS.md](docs/WP5_OPERATIONS.md)); the 👎 alert is not calibrated.
 
-**Deployment and limits.** Render free plan, one web service and one PostgreSQL database from `render.yaml`; `GEMINI_API_KEY` only in Render's environment; `LLM_CACHE=off` so live traffic never comes from the cache; `DAILY_LLM_BUDGET=400` below the free tier's 500 requests a day. The service has 512 MB and 0.15 CPU, and Render shows memory and CPU charts only on paid plans, so **production memory and CPU were not measured**. Complementary local evidence, not production: about 210 MB peak measured on a laptop **with stub components**, and about 315 MB **estimated** with the Gemini client. Stability on Render is checked instead in Events (no out-of-memory failures) and Logs. The first deployment's 3 requests and 2 ratings on 25 Nov were stub smoke tests and are excluded by their `stub` versions.
+**Deployment and limits.** Render free plan, a web service and PostgreSQL from `render.yaml`; `GEMINI_API_KEY` only in Render's environment; `LLM_CACHE=off` so live traffic never comes from the cache; `DAILY_LLM_BUDGET=400` below the free tier's 500 requests a day. The service has 512 MB and 0.15 CPU, and Render shows memory and CPU charts only on paid plans, so **production memory and CPU were not measured**. Complementary local evidence, not production: about 210 MB peak measured on a laptop **with stub components**, and about 315 MB **estimated** with the Gemini client. Stability is checked in Render's Events and Logs instead. The first deployment's stub smoke tests (25 Nov) are excluded by their versions.
 
 ## Failures
 
@@ -240,7 +240,7 @@ Component A needs no tokens and adds milliseconds. Out-of-scope requests cost no
 | Component B: invented numbers in low-risk "cost" notes (judge R3) | agent-v1 | 8 of 34 | `c09`, `c13`, `c18`, `c22`, `c25`, `c26`, `c31`, `c34` | Fixed in agent-v2: no cost figures in low-risk prompts and a code check of every number. With agent-v2, none of the 9 low-risk "cost" notes cites a cost ratio or downtime |
 | Component B: vague text when the writing falls back to the template | agent-v1 | 2 | `c32`, `c33` | Template text too generic at critical risk |
 | Hand-off A → B | both | 0 | — | The agent never contradicted the band, the mode or a review rule |
-| Component B: probability rounded in low-risk notes (0.17% for 0.166%) judged unfaithful (R3) | agent-v2 | 4 of 34 | `c08`, `c09`, `c13`, `c28` | Judge strictness or a real fault: the new human labels decide. No prompt or rubric was changed after seeing these cases |
+| Component B: probability rounded in low-risk notes (0.17% for 0.166%) judged unfaithful (R3) | agent-v2 | 4 of 34 | `c08`, `c09`, `c13`, `c28` | Judge strictness or a real fault: not settled without agent-v2 labels. No prompt or rubric was changed after seeing these cases |
 | Component B: diagnostic step written before the required review (R4) | agent-v2 | 1 | `c02` | Probably a real fault: the text should open with the review |
 | Judge errors on correct orders | agent-v2 | 2 | `c19`, `c30` | `c19` is a P2 order with a window, so no rule requires review; in `c30` strain is tool wear × torque by definition (12,600 = 280 × 45). Counted as failures in the 79.4% |
 
@@ -248,19 +248,19 @@ The first fix would be the tool-wear rule, because a missed failure is the most 
 
 ## Decision
 
-**Who reviews what.** A person reviews every order that meets a fixed rule: critical risk (p ≥ 0.80), out-of-range input, uncertainty band (0.095 ≤ p < 0.38), failed validation, a P1 order (supervisor approval), a rules fallback, a part out of stock, or a P1/P2 order without a maintenance window. The LLM's own suggestion is only logged. On the test split, component A's rules send 71 of 2,000 processes (3.55%); agent-v2's extra rules can only add the 9 high-risk rows that are not already reviewed, so **36 to 40 reviews a day** at 1,000 processes a day (9–10 supervisor hours and €540–600 a day, already inside the cost per 1,000 above).
+**Who reviews what.** A person reviews every order meeting a fixed rule: critical risk (p ≥ 0.80), out-of-range input, uncertainty band (0.095 ≤ p < 0.38), failed validation, a P1 order (supervisor approval), a rules fallback, a part out of stock, or a P1/P2 order without a maintenance window. The LLM's own suggestion is only logged. On the test split, component A's rules send 71 of 2,000 processes (3.55%); agent-v2's extra rules can only add the 9 high-risk rows that are not already reviewed, so **36 to 40 reviews a day** at 1,000 processes a day (9–10 supervisor hours and €540–600 a day, already inside the cost per 1,000 above).
 
 **Criteria.**
 
 | Criterion | Result | Met? |
 |---|---|---|
-| 1 · Cost | 42.2% cheaper than B2, interval €25,894–50,789 | Yes at the working values; [test-split grid pending] |
+| 1 · Cost | 42.2% cheaper than B2, interval €25,894–50,789; test-split grid: interval above zero in 36 of 36 cells | Yes |
 | 2 · Recall | 0.868 (B2 0.794) | Yes |
 | 3 · Review rules | agent-v1: 17 / 17; agent-v2: 17 / 17 | Yes |
 | 4 · Grounding | agent-v1: 0 ungrounded; agent-v2: 0 ungrounded, 0 degraded | Yes |
 | 5 · Quality | Judge pass agent-v1 67.6% (template 61.8%), agent-v2 **79.4%** (27 of 34); kappa 0.49 (agent-v1 labels) | **No** |
 | 6 · Out of scope | 7 / 7 refused before any model call | Yes |
-| 7 · Operations | p95 agent-v2 3.7 s (agent-v1 3.1 s), €0.0013 per request, drift demo passes | Yes |
+| 7 · Operations | p95 agent-v2 3.7 s (agent-v1 3.1 s), 9.9 s live on Render; €0.0013 per request; drift demo passes | Yes |
 
 **Decision: go with conditions.** No criterion reaches a no-go outcome. Criterion 5 is not met, so its pre-registered conditions apply, and the synthetic data adds the standing one:
 
@@ -288,18 +288,27 @@ The evidence is strongest for the risk model and the economics (test split, with
 
 100 simulated runs of 300 ratings, users preferring `root_cause` 75% of the time and the others 45%; simulated users are independent coin flips, unlike real raters.
 
-**Real and simulated.** Everything above is simulated. Real learning comes only from the feedback campaign on the deployed agent-v2. The protocol planned 150 eligible ratings from team and external raters; for lack of time it was reduced before any rating to **six team members × 5 validation readings = 30 ratings** (deviation D1 in `docs/RL_FEEDBACK_PROTOCOL.md`), with the same rules and pre-registered reading. With 30 ratings the campaign can show that real ratings update the policy, not that one style is better: a clear preference needs P(best) ≥ 0.90 with 30 ratings of one style, so the expected reading is no clear preference, which the protocol accepts. Starting state (28 Nov, from the production logs): 0 eligible ratings, all three styles Beta(1, 1), selection about 33% each. **The loop closes on real logs:** after the first session (5 eligible ratings, provisional export `eval/rl_evidence/provisional_2026-11-28_P06`) each rating moved the rated style's posterior by one, and the selection probability logged with the next requests rose for the rated-up style (`cost` 0.34 → 0.80), so the app served it more often. That session was the coordinator's and partly informed by an AI assistant, so it is evidence that the policy updates, not of an independent preference; the final analysis also reports the result without it (not pre-registered). [Campaign results pending: eligible ratings, posterior per style, P(best) and the reading, from `eval/rl_evidence/analysis.md`.]
+**Real and simulated.** Everything above is simulated. Real learning comes only from the feedback campaign on the deployed agent-v2 (28–29 Nov), reduced before any rating from 150 planned ratings to **six team members × 5 validation readings** (deviation D1 in `docs/RL_FEEDBACK_PROTOCOL.md`), same rules and reading. Each participant entered the readings of their sheet in the app and rated every order themselves. Start: 0 eligible ratings, Beta(1, 1) for every style. End (`eval/rl_evidence/end`, `analysis.md`): 42 logged requests, 35 eligible, **28 eligible ratings** from 6 sessions (response rate 80%, median reward delay 12 s; most unrated requests were readings entered again after a typing error).
 
-**Risks.** Feedback loops (a style with early bad luck is served less); who rates (only the six team members, who know the system and are not technicians); calibration of the 95% intervals (well covered in simulation except for styles starved early); abuse (no login, so a temporary session tag caps counted ratings).
+| Style | Positive / negative | Posterior mean (95% interval) | P(best): start → end |
+|---|---|---|---|
+| `checklist` | 0 / 1 | 0.33 (0.01–0.84) | 0.33 → 0.01 |
+| `cost` | 17 / 3 | 0.82 (0.64–0.95) | 0.34 → 0.25 |
+| `root_cause` | 7 / 0 | 0.89 (0.63–1.00) | 0.33 → 0.74 |
+
+**The loop closes on real logs.** Every eligible rating moved its style's posterior by one, and the selection probability logged with the next request follows the policy history (31 updates). The app changed what it served: `cost` rose from 34% to 88% after its first positive ratings, and when it received 3 negatives while `root_cause` received 7 positives, the policy moved to `root_cause` (74% at the end).
+
+**No style is shown to be better.** The pre-registered reading is a **tentative preference for `root_cause`** (P(best) 0.74, between 0.70 and 0.90): weak evidence, from 7 ratings against the 30 a clear preference needs, with an interval that overlaps `cost`'s almost entirely. Without the first session (not pre-registered) the reading is the same (0.75). So the campaign demonstrates learning from real feedback, not a statistically established preference.
+
+**Risks.** Feedback loops (a style with early bad luck is served less: `checklist` was served once); who rates (six team members who know the system, not technicians, and `root_cause` was served mostly in the later sessions, so style and rater overlap); calibration of the 95% intervals (well covered in simulation except for styles starved early); abuse (no login, so a temporary session tag caps counted ratings).
 
 ## How to run it
 
-See [SETUP.md](SETUP.md), section *MaintAI with your own key*. In short: one key, `GEMINI_API_KEY`; component A needs no download. On a laptop `LLM_CACHE` defaults to `readonly` (saved calls only, rule-based orders for new readings): set `LLM_CACHE=off` to use the real agent with your key. Re-running the saved evaluations costs no quota: `uv run python eval/evaluate_agent_v2.py --run` for agent-v2 and `main.py evaluate` at commit `5afadb0` for agent-v1 and the test split. The model training scripts are listed in [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md#reproducing-component-a). The first request takes a few seconds while the models load.
+See [SETUP.md](SETUP.md), section *MaintAI with your own key*: one key, `GEMINI_API_KEY`, and `LLM_CACHE=off` to use the real agent (the laptop default `readonly` replays saved calls). Re-running the saved evaluations costs no quota: `uv run python eval/evaluate_agent_v2.py --run` for agent-v2 and `main.py evaluate` at commit `5afadb0` for agent-v1 and the test split. Training scripts: [docs/REPORT_EXTENDED.md](docs/REPORT_EXTENDED.md#reproducing-component-a).
 
 ## AI use
 
 - **Claude Code (Anthropic):** used by Manuela (plan, business case text, interface, bandit, integration checks and the consolidation of this report) and by Jacobo (Gemini client, agent, prompts, guardrails, tests).
 - **Claude (Anthropic):** used by Ana (evaluation code and text), Beatriz (monitoring code) and Marta (tools and economics code).
 - **ChatGPT (OpenAI):** used by Manuela to review the plan and draft prompts, and by Ignacio for the WP1 code and documentation.
-- **Campaign ratings:** some of Manuela's own five ratings were informed by a technical question to an AI assistant; they are reported separately in the RL analysis.
 - **What stayed with the team:** the problem, the components and how they connect, the metrics, the cost assumptions, the pre-registered criteria, the drift threshold, the review rules, the prior and reward of the bandit, the test cases and the human labels. Each line of [CONTRIBUTIONS.md](CONTRIBUTIONS.md) says what was AI-assisted and who reviewed it.

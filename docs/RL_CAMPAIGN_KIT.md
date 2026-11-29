@@ -11,7 +11,7 @@ Por falta de tiempo: **6 miembros del equipo × 5 lecturas = 30 valoraciones** (
 **Hojas.** `eval/rl_campaign/sheets_short/P01.md` … `P06.md`: 5 lecturas de las hojas originales P01–P06, elegidas por `eval/rl_campaign/make_short_sheets.py` (2 de riesgo no bajo y 3 de riesgo bajo, en su orden original), antes de recoger ningún feedback. Los PDF para enviar están en `logs/campaign-sheets-5/` (fuera de GitHub). Abrir la carpeta:
 
 ```bash
-open /Users/manueladominguez/Desktop/daiist-group-project/logs/campaign-sheets-5
+open logs/campaign-sheets-5
 ```
 
 **Cuota.** 18 órdenes de riesgo bajo × 1 llamada + 12 de riesgo no bajo × 3 llamadas = **54 llamadas a Gemini** en Render (unas 60 con margen; como mucho 162 si todo necesitara reintentos). El presupuesto de Render es de 400 al día y lleva 5 usadas en el día del Pacífico del 28 (hasta el domingo a las 09:00). No se puede comprobar desde aquí si la clave de Render y la local son del mismo proyecto de Google: se ve en AI Studio → *API keys* (columna *Project*). Aunque lo fueran, el modelo del agente (`gemini-3.5-flash-lite`, 500 al día) lleva hoy unas 105 peticiones (100 en local: 27 del incidente, 60 de la evaluación y 13 de las mediciones; 5 en Render); con la campaña serían unas 165. Las 52 del juez son de otro modelo, con su propio límite.
@@ -22,7 +22,7 @@ open /Users/manueladominguez/Desktop/daiist-group-project/logs/campaign-sheets-5
 |---|---|---|
 | 22:00–22:10 | P01 + P02 | 18 |
 | 22:10–22:20 | P03 + P04 | 18 |
-| 22:20–22:30 | P05 + P06 (Manuela, la última, tras comprobar la primera valoración) | 18 |
+| 22:20–22:30 | P05 + P06 | 18 |
 
 **Mensaje (copiar y pegar; adjuntar el PDF de cada persona).**
 

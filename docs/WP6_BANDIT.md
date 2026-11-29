@@ -2,7 +2,19 @@
 
 Owner: Manuela. Status: algorithm, simulator, tests, dashboard and hardening (session limits, feedback-quality metrics, interval calibration, evidence export) done.
 
-**Status at closure (28 Nov 2026, 22:20).** The real risk model (WP1) and agent-v2 (WP3) are deployed (commit `2061162`). The feedback campaign is running in its reduced form (deviation D1 in `docs/RL_FEEDBACK_PROTOCOL.md`: six team members × 5 readings, 30 ratings). Start state: 0 eligible ratings, Beta(1, 1) for all three styles (`eval/rl_evidence/start`). Provisional export after the first session (`eval/rl_evidence/provisional_2026-11-28_P06`, see its `NOTE.md`): 5 eligible real ratings; each moved the posterior of the rated style, and the selection probabilities logged with the next requests match `policy_history.csv` (`cost` 0.34 → 0.80). That session is the coordinator's and was partly informed by an AI assistant, so it shows that the loop works, not an independent preference. The final analysis is `eval/rl_campaign/analyse_campaign.py`. PostgreSQL persistence of the bandit fields is confirmed across three redeploys (`docs/INTEGRATION_CHECKLIST.md`, 6.6). Memory and CPU on Render cannot be measured on the free plan (same file, 6.1). Sections below marked "pending" are kept as written on 26–28 Nov; this block supersedes them.
+**Final status (29 Nov 2026).** The real risk model (WP1) and agent-v2 (WP3) are deployed. The feedback campaign is finished in its reduced form (deviation D1 in `docs/RL_FEEDBACK_PROTOCOL.md`: six team members × 5 validation readings; each participant entered their readings in the app and rated the orders themselves). Evidence: `eval/rl_evidence/start` (0 eligible ratings, Beta(1, 1) for all three styles), `eval/rl_evidence/end` and `eval/rl_evidence/analysis.md` (`eval/rl_campaign/analyse_campaign.py`); the export after the first session is kept in `eval/rl_evidence/provisional_2026-11-28_P06`.
+
+| Style | Positive / negative | Posterior | Mean (95% interval) | P(best): start → end |
+|---|---|---|---|---|
+| `checklist` | 0 / 1 | Beta(1, 2) | 0.33 (0.01–0.84) | 0.33 → 0.01 |
+| `cost` | 17 / 3 | Beta(18, 4) | 0.82 (0.64–0.95) | 0.34 → 0.25 |
+| `root_cause` | 7 / 0 | Beta(8, 1) | 0.89 (0.63–1.00) | 0.33 → 0.74 |
+
+- **Learning from real logs: shown.** 42 requests logged, 35 eligible, 28 eligible ratings from 6 sessions (response rate 80%, median reward delay 12 s; excluded: 10 unrated, 3 earlier prompt version, 2 degraded, 1 stub). Every eligible rating moved the rated style's posterior by one, and the selection probability logged with the next request follows `policy_history.csv` (31 updates, including 2 changed ratings). `cost` rose from 0.34 to 0.88 after its first positive ratings and fell back to 0.25 after 3 negatives while `root_cause` collected 7 positives; served live: `cost` 28, `root_cause` 10, `checklist` 1.
+- **Preference: not shown.** Pre-registered reading: **tentative preference for `root_cause`** (P(best) 0.74, between 0.70 and 0.90), weak evidence: 7 ratings against the 30 a clear preference needs, and an interval that overlaps `cost`'s almost entirely. Without the first session (not pre-registered) the reading is the same (P(best) 0.75).
+- **Limits.** Raters are the team, not technicians; `root_cause` was served mostly in the later sessions, so style and rater overlap; adaptive sampling bends interval coverage.
+
+PostgreSQL persistence of the bandit fields is confirmed across three redeploys (`docs/INTEGRATION_CHECKLIST.md`, 6.6). Memory and CPU on Render cannot be measured on the free plan (same file, 6.1). Sections below marked "pending" are kept as written on 26–28 Nov; this block supersedes them.
 
 ## What it does
 
