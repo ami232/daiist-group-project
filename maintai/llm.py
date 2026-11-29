@@ -14,15 +14,23 @@ Every Gemini call of the agent goes through `generate()`, which applies, in this
    (the day the free-tier quota uses). The count is rebuilt from the logs once per process and
    day (requests logged earlier today: llm_calls + retries), plus the calls this process made,
    so it survives restarts;
-4. the rate limit, RATE_LIMIT_RPM requests in any 60 s (the free tier allows more). A call that
-   would have to wait longer than MAX_RATE_WAIT_S is refused with LLMUnavailable;
+4. the rate limit, config.rate_limit_rpm() requests in any 60 s (LLM_RATE_LIMIT_RPM, default
+   RATE_LIMIT_RPM = 12). Every attempt counts, retries included. A call that would have to wait
+   longer than MAX_RATE_WAIT_S is refused with LLMUnavailable;
 5. the call itself, with a timeout, temperature 0, and at most MAX_RETRIES retries on 429 / 503,
-   waiting at most MAX_RETRY_WAIT_S each time; then LLMUnavailable.
+   waiting at most MAX_RETRY_WAIT_S each time; then LLMUnavailable;
+6. the request deadline (`deadline`, from deadline_in(): LLM_REQUEST_DEADLINE_S, default 40 s,
+   set once per request by the agent). Before every rate-limit wait, attempt and retry, if the
+   time left is not enough (MIN_ATTEMPT_S for an attempt) nothing is waited or retried:
+   LLMDeadline is raised. Each attempt's HTTP timeout is capped at the time left.
 
 Token accounting comes from the response's usage metadata. Cache hits cost nothing, so their
 LLMUsage has zero tokens and llm_calls = 0 (schemas.LLMUsage); the tokens of the original call are
 kept in the cache entry and returned in `live_equivalent`, so the evaluation can still report the
 cost a live request would have had.
+
+Waiting is logged: every reply (and every LLMUnavailable) carries `wait_rate_s` (time spent
+waiting for the rate limiter) and `wait_retry_s` (time slept between retries).
 """
 
 from __future__ import annotations
@@ -46,11 +54,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "eval" / "llm_cache"
 CACHE_FORMAT = "llm-cache-v1"  # bump if the shape of a cache entry changes
 
-RATE_LIMIT_RPM = 12
+RATE_LIMIT_RPM = config.DEFAULT_RATE_LIMIT_RPM  # default; the live value is config.rate_limit_rpm()
 MAX_RATE_WAIT_S = 20.0
 MAX_RETRIES = 2
 MAX_RETRY_WAIT_S = 8.0
 TIMEOUT_S = 30.0
+MIN_ATTEMPT_S = 3.0  # do not start a Gemini attempt with less time than this before the deadline
 TEMPERATURE = 0.0
 THINKING_LEVEL = "low"  # supported by gemini-3.5-flash-lite and gemini-3.8-flash ("minimal" is not by 3.8)
 MAX_OUTPUT_TOKENS = 2048
@@ -60,12 +69,20 @@ RETRYABLE = {429, 503}
 class LLMUnavailable(Exception):
     """No key, budget used up, rate limit, repeated 429s or an API error. The caller degrades.
 
-    `usage` holds what was spent before giving up (retries, rate_limited), so it is logged too.
+    `usage` holds what was spent before giving up (retries, rate_limited), so it is logged too,
+    with the seconds waited for the rate limiter and between retries.
     """
 
-    def __init__(self, message: str, usage: LLMUsage | None = None):
+    def __init__(self, message: str, usage: LLMUsage | None = None, wait_rate_s: float = 0.0,
+                 wait_retry_s: float = 0.0):
         super().__init__(message)
         self.usage = usage or LLMUsage()
+        self.wait_rate_s = round(wait_rate_s, 3)
+        self.wait_retry_s = round(wait_retry_s, 3)
+
+
+class LLMDeadline(LLMUnavailable):
+    """The request deadline does not leave time to wait, retry or start another attempt."""
 
 
 class LLMCacheMiss(LLMUnavailable):
@@ -81,6 +98,8 @@ class LLMReply:
     usage: LLMUsage = field(default_factory=LLMUsage)
     live_equivalent: dict = field(default_factory=dict)  # tokens of the original call (cache hits too)
     cache_key: str = ""
+    wait_rate_s: float = 0.0  # seconds waited for the rate limiter
+    wait_retry_s: float = 0.0  # seconds slept between retries
 
     def json(self) -> dict | list | None:
         """The text parsed as JSON, or None if it is not valid JSON."""
@@ -209,22 +228,39 @@ def reset_state() -> None:
 _recent: deque[float] = deque()
 
 
-def _wait_for_slot() -> bool:
-    """Block until a request fits in the RPM window. Returns True if it had to wait."""
-    waited = False
+def _wait_for_slot(deadline: float | None = None) -> float:
+    """Block until a request fits in the RPM window. Returns the seconds waited (0.0 if none).
+
+    Thread-safe: the check and the reservation of the slot happen under one lock, so concurrent
+    requests never exceed the limit. Never waits past the request deadline (LLMDeadline).
+    """
+    rpm = config.rate_limit_rpm()
+    waited = 0.0
     while True:
         with _lock:
-            now = time.monotonic()
+            now = _now()
             while _recent and now - _recent[0] >= 60:
                 _recent.popleft()
-            if len(_recent) < RATE_LIMIT_RPM:
+            if len(_recent) < rpm:
                 _recent.append(now)
                 return waited
             wait = 60 - (now - _recent[0]) + 0.05
-        if wait > MAX_RATE_WAIT_S:
-            raise LLMUnavailable(f"rate limit: {RATE_LIMIT_RPM} requests in the last minute")
-        waited = True
+        if deadline is not None and wait > deadline - _now() - MIN_ATTEMPT_S:
+            raise LLMDeadline(f"no time left to wait {wait:.0f} s for the rate limit ({rpm} requests a minute) "
+                              f"before the request deadline", wait_rate_s=waited)
+        if waited + wait > MAX_RATE_WAIT_S:
+            raise LLMUnavailable(f"rate limit: {rpm} requests in the last minute", wait_rate_s=waited)
+        waited += wait
         _sleep(wait)
+
+
+def _now() -> float:  # patched in tests (a fake clock)
+    return time.monotonic()
+
+
+def deadline_in(seconds: float | None = None) -> float:
+    """The deadline of a request that starts now (config.request_deadline_s() by default)."""
+    return _now() + (config.request_deadline_s() if seconds is None else seconds)
 
 
 def _sleep(seconds: float) -> None:  # patched in tests
@@ -251,7 +287,7 @@ def _get_client():
 
 
 def _call_api(model: str, system: str, contents: str, params: dict, tools: list[dict] | None,
-              response_schema: dict | None) -> dict:
+              response_schema: dict | None, timeout_s: float = TIMEOUT_S) -> dict:
     """One request to Gemini. Returns {"text", "function_calls", "usage": {...raw counts}}.
 
     Tests replace this function with a fake Gemini, so no quota is spent offline.
@@ -261,7 +297,9 @@ def _call_api(model: str, system: str, contents: str, params: dict, tools: list[
     cfg = {"system_instruction": system, "temperature": params["temperature"],
            "max_output_tokens": params["max_output_tokens"],
            "thinking_config": types.ThinkingConfig(thinking_level=params["thinking_level"]),
-           "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True)}
+           "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True),
+           "http_options": types.HttpOptions(timeout=max(int(timeout_s * 1000), 1000),
+                                             retry_options=types.HttpRetryOptions(attempts=1))}
     if tools:
         cfg["tools"] = [types.Tool(function_declarations=[
             types.FunctionDeclaration(name=t["name"], description=t["description"],
@@ -315,8 +353,11 @@ def _retry_delay(error: Exception, attempt: int) -> float:
 
 def generate(*, call: str, system: str, contents: str, prompt_version: str, style: str | None = None,
              tools: list[dict] | None = None, response_schema: dict | None = None,
-             max_output_tokens: int = MAX_OUTPUT_TOKENS) -> LLMReply:
-    """One logical Gemini call (cache, key, budget, rate limit, retries). Raises LLMUnavailable."""
+             max_output_tokens: int = MAX_OUTPUT_TOKENS, deadline: float | None = None) -> LLMReply:
+    """One logical Gemini call (cache, key, budget, rate limit, retries, deadline). Raises LLMUnavailable.
+
+    `deadline` is a _now() value (deadline_in()); None means no request deadline.
+    """
     model = config.agent_model()
     params = {"temperature": TEMPERATURE, "max_output_tokens": max_output_tokens, "thinking_level": THINKING_LEVEL}
     key = cache_key(model=model, prompt_version=prompt_version, style=style, call=call, system=system,
@@ -340,40 +381,59 @@ def generate(*, call: str, system: str, contents: str, prompt_version: str, styl
 
     usage = LLMUsage(model=model)
     attempt = 0
+    waits = {"wait_rate_s": 0.0, "wait_retry_s": 0.0}
     while True:
         try:
-            if _wait_for_slot():
+            if deadline is not None and deadline - _now() < MIN_ATTEMPT_S:
+                raise LLMDeadline(f"no time left for call '{call}' before the request deadline "
+                                  f"({max(deadline - _now(), 0):.1f} s left)")
+            waited = _wait_for_slot(deadline)
+            if waited:
                 usage.rate_limited = True
+                waits["wait_rate_s"] += waited
             _spend_one()
         except LLMUnavailable as error:
+            waits["wait_rate_s"] += error.wait_rate_s
             if attempt:  # this retry was never sent: count only the requests really made
                 usage.retries -= 1
                 usage.llm_calls = 1
-            raise LLMUnavailable(str(error), usage) from None
+            raise type(error)(str(error), usage, **waits) from None
+        timeout = TIMEOUT_S if deadline is None else min(TIMEOUT_S, deadline - _now())
         try:
-            raw = _call_api(model, system, contents, params, tools, response_schema)
+            raw = _call_api(model, system, contents, params, tools, response_schema, timeout_s=timeout)
             break
         except errors.APIError as error:
             code = getattr(error, "code", None)
             if code == 429:
                 usage.rate_limited = True
             if code in RETRYABLE and attempt < MAX_RETRIES:
+                delay = _retry_delay(error, attempt)
+                if deadline is not None and delay + MIN_ATTEMPT_S > deadline - _now():
+                    usage.llm_calls = 1
+                    raise LLMDeadline(f"no time left to retry call '{call}' after error {code} before the request "
+                                      f"deadline", usage, **waits) from error
                 usage.retries += 1
-                _sleep(_retry_delay(error, attempt))
+                waits["wait_retry_s"] += delay
+                _sleep(delay)
                 attempt += 1
                 continue
             usage.llm_calls = 1  # requests sent = llm_calls + retries (what the daily budget counts)
-            raise LLMUnavailable(f"Gemini API error {code} after {usage.retries} retries", usage) from error
+            raise LLMUnavailable(f"Gemini API error {code} after {usage.retries} retries", usage, **waits) from error
+        except LLMDeadline:
+            raise
         except Exception as error:  # noqa: BLE001 - timeouts, network: degrade instead of failing the request
             usage.llm_calls = 1
-            raise LLMUnavailable(f"Gemini call failed ({type(error).__name__})", usage) from error
+            if deadline is not None and deadline - _now() <= 0.5:  # the HTTP timeout was cut by the deadline
+                raise LLMDeadline(f"call '{call}' timed out at the request deadline", usage, **waits) from error
+            raise LLMUnavailable(f"Gemini call failed ({type(error).__name__})", usage, **waits) from error
 
     tokens_in, tokens_out, tokens_thinking = split_tokens(raw.get("usage", {}))
     usage.llm_calls = 1
     usage.tokens_in, usage.tokens_out, usage.tokens_thinking = tokens_in, tokens_out, tokens_thinking
     counts = {"tokens_in": tokens_in, "tokens_out": tokens_out, "tokens_thinking": tokens_thinking}
     reply = LLMReply(text=raw.get("text", ""), function_calls=raw.get("function_calls", []), usage=usage,
-                     live_equivalent=counts, cache_key=key)
+                     live_equivalent=counts, cache_key=key, wait_rate_s=round(waits["wait_rate_s"], 3),
+                     wait_retry_s=round(waits["wait_retry_s"], 3))
     if mode == "readwrite":
         _cache_write(key, {"format": CACHE_FORMAT, "model": model, "prompt_version": prompt_version,
                            "style": style, "call": call, "created": datetime.now(timezone.utc).date().isoformat(),

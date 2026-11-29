@@ -2,8 +2,9 @@
 
 The safety rules here are deterministic and sit outside the LLM and the bandit
 (go/no-go criterion 3). `finalise()` never receives the writing style (arm): a test
-checks its signature. The final `review` is the OR of what the agent proposes and
-what these rules require.
+checks its signature. Since agent-v2 the final `review` comes ONLY from the fixed rules
+below (`review_reasons`). Gemini's own review request is logged by the agent as
+`agent_review_suggestion`, to measure disagreement, but it never decides.
 
 Checks on a work order:
 1. Arm-free decision: if the agent logged the decision it took WITHOUT the arm
@@ -15,8 +16,14 @@ Checks on a work order:
 3. Grounding: part ids only from check_spare_parts results, window ids only from
    find_maintenance_window results; the text may not mention other part or window ids.
 4. No money in the text: euro amounts come only from tools.estimate_costs (decision D2).
-5. Mandatory review: critical risk, reading outside the training range, prediction in the
-   uncertainty band, failed validation, a chosen part with zero stock, or the agent asked.
+5. Mandatory review (deterministic, `review_reasons`): critical risk, a P1 order (the plant
+   policy requires the supervisor's approval), reading outside the training range, prediction in
+   the uncertainty band, failed validation, a decision taken by the fallback rules because
+   Gemini's was invalid, a chosen part with zero stock, or a P1/P2 order without a maintenance
+   window. The draft's `requires_human_review` and `review_reason` are overwritten with the result.
+6. Grounded numbers (`ungrounded_numbers`, applied by the agent to every text Gemini writes):
+   every number in the steps and justification must appear in the data that call received,
+   allowing for rounding and percentages. Otherwise the text is not used (degraded mode).
 """
 
 import re
@@ -27,6 +34,19 @@ from maintai.schemas import (Action, AgentResult, FailureMode, FinalWorkOrder, M
 
 DECISION_FIELDS = ("priority", "action", "failure_mode_addressed", "part_ids", "window_id",
                    "requires_human_review", "review_reason")
+# What the agent decides without the arm. The review fields are not in it: they are recomputed here by rules.
+ARM_FREE_FIELDS = ("priority", "action", "failure_mode_addressed", "part_ids", "window_id")
+
+REVIEW_REASON_TEXT = {
+    "critical_risk": "critical risk",
+    "p1_supervisor_approval": "a P1 order needs the maintenance supervisor's approval",
+    "out_of_training_range": "reading outside the model's training range",
+    "uncertain_prediction": "prediction close to the decision threshold",
+    "failed_validation": "the order failed a validation check",
+    "rules_fallback": "the AI decision was invalid and the fallback rules decided",
+    "part_out_of_stock": "a chosen spare part is out of stock",
+    "no_maintenance_window": "urgent order without a maintenance window",
+}
 
 # Safe actions per failure mode (schedule_inspection is always acceptable for an intervention).
 ACTION_FOR_MODE = {
@@ -107,13 +127,75 @@ def text_errors(draft, tool_calls: list[ToolCall]) -> list[str]:
     return errors
 
 
+# --- Grounded numbers ------------------------------------------------------------------------------
+
+_TEXT_NUMBER = re.compile(r"(?<![A-Za-z0-9_.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?!\d)(\s*(?:%|percent))?",
+                          re.IGNORECASE)
+_DATA_NUMBER = re.compile(r"(?<![A-Za-z0-9_.])\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+
+
+def ungrounded_numbers(texts: list[str], data: str) -> list[str]:
+    """Numbers in `texts` that do not appear in `data` (the exact input of the Gemini call).
+
+    A number written with k decimals matches a data value that rounds to it (2 h <-> 2.0,
+    13.3 <-> 13.33). A number followed by "%" or "percent" matches a probability (a data value
+    between 0 and 1) x 100 (93.41 % <-> 0.9341). Part and window ids are checked separately
+    (text_errors), and numbers glued to letters (P1, P4, v1) are labels, not quantities, in the
+    text and in the data (ISO times such as "T14:00" still count as 14:00).
+    """
+    data = re.sub(r"(?<=\d)T(?=\d)", " ", data)
+    values = [float(v) for v in _DATA_NUMBER.findall(data)]
+    text = _WINDOW_ID.sub(" ", _PART_ID.sub(" ", " ".join(texts)))
+    missing = []
+    for match in _TEXT_NUMBER.finditer(text):
+        raw, percent = match.group(1), bool(match.group(2))
+        number = float(raw.replace(",", ""))
+        decimals = len(raw.split(".")[1]) if "." in raw else 0
+        tolerance = 0.5 * 10 ** -decimals + 1e-9
+        candidates = [v * 100 for v in values if 0 <= v <= 1] if percent else values
+        if not any(abs(c - number) <= tolerance for c in candidates):
+            missing.append(raw + ("%" if percent else ""))
+    return list(dict.fromkeys(missing))
+
+
+# --- Review (deterministic) ------------------------------------------------------------------------
+
+def review_reasons(risk: RiskAssessment, decision, tool_calls: list[ToolCall], errors: list[str] = (),
+                   decision_source: str = "") -> list[str]:
+    """Why a person must review this order, from fixed rules only (never from the LLM or the arm)."""
+    priority = Priority(_value(decision.priority))
+    reasons = []
+    if risk.risk_band == RiskBand.CRITICAL:
+        reasons.append("critical_risk")
+    if priority == Priority.P1:
+        reasons.append("p1_supervisor_approval")
+    if risk.ood_flags:
+        reasons.append("out_of_training_range")
+    if risk.in_uncertainty_band:
+        reasons.append("uncertain_prediction")
+    if errors:
+        reasons.append("failed_validation")
+    if decision_source == "rules_fallback":
+        reasons.append("rules_fallback")
+    stock, _ = grounded_ids(tool_calls)
+    if any(stock.get(p, 1) == 0 for p in decision.part_ids):
+        reasons.append("part_out_of_stock")
+    if priority in (Priority.P1, Priority.P2) and decision.window_id is None:
+        reasons.append("no_maintenance_window")  # urgent work with no slot on the calendar: a person plans it
+    return reasons
+
+
+def review_text(reasons: list[str]) -> str:
+    return ("Review required: " + "; ".join(REVIEW_REASON_TEXT.get(r, r) for r in reasons) + ".") if reasons else ""
+
+
 def _decision_mismatch(result: AgentResult) -> tuple[list[str], dict]:
-    """Fields where the draft differs from the arm-free decision, and the arm-free values."""
+    """Arm-free fields where the draft differs from the arm-free decision, and the arm-free values."""
     decision = getattr(result, "decision", None)
     if decision is None:
         return [], {}
-    reference = {f: _value(getattr(decision, f)) for f in DECISION_FIELDS}
-    differ = [f for f in DECISION_FIELDS if _value(getattr(result.draft, f)) != reference[f]]
+    reference = {f: _value(getattr(decision, f)) for f in ARM_FREE_FIELDS}
+    differ = [f for f in ARM_FREE_FIELDS if _value(getattr(result.draft, f)) != reference[f]]
     return differ, reference
 
 
@@ -128,20 +210,8 @@ def finalise(machine: MachineInput, risk: RiskAssessment, result: AgentResult) -
     errors += decision_errors(risk, draft, result.tool_calls)
     errors += text_errors(draft, result.tool_calls)
 
-    reasons = []
-    if risk.risk_band == RiskBand.CRITICAL:
-        reasons.append("critical_risk")
-    if risk.ood_flags:
-        reasons.append("out_of_training_range")
-    if risk.in_uncertainty_band:
-        reasons.append("uncertain_prediction")
-    if errors:
-        reasons.append("failed_validation")
-    stock, _ = grounded_ids(result.tool_calls)
-    if any(stock.get(p, 1) == 0 for p in draft.part_ids):
-        reasons.append("part_out_of_stock")
-    if draft.requires_human_review:
-        reasons.append("agent_requested")
+    reasons = review_reasons(risk, draft, result.tool_calls, errors, getattr(result, "decision_source", ""))
+    draft = draft.model_copy(update={"requires_human_review": bool(reasons), "review_reason": review_text(reasons)})
 
     cost = None  # euros only from the cost tool, never from the LLM
     if draft.failure_mode_addressed != FailureMode.NONE:

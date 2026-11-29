@@ -1,10 +1,103 @@
 # WP3 · Work-order agent (component B): draft for REPORT.md
 
-Owner: Jacobo. Status (27 Nov 2026): implemented, tested offline with a fake Gemini, and checked
-live with three short smoke tests (14 Gemini calls, see "Live smoke tests"). Labels: **[Measured]** local tests, **[Pending]** not measured yet,
+Owner: Jacobo. Status (28 Nov 2026): `agent-v1` merged (PR #12) and measured on Render. **`agent-v2`** (fixes from the
+validation with real Gemini, see "agent-v2" below) implemented and tested offline; its live test is pending. agent-v1 was
+checked live with three short smoke tests (14 Gemini calls, see "Live smoke tests"). Labels: **[Measured]** local tests, **[Pending]** not measured yet,
 **[Assumption]** a choice we made. Paste the sections below into REPORT.md (WP8) once the numbers are in.
 
 ---
+
+## agent-v2 (28 Nov 2026): fixes from the validation with real Gemini
+
+A teammate validated agent-v1 with real Gemini and found three problems. All fixed in `agent-v2`
+(offline tests in `tests/test_agent.py`, 55 tests; live test on 28 Nov, see "Live test of agent-v2").
+
+**1. Invented figures (blocking).** In a low-risk note in the `cost` style, Gemini wrote
+"4.0 times" and "1.5 h": the cost style asked for the cost ratio and downtime from `<cost_facts>`,
+but the low-risk call never receives `<cost_facts>`.
+- The low-risk note now has its own style prompts (`low_risk_checklist.md`, `low_risk_cost.md`,
+  `low_risk_root_cause.md`). The cost one asks for a qualitative explanation (no intervention now,
+  so no intervention cost; low expected risk) and no economic numbers.
+- `base.md`: every number in the text must appear in the data of that call (as given, rounded, or
+  a probability as a percentage).
+- Deterministic check (`guardrails.ungrounded_numbers`), applied to every text Gemini writes:
+  each number must match a number in the call's exact input (reading, risk, tool results,
+  decision, cost facts), with rounding tolerance (2 h ↔ 2.0; 13.3 ↔ 13.33) and percentages only
+  against probabilities (93.41 % ↔ 0.9341). Labels such as P1 and ids are not quantities.
+  If a number is not anchored, the text is not shown: the style's rule template replaces it,
+  `degraded = True`, `degraded_reason = "ungrounded_number"`, the numbers go to `writing_errors`,
+  and the bandit ignores the order. No extra call is made (still at most 3).
+
+**2. Deterministic human review.** In v1 Gemini could request a review "when unsure", so the review
+depended on the model. Now the final review comes only from fixed rules in Python
+(`guardrails.review_reasons`):
+
+| Reason | Rule |
+|---|---|
+| `critical_risk` | risk band critical |
+| `p1_supervisor_approval` | P1 order (plant policy: every P1 order needs the supervisor's approval) |
+| `out_of_training_range` | component A's OOD flags |
+| `uncertain_prediction` | prediction in the uncertainty band |
+| `failed_validation` | any validation error |
+| `rules_fallback` | Gemini's decision was invalid and the fallback rules decided |
+| `part_out_of_stock` | a chosen part has zero stock |
+| `no_maintenance_window` | P1/P2 order without a maintenance window |
+
+Gemini still returns its opinion in call 2, but it is only logged as `agent_review_suggestion`
+(with `agent_review_agrees`) to measure disagreement. `decision.md` no longer tells it when to ask
+for a review. The draft's `requires_human_review` and `review_reason` are overwritten with the
+rules' result.
+
+**What changes for safety** (counted on the 30 validation readings of `eval/rl_scenarios.csv`,
+rule-based decisions; never the test split):
+- **No case loses a rule-based review.** A test checks that every reason that v1's rules gave is
+  still given (validation readings and test readings, with several fake-Gemini behaviours).
+- **Cases that may now go WITHOUT review:** high or medium risk with no rule triggered, where v1's
+  Gemini could have asked for a review on its own. In the validation set that is 3 of the 4 high-risk
+  readings (S12, S13, S14: P2, window available, parts in stock, not in the uncertainty band).
+  Whether v1's Gemini actually asked for review there is not known; the live test logs
+  `agent_review_suggestion` to measure it.
+- **Cases that now go WITH review where v1 did not:** a P1 order at high risk (supervisor approval),
+  and every order whose decision came from the fallback rules. Critical orders were already reviewed.
+- Today (validation set, rule-based decisions): critical 6 of 6 reviewed (critical + P1), medium 2 of 2
+  (uncertainty band), high 1 of 4, low 0 of 18.
+
+**3. Quota and latency.** A critical order took 31 s because of a 429 and its retry.
+- **Free tier** (AI Studio, checked by Jacobo on 28 Nov 2026): `gemini-3.5-flash-lite` 15 RPM,
+  250K TPM, 500 RPD. We keep 12 RPM by default and `DAILY_LLM_BUDGET=400`.
+- **The limiter is per process.** If several processes use the same key (Render plus someone running
+  locally), together they can exceed 15 RPM and Google returns 429 even though each process
+  respects 12. **Probable cause of the 429 in the validation (hypothesis, not measured).**
+  **Operating rule: Render's key is never used locally; every member uses their own key** (their
+  own Google project, so their own quota).
+- The rate limit is configurable: `LLM_RATE_LIMIT_RPM` (optional, default 12) in `.env.example`.
+  Lower it if a project's quota is lower.
+- Tests: the limiter and the budget count every attempt, retries included, and hold with
+  concurrent requests (12 threads with 5 RPM → exactly 5 calls; 20 threads with a budget of 7 →
+  exactly 7).
+- Logged per request: `llm_wait_s = {"rate_limit": s, "retry": s}`, and per call in `llm_trace`.
+- **Worst-case wait of one order** (computed from the code, not measured): per Gemini call up to
+  3 attempts × (20 s rate-limit wait + 30 s HTTP timeout) + 2 × 8 s between retries = 166 s; three
+  calls ≈ 500 s (about 8 minutes), plus the Gradio queue. A realistic bad case (fast 429s, no
+  rate-limit wait) adds up to 16 s per call.
+- **Request deadline (applied, 28 Nov): `LLM_REQUEST_DEADLINE_S`, default 40 s** (optional in
+  `.env.example`). On Render a normal critical order takes about 13 s and one with a retry took 31 s,
+  so 40 s leaves room for one retry but not for the 8-minute worst case. The clock starts when the
+  agent starts (component B: all Gemini calls, waits and retries; component A and the log read
+  take far less). Before every rate-limit wait, every attempt and every retry, the client checks
+  the time left: if it is not enough (an attempt needs at least `MIN_ATTEMPT_S = 3 s`, a retry its
+  delay plus 3 s), it neither waits nor retries, and the order is degraded with
+  `degraded_reason = "deadline_exceeded: ..."` (calls 1–2: the rules' order) or
+  `"deadline_exceeded at writing: ..."` (the decision already taken is kept; the style's template
+  writes the text). Each attempt's HTTP timeout is capped at the time left. A request sent before
+  the deadline still counts in the budget. **New worst case: about 40 s** (plus the Gradio queue and
+  component A). Tests (fake clock): a normal 3-call order fits; 2 slow calls leave no time for the
+  writing call; a 429 with 10 s left is not retried; no rate-limit wait past the deadline; the
+  HTTP timeout shrinks to the time left (30 s, then 15 s).
+
+**4. Version.** `PROMPT_VERSION = "agent-v2"`: `bandit.current_prompt_version()` returns it (a new
+bandit policy starts, as intended), and the cache key includes the version and the prompt text, so
+nothing from v1 is served.
 
 ## Architecture (component B part)
 
@@ -43,11 +136,13 @@ raw JSON ──inputs.parse──► MachineInput ──component_a.assess──
 - **Why the tool results go to call 2 as data, not as a chat history.** Calls are independent
   requests: call 2 receives the tool results inside `<tool_results>` tags. This keeps every call
   cacheable by its exact input and avoids replaying Gemini 3 "thought signatures" between calls.
-- **Low risk** (risk band `low`, most processes): one call writes a short follow-up note; the
-  decision (P4, monitor, no part, no window) is fixed by the rules.
+- **Low risk** (risk band `low`, most processes): one call writes a short follow-up note with its own
+  style prompts (`low_risk_<style>.md`, no cost data); the decision (P4, monitor, no part, no window)
+  is fixed by the rules.
 - **Prompts** are versioned files in `maintai/prompts/`: `base.md` (shared rules), `tools.md`,
-  `decision.md`, `write.md`, `low_risk.md` and one file per style (`checklist.md`, `cost.md`,
-  `root_cause.md`). The version is `agent.PROMPT_VERSION = "agent-v1"`; it is logged in
+  `decision.md`, `write.md`, `low_risk.md`, one file per style (`checklist.md`, `cost.md`,
+  `root_cause.md`) and one per style for the low-risk note (`low_risk_<style>.md`). The version is
+  `agent.PROMPT_VERSION = "agent-v2"`; it is logged in
   `versions.component_b` (`model|prompt_version`) and must be bumped whenever a prompt changes,
   which restarts the bandit's policy (D6).
 
@@ -76,7 +171,9 @@ in `finalise()`:**
 | Grounding | part ids only from `check_spare_parts` results, window ids only from `find_maintenance_window` results; the text may not mention other ids |
 | No money in the text | any currency amount in steps or justification fails |
 | Zero stock | a chosen part with `in_stock = 0` sends the order to review (`part_out_of_stock`) |
-| Mandatory review | critical risk, reading outside the training range, prediction in the uncertainty band, failed validation, zero stock, or the agent asked |
+| No maintenance window | a P1 or P2 order without a `window_id` (no slot fits on the calendar) is sent to review (`no_maintenance_window`), so a person plans the urgent work; P3/P4 orders without a window are not |
+| Mandatory review (agent-v2: rules only) | critical risk, P1 order, reading outside the training range, prediction in the uncertainty band, failed validation, fallback-rules decision, zero stock, P1/P2 without a maintenance window. Gemini's own request is only logged (`agent_review_suggestion`) |
+| Grounded numbers (agent-v2) | every number in a text must appear in that call's input; otherwise the rule template replaces it and the order is degraded (`ungrounded_number`) |
 
 **Fallbacks, all logged.**
 - Call 2 returns an invalid decision → the rule-based decision is used (`decision_source =
@@ -98,7 +195,7 @@ still used, so they are evidence for the evaluation, not a block): raw field nam
 readable names with units, safety or protective-equipment steps whose words are not in the data,
 and a root_cause order whose first step is an approval or review instead of a diagnostic check.
 
-**Offline tests** (`uv run python tests/test_agent.py`, 26 tests, fake Gemini, no quota) [Measured]:
+**Offline tests** (`uv run python tests/test_agent.py`, 55 tests, fake Gemini, no quota) [Measured]:
 normal (low risk, 1 call), high (3 calls, tools, grounded ids), critical (review), out of
 training range (review), malformed input and three prompt-injection inputs (refused, 0 calls), a
 hijacked model answering "P4 / monitor" at critical risk (rejected → rules), an invented part id
@@ -113,6 +210,8 @@ that changes when a prompt's text changes even if PROMPT_VERSION does not.
 The 41 bandit tests, 14 tool tests and 12 economics tests still pass.
 
 ## Cost and latency (component B)
+
+*All figures in this section were measured with the `agent-v1` prompts; `agent-v2` figures are pending its live test.*
 
 **Prices** (Gemini API pricing page, Standard paid tier, read 27 Nov 2026): `gemini-3.5-flash-lite`
 $0.30 per 1M input tokens and $2.50 per 1M output tokens, *thinking tokens included in the output
@@ -138,6 +237,17 @@ evaluation run on eval/cases.csv will give the averages]:
 
 Thinking tokens appeared only in call 1 (choosing tools); calls 2 and 3 used none.
 
+**On Render** [Measured, 28 Nov 2026, n = 1 per row, online app, no cache, not degraded]:
+
+| Case | Gemini calls | Tokens (in + out + thinking) | € (paid equivalent) | Latency |
+|---|---|---|---|---|
+| Low risk | 1 | 1,323 | 0.0007 | 8.7 s |
+| Critical (heat dissipation) | 3 | 5,198 | 0.0025 | 13.4 s |
+
+Latency on Render is about 3–4× the local one. Likely causes, not measured separately: the free
+plan's 0.15 CPU and the network path to Gemini and to Postgres (each request rebuilds the bandit
+policy from the logs). The REPORT's "Cost and latency" table combines both.
+
 Monthly cost at the business-case volume (1,000 processes/day × 30 days), [Assumption] on the
 mix: between about 10 € (all low risk) and about 65 € (all 3-call) at the paid price; e.g. 90 % low
 risk → about 16 €/month. [Pending] the real share of low-risk processes from component A on
@@ -146,16 +256,16 @@ day, above the free tier's daily limit, so production would need the paid tier: 
 only covers the demo and the evaluation.
 
 **Quota protection.**
-- Rate limit: at most 12 Gemini requests in any 60 s, in-process. A request that would wait more
-  than 20 s degrades instead.
+- Rate limit: at most `LLM_RATE_LIMIT_RPM` (default 12) Gemini requests in any 60 s, **per process**
+  (see agent-v2, point 3). A request that would wait more than 20 s degrades instead.
 - Daily budget: `DAILY_LLM_BUDGET` (400 on Render), counted in Gemini requests (calls plus
   retries) per Pacific-time day, when the free-tier quota resets. It is rebuilt from the logs
   (Postgres on Render) when a process starts, so a restart does not reset it.
 - 429/503: at most 2 retries, waiting the server's `retryDelay` or an exponential backoff, capped
   at 8 s each; then degraded mode.
-- [Pending] Free-tier limits: the official rate-limits page does not publish per-model numbers
-  ("can be viewed in Google AI Studio"). Our plan assumed 15 RPM and 500 requests a day for
-  Flash-Lite; to be confirmed in AI Studio for the team's project before the demo.
+- Free-tier limits: the official rate-limits page does not publish per-model numbers ("can be
+  viewed in Google AI Studio"). In AI Studio (checked 28 Nov 2026): 15 RPM, 250K TPM, 500 RPD for
+  `gemini-3.5-flash-lite`.
 
 **Cache.** `eval/llm_cache/`, one JSON file per call, keyed by a SHA-256 of the model, prompt
 version, style (none for calls 1–2), call name, system prompt, input, generation parameters,
@@ -214,6 +324,107 @@ limits, 0 degraded, 0 validation errors.
 operation." / "Re-check at the next reading." / "Watch the failure probability of 0.49 %."
 Justification: "The risk is low, so monitoring is enough."
 
+## Live test of agent-v2 (28 Nov 2026) [Measured]
+
+Validation readings only (`eval/rl_scenarios.csv`: S02 low risk, S12 high risk HDF), `LLM_CACHE=off`, logs
+in a temporary folder, Jacobo's own key (not Render's). 15 Gemini requests in total, 0 retries, 0 429s.
+
+| Case | Style | Decision (priority · action · mode · parts · window) | Review (reasons) | Gemini suggested review | Calls | Tokens | € | Latency | Degraded |
+|---|---|---|---|---|---:|---:|---:|---:|---|
+| S02 low | checklist | P4 · monitor · none · – · – | no | – | 1 | 1,293 | 0.00047 | 3.0 s | no |
+| S02 low | cost | P4 · monitor · none · – · – | no | – | 1 | 1,346 | 0.00050 | 0.9 s | no |
+| S02 low | root_cause | P4 · monitor · none · – · – | no | – | 1 | 1,356 | 0.00052 | 0.7 s | no |
+| S12 high | cost (run 1) | P2 · cooling_check · HDF · P-CL-010 · **none** | yes (no_maintenance_window) | yes | 3 | 5,328 | 0.00258 | 3.2 s | no |
+| S12 high | cost (run 2) | P2 · cooling_check · HDF · P-CL-010 · W-2026-12-02-A | no | yes | 3 | 5,480 | 0.00271 | 3.4 s | no |
+| S12 high | cost (run 3) | P2 · cooling_check · HDF · P-CL-010 · W-2026-12-02-A | no | yes | 3 | 5,475 | 0.00270 | 3.2 s | no |
+| S12 high | root_cause (in the same burst) | rules: P2 · cooling_check · HDF · P-CL-010 · W-2026-12-01-A | no | – | 0 | 0 | 0 | 0.0 s | **yes**: `deadline_exceeded` (rate limit would need 48 s) |
+| S12 high | root_cause (re-run after 65 s) | P2 · cooling_check · HDF · **P-CL-010, P-CL-011** · **none** | yes (part_out_of_stock, no_maintenance_window) | yes | 3 | 5,213 | 0.00222 | 5.6 s | no |
+
+`llm_wait_s` was 0 for every request.
+
+- **Grounded numbers: no false positives.** Every number Gemini wrote was found in its input: "0.17 %"
+  (p = 0.0017), "136.0 min", "13.3 times", "2.0 h", "51.97 percent", "2026-12-02T06:00", "8.6 K",
+  "7598.8 W", "9609.6", "176.0 min". The low-risk cost note was qualitative, with no economic
+  figures: *"No intervention is ordered now, so there is no intervention cost, and the expected
+  failure risk is low, so monitoring is the cheaper option."*
+- **The deadline works as designed.** The test sent 7 orders in one burst from one process: after 12
+  requests in under a minute, the next order would have waited 48 s for the limiter, more than the
+  40 s deadline, so it degraded at once (0 calls) instead of waiting. A test-pacing artefact, not
+  a production pattern; re-run alone after 65 s, it was not degraded.
+- **Finding: the decision varies between live runs of the same reading, and so does the review.**
+  In 4 live runs of S12 the window was none, W-2026-12-02-A, W-2026-12-02-A and none, and one run
+  also listed the out-of-stock part P-CL-011. The review rules are deterministic, but they are
+  applied to a decision that Gemini takes with some variation (call 1 chooses the urgency and the
+  duration of the window search; call 2 may add a second part). So S12 was reviewed in 2 of 4
+  runs. Gemini itself suggested a review in 4 of 4 (agreement with the rules: 2 of 4).
+  Not fixed yet; options in "Open decisions" below.
+- **Minor text issues** (no effect on decisions): "minpartNm" instead of "min·Nm" (the model mangled
+  the middle dot of the prompt); raw action names ("cooling_check"); a root_cause step said that the
+  supervisor must approve a P2 order (the policy is for P1).
+
+**Decisions taken by Jacobo (28 Nov 2026), applied in `agent-v2`:**
+1. **The window search is fixed by Python.** Gemini still asks for the tools, but Python sets the
+   arguments of `find_maintenance_window`: urgency from the risk band (critical → now, high → shift,
+   medium → planned) and duration from WP2's planned downtime for the default action of the
+   predicted failure mode (`agent.window_args`; e.g. HDF → cooling check → 2.0 h). If Gemini asked
+   for other arguments, or did not ask for a window at all, the change is logged in
+   `agent_corrections`. The rule template uses the same search, so the degraded mode finds the same
+   window.
+2. **Out-of-stock parts are dropped when an in-stock part exists for the same failure mode**
+   (`agent.drop_out_of_stock`), before the guardrails. If no part would remain, the tool's best
+   in-stock part is used instead. Logged in `agent_corrections`; it is not an invalid decision and
+   does not send the order to the fallback rules. With no in-stock alternative, the part is kept and
+   the order goes to review (`part_out_of_stock`).
+3. **No "every high-risk order to review" rule.** The review policy stays as pre-registered in
+   REPORT.md (critical, uncertainty band, OOD) plus the deterministic rules of agent-v2 (P1, failed
+   validation, fallback rules, zero stock, P1/P2 without a window). Recorded for the evaluation: in
+   the live test of 28 Nov **Gemini suggested a review in 4 of 4 runs of S12** (high risk), while
+   the rules sent it to review in 2 of 4 (the two runs without a window or with a zero-stock part).
+   With decisions 1 and 2 the window and the parts no longer vary, so S12 should get the same
+   review every time (checked in the live test below).
+4. **Text details** (still `agent-v2`: not deployed, no ratings): the overstrain unit is written in
+   ASCII ("min x Nm"); the writing call receives `action_label` and `failure_mode_label` and the
+   prompts ask for readable names (e.g. "cooling check", "heat dissipation failure"); an approval or
+   review step must name the real review reason from `review_reason`, and the supervisor-approval
+   policy is cited only for P1 orders. `writing_warnings` flags raw action codes and a review
+   attributed to the supervisor or a policy when the reason is another one (logged, not blocking).
+
+Tests: `tests/test_agent.py` (55 tests) covers the fixed window search (arguments corrected and
+logged, added when missing, the same window and review for five different Gemini requests), the
+out-of-stock rule (replaced, both listed, kept with review when no alternative), the template using
+the same search, ASCII units, readable labels and the new warnings.
+
+## Live test of the final agent-v2 (28 Nov 2026, after decisions 1–4) [Measured]
+
+S12 (validation, high risk HDF), 3 × `cost` and 1 × `root_cause`, 65 s apart, `LLM_CACHE=off`,
+temporary logs, Jacobo's own key. 12 Gemini requests, 0 retries, 0 waits, 0 degraded.
+
+| Run | Style | Decision (priority · action · mode · parts · window) | Review | Gemini suggested review | Corrections | Tokens | € | Latency |
+|---|---|---|---|---|---|---:|---:|---:|
+| 1 | cost | P2 · cooling_check · HDF · P-CL-010 · W-2026-12-02-A | no | yes | – | 5,691 | 0.00275 | 5.4 s |
+| 2 | cost | same | no | yes | – | 5,468 | 0.00259 | 3.1 s |
+| 3 | cost | same | no | yes | window search: Gemini asked 4 h, Python used 2.0 h | 5,290 | 0.00218 | 3.1 s |
+| 4 | root_cause | same | no | yes | – | 5,649 | 0.00259 | 3.3 s |
+
+- **Same decision and same review in the 4 runs** (before decisions 1–2: review in 2 of 4). The
+  window-search correction in run 3 would otherwise have changed the window.
+- Gemini suggested a review in 4 of 4 again; the rules did not require one (P2, window, part in
+  stock, not uncertain). Kept as decided (decision 3).
+- Text: no raw action codes, ASCII units, readable indicators; root_cause starts with a diagnostic
+  step. No ungrounded numbers, no warnings.
+- **Finding:** run 3's cost text ended with "A person must review the order", but the order was not
+  sent to review: the text contradicted the decision (WP4's judge criterion R4). **Fixed** (still
+  `agent-v2`): `write.md` and `low_risk.md` now say to mention a human review only when `<decision>`
+  requests it, and then with its reason; `writing_warnings` flags a review or approval mentioned
+  when the decision does not request one (logged, not blocking).
+
+**Live check of that fix (28 Nov 2026)** [Measured]: S12 once in `cost` and once in `checklist`,
+65 s apart, 6 Gemini requests, 0 retries, 0 degraded. Both runs: P2 · cooling_check · HDF · P-CL-010 ·
+W-2026-12-02-A, no review (Gemini suggested one both times), no corrections, **no mention of a review
+in either text** and no warnings. Tokens 5,752 / 5,300, €0.0028 / €0.0022, 5.1 s / 3.1 s. Minor:
+the checklist steps were in an odd order (the restart check before the cooling check) and named the
+same part twice (by id and by name).
+
 ## Failures (component B) [Pending: fill in from the evaluation]
 
 How each failure shows up in the logs, so the evaluation can group them by cause:
@@ -221,20 +432,40 @@ How each failure shows up in the logs, so the evaluation can group them by cause
 | Cause | Where it shows | Effect on the user |
 |---|---|---|
 | Gemini unavailable (key, budget, rate limit, 429, timeout, cache miss) | `degraded_reason` starts with `llm_unavailable` | template order, "Degraded mode" banner |
+| Request deadline reached (agent-v2) | `degraded_reason` starts with `deadline_exceeded` | template order or template text, "Degraded mode" banner |
 | Invalid decision (schema, band/mode inconsistency, invented id) | `decision_source = rules_fallback`, `decision_errors` | rule-based decision, LLM text |
 | Invalid text (money, invented id, schema) | `degraded_reason` starts with `writing_failed` | LLM decision, template text |
+| Number not in the call's data (agent-v2) | `degraded_reason = ungrounded_number`, `writing_errors` | LLM decision, the style's template text |
 | Hand-off A → B (e.g. a mode the tools do not cover) | `validation_errors`, `failed_validation` review | sent to a person |
 
 ## Versions
 
 | Item | Version |
 |---|---|
-| Agent prompts | `agent-v1` (`maintai/prompts/`) |
+| Agent prompts | `agent-v2` (`maintai/prompts/`); `agent-v1` until 28 Nov (cost and latency figures above) |
 | Agent model | `gemini-3.5-flash-lite` (stable) |
 | Cache format | `llm-cache-v1` |
-| Logged as | `versions.component_b = "gemini-3.5-flash-lite\|agent-v1"`; `none\|agent-v1` when no call was made |
+| Logged as | `versions.component_b = "gemini-3.5-flash-lite\|agent-v2"`; `none\|agent-v2` when no call was made |
 
 ## Notes for other work packages
+
+- **REPORT.md sentences by others that agent-v2 makes out of date** (not edited by WP3; for their
+  authors): "Decision policy" says that "the agent may introduce additional review requirements";
+  since agent-v2 Gemini cannot add a review, only component B's fixed rules can (P1, fallback rules,
+  zero stock, P1/P2 without a window). The RL section says that style invariance was "checked with a
+  simulated Gemini; real-Gemini check pending": it was checked live on 27–28 Nov (identical decision
+  fields in the three styles, and the same decision and review in 4 and 2 repeated runs of S12).
+- **WP4: reproducing the evaluation.** The test evaluation, `eval/results.csv`, `eval/summary.json`
+  and the committed `eval/llm_cache/` (60 entries, all `prompt_version: agent-v1`) are `agent-v1`;
+  they are reproducible at commit `5afadb0` (main before the agent-v2 merge). From `agent-v2` on, the
+  cache key changes (prompt version and prompt text), so `evaluate.py` with `LLM_CACHE=readonly`:
+  every agent call raises a cache miss before any request (no Gemini quota spent); every in-scope
+  order is degraded (`llm_unavailable: LLM_CACHE=readonly and call ... is not cached`) and built by
+  the rule template; tokens and AI cost are 0; review reasons follow the agent-v2 rules (no
+  `agent_requested`); the judge grades the template texts, which are not in `eval/judge_cache.jsonl`,
+  so with a key it calls Gemini for them and without a key it is skipped. The run also overwrites
+  WP4's committed outputs. Re-running is WP4's call, never again on the test split without the
+  team's agreement.
 
 - **WP2 (economics).** The price used in `economics.PRICE_USD_PER_M` matches the official page
   ($0.30 / $2.50, output includes thinking). The FX rate is already dated (17 Nov 2026); refresh it
@@ -249,5 +480,8 @@ How each failure shows up in the logs, so the evaluation can group them by cause
   `tests/test_bandit.py::test_adversarial_agent_cannot_change_rule_based_safety` still passes, but
   its last assertion documents the old gap; with the real agent the action no longer depends on
   the arm (see `tests/test_agent.py::test_arm_changes_writing_but_never_the_decision`).
-- **WP7 (UI).** New review reason `part_out_of_stock`: add a label to `REVIEW_REASONS` in
-  `ui/components.py` (today it shows the raw key).
+- **WP7 (UI).** Review reasons without a label in `REVIEW_REASONS` (`ui/components.py`), shown as
+  the raw key: `no_maintenance_window`, `p1_supervisor_approval`, `rules_fallback`
+  (`part_out_of_stock` was added in PR #13). `agent_requested` no longer appears since agent-v2.
+- **WP4 (evaluation), agent-v2.** New log fields `agent_review_suggestion`, `agent_review_agrees`,
+  `writing_errors`, `llm_wait_s`; `degraded_reason = "ungrounded_number"` counts as degraded.
