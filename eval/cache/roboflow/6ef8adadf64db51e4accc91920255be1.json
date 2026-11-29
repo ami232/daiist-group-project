@@ -1,0 +1,9 @@
+{
+ "model": "receipt-rlnml/1",
+ "image": {
+  "width": 292,
+  "height": 446
+ },
+ "predictions": [],
+ "seconds": 0.302
+}

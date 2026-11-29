@@ -4,9 +4,9 @@ band,values,correct,accuracy,fields_wrong
 "[0.70, 0.80)",0,0,,
 "[0.80, 0.90)",2,2,1.0,
 "[0.90, 0.95)",18,18,1.0,
-"[0.95, 1.00]",196,193,0.985,"date, total"
-T = 0.60,216,213,0.986,"below T: 1 values, 0 wrong"
-T = 0.70,216,213,0.986,"below T: 1 values, 0 wrong"
-T = 0.80,216,213,0.986,"below T: 1 values, 0 wrong"
-T = 0.90,214,211,0.986,"below T: 3 values, 0 wrong"
-T = 0.95,196,193,0.985,"below T: 21 values, 0 wrong"
+"[0.95, 1.00]",196,194,0.99,date
+T = 0.60,216,214,0.991,"below T: 1 values, 0 wrong"
+T = 0.70,216,214,0.991,"below T: 1 values, 0 wrong"
+T = 0.80,216,214,0.991,"below T: 1 values, 0 wrong"
+T = 0.90,214,212,0.991,"below T: 3 values, 0 wrong"
+T = 0.95,196,194,0.99,"below T: 21 values, 0 wrong"

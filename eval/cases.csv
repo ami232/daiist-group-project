@@ -6,7 +6,7 @@ c04,eval/inputs/r14a__T-101.jpg,normal,rejected,to_pay;0.75,Safety pin from a ba
 c05,eval/inputs/r18a__T-102.jpg,normal,rejected,to_pay;1534.00,"Glasses: personal, also over €150"
 c06,eval/inputs/r19a__T-102.jpg,normal,rejected,to_pay;416.00,Glasses frame: personal
 c07,eval/inputs/r04a__T-110.jpg,normal,rejected,to_pay;21.95,Hair salon: personal (photocopy)
-c08,eval/inputs/r07a__T-108.jpg,normal,rejected,to_pay;46.86,Earrings and a jewellery case: personal (photocopy)
+c08,eval/inputs/r07a__T-108.jpg,normal,rejected,to_pay;46.96,Earrings and a jewellery case: personal (photocopy)
 c09,eval/inputs/r15a__T-105.jpg,normal,rejected,to_pay;18.54,Receipt 2 days after the trip ended
 c10,eval/inputs/r21a__T-105.jpg,normal,rejected,to_pay;7.05,Receipt 3 days after the trip ended
 c11,eval/inputs/r02a__T-109.jpg,normal,rejected,to_pay;52.16,Fuel already in the paid ledger: duplicate

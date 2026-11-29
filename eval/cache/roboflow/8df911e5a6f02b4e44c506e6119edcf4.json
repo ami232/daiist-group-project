@@ -1,0 +1,30 @@
+{
+ "model": "receipt-rlnml/1",
+ "image": {
+  "width": 256,
+  "height": 374
+ },
+ "predictions": [
+  {
+   "x": 134.5,
+   "y": 110.0,
+   "width": 89.0,
+   "height": 48.0,
+   "confidence": 0.7915781140327454,
+   "class": "OrderId",
+   "class_id": 3,
+   "detection_id": "89d496ea-02af-4546-ae08-8bda3bbe20da"
+  },
+  {
+   "x": 128.5,
+   "y": 246.5,
+   "width": 221.0,
+   "height": 37.0,
+   "confidence": 0.510772705078125,
+   "class": "Item",
+   "class_id": 2,
+   "detection_id": "e03bba0c-0efd-4521-b1f3-e45144783766"
+  }
+ ],
+ "seconds": 0.572
+}

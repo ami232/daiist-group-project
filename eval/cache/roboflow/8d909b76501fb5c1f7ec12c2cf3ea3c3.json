@@ -1,0 +1,60 @@
+{
+ "model": "receipt-rlnml/1",
+ "image": {
+  "width": 1200,
+  "height": 1600
+ },
+ "predictions": [
+  {
+   "x": 645.0,
+   "y": 635.5,
+   "width": 396.0,
+   "height": 85.0,
+   "confidence": 0.8922668099403381,
+   "class": "Title",
+   "class_id": 7,
+   "detection_id": "cfe47cfd-be2a-4015-81f9-dbd40c45c6ef"
+  },
+  {
+   "x": 693.5,
+   "y": 719.5,
+   "width": 385.0,
+   "height": 69.0,
+   "confidence": 0.8170446753501892,
+   "class": "Address",
+   "class_id": 0,
+   "detection_id": "00eb4f72-4d8e-4866-9200-8a071c0c01c6"
+  },
+  {
+   "x": 612.0,
+   "y": 1095.5,
+   "width": 600.0,
+   "height": 151.0,
+   "confidence": 0.6604430079460144,
+   "class": "Item",
+   "class_id": 2,
+   "detection_id": "1868c614-a27c-4c36-ac01-691c9bc3e019"
+  },
+  {
+   "x": 784.5,
+   "y": 1291.0,
+   "width": 171.0,
+   "height": 28.0,
+   "confidence": 0.4506608843803406,
+   "class": "Tax",
+   "class_id": 6,
+   "detection_id": "def9c3d6-8021-4f02-b9ef-894b27561d2e"
+  },
+  {
+   "x": 650.5,
+   "y": 1352.5,
+   "width": 471.0,
+   "height": 43.0,
+   "confidence": 0.4168691039085388,
+   "class": "TotalPrice",
+   "class_id": 8,
+   "detection_id": "b9c958e5-167c-4226-9f57-000b15ea23c2"
+  }
+ ],
+ "seconds": 1.174
+}

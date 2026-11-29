@@ -1,0 +1,20 @@
+{
+ "model": "receipt-rlnml/1",
+ "image": {
+  "width": 1200,
+  "height": 1600
+ },
+ "predictions": [
+  {
+   "x": 357.5,
+   "y": 778.0,
+   "width": 127.0,
+   "height": 34.0,
+   "confidence": 0.7585415840148926,
+   "class": "Date",
+   "class_id": 1,
+   "detection_id": "168c764a-09f1-449d-973b-6cefd8261b65"
+  }
+ ],
+ "seconds": 0.707
+}

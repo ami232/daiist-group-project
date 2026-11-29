@@ -1,0 +1,70 @@
+{
+ "model": "receipt-rlnml/1",
+ "image": {
+  "width": 1536,
+  "height": 2048
+ },
+ "predictions": [
+  {
+   "x": 614.0,
+   "y": 1405.0,
+   "width": 532.0,
+   "height": 102.0,
+   "confidence": 0.8901191353797913,
+   "class": "TotalPrice",
+   "class_id": 8,
+   "detection_id": "66330770-7cbf-4ca1-aff7-382ba893be82"
+  },
+  {
+   "x": 649.5,
+   "y": 627.0,
+   "width": 439.0,
+   "height": 180.0,
+   "confidence": 0.817244827747345,
+   "class": "Address",
+   "class_id": 0,
+   "detection_id": "82eb60a0-d960-446b-a249-efd343c45028"
+  },
+  {
+   "x": 586.5,
+   "y": 531.0,
+   "width": 515.0,
+   "height": 60.0,
+   "confidence": 0.787712812423706,
+   "class": "Title",
+   "class_id": 7,
+   "detection_id": "413f24b7-a484-4d50-8df1-3383e210fef9"
+  },
+  {
+   "x": 608.5,
+   "y": 1223.0,
+   "width": 527.0,
+   "height": 230.0,
+   "confidence": 0.7534459233283997,
+   "class": "Item",
+   "class_id": 2,
+   "detection_id": "d0fa9568-e7ff-43f6-b0c9-02d3a3ef3194"
+  },
+  {
+   "x": 619.0,
+   "y": 991.0,
+   "width": 544.0,
+   "height": 186.0,
+   "confidence": 0.6543765068054199,
+   "class": "Item",
+   "class_id": 2,
+   "detection_id": "d0c43159-6e9a-475d-ab32-7cf9896accb9"
+  },
+  {
+   "x": 505.0,
+   "y": 780.0,
+   "width": 222.0,
+   "height": 46.0,
+   "confidence": 0.6348557472229004,
+   "class": "Date",
+   "class_id": 1,
+   "detection_id": "8d965e6b-9b07-4b2b-a37c-3aa23ca40540"
+  }
+ ],
+ "seconds": 0.773
+}
