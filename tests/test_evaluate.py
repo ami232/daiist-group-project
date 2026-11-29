@@ -87,3 +87,10 @@ def test_confusion_tables():
     c = evaluate.confusion_tables(table).set_index(["scored", "expected"])
     assert c.loc[("final", "to_pay"), "pending_review"] == 1 and c.loc[("final", "rejected"), "rejected"] == 1
     assert c.loc[("agent", "rejected"), "other"] == 1
+
+
+def test_same_value_diners_and_document_type():
+    assert evaluate.same_value("diners", 2, 2) and not evaluate.same_value("diners", 3, 2)
+    assert evaluate.same_value("diners", None, None) and not evaluate.same_value("diners", None, 2)
+    assert evaluate.same_value("document_type", "pre_bill", "pre_bill")
+    assert evaluate._label_value({"diners": "3"}, "diners") == 3

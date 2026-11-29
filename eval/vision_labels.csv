@@ -42,5 +42,11 @@ eval/inputs/r27a.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,5
 eval/inputs/r27b.jpg,r27,true,El Corte Ingles,Madrid,personal,2026-11-27,19:13,55.99,EUR,invoice,
 eval/inputs/r28a.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR,invoice,
 eval/inputs/r28b.jpg,r28,true,El Corte Ingles,Madrid,personal,2026-10-18,18:56,69.99,EUR,invoice,
+eval/inputs/r29a.jpg,r29,true,El Castor,Madrid,meals,2026-11-28,21:56,33.85,EUR,pre_bill,2
+eval/inputs/r29b.jpg,r29,true,El Castor,Madrid,meals,2026-11-28,21:56,33.85,EUR,pre_bill,2
+eval/inputs/r30a.jpg,r30,true,Crepes & Waffles,Madrid,meals,2026-11-28,22:55,8.30,EUR,pre_bill,2
+eval/inputs/r30b.jpg,r30,true,Crepes & Waffles,Madrid,meals,2026-11-28,22:55,8.30,EUR,pre_bill,2
+eval/inputs/r31a.jpg,r31,true,Box in Box Music,Madrid,personal,2026-11-29,15:04,120.00,EUR,invoice,
+eval/inputs/r31b.jpg,r31,true,Box in Box Music,Madrid,personal,2026-11-29,15:04,120.00,EUR,invoice,
 eval/inputs/n01a.jpg,n01,false,,,,,,,,other,
 eval/inputs/n01b.jpg,n01,false,,,,,,,,other,

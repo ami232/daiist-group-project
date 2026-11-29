@@ -2,11 +2,11 @@ band,values,correct,accuracy,fields_wrong
 "[0.00, 0.60)",1,1,1.0,
 "[0.60, 0.70)",0,0,,
 "[0.70, 0.80)",0,0,,
-"[0.80, 0.90)",2,2,1.0,
-"[0.90, 0.95)",18,18,1.0,
-"[0.95, 1.00]",196,194,0.99,date
-T = 0.60,216,214,0.991,"below T: 1 values, 0 wrong"
-T = 0.70,216,214,0.991,"below T: 1 values, 0 wrong"
-T = 0.80,216,214,0.991,"below T: 1 values, 0 wrong"
-T = 0.90,214,212,0.991,"below T: 3 values, 0 wrong"
-T = 0.95,196,194,0.99,"below T: 21 values, 0 wrong"
+"[0.80, 0.90)",3,3,1.0,
+"[0.90, 0.95)",19,19,1.0,
+"[0.95, 1.00]",224,222,0.991,date
+T = 0.60,246,244,0.992,"below T: 1 values, 0 wrong"
+T = 0.70,246,244,0.992,"below T: 1 values, 0 wrong"
+T = 0.80,246,244,0.992,"below T: 1 values, 0 wrong"
+T = 0.90,243,241,0.992,"below T: 4 values, 0 wrong"
+T = 0.95,224,222,0.991,"below T: 23 values, 0 wrong"

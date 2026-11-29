@@ -1,17 +1,17 @@
 method,photos,images,box_rate,mean_box_conf,total_accuracy,total_right,accuracy_when_box,median_s,mean_eur
-1 detector alone,Spanish receipts,43,0.628,0.734,,,,0.802,0.0
-2 detector + Tesseract on the crop,Spanish receipts,43,0.628,0.734,0.488,21.0,0.778,0.957,0.0
-3 detector + Gemini on the crop,Spanish receipts,43,0.628,0.734,0.605,26.0,0.963,1.985,0.000272
-4 Gemini on the full image,Spanish receipts,43,,,1.0,43.0,,2.181,0.001251
-1 detector alone,phone photos,30,0.6,0.745,,,,0.949,0.0
-2 detector + Tesseract on the crop,phone photos,30,0.6,0.745,0.5,15.0,0.833,1.058,0.0
-3 detector + Gemini on the crop,phone photos,30,0.6,0.745,0.6,18.0,1.0,2.075,0.000262
-4 Gemini on the full image,phone photos,30,,,1.0,30.0,,2.026,0.001249
+1 detector alone,Spanish receipts,49,0.633,0.734,,,,0.84,0.0
+2 detector + Tesseract on the crop,Spanish receipts,49,0.633,0.734,0.449,22.0,0.71,1.006,0.0
+3 detector + Gemini on the crop,Spanish receipts,49,0.633,0.734,0.612,30.0,0.968,1.985,0.000274
+4 Gemini on the full image,Spanish receipts,49,,,1.0,49.0,,2.181,0.001253
+1 detector alone,phone photos,36,0.611,0.743,,,,0.96,0.0
+2 detector + Tesseract on the crop,phone photos,36,0.611,0.743,0.444,16.0,0.727,1.107,0.0
+3 detector + Gemini on the crop,phone photos,36,0.611,0.743,0.611,22.0,1.0,2.034,0.000266
+4 Gemini on the full image,phone photos,36,,,1.0,36.0,,2.026,0.001251
 1 detector alone,photocopies,13,0.692,0.711,,,,0.69,0.0
 2 detector + Tesseract on the crop,photocopies,13,0.692,0.711,0.462,6.0,0.667,0.891,0.0
 3 detector + Gemini on the crop,photocopies,13,0.692,0.711,0.615,8.0,0.889,1.985,0.000295
 4 Gemini on the full image,photocopies,13,,,1.0,13.0,,2.493,0.001257
 1 detector alone,foreign (detector's dataset),5,1.0,0.743,,,,0.979,0.0
-2 detector + Tesseract on the crop,foreign (detector's dataset),5,1.0,0.743,0.4,2.0,0.4,1.161,0.0
+2 detector + Tesseract on the crop,foreign (detector's dataset),5,1.0,0.743,0.4,2.0,0.4,1.188,0.0
 3 detector + Gemini on the crop,foreign (detector's dataset),5,1.0,0.743,1.0,5.0,1.0,1.884,0.000421
 4 Gemini on the full image,foreign (detector's dataset),5,,,1.0,5.0,,1.757,0.001267

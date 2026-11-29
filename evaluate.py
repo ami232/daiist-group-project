@@ -41,6 +41,7 @@ AGENT_RESULTS = ROOT / "eval" / "agent_results.csv"
 AGENT_CONFUSION = ROOT / "eval" / "agent_confusion.csv"
 
 EXACT_FIELDS = ("total", "date", "time", "category", "currency")  # scored by exact match
+EXTRA_FIELDS = ("city", "document_type", "diners")  # also scored; labels for the last two added in 5.3
 CALIBRATED_FIELDS = rules.DECISION_FIELDS  # the fields the guardrails trust above T
 BANDS = [0.0, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0]  # confidence bands; the last one includes 1.0
 PHOTOCOPIES = {f"r{i:02d}" for i in range(1, 14)}  # r01-r13: old low-res photocopies
@@ -85,14 +86,13 @@ def score_photo(label: dict, v: vision.Vision) -> dict:
         "is_receipt_conf": conf.get("is_receipt"),
         "is_receipt_ok": None if f is None else pred["is_receipt"] == is_receipt,
     }
-    for name in EXACT_FIELDS + ("city",):
+    for name in EXACT_FIELDS + EXTRA_FIELDS:
         expected, got = _label_value(label, name), pred.get(name)
         row[f"{name}_label"], row[f"{name}_pred"], row[f"{name}_conf"] = expected, got, conf.get(name)
         row[f"{name}_ok"] = same_value(name, expected, got) if (is_receipt and f is not None) else None
     row["merchant_label"], row["merchant_pred"] = label["merchant"], pred.get("merchant")
     row["merchant_conf"] = conf.get("merchant")
     row["merchant_cer"] = cer(pred.get("merchant"), label["merchant"]) if (is_receipt and f is not None) else None
-    row["document_type_pred"], row["diners_pred"] = pred.get("document_type"), pred.get("diners")
     row["tokens"] = v.usage["in"] + v.usage["out"]
     live = v.usage.get("live") or {}
     row["eur_live"], row["seconds_live"] = live.get("eur"), live.get("seconds")
@@ -103,7 +103,9 @@ def _label_value(label: dict, name: str):
     value = (label.get(name) or "").strip()
     if not value:
         return None
-    return float(value) if name == "total" else value
+    if name == "total":
+        return float(value)
+    return int(value) if name == "diners" else value
 
 
 def same_value(name: str, expected, got) -> bool:
@@ -114,6 +116,8 @@ def same_value(name: str, expected, got) -> bool:
         return abs(float(expected) - float(got)) < policy.MONEY_TOLERANCE
     if name == "city":
         return _plain(expected) == _plain(got)
+    if name == "diners":
+        return int(expected) == int(got)
     return str(expected) == str(got)
 
 
@@ -179,7 +183,7 @@ def print_vision_summary(table: pd.DataFrame, calibration: pd.DataFrame) -> None
           f"vision errors: {(table.error != '').sum()}")
     lines = []
     for group, sub in [("all receipts", receipts)] + list(receipts.groupby("photo")):
-        acc = {n: sub[f"{n}_ok"].dropna().astype(bool).mean() for n in EXACT_FIELDS + ("city",)}
+        acc = {n: sub[f"{n}_ok"].dropna().astype(bool).mean() for n in EXACT_FIELDS + EXTRA_FIELDS}
         lines.append({"photos": f"{group} ({len(sub)})", **{n: f"{a:.0%}" for n, a in acc.items()},
                       "merchant CER": f"{sub.merchant_cer.mean():.2f}"})
     print(pd.DataFrame(lines).to_string(index=False))
