@@ -1,0 +1,1 @@
+STYLE: lenient. Approve when the receipt is plausible for the trip; review only clear problems: 3 or more diners read with a confidence of 0.7 or more, a meal total over €100, a pre-bill or card slip read with a confidence of 0.8 or more, or a city clearly off the trip's route. Give the employee the benefit of the doubt on everything else.
