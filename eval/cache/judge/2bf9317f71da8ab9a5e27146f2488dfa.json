@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:33:05+00:00",
+ "live": {
+  "in": 1423,
+  "out": 33,
+  "eur": 0.0004640766,
+  "seconds": 1.098
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"label\": \"good\", \"reason\": \"The explanation agrees with the final decision, provides correct reason codes, and states only facts supported by the data.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3vZLONR7-2r_lbUw1EOZu83b6i-8R7oAL8oCmFrr702x-fegKTFRShO_z9M8F-dKCkVYbbrdqsPkOO7LQ8AaA-9Wj-1U_BPu7q8uChjvH1GbRkpp8eHH6BmVeHERD36G65j8wBwJz16alWaUVlIx0FX8m3dniSrBkRvKaRA6Gg3_LL5igD7CH0efeIw3NDu"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "zUINa4jbOYCV3boP56jdoAU",
+  "usage_metadata": {
+   "candidates_token_count": 33,
+   "prompt_token_count": 1423,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1423
+    }
+   ],
+   "total_token_count": 1456
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation agrees with the final decision, provides correct reason codes, and states only facts supported by the data."
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:06:49+00:00",
+ "live": {
+  "in": 992,
+  "out": 39,
+  "eur": 0.0003599517,
+  "seconds": 1.036
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation agrees with the rejection decision, cites valid reason codes and facts, and invents no outside data.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tJx_e_VhduE8V8uNJolTLgZkb0iJKxCFoRQzlbqhY7zV6t3icb1ijZ7t5C6sb2JAxnIKiTvmNOpOxXqdjQ3afdAWEQ6XJ5dIXu47kYFPLJuq8JkZLShZRWB22ixRgwRd631Wi3VpHuqQfIuxrbWU9taDIjMfqA6tkBrNriANkPelyee8X_jYzpUXa9iWUX"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "pjwNa_b_ELPyvdIPmK7skAI",
+  "usage_metadata": {
+   "candidates_token_count": 39,
+   "prompt_token_count": 992,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 992
+    }
+   ],
+   "total_token_count": 1031
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation agrees with the rejection decision, cites valid reason codes and facts, and invents no outside data."
+  }
+ }
+}

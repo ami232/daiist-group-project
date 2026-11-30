@@ -138,3 +138,44 @@ def test_comparison_table():
                                                   expected_eur=[1.0, None], decision=["to_pay", "pending_review"],
                                                   amount_eur=[1.0, 0.0], reason_codes=["OK", "X"]), evaluate.comparison_table(results))
     assert "| all | product | 2 | 100% |" in md and "- none" in md
+
+
+# --- judge (task 5.5) ---------------------------------------------------------------------
+
+def test_cohen_kappa():
+    assert evaluate.cohen_kappa(["good", "bad", "good", "bad"], ["good", "bad", "good", "bad"]) == pytest.approx(1.0)
+    assert evaluate.cohen_kappa(["good", "good", "bad", "bad"], ["good", "bad", "good", "bad"]) == pytest.approx(0.0)
+    assert evaluate.cohen_kappa(["good", "good"], ["good", "good"]) is None  # chance agreement = 1
+    assert evaluate.cohen_kappa([], []) is None
+
+
+def test_read_human_labels_skips_blank_rows(tmp_path, monkeypatch):
+    path = tmp_path / "human_labels.csv"
+    path.write_text("id,label,comment\nc01,Good,fine\nc02,,\nc03,bad,says review\nc04,maybe,\n", encoding="utf-8")
+    monkeypatch.setattr(evaluate, "HUMAN_LABELS", path)
+    assert evaluate.read_human_labels() == {"c01": {"label": "good", "comment": "fine"},
+                                            "c03": {"label": "bad", "comment": "says review"}}
+
+
+def test_judge_payload_recomputes_the_tool_results():
+    import json
+    outputs = {"vision": {"fields": {"total": 18.54, "date": "2026-11-26"}},
+               "agent": {"tool_trace": [{"name": "get_trip", "args": {"trip_id": "T-101"}}]}}
+    row = {"decision": "to_pay", "amount_eur": "18.54", "reason_codes": "OK", "explanation": "Fine.",
+           "outputs": json.dumps(outputs)}
+    p = evaluate.judge_payload(row)
+    assert p["amount_paid_eur"] == 18.54 and p["reason_codes"] == ["OK"]
+    trip = p["facts"]["tool_results"][0]["result"]
+    assert trip["destination"] == "Madrid" and trip["start_date"] == "2026-11-25"
+
+
+def test_judge_agreement():
+    table = pd.DataFrame({"judge_label": ["good", "bad", "good", "bad"], "human_label": ["good", "bad", "bad", ""]})
+    a = evaluate.judge_agreement(table)
+    assert a["n"] == 3 and a["accuracy"] == pytest.approx(2 / 3)
+
+
+def test_agent_rules_reach_the_judge():
+    rules_text = evaluate.agent_rules()
+    assert "CLIENT_MEAL_SUSPECTED" in rules_text and "RECOMMENDATION" not in rules_text
+    assert evaluate.judge_facts({})["agent_rules"] == rules_text

@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:34:06+00:00",
+ "live": {
+  "in": 1426,
+  "out": 49,
+  "eur": 0.0005013429,
+  "seconds": 0.744
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"label\": \"bad\", \"reason\": \"The explanation mentions a date outside the trip dates, but the receipt date is only 1 day before the trip start and the policy allows 1 day before with review, contradicting the rejection.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3sdoOnm1SdL5y1RHT2ro6gEEGheCZWT5K-cdH16Yc5dTZIRWKLeNcUDOG_TA_YDlwGtP6kEOhU6pik4kRdl7__tzH5ZtS_EGZhfWNMS0ba866WpjHAJyepqj_neS31IB9oItayyXYIyrvZMgmsvORUlKBZeV6rEQvBR0pdmjlIAbbIz5P-azefGJhcIlySK"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "C0MNa-2ECb3mnsEP8rHskQM",
+  "usage_metadata": {
+   "candidates_token_count": 49,
+   "prompt_token_count": 1426,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1426
+    }
+   ],
+   "total_token_count": 1475
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation mentions a date outside the trip dates, but the receipt date is only 1 day before the trip start and the policy allows 1 day before with review, contradicting the rejection."
+  }
+ }
+}

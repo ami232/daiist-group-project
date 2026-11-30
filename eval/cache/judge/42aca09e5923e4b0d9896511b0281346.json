@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-29T19:40:49+00:00",
+ "live": {
+  "in": 975,
+  "out": 48,
+  "eur": 0.0003758067,
+  "seconds": 0.978
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation correctly aligns with the rejection decision, cites the correct reason code for a disallowed category, and uses only facts present in the policy tool results.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tB0Ufx1wU3EgZcr1rjSMXTCDqgTxX83BOQHdbtWsLvafA6SZHElWOjnILeNIndw5pJJLh2gTBS0UJBLbuu-KFhDk25renhiC0w-JWcT-w2cZ0He-Q7zR4PSejDzN1_Z5Qy6JsRNKdjyJ_rNCbP0mAEpUmKh4DrNZ6jP1iuEXHaqjPpFhFP-AcvsJAOf67b"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "wH8Ma8mhEIzMvdIP5_uSyAU",
+  "usage_metadata": {
+   "candidates_token_count": 48,
+   "prompt_token_count": 975,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 975
+    }
+   ],
+   "total_token_count": 1023
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation correctly aligns with the rejection decision, cites the correct reason code for a disallowed category, and uses only facts present in the policy tool results."
+  }
+ }
+}

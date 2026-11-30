@@ -2,7 +2,7 @@
 Evaluation. `uv run python main.py evaluate` (this file, or evaluate.ipynb)
 
     uv run python evaluate.py            # everything
-    uv run python evaluate.py vision     # one part: vision | agent | cases
+    uv run python evaluate.py vision     # one part: vision | agent | cases | judge
 
 Parts (design §10; every file is written to eval/ and committed, so REPORT.md's numbers
 can be traced back):
@@ -15,6 +15,10 @@ can be traced back):
   final decision after the guardrails, the amount, the bandit reward) and eval/agent_confusion.csv
 - cases (task 5.4, REQ-15): every case of eval/cases.csv end to end with the fixed variant, and
   the baseline (approve everything at face value) → eval/results.csv and eval/summary.md
+- judge (task 5.5, REQ-16): Gemini labels each explanation of results.csv good or bad with the rubric
+  prompts/judge_v1.txt (against the final decision the reviewer sees) → eval/judge_results.csv,
+  with accuracy and Cohen's kappa against the team's eval/human_labels.csv; also writes the
+  labelling sheet eval/explanations_to_label.md
 
 Offline runs wait out Gemini's free-tier quota (llm.PATIENT) and reuse eval/cache/, so a
 rerun costs nothing.
@@ -25,8 +29,10 @@ import json
 import sys
 import unicodedata
 from pathlib import Path
+from typing import Literal
 
 import pandas as pd
+from pydantic import BaseModel, Field
 
 import env
 import pipeline
@@ -36,6 +42,10 @@ ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
 RESULTS = ROOT / "eval" / "results.csv"
 SUMMARY = ROOT / "eval" / "summary.md"
+HUMAN_LABELS = ROOT / "eval" / "human_labels.csv"
+JUDGE_RESULTS = ROOT / "eval" / "judge_results.csv"
+LABEL_SHEET = ROOT / "eval" / "explanations_to_label.md"
+MIN_HUMAN_LABELS = 20  # REQ-16.2
 VISION_LABELS = ROOT / "eval" / "vision_labels.csv"
 VISION_RESULTS = ROOT / "eval" / "vision_results.csv"
 VISION_CALIBRATION = ROOT / "eval" / "vision_calibration.csv"
@@ -512,7 +522,221 @@ def summary_markdown(results: pd.DataFrame, table: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
-PARTS = {"vision": vision_evaluation, "agent": agent_evaluation, "cases": end_to_end}
+# --- judge (task 5.5) ---------------------------------------------------------------------
+
+# v1 → v2 (2026-11-30): v1 saw only the receipt fields and tool results, so it marked as made up
+# the agent's own rules (e.g. "3+ diners or over €100 → review") on c19, c20, c30. v2 also gets
+# the agent's rules (the WHAT TO JUDGE section of its base prompt). v1's results: docs/tasks.md.
+JUDGE_PROMPT_VERSION = "judge_v2"
+JUDGE_PROMPT_FILE = ROOT / "prompts" / f"{JUDGE_PROMPT_VERSION}.txt"
+LABELS = ("good", "bad")
+
+
+def agent_rules() -> str:
+    """The WHAT TO JUDGE section of the agent's base prompt: the rules the agent was told to apply."""
+    text = (ROOT / "prompts" / "agent_base_v1.txt").read_text(encoding="utf-8").replace("\r\n", "\n")
+    return text.split("WHAT TO JUDGE", 1)[1].split("RECOMMENDATION", 1)[0].strip()
+
+
+class JudgeAnswer(BaseModel):
+    label: Literal["good", "bad"]
+    reason: str = Field(description="One short sentence: which rule decided the label")
+
+
+def judge_facts(outputs: dict) -> dict:
+    """What the agent knew: the vision fields, the results of the tools it called, and its rules.
+
+    The log keeps each tool call's name and arguments; the results are recomputed with
+    policy.run_tool, which is deterministic on the committed CSVs, so they are what the agent saw.
+    """
+    fields = (outputs.get("vision") or {}).get("fields") or {}
+    trace = (outputs.get("agent") or {}).get("tool_trace") or []
+    return {
+        "receipt_fields": fields,
+        "tool_results": [{"tool": t["name"], "args": t["args"], "result": policy.run_tool(t["name"], t["args"])}
+                         for t in trace],
+        "agent_rules": agent_rules(),
+    }
+
+
+def judge_payload(row: dict) -> dict:
+    """The judge's input for one case: what the reviewer sees, and the facts behind it (REQ-16.1)."""
+    outputs = json.loads(row["outputs"])
+    return {
+        "final_decision": row["decision"],
+        "amount_paid_eur": float(row["amount_eur"]) if row["decision"] == rules.TO_PAY else None,
+        "reason_codes": str(row["reason_codes"] or "").split(),
+        "explanation": row["explanation"] if isinstance(row["explanation"], str) else "",
+        "facts": judge_facts(outputs),
+    }
+
+
+def judge_prompt() -> str:
+    return JUDGE_PROMPT_FILE.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
+
+
+def parse_judge(response) -> JudgeAnswer:
+    text = getattr(response, "text", None)
+    if not text:
+        raise ValueError("empty response")
+    return JudgeAnswer.model_validate_json(text)
+
+
+def judge(payload: dict) -> tuple[JudgeAnswer | None, dict, str]:
+    """One judge call → (answer or None, usage, error). Cached on the payload and the prompt."""
+    from google.genai import types
+
+    prompt = judge_prompt()
+    config = types.GenerateContentConfig(
+        system_instruction=prompt,
+        response_mime_type="application/json",
+        response_schema=JudgeAnswer,
+        temperature=0.0,
+    )
+    text = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    key = llm.make_key(JUDGE_PROMPT_VERSION, prompt, json.dumps(JudgeAnswer.model_json_schema(), sort_keys=True), text)
+    try:
+        response, usage, _, _ = llm.call(llm.MODEL, ["Judge this explanation.\n" + text], config,
+                                         cache_key=key, component="judge", check=parse_judge)
+    except llm.LLMError as error:
+        return None, error.usage, str(error)
+    return parse_judge(response), usage, ""
+
+
+def cohen_kappa(a: list[str], b: list[str]) -> float | None:
+    """Cohen's κ for two raters over the same items. None if undefined (no items, or chance = 1)."""
+    if not a:
+        return None
+    n = len(a)
+    observed = sum(x == y for x, y in zip(a, b)) / n
+    categories = set(a) | set(b)
+    chance = sum((a.count(c) / n) * (b.count(c) / n) for c in categories)
+    if chance == 1:
+        return None
+    return (observed - chance) / (1 - chance)
+
+
+def read_human_labels() -> dict[str, dict]:
+    """eval/human_labels.csv → {id: {"label", "comment"}}, only rows labelled good or bad."""
+    if not HUMAN_LABELS.is_file():
+        return {}
+    with HUMAN_LABELS.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    out = {}
+    for r in rows:
+        label = (r.get("label") or "").strip().lower()
+        if label in LABELS and (r.get("id") or "").strip():
+            out[r["id"].strip()] = {"label": label, "comment": (r.get("comment") or "").strip()}
+    return out
+
+
+def judge_evaluation() -> pd.DataFrame:
+    """The judge on every explanation of the end-to-end run, and its agreement with the team (REQ-16)."""
+    if not RESULTS.is_file():
+        raise SystemExit("eval/results.csv is missing: run `evaluate.py cases` first.")
+    results = pd.read_csv(RESULTS, keep_default_na=False)
+    write_label_sheet(results)
+    humans = read_human_labels()
+    rows = []
+    for i, row in enumerate(results.to_dict("records"), 1):
+        print(f"  judge {i}/{len(results)}", end="\r", flush=True)
+        answer, usage, error = judge(judge_payload(row))
+        live = usage.get("live") or {}
+        human = humans.get(row["id"], {})
+        rows.append({
+            "id": row["id"],
+            "kind": row["kind"],
+            "decision": row["decision"],
+            "reason_codes": row["reason_codes"],
+            "explanation": row["explanation"],
+            "judge_label": answer.label if answer else "",
+            "judge_reason": answer.reason if answer else "",
+            "human_label": human.get("label", ""),
+            "human_comment": human.get("comment", ""),
+            "agree": (answer.label == human["label"]) if (answer and human) else None,
+            "judge_eur": live.get("eur"),
+            "judge_s": live.get("seconds"),
+            "error": error,
+        })
+    table = pd.DataFrame(rows)
+    table.to_csv(JUDGE_RESULTS, index=False)
+    print(f"Wrote {JUDGE_RESULTS.relative_to(ROOT)} ({len(table)} explanations).\n")
+    print_judge_summary(table)
+    return table
+
+
+def judge_agreement(table: pd.DataFrame) -> dict:
+    """Accuracy and κ of the judge against the team, over the explanations both labelled."""
+    both = table[(table.human_label.isin(LABELS)) & (table.judge_label.isin(LABELS))]
+    judge_labels, human_labels = list(both.judge_label), list(both.human_label)
+    return {
+        "n": len(both),
+        "accuracy": (sum(j == h for j, h in zip(judge_labels, human_labels)) / len(both)) if len(both) else None,
+        "kappa": cohen_kappa(judge_labels, human_labels),
+    }
+
+
+def print_judge_summary(table: pd.DataFrame) -> None:
+    counts = table.judge_label.value_counts()
+    print(f"Judge: {counts.get('good', 0)} good, {counts.get('bad', 0)} bad, {(table.error != '').sum()} errors")
+    bad = table[table.judge_label == "bad"]
+    if len(bad):
+        print(bad[["id", "decision", "judge_reason"]].to_string(index=False))
+    a = judge_agreement(table)
+    if a["n"] < MIN_HUMAN_LABELS:
+        print(f"\nHuman labels: {a['n']} (need {MIN_HUMAN_LABELS}+ in eval/human_labels.csv; "
+              f"see eval/explanations_to_label.md). Agreement not reported yet.")
+    if a["n"]:
+        kappa = "undefined" if a["kappa"] is None else f"{a['kappa']:.2f}"
+        print(f"\nAgreement with the team on {a['n']} explanations: {a['accuracy']:.0%}, Cohen's kappa {kappa}")
+        disagree = table[table.agree == False]  # noqa: E712 - pandas column of True/False/None
+        if len(disagree):
+            print(disagree[["id", "judge_label", "human_label", "judge_reason", "human_comment"]].to_string(index=False))
+
+
+def write_label_sheet(results: pd.DataFrame) -> None:
+    """eval/explanations_to_label.md: everything a teammate needs to label each explanation by hand,
+    with the same information the judge gets, and nothing of the judge's answers."""
+    lines = [
+        "# Explanations to label by hand (task 5.5)",
+        "",
+        "Generated by `uv run python evaluate.py judge`. Label each explanation **good** or **bad**, then add a row",
+        "`id,label,comment` to `eval/human_labels.csv` (e.g. `c09,bad,says review under a rejection`).",
+        "Label at least 20, on your own, before looking at `eval/judge_results.csv`.",
+        "",
+        "**Good** only if all three hold (the rubric is `prompts/judge_v2.txt`):",
+        "1. It agrees with the **final decision** shown to the reviewer (not \"requires review\" under a",
+        "   rejection, not \"within limits\" when a cap cut the amount paid).",
+        "2. It gives at least one of the main reasons in the **reason codes**.",
+        "3. Every fact it states (dates, amounts, cities, diners, policy rules) is in the receipt fields or the",
+        "   tool results below, or in the agent's rules (\"WHAT TO JUDGE\" in `prompts/agent_base_v1.txt`).",
+        "",
+        "Missing secondary reasons or plain wording alone don't make it bad.",
+        "",
+    ]
+    for row in results.to_dict("records"):
+        payload = judge_payload(row)
+        facts = payload["facts"]
+        photo = Path(row["input"]).relative_to("eval").as_posix() if str(row["input"]).startswith("eval/") else row["input"]
+        decision = row["decision"] + (f" €{float(row['amount_eur']):.2f}" if row["decision"] == rules.TO_PAY else "")
+        fields = {k: v for k, v in facts["receipt_fields"].items() if v is not None}
+        lines += [
+            f"## {row['id']} ({row['kind']})",
+            "",
+            f"- Photo: [{Path(row['input']).name}]({photo})",
+            f"- **Final decision:** {decision} · **Reason codes:** {row['reason_codes'] or '(none)'}",
+            f"- **Explanation:** \"{row['explanation']}\"",
+            f"- Receipt fields: `{json.dumps(fields, ensure_ascii=False)}`",
+        ]
+        for t in facts["tool_results"]:
+            lines.append(f"- {t['tool']}({json.dumps(t['args'], ensure_ascii=False)}): "
+                         f"`{json.dumps(t['result'], ensure_ascii=False)}`")
+        lines += ["- Your label: ______", ""]
+    LABEL_SHEET.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote {LABEL_SHEET.relative_to(ROOT)}.")
+
+
+PARTS = {"vision": vision_evaluation, "agent": agent_evaluation, "cases": end_to_end, "judge": judge_evaluation}
 
 
 def main(parts: list[str] | None = None) -> None:
