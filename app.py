@@ -69,6 +69,8 @@ def _decision_card(record: dict) -> str:
         _chip("Vision", str(a.get("label", "—")).replace("_", " ")),
         _chip("Confidence", f"{confidence:.0%}"),
     ]
+    if a.get("seen"):
+        chips.append(_chip("Photo shows", a["seen"]))
     if a.get("damage_type") and a["damage_type"] != "none":
         chips.append(_chip("Damage", a["damage_type"]))
     if a.get("severity") and a["severity"] != "none":

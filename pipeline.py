@@ -73,7 +73,31 @@ def component_a(image_path: str | None) -> dict:
         return {"label": "vision_error", "confidence": 0.0, "error": str(error)}
     keys = ("label", "confidence", "model_label", "version", "latency_s", "cached",
             "tokens", "cost_eur", "damage_type", "severity", "fallback_reason")
-    return {k: result[k] for k in keys if k in result}
+    out = {k: result[k] for k in keys if k in result}
+    return _apply_parcel_check(image_path, out)
+
+
+def _apply_parcel_check(image_path: str, a: dict) -> dict:
+    """Not a parcel photo -> label "not_a_parcel", confidence 0, so the case goes to a person.
+
+    The decision prompt treats a photo that is not a parcel as out of scope. If the
+    check itself is unavailable, A's answer is kept as it is (recorded as "unavailable").
+    """
+    check = vision.parcel_check(image_path)
+    a["version"] = f"{a.get('version', vision.VERSION)}+{vision.PARCEL_CHECK_VERSION}"
+    if check is None:
+        return a | {"parcel_check": "unavailable"}
+    a["tokens"] = int(a.get("tokens", 0)) + check["tokens"]
+    a["cost_eur"] = round(float(a.get("cost_eur", 0.0)) + check["cost_eur"], 6)
+    if check["is_parcel"]:
+        return a | {"parcel_check": "parcel"}
+    return a | {
+        "parcel_check": "not_a_parcel",
+        "label": "not_a_parcel",
+        "confidence": 0.0,
+        "model_label": f"{a.get('model_label', '')} (overridden: photo shows {check['seen']})",
+        "seen": check["seen"],
+    }
 
 
 def component_b(claim_text: str, a: dict, claim_value_eur: float | None = None, style: str | None = None) -> dict:

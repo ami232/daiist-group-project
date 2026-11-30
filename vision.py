@@ -53,6 +53,26 @@ FALLBACK_SCHEMA = {
     "required": ["label", "damage_type", "severity", "confidence"],
 }
 
+# Parcel check: Roboflow's model only knows "damaged" / "undamaged", so a photo of
+# anything else (a sticker, a pet, a screenshot) still gets a confident label.
+# One small Gemini call asks first whether the photo shows a parcel at all.
+PARCEL_CHECK_VERSION = "parcelcheck_v1"
+PARCEL_CHECK_PROMPT = (
+    "A customer uploaded this photo with a claim that a delivered order arrived damaged. "
+    "Does the photo show a parcel, shipping box, packaging, or a delivered product? "
+    "Answer is_parcel=false only when the main subject is clearly something else "
+    "(for example a document, a label or sticker alone, an animal, a person, a screenshot, a landscape). "
+    "In 'seen', name the main subject in a few words. Answer in JSON."
+)
+PARCEL_CHECK_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "is_parcel": {"type": "BOOLEAN"},
+        "seen": {"type": "STRING"},
+    },
+    "required": ["is_parcel", "seen"],
+}
+
 # The model's class names, normalised to what decision.py expects.
 LABELS = {"damagedpackages": "damaged", "undamagedpackages": "undamaged"}
 
@@ -199,6 +219,43 @@ def _classify_roboflow(image_path: str, retries: int = 3) -> dict:
     cache[key] = result
     _save_cache(cache)
     return result | {"cached": False}
+
+
+def _image_part(image_path: str) -> dict:
+    suffix = Path(image_path).suffix.lower().lstrip(".")
+    mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}.get(suffix, "image/jpeg")
+    return {"inline_data": {"mime_type": mime, "data": base64.b64encode(Path(image_path).read_bytes()).decode()}}
+
+
+def parcel_check(image_path: str) -> dict | None:
+    """Does the photo show a parcel at all? {"is_parcel", "seen", "tokens", "cost_eur", "cached"}.
+
+    Returns None when Gemini is unavailable (no key, quota, outage): the caller
+    then keeps Roboflow's answer, so a Gemini outage never blocks the product.
+    """
+    import gemini
+
+    key = hashlib.sha256(Path(image_path).read_bytes() + PARCEL_CHECK_VERSION.encode()).hexdigest()
+    cache = _load_cache()
+    if key in cache:
+        return cache[key] | {"cached": True}
+    try:
+        result = gemini.generate_json(
+            FALLBACK_MODELS, PARCEL_CHECK_PROMPT, [_image_part(image_path), {"text": "Check this photo."}],
+            PARCEL_CHECK_SCHEMA, retries=1,
+        )
+    except gemini.GeminiError:
+        return None
+    out = {
+        "is_parcel": bool(result["answer"].get("is_parcel", True)),
+        "seen": str(result["answer"].get("seen", ""))[:80],
+        "tokens": result["tokens"],
+        "cost_eur": result["cost_eur"],
+    }
+    cache = _load_cache()
+    cache[key] = out
+    _save_cache(cache)
+    return out | {"cached": False}
 
 
 def _classify_gemini(image_path: str) -> dict:
