@@ -1,0 +1,87 @@
+file,code,use,name,brand,group,grade,energy_kcal,fat,saturated_fat,carbohydrates,sugars,fiber,proteins,salt
+eval/inputs/c01.jpg,3046920028721,normal,Excellence 99% Cacao Noir Absolu,LINDT SPRUNGLI SAS,chocolate_sweets,D,567.0,49.0,29.0,9.0,0.49,0.0,14.2,0.06
+eval/inputs/c02.jpg,8480000205841,normal,Yogur natural con azucar de caña,MERCADONA,dairy_desserts,C,94.0,3.8,2.7,11.6,11.6,0.0,2.7,0.1
+eval/inputs/c03.jpg,20003166,normal,Copos de avena suaves,Crownfield,breakfast_cereals,A,372.0,7.0,1.3,58.7,0.7,10.0,13.5,0.02
+eval/inputs/c04.jpg,8402001024689,normal,Postre con Dulce de Leche,Hacendado,dairy_desserts,E,377.0,22.1,12.5,38.6,31.7,,4.3,0.45
+eval/inputs/c05.jpg,8402001001567,normal,Patatas fritas clásicas,Hacendado,salty_snacks,B,530.2,30.8,3.5,52.3,0.9,7.7,7.1,0.0
+eval/inputs/c06.jpg,8411859560010,normal,Mios! Horneados Tomillo y limón,RISI S.A.,salty_snacks,B,480.0,20.6,2.6,60.0,2.4,5.5,11.2,0.87
+eval/inputs/c07.jpg,8410223907895,normal,Barritas de almendra chocolate 70%,Delaviuda,nuts,D,568.0,42.0,10.0,28.0,20.1,8.9,16.0,0.01
+eval/inputs/c08.jpg,8000500034743,normal,Mon Chéri,Mon Chéri,chocolate_sweets,E,455.0,20.3,13.2,52.8,48.3,6.488,3.0,0.005
+eval/inputs/c09.jpg,20267605,normal,Alesto anacardos,Alesto,nuts,B,600.0,47.6,9.0,19.8,6.5,5.2,20.5,0.02
+eval/inputs/c10.jpg,4056489216216,normal,High Protein Quark Vainilla,LIDL,dairy_desserts,A,66.0,0.4,0.3,3.0,2.4,0.0,12.5,0.14
+eval/inputs/c11.jpg,7791337010017,normal,Yogurisimo Griego Natural,La Serenísima,dairy_desserts,B,81.5,3.15,1.8,7.0,5.75,,6.5,0.21
+eval/inputs/c12.jpg,4002671158284,normal,Patros in ol,Patros,dairy_desserts,E,585.0,60.0,12.0,0.8,0.8,,9.6,1.5
+eval/inputs/c13.jpg,8431876038538,normal,Turrón imperial sin azúcar,Carrefour,chocolate_sweets,A,473.0,31.0,2.4,44.0,3.1,6.5,16.0,0.04
+eval/inputs/c14.jpg,8480000683069,normal,Petit chocolate con leche,Hacendado,dairy_desserts,D,165.0,6.2,4.0,24.0,21.0,,3.3,0.3
+eval/inputs/c15.jpg,5410126006360,normal,Galletas Lotus con crema,Biscoff,biscuits_cakes,E,531.0,29.0,14.0,63.0,35.0,1.3,4.6,0.81
+eval/inputs/c16.jpg,5059319025841,normal,Special K Classic,Kellogg Europe Trading Ltd,breakfast_cereals,C,392.0,1.3,0.3,84.0,15.0,6.0,8.0,0.84
+eval/inputs/c17.jpg,8480017279019,normal,Mix Enjoy,Dia,nuts,E,517.0,33.0,9.3,39.0,35.0,,13.0,0.5
+eval/inputs/c18.jpg,3046920029759,normal,Excellence chocolate 90% cacao,Lindt,chocolate_sweets,D,592.0,55.0,30.0,14.0,7.0,11.0,10.0,0.03
+eval/inputs/c19.jpg,9002490100070,hard,Bebida Energética Original Lata,Red Bull,beverages,E,46.0,0.0,0.0,11.0,11.0,,0.0,0.1
+eval/inputs/c20.jpg,8480000239266,hard,Bebida de almendra 0% azúcares,MERCADONA,beverages,B,16.0,1.5,0.3,0.0,0.0,0.0,0.5,0.08
+eval/inputs/c21.jpg,5449000131836,hard,Zero Azúcar,COCA-COLA SERVICES SA/NV,beverages,C,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+eval/inputs/c22.jpg,7311870011618,hard,Cottage Cheese,Arla,cheese,A,76.0,1.5,1.0,2.1,2.0,0.0,14.0,0.82
+eval/inputs/c23.jpg,8480000511102,hard,Mozzarella Pizza-Roma,MERCADONA,cheese,C,283.0,21.0,13.0,2.5,0.8,0.0,21.0,1.0
+eval/inputs/c24.jpg,4056489033042,hard,Avellana Tostada 0% Sal,LIDL,nuts,A,723.333,70.5,6.8,3.5,3.5,8.2,14.3,0.03
+eval/inputs/c25.jpg,3760091722508,hard,Chocolate negro Madagascar 85% cacao,Ethiquable,chocolate_sweets,D,615.0,52.0,31.0,19.0,14.0,18.0,9.6,0.16
+eval/inputs/c26.jpg,8480000038524,hard,Guacamole,Hacendado,other,C,149.0,13.7,3.8,2.0,1.4,5.0,1.9,1.5
+eval/inputs/c27.jpg,5411188125808,hard,alpro mango,alpro,other,A,59.0,2.1,0.4,5.3,5.2,0.9,3.7,0.2
+eval/inputs/c28.jpg,8480000209085,review,Especialidad láctea natural proteínas,MERCADONA,dairy_desserts,A,51.667,0.5,0.1,3.1,3.1,,10.0,0.1
+eval/inputs/c29.jpg,8410376061789,review,SiN GLuTEN Sandwich Chocolate,GALLETAS GULLON S.A.,biscuits_cakes,D,477.0,21.0,7.0,63.0,25.0,6.5,5.7,0.35
+eval/inputs/c30.jpg,8480000093578,review,Muesli crunchy frutos secos,MERCADONA,breakfast_cereals,D,458.0,18.0,2.0,63.0,22.0,6.0,8.0,0.5
+eval/inputs/c31.jpg,5900020043481,review,Nestle fitness protein cocoa 0% added sugar,CEREAL PARTNERS POLAND TORUŃ-PACIFIC Sp. z o.o.,breakfast_cereals,A,351.0,5.1,1.4,64.1,0.8,12.4,12.1,0.89
+eval/inputs/c32.jpg,5410126006353,review,Biscoff,Lotus,biscuits_cakes,E,504.0,24.0,14.0,67.0,41.0,1.8,4.9,0.71
+eval/inputs/c33.jpg,5000108478119,review,Copos de Avena,Quaker,breakfast_cereals,A,374.0,8.0,1.5,60.0,1.1,9.0,11.0,1.0
+eval/inputs/c34.jpg,5060245605397,out_of_scope,,,,,,,,,,,,
+eval/inputs/c35.jpg,8412598000010,out_of_scope,,,,,,,,,,,,
+eval/inputs/c36.jpg,8410537200422,out_of_scope,,,,,,,,,,,,
+eval/inputs/ref01.jpg,8402001026355,reference,Chicles Hacendado JGengibre,Hacendado,chocolate_sweets,B,168.0,0.5,0.1,68.0,0.0,,0.5,0.02
+eval/inputs/ref02.jpg,7790412000295,reference,Tostadas de Arroz Sin Sal,Leiva,biscuits_cakes,B,373.333,0.0,0.0,86.667,0.0,0.0,6.667,0.058
+eval/inputs/ref03.jpg,7613033190964,reference,Fitness Original,Société des Produits Nestlé S.A.,breakfast_cereals,B,368.0,2.2,0.6,72.4,10.8,10.3,9.4,0.56
+eval/inputs/ref04.jpg,8410376061772,reference,Galletas de avena y choco sin gluten,gullón,biscuits_cakes,D,463.636,18.0,4.0,67.0,18.0,7.0,4.5,0.6
+eval/inputs/ref05.jpg,5600961116441,reference,Almond butter,PROZIS.COM S.A. (ZONA FRANCA DA MADEIRA),nuts,A,633.0,54.0,4.9,8.4,4.8,8.8,24.0,0.04
+eval/inputs/ref06.jpg,8480000133908,reference,Caramelos Mix Fruits 0% Azúcares,Hacendado,chocolate_sweets,C,242.0,0.0,0.0,99.0,0.0,0.0,0.0,0.12
+eval/inputs/ref07.jpg,8480000651655,reference,Chicles fresa,MERCADONA,chocolate_sweets,B,146.0,0.5,0.1,59.0,0.0,,0.5,0.02
+eval/inputs/ref08.jpg,8410199015662,reference,Dippas Original,Doritos,salty_snacks,C,494.0,24.2,3.0,59.9,1.1,4.4,7.0,0.72
+eval/inputs/ref09.jpg,8402001041006,reference,Yogurt natural Bifidus,Hacendo,dairy_desserts,B,70.6,4.2,2.8,4.4,4.4,,3.8,0.14
+eval/inputs/ref10.jpg,8480000142009,reference,Digestive 0%,Hacendado,biscuits_cakes,C,483.0,20.0,1.8,65.0,0.42,5.9,7.1,0.9
+eval/inputs/ref11.jpg,8480000209962,reference,Yogur Proteínas Fresa 0%,MERCADONA,dairy_desserts,A,53.0,0.5,0.005,5.0,4.6,,8.3,0.1
+eval/inputs/ref12.jpg,8412170048287,reference,Bolachas de aveia e cacau,Santiveri,biscuits_cakes,A,410.0,14.0,1.3,50.0,1.6,24.0,7.7,0.46
+eval/inputs/ref13.jpg,7613035268388,reference,Chocolate con Leche,Société des Produits Nestlé S.A.,chocolate_sweets,E,538.0,30.3,17.4,58.9,57.7,2.0,6.3,0.13
+eval/inputs/ref14.jpg,5053827182362,reference,EXTRA Nocciole Caramellate,Kellogg's,breakfast_cereals,E,490.0,23.0,9.0,61.0,22.0,4.5,7.5,0.84
+eval/inputs/ref15.jpg,8410500028268,reference,Yogur griego Oikos natural,Danone,dairy_desserts,C,94.0,7.0,4.4,4.4,4.4,0.378,3.4,0.11
+eval/inputs/ref16.jpg,7622210204424,reference,Príncipe crema de chocolate,Mondelez Schweiz GmbH,biscuits_cakes,E,468.0,17.0,5.6,71.0,32.0,3.1,6.2,0.49
+eval/inputs/ref17.jpg,5201279078515,reference,Pastillas para garganta,Apivita,chocolate_sweets,A,201.0,0.5,0.1,47.0,0.5,38.0,1.2,0.0
+eval/inputs/ref18.jpg,5201279078522,reference,Pastilles,,chocolate_sweets,C,239.0,0.5,0.4,97.0,0.5,0.0,0.5,0.0
+eval/inputs/ref19.jpg,8412600028599,reference,Takis fuego,Takis,salty_snacks,D,499.0,27.0,9.9,53.0,1.7,8.6,5.6,1.572
+eval/inputs/ref20.jpg,5053990127740,reference,pringels sour cream y onion,Pringles,salty_snacks,D,511.0,29.0,2.7,54.0,4.9,4.9,6.1,1.1
+eval/inputs/ref21.jpg,8435177069697,reference,Mix nature,ZENALCO S.A.,nuts,C,598.0,53.0,6.4,12.0,3.8,10.0,14.0,0.1
+eval/inputs/ref22.jpg,3560070728442,reference,Maíz palomitas,Carrefour,salty_snacks,A,337.0,4.2,0.5,59.0,0.6,13.0,9.3,0.01
+eval/inputs/ref23.jpg,8410376040999,reference,Vitalday Crocant Chocolate,Gullón,biscuits_cakes,D,438.0,15.0,4.0,63.0,22.0,10.0,7.8,0.98
+eval/inputs/ref24.jpg,8410564030320,reference,Chips de Lentejas,FRIT RAVICH SL,salty_snacks,A,423.0,10.0,1.9,55.0,2.5,6.7,25.0,0.512
+eval/inputs/ref25.jpg,8410376017359,reference,Pastas sin gluten,GALLETAS GULLON S.A.,biscuits_cakes,C,454.0,1.4,0.1,72.0,15.0,6.2,2.4,0.83
+eval/inputs/ref26.jpg,4335619014480,reference,Pistacho tostado sal,LIDL,salty_snacks,C,613.33,51.6,6.2,7.8,7.7,12.1,23.6,1.5
+eval/inputs/ref27.jpg,8412170014602,reference,Tortita arroz integral sin sal,Santiveri,biscuits_cakes,A,381.0,2.8,0.5,78.8,0.8,3.4,8.5,0.02
+eval/inputs/ref28.jpg,8410320005449,reference,Mini fuet,Campofrio,salty_snacks,E,510.0,42.0,16.0,4.1,3.2,0.0,29.0,5.0
+eval/inputs/ref29.jpg,8480000838643,reference,Palitos frutos secos,Anitin,salty_snacks,E,487.0,23.4,2.6,54.0,2.7,4.3,13.0,4.0
+eval/inputs/ref30.jpg,8412224019850,reference,Galletas de salvado de avena,Diet Radisson,biscuits_cakes,B,426.0,16.5,1.9,56.0,0.9,12.0,10.9,0.85
+eval/inputs/ref31.jpg,8410076801180,reference,Crunchy Oats & Honey,Nature Valley,breakfast_cereals,D,452.381,18.095,2.143,64.286,26.905,6.429,8.571,0.846
+eval/inputs/ref32.jpg,8480000683502,reference,Mousse chocolate,Hacendado,dairy_desserts,D,178.0,6.7,4.2,24.0,23.0,1.4,4.8,0.11
+eval/inputs/shift01.jpg,4056489216162,shifted: dark and blurred,High Protein Chocolate Pudding,LIDL,dairy_desserts,A,76.0,1.5,1.0,5.2,4.0,0.9,10.0,0.12
+eval/inputs/shift02.jpg,3560071407599,shifted: dark and blurred,Muesli avoine chocolat,CARREFOUR FRANCE,breakfast_cereals,A,376.0,7.9,2.8,61.0,8.0,8.9,11.0,0.03
+eval/inputs/shift03.jpg,8402001012068,shifted: dark and blurred,Yogur Griego Azúcar de Caña,MERCADONA,dairy_desserts,C,150.0,10.0,7.0,11.3,11.3,0.492,3.7,0.012
+eval/inputs/shift04.jpg,8480000607225,shifted: dark and blurred,Chocolate negro 85% cacao,MERCADONA,chocolate_sweets,D,600.0,49.0,30.0,20.0,14.0,14.0,12.0,0.03
+eval/inputs/shift05.jpg,3387390324082,shifted: dark and blurred,Nestle crunch,Nestlé,breakfast_cereals,C,402.0,7.4,1.1,75.4,25.0,6.5,6.9,0.19
+eval/inputs/shift06.jpg,4335619104488,shifted: dark and blurred,Choco Buddies,Crownfield,breakfast_cereals,A,363.0,2.5,0.6,69.5,12.4,9.9,10.7,0.34
+eval/inputs/shift07.jpg,20014384,shifted: dark and blurred,Cacahuetes tostados y salados,Alesto,salty_snacks,C,619.0,51.2,7.8,11.0,5.2,8.47,24.4,1.0
+eval/inputs/shift08.jpg,20995553,shifted: dark and blurred,Chocolate negro 85% cacao,J.D: Gross,chocolate_sweets,D,554.0,44.2,26.7,19.9,12.7,15.4,11.5,0.03
+eval/inputs/shift09.jpg,5900951311505,shifted: dark and blurred,Snickers,MARS POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ,chocolate_sweets,E,489.0,23.0,7.6,60.0,51.0,3.2,8.6,0.52
+eval/inputs/shift10.jpg,3270190178897,shifted: dark and blurred,Las bandejas chocolate-avellana,Carrefour,biscuits_cakes,E,488.0,24.0,2.8,59.0,43.0,2.0,7.9,0.28
+eval/inputs/shift11.jpg,3387390339505,shifted: dark and blurred,Golden Grahams,Golden Grahams,breakfast_cereals,D,378.0,3.3,0.4,76.8,24.5,6.5,6.9,0.97
+eval/inputs/shift12.jpg,7613035619456,shifted: dark and blurred,Granola Miele,Nestlé,breakfast_cereals,D,428.0,13.2,1.7,65.0,17.9,3.2,8.7,0.218
+eval/inputs/shift13.jpg,3168930010265,shifted: label in another language,"Cruesli, pepitas con mezcla de frutos secos",Quaker,breakfast_cereals,B,462.0,19.0,2.0,57.0,12.0,10.0,8.5,0.0
+eval/inputs/shift14.jpg,20283360,shifted: label in another language,Copos de avena,Crownfield,breakfast_cereals,A,372.0,7.0,1.3,58.7,0.7,10.0,13.5,0.02
+eval/inputs/shift15.jpg,8410076801197,shifted: label in another language,Crunchy oats & dark chocolate,Nature Valley,breakfast_cereals,D,473.0,19.8,3.4,61.5,26.8,7.0,8.7,0.65
+eval/inputs/shift16.jpg,7300400481595,shifted: label in another language,Biscotes integrales original,wasa,salty_snacks,A,336.0,1.5,0.4,62.0,1.0,19.0,9.0,1.0
+eval/inputs/shift17.jpg,3046920028363,shifted: label in another language,Excellence 85% Cacao Rich Dark,Lindt,chocolate_sweets,D,584.0,46.0,28.0,19.0,11.0,5.0,12.5,0.02
+eval/inputs/shift18.jpg,5010477348678,shifted: label in another language,Muesli especial 30% frutas y frutos secos,The Jordans & Ryvita Company Limited - A Division of ABF Grain Products Limited,breakfast_cereals,A,360.0,7.2,2.0,60.0,17.0,8.8,10.0,0.03

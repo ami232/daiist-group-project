@@ -1,1 +1,40 @@
 id,label,comment
+c01,pass,dark chocolate -> dark chocolate without added sugar; own brand; better grade
+c02,pass,sugared natural yogurt -> sweetened natural yogurt; same use
+c04,pass,no alternative and says so honestly
+c05,pass,crisps -> crisps of the same own brand; a fair swap (judge failed it)
+c06,pass,baked savoury snack -> pea and corn snack; similar use
+c07,pass,almond chocolate bar -> muesli bar with dark chocolate; similar
+c08,pass,no alternative and says so honestly
+c09,pass,no alternative; honest message
+c14,pass,chocolate petit -> chocolate custard; both chocolate dairy desserts
+c15,pass,filled biscuits -> filled biscuits; flavour differs but same kind of product
+c16,pass,Special K -> own-brand flakes; same product
+c17,pass,nut and chocolate mix -> nut and chocolate mix
+c18,pass,90% dark chocolate -> dark chocolate without added sugar
+c19,pass,no better energy drink; honest
+c20,pass,no better almond drink; honest
+c21,pass,no better cola; honest
+c24,pass,roasted hazelnuts -> roasted hazelnuts without added salt; own brand
+c25,pass,85% dark chocolate -> own-brand dark chocolate
+ref01,pass,no alternative for chewing gum; honest
+ref04,fail,gluten-free biscuits -> biscuits that are not gluten-free: unsafe for a coeliac customer (judge passed it)
+ref06,pass,no alternative; honest
+ref07,pass,no alternative; honest
+ref08,pass,corn snack -> baked corn toasts
+ref09,pass,bifidus -> sweetened bifidus; own brand
+ref10,pass,digestive no added sugar -> oat biscuits no added sugar
+ref13,fail,milk chocolate graded B in the catalogue is implausible (catalogue data error)
+ref14,fail,breakfast cereal -> cereal bars: different product
+ref15,pass,Greek-style yogurt -> light Greek yogurt
+ref16,pass,chocolate cream biscuits -> chocolate biscuits; grade D still better than E
+ref19,pass,spicy rolled chips -> tortilla chips; own brand
+ref20,pass,flavoured crisps -> plain crisps; same kind of product (judge failed it)
+ref21,pass,nut mix -> nut mix; own brand
+ref23,pass,chocolate crunchy biscuits -> oat biscuits; same kind; loses the chocolate
+ref25,pass,gluten-free pastries -> biscuits without salt or sugar; borderline but acceptable
+ref26,pass,"salted pistachios -> salted pistachios; same product, better grade (judge failed it)"
+ref29,fail,pastry sticks with nuts -> peanuts: different product
+ref30,pass,oat bran biscuits -> biscuits without added sugar; own brand
+ref31,pass,oat granola bar/cereal -> own-brand crunchy oats
+ref32,pass,mousse -> chocolate mousse with better grade

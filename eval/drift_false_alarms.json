@@ -1,0 +1,14 @@
+{
+ "method": "400 random splits of our 50 normal photos into 32 reference + 18 live (the size of the drift demo)",
+ "noise_multiple": 2.5,
+ "low_side_alert": 0.35,
+ "false_alarm_rate": 0.0625,
+ "alerts_by_feature": {
+  "contrast": 8,
+  "sharpness (share below ref. p10)": 4,
+  "confidence": 3,
+  "predicted_grade": 5,
+  "brightness": 6
+ },
+ "note": "Larger live windows cannot be simulated honestly with 50 normal photos; extend the reference with real customer photos after launch."
+}

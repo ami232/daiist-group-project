@@ -1,0 +1,117 @@
+{
+  "by_kind": [
+    {
+      "kind": "hard",
+      "cases": 9,
+      "sent_to_review": 0.0,
+      "correct": 0.778
+    },
+    {
+      "kind": "normal",
+      "cases": 18,
+      "sent_to_review": 0.167,
+      "correct": 0.722
+    },
+    {
+      "kind": "out_of_scope",
+      "cases": 3,
+      "sent_to_review": 0.0,
+      "correct": 1.0
+    },
+    {
+      "kind": "review",
+      "cases": 6,
+      "sent_to_review": 1.0,
+      "correct": 1.0
+    }
+  ],
+  "end_to_end": {
+    "cases": 27,
+    "product_accuracy": 0.7407407407407407,
+    "product_within_one": 0.9629629629629629,
+    "baseline_guess_accuracy": 0.18518518518518517,
+    "baseline_guess_within_one": 0.5555555555555556,
+    "formula_on_label_accuracy": 0.5925925925925926,
+    "formula_on_label_within_one": 0.8148148148148148,
+    "all_cases_correct": 0.8055555555555556,
+    "n": 36
+  },
+  "vision": {
+    "energy_kcal": 0.864,
+    "fat": 0.847,
+    "saturated_fat": 0.831,
+    "carbohydrates": 0.814,
+    "sugars": 0.847,
+    "fiber": 0.776,
+    "proteins": 0.864,
+    "salt": 0.831,
+    "all_nutrients_of_a_photo_right": 0.559,
+    "product_type": 0.847,
+    "photos": 59
+  },
+  "model_test_split": [
+    {
+      "model": "model, all test",
+      "accuracy": 0.908,
+      "macro_f1": 0.899,
+      "within_one": 0.983,
+      "n": 19351
+    },
+    {
+      "model": "model, fiber hidden",
+      "accuracy": 0.869,
+      "macro_f1": 0.855,
+      "within_one": 0.976,
+      "n": 19351
+    },
+    {
+      "model": "model, snack groups",
+      "accuracy": 0.941,
+      "macro_f1": 0.914,
+      "within_one": 0.99,
+      "n": 4819
+    },
+    {
+      "model": "formula with label data only",
+      "accuracy": 0.729,
+      "macro_f1": 0.699,
+      "within_one": 0.892,
+      "n": 19351
+    },
+    {
+      "model": "baseline: typical grade of the type",
+      "accuracy": 0.38,
+      "macro_f1": 0.307,
+      "within_one": 0.741,
+      "n": 19351
+    }
+  ],
+  "handoff": {
+    "model_on_true_nutrients": 0.8813559322033898,
+    "model_on_gemini_reading": 0.7796610169491526,
+    "photos": 59
+  },
+  "agent": {
+    "runs": 35,
+    "with_a_suggestion": 0.7714285714285715,
+    "guardrail_pass": 1.0,
+    "own_brand_when_suggesting": 0.8888888888888888,
+    "mean_grade_letters_gained": 2.037037037037037,
+    "mean_searches": 1.6,
+    "judge_pass": 0.8285714285714286,
+    "judge_vs_our_labels_n": 35,
+    "judge_agreement": 0.8857142857142857,
+    "our_labels_pass": 0.8857142857142857,
+    "judge_precision_on_pass": 0.9655172413793104
+  },
+  "cost": {
+    "mean_tokens": 2702.5,
+    "mean_cost_eur": 0.0011478333333333334,
+    "cost_per_1000_requests_eur": 1.1478333333333335,
+    "latency_median_s": 2.23,
+    "latency_p90_s": 10.539500000000002,
+    "latency_vision_median_s": 1.173,
+    "latency_agent_median_s": 1.124,
+    "latency_runs": 12
+  }
+}
