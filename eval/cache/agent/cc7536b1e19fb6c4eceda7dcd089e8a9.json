@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-30T12:22:20+00:00",
+ "live": {
+  "in": 1753,
+  "out": 60,
+  "eur": 0.0006157689,
+  "seconds": 0.951
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip destination, dates, and meal details. The receipt is valid, within limits, and matches the trip city.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vVmZh1Bf2Zp4uapQN50a5PAVFYMFdONesYUYfcBNXw3HQ9JBTAYNJJjs5Dyb_3UyjWs4oupCktZLcnVAxXdBkb7WPl0s5M6ivPYWCBm9lKw7npd0gM8CnanhcIpK-G6rfThqXCOmFEvNIGv4mSfgj2aXBliTvEFd4JVzFlTKcmaIg6OR3FYHY2wltp3QsT"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "eWoNa7z1E5WLkdUPyvnguQs",
+  "usage_metadata": {
+   "candidates_token_count": 60,
+   "prompt_token_count": 1753,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1753
+    }
+   ],
+   "total_token_count": 1813
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip destination, dates, and meal details. The receipt is valid, within limits, and matches the trip city."
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-30T12:22:19+00:00",
+ "live": {
+  "in": 1754,
+  "out": 56,
+  "eur": 0.0006069306,
+  "seconds": 4.353
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"recommendation\": \"pending_review\", \"reason_codes\": [\"OVER_CAP\"], \"explanation\": \"Checked the meal receipt against trip dates and policy caps. The total exceeds the day trip meal cap of 26.67 EUR and requires human review.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3vrwFHAAx6wb0hz6Tb7HNu3BQt_djAQ9kdC3HuhQLPIm5kWuKl4RdMeIT9zVYAbYHDN33HgFOFKTMUwkhbxf_pSW9YEkJq2AZip_a7bT6n_I9yr3fVv_oKLxR-1jJlSZoftJK5_9F_McHou7IlT6-xXuYhTkzXu-f2C64jObXYWMHr9z4tceQGFsKtvS7WZ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "d2oNa9m2M_6E7M8P2O-AmQ4",
+  "usage_metadata": {
+   "candidates_token_count": 56,
+   "prompt_token_count": 1754,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1754
+    }
+   ],
+   "total_token_count": 1810
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "OVER_CAP"
+   ],
+   "explanation": "Checked the meal receipt against trip dates and policy caps. The total exceeds the day trip meal cap of 26.67 EUR and requires human review."
+  }
+ }
+}
