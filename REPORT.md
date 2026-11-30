@@ -202,3 +202,5 @@ Manuela (part A) used Claude to understand the project and the category definiti
 Brissa (Part B): Claude set up the project, explained the cases, and ran the evaluation. I decided the labels, the criteria behind them, and drafted the report.
 
 Maria (Part C): Claude explained the review rule, the alerts and the threshold table and helped me with the arithmetic.
+
+Felipe (part D) used Claude to understand the project, to group the failed cases by cause, to find sourced figures (INE, PayScale, Klipfolio), to check the arithmetic and to correct the English. The baselines, the success metric and the assumptions were chosen by Felipe.
