@@ -32,7 +32,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 CACHE_FILE = ROOT / "logs" / "vision_api_cache.json"  # logs/ is git-ignored
 
-MODEL = "damaged-box-auh4b/1"
+# robot-arm-xlohb/boxcondition (CC BY 4.0, 3,972 images). Replaced damaged-box-auh4b/1,
+# which caught only 48% of damaged boxes in our real-photo eval (see REPORT.md).
+MODEL = "boxcondition/2"
 VERSION = f"roboflow-{MODEL}"
 API_URL = f"https://classify.roboflow.com/{MODEL}"
 
