@@ -1,9 +1,9 @@
 # Group Assignment Report: Antojo sin culpa
 
-- **Team** (Blackboard group name): TODO
-- **Section**: TODO [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
-- **App URL** (on Render): TODO https://antojo-sin-culpa.onrender.com (check the exact address after the first deploy)
-- **Final commit** (tag `final`): TODO
+- **Team** (Blackboard group name): New Group 10 
+- **Section**: BBADBA 5B 
+- **App URL**: https://daiist-group-project-5g0z.onrender.com.
+- **Final commit** (tag `final`): tag `final` in https://github.com/mdelpreeieu/daiist-group-project
 
 *Members and who did what are in CONTRIBUTIONS.md. Every number below comes from a file in `eval/` or `data/` and can be regenerated with `uv run python main.py evaluate`.*
 
@@ -188,5 +188,8 @@ Not done.
 Only `GEMINI_API_KEY` is needed (free at <https://aistudio.google.com/apikey>). `uv run python check.py` runs offline-cheap: the Gemini answers for every photo in `eval/` are cached in `cache/gemini.json`, so `evaluate`, `reference` and `drift-demo` spend nothing. New photos in the App tab always call Gemini. To redo everything from scratch: `NO_LLM_CACHE=1`. To rebuild the model and catalogue: `training/01_extract_spain.py` (reads the 7.7 GB Open Food Facts parquet remotely with DuckDB, about 10 minutes), `02_prepare.py`, `03_train.py`, `04_catalog.py`. These need `uv sync` with the dev group (pyarrow, duckdb).
 
 ## AI use
+* Sergio used Claude to write most of the code, build the first version of the evaluation sets and draft this report. 
+* We used Claude to brainstorm the product idea, plan the team's tasks, follow the steps for the fusion and deployment and write the texts
+The decisions were made by the team: we chose the idea after proposing, went through the code and the 36 test cases together on 30 Nov, and labelled `eval/human_labels.csv` ourselves Eloy and Paul labelled the agent's outputs independently and agreed the final labels.
+* Miguel tested the app with photos we took ourselves. The product itself uses Gemini as described above.
 
-TODO (the team must complete and confirm this): Claude (Anthropic) was used to write most of the code, build the evaluation sets and draft this report, under our direction. We chose the idea, reviewed the outputs and the decisions, and labelled `eval/human_labels.csv`. TODO: say who reviewed what. The product itself uses Gemini as described above.
