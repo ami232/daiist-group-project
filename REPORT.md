@@ -150,12 +150,18 @@ normal cases, so the auditor is *more* confident on normal traffic, which is not
 An alert needs PSI > 0.25 **and** more than twice the PSI expected by chance for the sample sizes,
 over at least 20 calls.
 
-**Drift demo** (`main.py drift-demo`, prompt v2; TODO part E: rerun after the final cases):
+**Drift demo** (`main.py drift-demo`, prompt v2):
 
 | Inputs | `share_spanish_words` PSI / threshold | `auditor_confidence` PSI / threshold | Alert |
 |---|---|---|---|
 | 16 normal cases | 0.26 / 0.68 | 0.51 / 0.68 | quiet |
 | 12 shifted inputs (other languages) | 7.42 / 0.84 | 3.71 / 0.84, falling | fires |
+
+**False alarms on normal inputs.** During a single run of the drift demo with 16 normal calls,
+no false alarms were triggered. However, a single run is insufficient to reliably estimate the
+false-alarm rate, because a different set of 16 normal calls could give a different result.
+Further testing with a larger and more diverse sample of normal inputs would be necessary to
+obtain a more representative estimate.
 
 **Other alerts.** The auditor agrees with the router on fewer than `AGREEMENT_ALERT` of the last
 calls, or more than `THUMBS_DOWN_ALERT` of rated calls are 👎. Setting the alerts as follows: agreement at 0.6, thumbs-down at 0.3, and PSI at 0.25. Also, leaving agreement alone because false alerts bother me most: if they fire too often, people stop paying attention, and on normal calls agreement was 100%. We lowered thumbs-down from 0.4 to 0.3 so the alert is actually useful, since the judge rated 94% of answers as good and an extra thumbs-down usually means something. PSI stays at 0.25, the usual value: in drift-demo the panel stayed quiet on the 16 normal calls and fired on the 12 that had been changed. On normal calls we accept almost no false alerts. What would really worry is a change in the kind of calls, with new topics or vocabulary, because we would expect it to push PSI up and agreement down at the same time.
