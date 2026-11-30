@@ -19,7 +19,9 @@ REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
 PSI_ALERT = 0.25       # alert when a feature's PSI exceeds this (the usual "large shift" line)...
-NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+NULL_QUANTILE = 0.99   # ...and the 99th percentile of PSI under a permutation test (psi_null_threshold)
+N_PERMUTATIONS = 500   # shuffles for that test; fixed seed, so the threshold is reproducible
+SMOOTHING = 0.5        # added to every bin count, so one empty bin in a small sample does not blow PSI up
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
 THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎 (well above the ~10% error the business case accepts)
@@ -29,9 +31,9 @@ THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎 (well
 REVIEW_RATE_ALERT = 0.6
 
 # Features that can fire the drift alert. All features are still shown in the drift table.
-# `confidence` is shown but does not alert: the reference images come from the dataset the
-# Roboflow model was trained on, so its confidence on them is higher than on any new photo,
-# and a confidence alert would fire on perfectly normal traffic. Low confidence is already
+# `confidence` is shown but does not alert: it depends on which model is deployed, so a
+# model change (as from damaged-box-auh4b to boxcondition) would look like input drift.
+# Low confidence is already
 # handled per request by the review rule and tracked over time in the quality chart.
 # `sharpness` is shown but does not alert either: fine texture differs enough between phone
 # photos and reference crops that PSI fires on normal traffic, while brightness/contrast
@@ -68,19 +70,29 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
-    expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
+    # Additive smoothing: the earlier clip of empty bins to 1e-4 added ~+1.5 PSI for a
+    # single empty bin, so two random halves of the reference set itself "drifted".
+    expected = (np.bincount(ref_bins, minlength=n_bins) + SMOOTHING) / (len(reference) + SMOOTHING * n_bins)
+    actual = (np.bincount(cur_bins, minlength=n_bins) + SMOOTHING) / (len(current) + SMOOTHING * n_bins)
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 
-def psi_noise(n_reference: int, n_current: int, bins: int = PSI_BINS) -> float:
-    """PSI you would expect by chance, with no drift at all, for these sample sizes.
+def psi_null_threshold(reference, current, bins: int = PSI_BINS) -> float:
+    """PSI that chance alone exceeds only (1 - NULL_QUANTILE) of the time, for these samples.
 
-    About (bins - 1) * (1/n_reference + 1/n_current): with 40 reference inputs and
-    20 live ones that is already 0.3. An alert below this is a coin toss.
+    Permutation test: pool the reference and current values, shuffle, split them back
+    into groups of the same sizes, and compute PSI. With small samples PSI is large by
+    chance, and this measures exactly how large, instead of an approximate formula
+    (the earlier `2 x (bins - 1) x (1/n_ref + 1/n_cur)` was too strict at ~20-40 inputs).
     """
-    return (bins - 1) * (1 / n_reference + 1 / n_current)
+    reference, current = np.asarray(reference, float), np.asarray(current, float)
+    reference, current = reference[~np.isnan(reference)], current[~np.isnan(current)]
+    if len(reference) == 0 or len(current) == 0:
+        return float("nan")
+    pool, n_ref = np.concatenate([reference, current]), len(reference)
+    rng = np.random.default_rng(0)
+    null = [psi(p[:n_ref], p[n_ref:], bins) for p in (rng.permutation(pool) for _ in range(N_PERMUTATIONS))]
+    return float(np.quantile(null, NULL_QUANTILE))
 
 
 def load_reference() -> pd.DataFrame | None:
@@ -91,15 +103,14 @@ def load_reference() -> pd.DataFrame | None:
 def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
     """PSI per feature, and whether it alerts. Both frames have one column per feature (no `f_` prefix).
 
-    The rule: alert when PSI exceeds PSI_ALERT *and* NOISE_MULTIPLE times what
-    chance alone would give with these sample sizes.
+    The rule: alert when PSI exceeds PSI_ALERT *and* what chance alone exceeds only
+    1% of the time with these sample sizes (psi_null_threshold).
     """
     rows = []
     for feature in reference.columns:
         if feature in current.columns:
             value = psi(reference[feature], current[feature])
-            noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
-            threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
+            threshold = max(PSI_ALERT, psi_null_threshold(reference[feature], current[feature]))
             alert = bool(value > threshold) and feature in ALERT_FEATURES
             rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": alert})
     return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])

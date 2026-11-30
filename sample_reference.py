@@ -1,5 +1,5 @@
 """
-Build eval/reference.csv: sample images from the damaged-box dataset on Roboflow.
+Build eval/reference.csv: sample images from the boxcondition dataset on Roboflow (component A's training data).
 
 The reference set is what "normal inputs look like" for the drift check:
 a sample of the data component A was built on (see eval/README.md), NOT our
@@ -33,9 +33,9 @@ from env import load_env
 ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "eval" / "reference_images"
 OUT_CSV = ROOT / "eval" / "reference.csv"
-ZIP_CACHE = ROOT / "logs" / "damaged-box-dataset.zip"
+ZIP_CACHE = ROOT / "logs" / "boxcondition-dataset.zip"
 
-WORKSPACE, PROJECT, VERSION = "project-33xgh", "damaged-box-auh4b", 1
+WORKSPACE, PROJECT, VERSION = "robot-arm-xlohb", "boxcondition", 2  # the dataset of component A's model (vision.MODEL)
 EXPORT_URL = f"https://api.roboflow.com/{WORKSPACE}/{PROJECT}/{VERSION}/folder"
 SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SEED = 7  # fixed, so re-running samples the same images

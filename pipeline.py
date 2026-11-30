@@ -123,6 +123,23 @@ def input_features(image_path: str | None, claim_text: str) -> dict[str, float]:
     return {"has_photo": 1.0 if image_path else 0.0, **photo}
 
 
+def drift_features(raw_input: str) -> dict[str, float]:
+    """The same features as run(), without the Gemini calls (decision, parcel check).
+
+    None of the drift features depend on component B, so `main.py reference` and
+    `drift-demo` use this: free (Roboflow only, cached) and fast, instead of two
+    Gemini calls per input. A failed vision call counts as confidence 0, as in run().
+    """
+    image_path, claim = parse_input(raw_input)
+    confidence = 0.0
+    if image_path:
+        try:
+            confidence = vision.classify(image_path)["confidence"]
+        except vision.VisionError:
+            pass
+    return input_features(image_path, claim) | {"confidence": confidence}
+
+
 def needs_review(a: dict, b: dict, claim_value_eur: float | None = None) -> bool:
     return (
         float(a.get("confidence", 0.0)) < REVIEW_BELOW_CONFIDENCE
