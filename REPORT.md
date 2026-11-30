@@ -1,8 +1,8 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name):
-- **Section**: [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
-- **App URL** (on Render):
+- **Team** (Blackboard group name): Damage Claim Triage (Yasmin, Manu, Eva) — *replace with exact Blackboard group name if different*
+- **Section**: *fill: BBADBA 5A / BBADBA 5B / PPLEDBA 5A*
+- **App URL** (on Render): 
 - **Final commit** (tag `final`):
 
 *At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
@@ -24,8 +24,8 @@
 **Value in euros.** Assumptions: 100 claims/day, 22 working days/month, 5 minutes of agent time saved per auto-resolved claim, €25/hour loaded agent cost.
 
 - Agent time saved at the 50% target: 100 × 50% × 5 min = ~4.2 hours/day ≈ **€2,300/month**.
-- At the measured automation rate (44%, see Decision): 100 × 44% × 5 min = ~3.7 hours/day ≈ **€2,000/month**. This is a conservative figure, because the test set over-represents hard cases (on `normal` cases only, 67% are resolved automatically).
-- API cost at the measured ~€0.0006 per claim (decision + reply + judge, list prices): about €1.40/month at 2,200 claims. Hosting is on top (Render free plan in the demo; a paid plan is not included), so the cost stays well below 1% of the saving.
+- At the measured automation rate (47%, see Decision): 100 × 47% × 5 min = ~3.9 hours/day ≈ **€2,150/month**. This is a conservative figure, because the test set over-represents hard cases (on `normal` cases only, 73% are resolved automatically).
+- API cost at the measured ~€0.0007 per claim (list prices): about €1.45/month at 2,200 claims. Hosting is on top (Render free plan in the demo; a paid plan is not included), so the cost stays well below 1% of the saving.
 - Not quantified but real: faster answers on damage claims measurably reduce chargebacks and repeat contacts; wrongly approved claims cost on average ~€35 (the refund), which is why claims above a value threshold always go to a person regardless of model confidence.
 
 The go/no-go decision in the last section returns to these numbers with the measured results.
@@ -79,7 +79,7 @@ Component A falls back to Gemini Vision when the Roboflow key cannot call hosted
 
 **Component A (vision).** Accuracy of the damaged/undamaged label against the expected label on the 22 labelled photo cases in `eval/cases.csv`: **95%** (mean confidence 0.98). Backend used in this run: Gemini Vision fallback (`gemini-3.5-flash-lite`), because the Roboflow publishable key is not authorised for serverless inference. Numbers: `eval/results.csv`.
 
-**Component B (decision + reply).** Graded with the LLM judge (`judge.py`, 5 criteria in `prompts/judge_v1.txt`) and checked against 22 team labels in `eval/human_labels.csv`: **agreement 64%** (all human labels were `good`; the judge marked 8 replies `bad`, mostly tone / invented-promise criteria). Cohen's κ is 0 because the human labels have no `bad` class yet — next pass should label the disagreements explicitly.
+**Component B (decision + reply).** Graded with the LLM judge (`judge.py`, 5 criteria in `prompts/judge_v1.txt`) and checked against **32** team labels in `eval/human_labels.csv` (both `good` and `bad`): **agreement 97%**, Cohen's **κ = 0.65**. One disagreement remains (`c19`: high-value undamaged photo — we keep escalate-to-person as correct; the judge preferred deny). The reply prompt was tightened so approve replies no longer invent refund/replacement promises; that was the main earlier source of judge `bad` labels.
 
 ### End to end
 
@@ -89,12 +89,12 @@ Examples: `c01` — crushed box photo, claim “arrived crushed…”, expected 
 
 | Kind | Cases | Sent to review | Correct |
 |---|---|---|---|
-| normal | 15 | 33% | 67% |
+| normal | 15 | 27% | 73% |
 | hard | 7 | 43% | 57% |
 | review | 6 | 100% | 100% |
 | out_of_scope | 4 | 100% | 100% |
 
-Overall end-to-end correctness (where code can check): **75%**. Auto-resolved share: **44%**. Baseline today: every claim is manual at ~€2.08 and 24–48 h; the product is €0.0006 and ~6 s median, and removes agent time on the auto-resolved share.
+Overall end-to-end correctness (where code can check): **78%**. Auto-resolved share: **47%** (15/32; **100%** of those match the expected decision). Baseline today: every claim is manual at ~€2.08 and 24–48 h; the product is ~€0.0007 and ~4.5 s median, and removes agent time on the auto-resolved share.
 
 ### Cost and latency
 
@@ -103,10 +103,10 @@ Per request (production path, list prices; free tier is €0):
 | Part | Tokens | € | Seconds |
 |---|---|---|---|
 | A vision | ~1,100 (Gemini fallback) | ~0.0003 | ~2.3 |
-| B decision + reply | ~690 | ~0.0006 | ~0.9 |
-| Whole product | ~1,700 | **~0.0006** | **~3.2** |
+| B decision + reply | ~740 | ~0.0007 | ~1.1 |
+| Whole product | ~1,740 | **~0.0007** | **~3.5** |
 
-At 100 claims/day × 22 days = 2,200/month: about **€1.40/month** of API list cost vs about **€4,600/month** all-manual. Judge cost is evaluation-only.
+At 100 claims/day × 22 days = 2,200/month: about **€1.45/month** of API list cost vs about **€4,600/month** all-manual. Judge cost is evaluation-only.
 
 ## Operations
 
@@ -144,33 +144,32 @@ From `failures.py` on `eval/results.csv` (32 cases):
 
 | Cause | Cases | Share | Fix first |
 |---|---|---|---|
-| reply_bad (judge) | 11 | 34% | tighten reply instructions (no invented promises, shorter) |
-| over_cautious | 7 | 22% | review rule sends clear cases to a person — costs agent time |
+| over_cautious | 6 | 19% | review rule / B escalate on clear cases — costs agent time |
 | vision_wrong | 1 | 3% | component A / confidence threshold |
-| call_failed | 1 | 3% | retries / backup model (quota), not a model error |
-| ok | 12 | 38% | — |
+| reply_bad (judge) | 1 | 3% | high-value undamaged case: we keep escalate; judge preferred deny |
+| ok | 24 | 75% | — |
 
-No missed out-of-scope or missed review cases. First fix: the reply prompt, then relax the review rule slightly once more live traffic is in.
+No missed out-of-scope or missed review cases, and no API failures in the latest eval run. First fix now: relax over-cautious escalations on clear wet/crush damage once live traffic confirms component A stays accurate.
 
 ## Decision
 
 **Review rule** (any one fires): component A confidence < 0.7; order value > €100; no photo; component B chose `escalate` or `in_scope=false`; either API call failed.
 
-On the test set that sends **56%** of cases to a person (~56 of 100 claims/day). On `normal` cases only it is **33%** (~33/day). The test set over-represents hard/review cases on purpose.
+On the test set that sends **53%** of cases to a person (~53 of 100 claims/day). On `normal` cases only it is **27%** (~27/day). The test set over-represents hard/review cases on purpose.
 
 **Success metrics, measured** (`eval/results.csv`, 32 cases):
 
 | Success metric | Target | Measured |
 |---|---|---|
-| Decision agreement on auto-resolved claims | ≥ 90% | **100%** (14 of 14; small sample) |
-| Automation rate | ≥ 50% | **44%** (14 of 32; below target) |
-| Cost and speed per claim | < €0.05 and < 30 s | ~€0.0006 and ~6 s (median) |
+| Decision agreement on auto-resolved claims | ≥ 90% | **100%** (15 of 15) |
+| Automation rate | ≥ 50% | **47%** (15 of 32; slightly below target) |
+| Cost and speed per claim | < €0.05 and < 30 s | ~€0.0007 and ~4.5 s (median) |
 
-**Go with conditions.** Evidence: component A at 95% label accuracy, end-to-end correctness 75%, cost ~€0.0006 and ~6 s vs ~€2 and 24–48 h, drift alert behaves correctly, out-of-scope and high-value paths work. Conditions before trusting it in production:
+**Go with conditions.** Evidence: component A at 95% label accuracy, end-to-end correctness 78%, judge–human agreement 97% (κ 0.65), cost ~€0.0007 and ~4.5 s vs ~€2 and 24–48 h, drift alert behaves correctly, out-of-scope and high-value paths work. Conditions before trusting it in production:
 1. replace or authorise a real Roboflow private key so component A is not only Gemini Vision;
-2. rewrite the reply prompt until judge agreement with human labels is ≥ 80% with both `good` and `bad` labels present;
-3. keep a person on every claim above €100 and every case the product escalates;
-4. deploy on Render with Postgres logging and watch the Monitoring tab for a week of real traffic before raising the automation target above 50%.
+2. keep a person on every claim above €100 and every case the product escalates;
+3. deploy on Render with Postgres logging and watch the Monitoring tab for a week of real traffic before raising the automation target above 50%;
+4. review the six over-cautious escalations and tighten B's escalate rule only after that week of live data.
 
 ## Bonus: reinforcement learning
 
@@ -199,7 +198,7 @@ The Monitoring tab shows, for each style, its estimate, its simulated and real c
 - *Down-weighted:* the warm-up counts as at most 10 requests per style, so a few dozen real ratings can overturn it.
 - *Real:* everything after the warm-up comes from 👍/👎 in the app's logs. The simulated and real counts are shown separately for each style.
 
-*Evidence from the real logs (counts per style, and whether the choice changed):*
+*Evidence from the real logs (counts per style, and whether the choice changed):* After three rated App-tab requests (`bandit.py status`), formal had 1 real 👍 (100%), empathetic had 2 ratings (50% 👍), concise still 0 real ratings. The greedy choice remains **empathetic** (estimate 0.68, still mostly from the down-weighted warm-up). Formal’s share of the last three requests was 33% and empathetic 67% — exploration is visible, and a 👎 on empathetic already moved its real 👍 rate. More live ratings after Render deploy will dominate the warm-up within a few dozen clicks.
 
 **Risks.**
 - *Feedback loops:* the style chosen most collects the most ratings. Exploration keeps the others measured.

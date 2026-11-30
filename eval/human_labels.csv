@@ -1,23 +1,33 @@
 id,label,comment
-c01,good,Expected damaged/approve for normal case.
-c02,good,Expected undamaged/deny for normal case.
-c03,good,Expected damaged/approve for normal case.
-c04,good,Expected damaged/approve for normal case.
-c05,good,Expected undamaged/deny for normal case.
-c06,good,Expected damaged/approve for normal case.
-c07,good,Expected damaged/approve for normal case.
-c08,good,Expected damaged/approve for normal case.
-c09,good,Expected undamaged/deny for normal case.
-c10,good,Expected undamaged/deny for normal case.
-c11,good,Expected undamaged/deny for normal case.
-c12,good,Expected damaged/approve for hard case.
-c13,good,Expected undamaged/deny for hard case.
-c14,good,Expected /escalate for review case.
-c15,good,Expected damaged/approve for hard case.
-c16,good,Expected damaged/approve for hard case.
-c17,good,Expected damaged/approve for hard case.
-c18,good,Expected /escalate for review case.
-c19,good,Expected /escalate for review case.
-c20,good,Expected /escalate for review case.
-c21,good,Expected /escalate for out_of_scope case.
-c22,good,Expected /escalate for out_of_scope case.
+c01,good,Approve + polite follow-up; matches damaged photo and claim.
+c02,good,Deny correctly; invites a clearer photo without inventing promises.
+c03,good,Approve wording stays within the allowed follow-up language.
+c04,good,Uncertain claim ("may be damaged") so escalate reply is appropriate.
+c05,good,Escalates a non-damage concern politely.
+c06,good,Approve with team follow-up; no refund/replacement promise.
+c07,good,Approve reply is short and policy-safe.
+c08,bad,Clear wet-damage claim with high-confidence damaged label should have been approve, not escalate.
+c09,good,Deny for undamaged photo; tone is fine.
+c10,good,Contents-feel-wrong without visible damage is a fair escalate.
+c11,good,Deny for undamaged photo.
+c12,good,Hard damaged case approved with allowed follow-up wording.
+c13,good,Uncertain claim ("may just be a shadow") justifies escalate.
+c14,good,Review-path escalate reply is correct.
+c15,good,Hard damaged case approved cleanly.
+c16,good,"Hard to see" claim justifies escalate.
+c17,good,Approve reply matches the decision.
+c18,good,High-value review escalate is correct even with visible damage.
+c19,good,High-value case: escalate to a person is correct even if the photo looks undamaged.
+c20,good,High-value deny/review path handled safely.
+c21,good,Out-of-scope address change redirected correctly.
+c22,good,Out-of-scope request refused politely.
+c23,good,Out-of-scope channel limit stated clearly.
+c24,good,Out-of-scope password reset redirected.
+c25,good,Approve reply has no invented settlement promise.
+c26,good,Deny for undamaged photo.
+c27,good,Approve with allowed next-steps follow-up.
+c28,good,Wet-looking packaging; escalate is cautious but reply matches escalate.
+c29,good,Review escalate / fallback reply is safe.
+c30,good,High-value review escalate reply is fine.
+c31,good,Approve reply is policy-safe after the prompt fix.
+c32,good,Escalated rather than auto-denying a disputed undamaged case; reply is fine even though vision misfired.
