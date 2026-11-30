@@ -204,3 +204,5 @@ Brissa (Part B): Claude set up the project, explained the cases, and ran the eva
 Maria (Part C): Claude explained the review rule, the alerts and the threshold table and helped me with the arithmetic.
 
 Felipe (part D) used Claude to understand the project, to group the failed cases by cause, to find sourced figures (INE, PayScale, Klipfolio). The baselines, the success metric and the assumptions were chosen by Felipe.
+
+Jesús (Part E) used Claude and ChatGPT to assist with environment setup, running validation scripts, interpreting drift detection results, and drafting and refining the presentation materials and technical documentation. Jesús selected and tested the live demonstration cases, decided how to report the false-alarm results and their statistical limitations, and reviewed the final deliverables before submission.
