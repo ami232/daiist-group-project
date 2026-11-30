@@ -1,0 +1,10 @@
+reference,traffic,alarm rate
+current (40 random ORD/DEN),"desk list (left 15+ min late), batches of 20",1.0
+current (40 random ORD/DEN),"desk list, batches of 78",1.0
+current (40 random ORD/DEN),"all ORD/DEN connections, batches of 20",0.04666666666666667
+"desk (40 random late ORD/DEN, draw 1)","desk list, batches of 20 (false alarms)",0.016666666666666666
+"desk (40 random late ORD/DEN, draw 1)","LAX, batches of 12 (catches)",1.0
+"desk (40 random late ORD/DEN, draw 2)","desk list, batches of 20 (false alarms)",0.02
+"desk (40 random late ORD/DEN, draw 2)","LAX, batches of 12 (catches)",1.0
+"desk (40 random late ORD/DEN, draw 3)","desk list, batches of 20 (false alarms)",0.04
+"desk (40 random late ORD/DEN, draw 3)","LAX, batches of 12 (catches)",1.0
