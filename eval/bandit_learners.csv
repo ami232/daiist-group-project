@@ -1,0 +1,5 @@
+learner,informative_cases,fixed_40_eur_per_1000,set_in_advance_eur_per_1000,bandit_eur_per_1000,best_in_hindsight_eur_per_1000,set_in_advance_arm,best_arm
+DEN/rebook,335,-246.3,-231.4,-238.4,-231.4,30%,30%
+DEN/overnight,376,-485.7,-437.7,-434.6,-412.6,45%,50%
+ORD/rebook,378,-428.9,-359.0,-386.7,-359.0,30%,30%
+ORD/overnight,289,-515.5,-510.8,-517.5,-510.8,45%,45%

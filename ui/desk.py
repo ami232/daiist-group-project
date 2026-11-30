@@ -172,13 +172,14 @@ def route_map(row, a: dict, b: dict, new_dep) -> str:
 
 def risk_card(a: dict) -> str:
     risk = a["risk"]
+    cut = a.get("cutoff", pipeline.FLAG_AT)  # the act-now cut-off used for this case (bandit.py)
     low, high = pipeline.REVIEW_BAND
     color = _risk_color(risk)
     verdict = "Flagged: likely to miss" if a["flagged"] else ("In the review band" if risk >= low else "Likely to make it")
     return f"""<div class="cr-card"><h3>Component A · risk model</h3>
 <div class="cr-risk"><div class="big" style="color:{color}">{risk:.0%}</div><div><b>{verdict}</b><div class="cr-muted">chance of missing the connection</div></div></div>
-<div class="cr-gauge"><div class="thr" style="left:{pipeline.FLAG_AT:.0%}"></div><div class="marker" style="left:{min(risk, .995):.1%}"></div>
-<div class="tick" style="left:{low / 2:.0%}">safe</div><div class="tick" style="left:{pipeline.FLAG_AT:.0%}">flag at {pipeline.FLAG_AT:.0%}</div>
+<div class="cr-gauge"><div class="thr" style="left:{cut:.0%}"></div><div class="marker" style="left:{min(risk, .995):.1%}"></div>
+<div class="tick" style="left:{low / 2:.0%}">safe</div><div class="tick" style="left:{cut:.0%}">act at {cut:.0%}</div>
 <div class="tick" style="left:{(high + 1) / 2:.0%}">likely miss</div></div>
 <div class="cr-muted">Gradient boosting on what is known at take-off: departure delay, taxi time, scheduled slack, the connecting plane's previous leg and hub congestion. Amber band ({low:.0%}–{high:.0%}) goes to a person.</div></div>"""
 
@@ -194,7 +195,7 @@ def cost_card(a: dict) -> str:
 <div class="row"><span>Keep booking</span><div class="bar"><i style="width:{keep / top:.0%};background:#c8102e"></i></div><span class="val">€{keep:,.0f}</span></div>
 <div class="row"><span>Act now</span><div class="bar"><i style="width:{act / top:.0%};background:#1414d2"></i></div><span class="val">€{act:,.0f}</span></div></div>
 <div class="cr-saving" style="background:{'#e7f6ef' if better_act else '#f3f5fa'};color:{'#0b5a40' if better_act else '#2b3550'}">{msg}</div>
-<div class="cr-muted" style="margin-top:8px">Assumptions: a miss handled after landing costs €{pipeline.MISS_COST_EUR}; acting early saves {pipeline.EARLY_SAVING:.0%} of it; rebooking someone who would have made it costs €{pipeline.FALSE_ALARM_COST_EUR}. Break-even risk {pipeline.BREAK_EVEN_RISK:.0%}.</div></div>"""
+<div class="cr-muted" style="margin-top:8px">Assumptions: a miss handled after landing costs €{pipeline.MISS_COST_EUR}; acting early saves {pipeline.EARLY_SAVING:.0%} of it; rebooking someone who would have made it costs €{pipeline.FALSE_ALARM_COST_EUR}. Break-even risk {pipeline.BREAK_EVEN_RISK:.0%} on these averages; the desk acts at <b>{a.get('cutoff', pipeline.FLAG_AT):.0%}</b> for this case, a cut-off learned from past outcomes that also counts what the rebooking itself costs (a hotel night or a cheap same-day flight).</div></div>"""
 
 
 def decision_card(row, b: dict, new_dep) -> str:
