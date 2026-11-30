@@ -38,14 +38,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE_PATH = Path(__file__).resolve().parent / "interventions.json"
-PROMPT_VERSION = "prompt-v1"
-PROMPT_PATH = ROOT / "prompts" / "agent_v1.md"
+PROMPT_VERSION = "prompt-v2"  # v1: first version; v2: brief for the tutor, plain rationale, review unusual records, parallel tool calls
+PROMPT_PATH = ROOT / "prompts" / "agent_v2.md"
 CACHE_DIR = ROOT / ".cache" / "agent"
 
 MODEL = "gemini-3.1-flash-lite"       # cheapest current Gemini model with function calling
@@ -61,6 +62,9 @@ PRICES_USD_PER_M = {
     "default": (0.75, 4.50),  # any other model (e.g. the fallback): Flash prices, conservative
 }
 USD_TO_EUR = 0.86  # assumption, check before submitting
+
+# The SDK warns when a reply mixes tool calls and text; that is expected in the tool loop.
+logging.getLogger("google_genai.types").setLevel(logging.ERROR)
 
 PRIORITY_BY_BAND = {"high": "high", "medium": "medium", "borderline": "low", "low": "none"}
 
@@ -271,11 +275,16 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
             prompt_tokens += usage.prompt_token_count or 0
             output_tokens += (usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0)
 
-    # 1) Tool loop: the model calls the tools it needs until it is ready to decide.
+    # 1) Tool loop. Gemini 3 models can call tools AND answer in the response_schema in the same
+    #    conversation, so the turn without tool calls is usually already the final JSON answer.
+    schema = _answer_schema(risk)
     tool_config = types.GenerateContentConfig(
         system_instruction=system, temperature=0.2, tools=list(tools.values()),
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        thinking_config=types.ThinkingConfig(thinking_level="LOW"),  # faster; the choice is simple
+        response_mime_type="application/json", response_json_schema=schema,
     )
+    response = None
     while calls < MAX_MODEL_CALLS - 1:
         response = client.models.generate_content(model=model, contents=contents, config=tool_config)
         count(response)
@@ -292,17 +301,23 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
             results.append(types.Part.from_function_response(name=call.name, response={"result": result}))
         contents.append(types.Content(role="user", parts=results))
 
-    # 2) Final answer as structured JSON.
-    contents.append(types.Content(role="user", parts=[types.Part(text="Give your final plan now.")]))
-    response = client.models.generate_content(
-        model=model, contents=contents,
-        config=types.GenerateContentConfig(
-            system_instruction=system, temperature=0.2,
-            response_mime_type="application/json", response_json_schema=_answer_schema(risk),
-        ),
-    )
-    count(response)
-    answer = json.loads(response.text)
+    # 2) If that turn was not valid JSON (or the call limit was hit), ask once more without tools.
+    try:
+        answer = json.loads(response.text) if response is not None and not response.function_calls else None
+    except (TypeError, ValueError):
+        answer = None
+    if answer is None:
+        contents.append(types.Content(role="user", parts=[types.Part(text="Give your final plan now.")]))
+        response = client.models.generate_content(
+            model=model, contents=contents,
+            config=types.GenerateContentConfig(
+                system_instruction=system, temperature=0.2,
+                thinking_config=types.ThinkingConfig(thinking_level="LOW"),
+                response_mime_type="application/json", response_json_schema=schema,
+            ),
+        )
+        count(response)
+        answer = json.loads(response.text)
     answer["review_reason"] = answer.get("review_reason") or None
     return answer | {
         "tokens": prompt_tokens + output_tokens,
@@ -322,6 +337,8 @@ def _guardrails(answer: dict, record: dict, risk: dict) -> dict:
         problems.append("decision 'intervene' without an intervention")
     if answer["decision"] == "no_action":
         answer["intervention"], answer["priority"] = "none", "none"
+    else:
+        answer["priority"] = PRIORITY_BY_BAND[risk["risk_band"]]  # priority follows A's risk band (team rule)
     if answer["decision"] == "intervene":
         real = {f["feature"] for f in risk["risk_factors"]}
         invented = [f for f in answer["cited_factors"] if f not in real]
@@ -335,13 +352,15 @@ def _guardrails(answer: dict, record: dict, risk: dict) -> dict:
         places = capacity(answer["intervention"])
         if places.get("places_left") == 0:
             problems.append(f"no places left for {answer['intervention']}")
+    if answer["decision"] == "intervene" and (record["s1_units_enrolled"] == 0 or record["s1_units_evaluated"] == 0):
+        problems.append("unusual record (no units enrolled or no evaluations taken): check what happened first")
     if answer["confidence"] == "low" and not answer["needs_review"]:
         answer["needs_review"] = True
         answer["review_reason"] = answer.get("review_reason") or "the agent's confidence is low"
     if problems:
         answer["needs_review"] = True
         reason = "; ".join(problems)
-        answer["review_reason"] = f"{answer['review_reason']}; {reason}" if answer.get("review_reason") else reason
+        answer["review_reason"] = f"{answer['review_reason'].rstrip('. ')}; {reason}" if answer.get("review_reason") else reason
     return answer
 
 
