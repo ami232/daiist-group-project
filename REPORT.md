@@ -9,14 +9,13 @@
 
 ## Business case
 
-> TODO (part D, see TAREAS.md): who uses it, which decision it supports, the baseline, the
-> success metric, and the value in euros with its assumptions.
+The user is the person who supervises the calls received by the town hall. The decision it supports is which calls a person should review, and therefore how many reviews per day the supervisor has to handle.
 
-Context for whoever writes this section: the product comes from Moysi Voice AI, a project of a
-team member that answers the phone calls a town hall receives with AI agents (a router that sends
-each call to the right department, and agents that guide citizens through procedures). Nobody
-checks today whether the AI routed a call to the wrong place. Our product is that check: an audit
-after the call ends, so it adds no delay to a live phone call.
+Without the product, nobody checks whether a call was routed to the right department. The realistic alternative is a supervisor who listens to a random 10% of calls (our assumption), which would catch only 10% of routing errors on average, and the wrongly routed call would already have reached the citizen. Today, every call goes to the switchboard (301), which was the right department in only 6 of our 51 test cases (11.8%).
+
+The metric for success is the share of calls with a correct final outcome (routed correctly and not flagged, or routed wrongly and sent to review), counting false alarms as errors: 46 of the 51 test cases (90.2%) with the product, against 11.8% for the switchboard.
+
+Value. We assume 14 calls a day (a town of 5,000), so about 420 a month and 82 reviews (19.6%). A review takes 2 minutes and a misrouted call wastes 10 minutes of staff time (both our assumptions), at €24.88 an hour (INE, Q1 2026). If 5% of calls are misrouted (a common call-centre benchmark, Klipfolio), reviews cost about €68 a month and, in the best case where every error is caught, save about €87: a net gain of about €19. It breaks even only if an error costs at least 8 minutes, and the random 10% audit would lose about €26. The best case rests on 1 error caught out of 1.
 
 ## Architecture
 
@@ -163,12 +162,7 @@ calls, or more than `THUMBS_DOWN_ALERT` of rated calls are 👎. Setting the ale
 
 ## Failures
 
-> TODO (part D): failed cases grouped by cause (router, auditor, or the hand-off), with counts,
-> and what we would fix first.
-
-Known so far, from the demo: the auditor gives false alarms on colloquial and Canarian Spanish
-it has not seen; it is lost in other languages (which is why that is the drift we watch); and
-the department for street furniture was wrong until we added "Limpieza y Residuos".
+5 of the 51 cases failed. Four are auditor false alarms, where the router was right but the auditor disagreed: colloquial Spanish (c17), a need with no named procedure (c41), irony (c44) and a mention of another department (c46). One is a hand-off miss (c30): a call with two topics should have gone to a person, but the router chose "guide", the auditor agreed and nobody reviewed it, because the auditor checks the category, not the action. The router's only category error (c40) was caught. We would fix the auditor first, retraining it on colloquial phrases, since it causes 4 of the 5 failures.
 
 ## Decision
 We keep the `disagree_or_p<t` rule and lower the threshold from 0.35 to 0.10. The `disagree` part catches the only router error in the cases (c40) at every threshold, because the auditor picks a different category. With `p<t` alone, that error is missed at 0.20 or lower and caught only from 0.25. At 0.10, just 4 normal or hard cases are false alarms (11% of the calls the router got right), against 17 (46%) at 0.35. A random 10% audit would catch only 10% of errors on average, and since the audit happens after the call, the error would already have reached the neighbor.
