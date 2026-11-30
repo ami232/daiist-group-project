@@ -7,6 +7,7 @@ calls `serve()` locally and `/run` on your deployed app, with one input from
 eval/cases.csv (text, or a file path).
 """
 
+import html
 import os
 import time
 
@@ -45,17 +46,56 @@ def serve(raw_input: str, claim_value_eur: float | None = None) -> dict:
 
 # --- App tab -----------------------------------------------------------------
 
-def _present(record: dict) -> tuple:
+DECISION_STYLE = {
+    "approve": ("Approve", "ok"),
+    "deny": ("Deny", "bad"),
+    "escalate": ("Escalate", "warn"),
+}
+
+
+def _chip(label: str, value: str) -> str:
+    return f'<div class="chip"><span>{html.escape(label)}</span><b>{html.escape(value)}</b></div>'
+
+
+def _decision_card(record: dict) -> str:
     a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
-    status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
+    word, tone = DECISION_STYLE.get(b["decision"], (b["decision"].title(), "warn"))
+    if record["review"]:
+        routing = '<div class="routing warn">Sent to a person for review</div>'
+    else:
+        routing = '<div class="routing ok">Handled automatically</div>'
+    confidence = float(a.get("confidence") or 0.0)
+    chips = [
+        _chip("Vision", str(a.get("label", "—")).replace("_", " ")),
+        _chip("Confidence", f"{confidence:.0%}"),
+    ]
+    if a.get("damage_type") and a["damage_type"] != "none":
+        chips.append(_chip("Damage", a["damage_type"]))
+    if a.get("severity") and a["severity"] != "none":
+        chips.append(_chip("Severity", a["severity"]))
+    return f"""
+<div class="card">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Recommended decision</div>
+      <div class="decision {tone}">{html.escape(word)}</div>
+    </div>
+    {routing}
+  </div>
+  <p class="reason">{html.escape(b.get("reason", ""))}</p>
+  <div class="chips">{"".join(chips)}</div>
+</div>"""
+
+
+def _present(record: dict) -> tuple:
+    meta = f"Latency {record['latency_s']} s · cost €{record['cost_eur']:.4f} · request {record['id']}"
     if choice := record.get("bandit"):
-        status += f"  Reply style: *{choice['arm']}*{' (exploring)' if choice['explored'] else ''}."
-    decision = f"**Decision: {b['decision'].upper()}**  \n{b.get('reason', '')}"
+        meta += f" · reply style *{choice['arm']}*{' (exploring)' if choice['explored'] else ''}"
     return (
-        a,
-        decision,
-        b["reply"],
-        f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
+        record["outputs"]["component_a"],
+        _decision_card(record),
+        record["outputs"]["component_b"]["reply"],
+        f"<small>{meta}</small>",
         record["id"],
     )
 
@@ -105,28 +145,72 @@ def on_refresh():
             monitor.decision_mix(logs), bandit.table(logs))
 
 
+EMPTY_CARD = """
+<div class="card empty">
+  <div class="eyebrow">Recommended decision</div>
+  <p>Upload the customer's photo and message, then click <b>Assess claim</b>.</p>
+</div>"""
+
+THEME = gr.themes.Soft(
+    primary_hue="indigo",
+    neutral_hue="slate",
+    font=[gr.themes.GoogleFont("Inter"), "ui-sans-serif", "system-ui", "sans-serif"],
+).set(block_radius="12px", button_large_radius="10px")
+
+CSS = """
+.gradio-container { max-width: 1180px !important; margin: 0 auto; }
+#hero { padding: 28px 32px; border-radius: 16px; margin-bottom: 8px;
+        background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #6366f1 100%); color: #fff; }
+#hero h1 { margin: 0 0 6px; font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+#hero p { margin: 0; max-width: 760px; opacity: .9; font-size: 15px; line-height: 1.5; color: #fff; }
+#hero .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+             text-transform: uppercase; opacity: .75; margin-bottom: 10px; color: #fff; }
+.card { border: 1px solid var(--border-color-primary); border-radius: 14px; padding: 20px 22px;
+        background: var(--background-fill-primary); }
+.card.empty { color: var(--body-text-color-subdued); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+           color: var(--body-text-color-subdued); margin-bottom: 4px; }
+.decision { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.decision.ok { color: #059669; } .decision.bad { color: #dc2626; } .decision.warn { color: #d97706; }
+.routing { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.routing.ok { background: rgba(5,150,105,.12); color: #059669; }
+.routing.warn { background: rgba(217,119,6,.14); color: #b45309; }
+.reason { margin: 12px 0 16px; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: flex; gap: 6px; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+        background: var(--background-fill-secondary); border: 1px solid var(--border-color-primary); }
+.chip span { color: var(--body-text-color-subdued); } .chip b { text-transform: capitalize; }
+#footer { text-align: center; font-size: 12px; color: var(--body-text-color-subdued); margin-top: 12px; }
+footer { display: none !important; }
+"""
+
 with gr.Blocks(title=TITLE) as demo:
-    gr.Markdown(f"# {TITLE}\n{DESCRIPTION}")
+    gr.HTML(f'<div id="hero"><div class="tag">Claims operations · AI assistant</div>'
+            f'<h1>{TITLE}</h1><p>{DESCRIPTION}</p></div>')
     if missing := env.missing():
         gr.Markdown(f"⚠️ **Missing environment variables:** {', '.join(missing)}. See SETUP.md.")
 
-    with gr.Tab("App"):
+    with gr.Tab("Assess a claim"):
         request_id = gr.State("")
-        with gr.Row():
-            with gr.Column():
-                photo = gr.Image(label="Photo of the parcel", type="filepath", height=300)
-                claim = gr.Textbox(label="Customer's message", lines=3,
+        with gr.Row(equal_height=False):
+            with gr.Column(scale=5):
+                gr.Markdown("### Claim details")
+                photo = gr.Image(label="Photo of the parcel", type="filepath", height=280)
+                claim = gr.Textbox(label="Customer's message", lines=4,
                                    placeholder="e.g. The box arrived crushed and the mug inside is broken.")
                 value = gr.Number(label="Order value (€, optional)", value=None, precision=2)
-                run_button = gr.Button("Assess claim", variant="primary")
-            with gr.Column():
-                out_decision = gr.Markdown(label="Decision")
-                out_reply = gr.Textbox(label="Reply to the customer", lines=5)
+                run_button = gr.Button("Assess claim", variant="primary", size="lg")
+            with gr.Column(scale=6):
+                gr.Markdown("### Assessment")
+                out_decision = gr.HTML(EMPTY_CARD)
+                out_reply = gr.Textbox(label="Drafted reply to the customer", lines=6, buttons=["copy"])
                 status = gr.Markdown()
-                out_a = gr.JSON(label="What the vision model saw")
                 with gr.Row():
-                    up = gr.Button("👍")
-                    down = gr.Button("👎")
+                    up = gr.Button("👍  Good decision", size="sm")
+                    down = gr.Button("👎  Needs correction", size="sm")
+                with gr.Accordion("Technical details: vision model output", open=False):
+                    out_a = gr.JSON(label=None)
         run_button.click(on_run, [photo, claim, value],
                          [out_a, out_decision, out_reply, status, request_id], api_name=False)
         up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
@@ -141,7 +225,7 @@ with gr.Blocks(title=TITLE) as demo:
             api_button.click(on_run_api, api_in, api_out, api_name="run")
 
     with gr.Tab("Monitoring"):
-        refresh = gr.Button("Refresh")
+        refresh = gr.Button("Refresh", size="sm")
         alert_box = gr.Markdown()
         summary_table = gr.Dataframe(label="Summary", interactive=False)
         quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=300)
@@ -156,7 +240,11 @@ with gr.Blocks(title=TITLE) as demo:
         refresh.click(on_refresh, None, outputs, api_name=False)
         demo.load(on_refresh, None, outputs, api_name=False)
 
+    gr.HTML('<div id="footer">Decisions are drafts for a claims agent to confirm. '
+            'Uncertain or high-value claims are always routed to a person.</div>')
+
 
 if __name__ == "__main__":
     # Render gives the port in $PORT; locally it is 7860.
-    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)),
+                theme=THEME, css=CSS)
