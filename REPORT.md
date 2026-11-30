@@ -1,7 +1,7 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name): TODO
-- **Section**: TODO [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
+- **Team** (Blackboard group name): Group 7
+- **Section**: BBADBA 5B
 - **App URL** (on Render): https://auditor-llamadas-valdeolmo.onrender.com
 - **Final commit** (tag `final`): TODO
 
