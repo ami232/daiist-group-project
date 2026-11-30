@@ -19,19 +19,19 @@ A summary of the process so far: the idea, the data, the hubs, the model, the ag
 
 ## Choosing the idea
 
-I went for connecting flights because it helps both sides: the airline saves money and passengers get a new plan before they reach the gate.
+We went for connecting flights because it helps both sides: the airline saves money and passengers get a new plan before they reach the gate.
 
-The brief asks for two AI components from different modules (tabular ML, vision, agentic LLM), chained so that one's output is the next one's input, around one business decision. I brainstormed in several rounds (with Claude's help) and dropped ideas for three recurring reasons:
+The brief asks for two AI components from different modules (tabular ML, vision, agentic LLM), chained so that one's output is the next one's input, around one business decision. We brainstormed in several rounds (with Claude's help) and dropped ideas for three recurring reasons:
 
 - **Too common:** churn retention, no-show prediction, support tickets.
 - **No ready dataset:** ideas that needed us to collect screenshots, photos or notes by hand, which would not fit our time.
 - **Weak business case or risky data:** medical diagnosis, ideas with faces or names in the data.
 
-Along the way I also considered camera traps for wildlife, food-label checking, coffee lots, beer recipes, solar forecasting, hotel overbooking and crowdfunding campaigns. Connecting flights won because the decision is real and frequent, the data is public and free of personal information, and everyone in the room has feared missing a connection.
+Along the way we also considered camera traps for wildlife, food-label checking, coffee lots, beer recipes, solar forecasting, hotel overbooking and crowdfunding campaigns. Connecting flights won because the decision is real and frequent, the data is public and free of personal information, and everyone in the room has feared missing a connection.
 
 Three worries came up before committing, and each had an answer:
 
-1. **The data has flights, not connections.** I built the connections from flight pairs (next section).
+1. **The data has flights, not connections.** We built the connections from flight pairs (next section).
 2. **A simple rule might be as good as a model.** That rule became our baseline, and the model has to beat it.
 3. **The euros need assumptions.** They are stated openly in the business case draft.
 
@@ -39,30 +39,30 @@ The two components ended up as **tabular ML** (a risk model) feeding an **agenti
 
 ## The data
 
-The raw data is public, but the dataset the model trains on is one I built: connections, labels and features made from flight records.
+The raw data is public, but the dataset the model trains on is one we built: connections, labels and features made from flight records.
 
-**Where it comes from.** The US Department of Transportation's Bureau of Transportation Statistics (BTS) publishes the *Reporting Carrier On-Time Performance* data: one row per US domestic flight, about 600,000 a month, with the airline, flight number, plane registration, airports, scheduled and actual times, delays, cancellations and diversions. Airlines are required to report it. It holds nothing about passengers, so there is no personal data. I downloaded 15 monthly files, January 2025 to March 2026 (about 28–31 MB each).
+**Where it comes from.** The US Department of Transportation's Bureau of Transportation Statistics (BTS) publishes the *Reporting Carrier On-Time Performance* data: one row per US domestic flight, about 600,000 a month, with the airline, flight number, plane registration, airports, scheduled and actual times, delays, cancellations and diversions. Airlines are required to report it. It holds nothing about passengers, so there is no personal data. We downloaded 15 monthly files, January 2025 to March 2026 (about 28–31 MB each).
 
-**What I built from it** (`data_prep/build_connections.py`):
+**What we built from it** (`data_prep/build_connections.py`):
 
 - **Connections.** The data has flights, not passengers. The script pairs each United flight arriving at a hub with United flights leaving the same hub 35 to 120 minutes later, sampling up to three per arrival. Each pair is a connection a passenger could be on.
 - **The label.** A connection counts as missed if the inbound flight's real arrival plus 35 minutes (the minimum connection time) is later than the outbound flight's real departure, or if the inbound flight was diverted.
 - **The features, without cheating.** The decision is made at the moment the inbound flight takes off, so the model only sees what is known then: its departure delay and taxi time, the scheduled slack, whether the outbound plane's previous flight is late, and how congested the hub is. It never sees the inbound flight's arrival delay or the outbound flight's real departure, which would give the answer away.
-- **What I left out:** cancelled flights, arrivals before 05:00, and regional partners flying under another airline code.
+- **What we left out:** cancelled flights, arrivals before 05:00, and regional partners flying under another airline code.
 
 The raw files stay out of GitHub (too big). The built dataset (`data/connections.csv.gz`), the trained model and a small demo sample for the app are in the repo.
 
 ## Choosing the hubs
 
-I changed hubs twice, and each change came from something the data showed. The final choice, United at Chicago O'Hare and Denver, is where the most passengers change from one domestic flight to another.
+We changed hubs twice, and each change came from something the data showed. The final choice, United at Chicago O'Hare and Denver, is where the most passengers change from one domestic flight to another.
 
-**1. Chicago as a first test.** I started with O'Hare, United's large Midwest hub, on two months of data (September–October 2025). It worked: about 50,000 connections, 7% missed, and a first model that caught the same misses as the simple rule with half the false alarms. Adding winter (January–February 2025) barely changed the missed rate (about 7.3%), a first hint that snow is not the main problem.
+**1. Chicago as a first test.** We started with O'Hare, United's large Midwest hub, on two months of data (September–October 2025). It worked: about 50,000 connections, 7% missed, and a first model that caught the same misses as the simple rule with half the false alarms. Adding winter (January–February 2025) barely changed the missed rate (about 7.3%), a first hint that snow is not the main problem.
 
-**2. The Northeast idea.** I worried that a huge hub like Chicago might be unrepresentative and considered Northeast airports instead. JFK and Logan were ruled out because they are mostly start-or-end airports, and connections must be on the same airline to rebook. Within United, the Northeast hubs are Newark and Washington Dulles, so I built Newark + Dulles on a full year, with **Los Angeles as the drift set**: a West Coast airport with different routes and weather.
+**2. The Northeast idea.** We worried that a huge hub like Chicago might be unrepresentative and considered Northeast airports instead. JFK and Logan were ruled out because they are mostly start-or-end airports, and connections must be on the same airline to rebook. Within United, the Northeast hubs are Newark and Washington Dulles, so we built Newark + Dulles on a full year, with **Los Angeles as the drift set**: a West Coast airport with different routes and weather.
 
 The data showed something striking: in **May 2025, 27% of Newark connections were missed**, against about 11% normally. That matches Newark's real crisis that spring, with radar and radio outages, runway works and federal flight cuts.
 
-**3. The surprise that changed the plan.** While drafting the business case, a US DOT ticket survey showed that only **4.1% of Newark's domestic boardings are connections**. Newark is United's gateway to Europe, so most people who change planes there are going abroad, and our domestic data cannot see those flights. I was building the product where few passengers could use it.
+**3. The surprise that changed the plan.** While drafting the business case, a US DOT ticket survey showed that only **4.1% of Newark's domestic boardings are connections**. Newark is United's gateway to Europe, so most people who change planes there are going abroad, and our domestic data cannot see those flights. We were building the product where few passengers could use it.
 
 | United hub | Domestic boardings that are connections (July 2026) |
 | --- | --- |
@@ -72,13 +72,13 @@ The data showed something striking: in **May 2025, 27% of Newark connections wer
 | Los Angeles | 13.8% |
 | Newark | 4.1% |
 
-**4. Chicago + Denver.** I switched to the two hubs where connections matter most and let the storyline follow the data, rather than the other way round. The dataset grew to about 698,000 connections, and the business case from about €1.3 million to about €9.9 million a year, because about 31,400 domestic connecting passengers a day pass through these two hubs. Los Angeles stayed as the drift set: as a mostly start-or-end airport with longer flights, it is clearly different from what the model learned.
+**4. Chicago + Denver.** We switched to the two hubs where connections matter most and let the storyline follow the data, rather than the other way round. The dataset grew to about 698,000 connections, and the business case from about €1.3 million to about €9.9 million a year, because about 31,400 domestic connecting passengers a day pass through these two hubs. Los Angeles stayed as the drift set: as a mostly start-or-end airport with longer flights, it is clearly different from what the model learned.
 
 ## Seasons and testing
 
 The model trains on all of 2025 and is tested on January–March 2026, so the model has seen every season and is tested on genuinely future data, the way the airline would use it.
 
-**Why.** My first test covered only two weeks of October, which felt too thin. From our past projects I also knew the seasonal trap: a model trained on one part of the year and tested on another can be badly off. Two choices protect against it:
+**Why.** Our first test covered only two weeks of October, which felt too thin. From our past projects we also knew the seasonal trap: a model trained on one part of the year and tested on another can be badly off. Two choices protect against it:
 
 - **A full year of training,** so summer storms, winter and the holidays are all seen.
 - **No month or date among the features.** The model reads the conditions of the day (delays, slack, congestion), not the calendar, so a storm shows up in its inputs whenever it happens.
@@ -102,9 +102,9 @@ The model beat the rule in all six hub-months. Its probabilities track reality c
 
 The model (gradient boosting, from scikit-learn) beats the simple rule, and at a 40% threshold it beats it on both counts: more misses caught and half the false alarms.
 
-**The baseline.** The rule a desk could apply by hand: flag a connection if *scheduled connection time − inbound departure delay − 35 minutes* is below zero. It is already good (AUC 0.938), because the departure delay explains most of the risk. Our model adds what the rule cannot see, such as whether the connecting plane is itself late and how congested the hub is. I also tried logistic regression; gradient boosting ranked better (average precision 0.841 against 0.789).
+**The baseline.** The rule a desk could apply by hand: flag a connection if *scheduled connection time − inbound departure delay − 35 minutes* is below zero. It is already good (AUC 0.938), because the departure delay explains most of the risk. Our model adds what the rule cannot see, such as whether the connecting plane is itself late and how congested the hub is. We also tried logistic regression; gradient boosting ranked better (average precision 0.841 against 0.789).
 
-**Choosing the threshold with numbers.** At 50% the model caught slightly fewer misses than the rule, so instead of keeping the default I compared thresholds (`data_prep/threshold_table.py`). Per 1,000 connections, with 84 real misses:
+**Choosing the threshold with numbers.** At 50% the model caught slightly fewer misses than the rule, so instead of keeping the default we compared thresholds (`data_prep/threshold_table.py`). Per 1,000 connections, with 84 real misses:
 
 | Threshold | Misses caught | False alarms | Value a year |
 | --- | --- | --- | --- |
@@ -131,12 +131,12 @@ The agent is one Gemini model with four tools. It decides keep, rebook or overni
 
 The desk picks a connection from a list rather than typing it, because the airline's systems already know every flight. Safe connections (risk under 20% with time to spare) skip the agent to save cost.
 
-**Guardrails I added after tests caught problems:**
+**Guardrails we added after tests caught problems:**
 
 - A connection with **−33 minutes to spare but only 15% risk** (its connecting plane was late too) got a "you're on track" message. Now anything without time to spare goes to the agent.
 - A simulated run **rebooked a passenger onto the flight they were missing.** Now the search never offers that flight, and any decision on a flight not in the schedule goes to review.
 
-**Getting Gemini to answer.** The first real runs all failed: Google answered *503, model in high demand* and *504, deadline exceeded*, and our rules fallback stepped in each time, which proved the safety net works. A small diagnostic script (`data_prep/check_gemini.py`) showed why: on a free key the newest models (3.8 and 3.7 Flash) were overloaded and only 3.6 Flash answered, while on the paid key all three answered in 2–4 seconds. I chose 3.8 as the main model with 3.6 as backup, one retry before switching, and a 60-second limit; the website uses the paid key. The `.env.example` file tells anyone on a free key, such as a grader, to switch to 3.6 for speed.
+**Getting Gemini to answer.** The first real runs all failed: Google answered *503, model in high demand* and *504, deadline exceeded*, and our rules fallback stepped in each time, which proved the safety net works. A small diagnostic script (`data_prep/check_gemini.py`) showed why: on a free key the newest models (3.8 and 3.7 Flash) were overloaded and only 3.6 Flash answered, while on the paid key all three answered in 2–4 seconds. We chose 3.8 as the main model with 3.6 as backup, one retry before switching, and a 60-second limit; the website uses the paid key. The `.env.example` file tells anyone on a free key, such as a grader, to switch to 3.6 for speed.
 
 ## First real decisions
 
