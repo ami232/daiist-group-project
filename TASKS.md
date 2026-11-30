@@ -56,11 +56,12 @@ Replace `plan()` in `components/agent.py` with a Gemini agent. **Keep its output
 
   | Rule | False alarms, window 12 | Window 20 |
   |---|---|---|
-  | Template rule | ~90% | ~70% |
+  | Template rule | 81% | 63% |
   | Smoothed PSI (+0.5 per bin), noise × 2 | 13% | 26% |
   | Smoothed PSI, noise × 2, **≥ 2 features drifting** | 1% | 7% |
   | Smoothed PSI, **noise × 3** | 0% | 6% |
 
+  Note: `input_valid` (0 for refused inputs) is also a feature. With the template's rule, 2 refused inputs in a window of 20 already fire a "drift" alert on it. Decide whether that is an alert you want (a rise in invalid inputs) or a feature to drop.
   Choose one, justify it in REPORT → Operations, and make `uv run python main.py drift-demo` pass (it needs Juampi's `normal` cases).
 - `uv run python check.py` in a **fresh clone**, then `check.py --url https://retention-copilot.onrender.com`.
 - Submission: `git tag final && git push --tags`, PR to ami232/daiist-group-project, Blackboard (PR link, app link, repo zip).

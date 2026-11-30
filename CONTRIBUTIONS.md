@@ -7,9 +7,9 @@
 | First name | GitHub username | Main areas |
 |---|---|---|
 | Tomás | tomasroschge | Component A (dropout model), A→B contract, drift reference/shifted sets, business case |
-| Julián | | Component B (Gemini agent), cost per request, RL bonus |
-| Antonio | | App and Monitoring tabs, alert rule, drift demo, deployment checks, submission |
-| Juampi | | Evaluation cases, human labels, LLM judge, end-to-end evaluation, decision, report |
+| Julián | julianconsuegraa | Component B (Gemini agent), cost per request, RL bonus |
+| Antonio | ameneses08 | App and Monitoring tabs, alert rule, drift demo, deployment checks, submission |
+| Juampi | jmiroquesada22 | Evaluation cases, human labels, LLM judge, end-to-end evaluation, decision, report |
 
 ## Log
 

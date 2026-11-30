@@ -84,8 +84,8 @@ RECORD_FIELDS: dict[str, tuple[type, bool, str]] = {
     "application_mode": (str, False, "how the student entered, one of APPLICATION_MODES or 'other'"),
     "application_order": (int, False, "rank of this programme in the application (1 = first choice)"),
     "previous_qualification": (str, False, "one of PREVIOUS_QUALIFICATIONS or 'other'"),
-    "previous_qualification_grade": (float, False, "0-200"),
-    "admission_grade": (float, False, "0-200"),
+    "previous_qualification_grade": (float, False, "95-200 (Portuguese 0-200 scale)"),
+    "admission_grade": (float, False, "95-200 (Portuguese 0-200 scale)"),
     "parents_higher_ed": (int, False, "how many parents have higher education: 0, 1 or 2"),
     "s1_units_credited": (int, False, "1st-semester units credited from earlier studies"),
     "s1_units_enrolled": (int, True, "1st-semester units enrolled"),
@@ -177,11 +177,31 @@ def parse_record(raw) -> dict:
 
     record = {}
     for name, (kind, _, _) in RECORD_FIELDS.items():
-        value = raw.get(name, DEFAULTS.get(name))
+        value = raw.get(name)
+        if value is None or (isinstance(value, str) and not value.strip()):
+            value = DEFAULTS.get(name)  # an empty optional field (e.g. from a form) gets its default
         record[name] = _coerce(name, value, kind) if kind is not str else str(value).strip()
 
+    # categories: an unknown value would silently become "infrequent" and move the prediction
+    for name, allowed in (("course", COURSES.values()),
+                          ("application_mode", [*APPLICATION_MODES.values(), "other"]),
+                          ("previous_qualification", [*PREVIOUS_QUALIFICATIONS.values(), "other"])):
+        match = {a.lower(): a for a in allowed}.get(record[name].lower())
+        if match is None:
+            raise InvalidRecord(f"Unknown `{name}` {record[name]!r}. Expected one of: {', '.join(allowed)}.")
+        record[name] = match
+
+    # grades are on Portugal's 0-200 scale, and 95 is the minimum to be admitted (all 4,424
+    # students are within 95-190); this also catches a grade typed on the 0-20 scale
+    for name, low, high in (("admission_grade", 95, 200), ("previous_qualification_grade", 95, 200),
+                            ("parents_higher_ed", 0, 2), ("application_order", 0, 9)):
+        if not low <= record[name] <= high:
+            raise InvalidRecord(f"`{name}` must be between {low} and {high}, got {record[name]}.")
+
     enrolled, approved = record["s1_units_enrolled"], record["s1_units_approved"]
-    if min(enrolled, approved, record["s1_units_evaluated"]) < 0:
+    counts = ("s1_units_enrolled", "s1_units_approved", "s1_units_evaluated", "s1_units_credited",
+              "s1_units_without_evaluation")
+    if min(record[c] for c in counts) < 0:
         raise InvalidRecord("Unit counts cannot be negative.")
     if approved > enrolled:
         raise InvalidRecord(f"More units approved ({approved}) than enrolled ({enrolled}).")

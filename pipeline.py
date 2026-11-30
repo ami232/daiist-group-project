@@ -32,7 +32,8 @@ from pathlib import Path
 
 from components import agent, tabular
 
-# Features the drift check watches (monitoring/reference_features.csv has these columns).
+# Input features the drift check watches. monitoring/reference_features.csv has these, plus
+# dropout_probability (A's output) and input_valid (0 for refused inputs).
 DRIFT_FEATURES = [
     "age_at_enrollment", "evening", "scholarship", "s1_units_enrolled",
     "s1_approval_rate", "s1_grade_average", "admission_grade",

@@ -27,6 +27,7 @@
 | Intervention offered to a student who would have graduated (FP) | €300 | One semester of tutoring time; catalogue costs range €150–400 |
 | A tutor reviewing one case | €10 | 20 minutes at €30/h fully loaded |
 | Intervention effectiveness | 100% in the headline, 50% and 33% as sensitivity | The headline assumes an intervention reached in time keeps the student; the real rate is unknown, so the FN cost is scaled down |
+| Tutor decision on a reviewed case | Always right | Optimistic: the review band's saving (€120,600 → €96,410) assumes the tutor intervenes exactly with the reviewed students who would drop out. The end-to-end evaluation should check how much of that holds |
 
 **Rough value.** On the two untouched test cohorts (2016–2017, 638 students with a known outcome, 34% dropouts), cost of each policy:
 
@@ -35,7 +36,7 @@
 | Today: tutoring if ≥ 2 failed units | 27% | 69% | 210,300 | 330 |
 | Intervene with everyone | 100% | 100% | 125,700 | 197 |
 | Component A alone (threshold 0.12) | 54% | 89% | 120,600 | 189 |
-| **Component A + review band 0.12–0.22** | 54% (16% via a tutor) | 89% + reviewed cases | **96,410** | **151** |
+| **Component A + review band 0.12–0.22** | 41% (38% directly, 3% after a tutor's review; 16% of all students reviewed) | 89% | **96,410** | **151** |
 
 Against today's rule, the product saves about **€114,000 on these two cohorts, roughly €57,000 a year** for one cohort of ~400 students. The value holds when interventions work less often than assumed: with 50% effectiveness the product costs €58,540 against €108,300 for today's rule, and with 33% it costs €42,800 against €74,300 (thresholds re-chosen on validation for each case). "Intervene with everyone" looks close to the model on cost, but it needs places for every student, and the catalogue has places for about two thirds of a cohort.
 
@@ -61,7 +62,7 @@ B. Agent ─ components/agent.py ─ Gemini with tools (intervention catalogue, 
 review? = A's borderline band (0.12 ≤ p < 0.22) OR the agent's own reason
 ```
 
-**One request.** The App tab sends one student record (`pipeline.py` documents the fields). `tabular.parse_record` validates it and **refuses** anything that is not a usable 1st-semester record: free text, missing fields, impossible values, or a record carrying personal or sensitive data (name, email, ID, gender, nationality…). Component A turns the record into the 22 features of assignment 1 and returns the dropout probability and the three factors that push it up and down the most, each as a sentence a tutor can read ("failed 3 of 6 1st-semester units"). That output is the agent's input: it chooses the intervention whose purpose matches the factors, checks the catalogue, and writes the brief. Every request is logged with both outputs, the versions, latency, tokens and cost.
+**One request.** The App tab sends one student record (`pipeline.py` documents the fields). `tabular.parse_record` validates it and **refuses** anything that is not a usable 1st-semester record: free text, missing fields, impossible values, or a record carrying personal or sensitive data (name, email, ID, gender, nationality…). Component A turns the record into 22 features (assignment 1's, minus the three removed below) and returns the dropout probability and the three factors that push it up and down the most, each as a sentence a tutor can read ("failed 3 of 6 1st-semester units"). That output is the agent's input: it chooses the intervention whose purpose matches the factors, checks the catalogue, and writes the brief. Every request is logged with both outputs, the versions, latency, tokens and cost.
 
 **Reused.** Component A is Tomás Roschge's assignment 1 (github.com/tomasroschge/daiist-assignment-1, branch `assignment-1`): same data, leakage rules, cohort split, model (C = 0.03) and cost-chosen threshold. Only the scikit-learn version is kept (PyTorch does not fit in Render's 512 MB), and the model now reads a product record instead of a UCI row. Component B reuses the harness design of Julián Consuegra's assignment 3 (github.com/julianconsuegraa/daiist-assignment-3): see below.
 
