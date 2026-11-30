@@ -25,7 +25,10 @@ MIN_FEATURES = 1       # a drift alert needs at least this many features over th
 # 12 LAX connections. Smoothing alone: 34% false alarms; requiring 2 features at once: 8%, but only 88% of LAX.
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+THUMBS_DOWN_ALERT = 0.3  # alert when more than 30% of the rated requests (at least MIN_WINDOW) are 👎.
+# The agent was right in 82% of the evaluation cases, so about 18% 👎 is normal. If that holds, 20 ratings go
+# above 30% by chance 5% of the time (binomial); if the 👎 share doubles to 40%, the alert fires 75% of the
+# time with 20 ratings and 90% with 50. The template's 40% would catch that only 40-44% of the time.
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
