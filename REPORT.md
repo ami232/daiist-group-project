@@ -3,7 +3,7 @@
 - **Team** (Blackboard group name): Damage Claim Triage (Yasmin, Manu, Eva)
 - **Section**: 
 - **App URL** (on Render): 
-- **Final commit** (tag `final`):
+- **Final commit** (tag `final`): `32adb1caba9f55f009b45c0d0f274e97072d1285`
 
 *At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
 
