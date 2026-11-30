@@ -69,7 +69,7 @@ class AppFlow(unittest.TestCase):
             _, _, marks, context, _ = app.display("ex.json", {"Ecology": library_index}, "Ecology", (exam, None))
         library_index.for_questions.assert_called_once_with({3: item["question"]}, None, exam.exam_id)
         self.assertEqual(marks, [[3, None]])
-        self.assertIn("Ecology notes, p. 5", app.question_view(context, 3)[2])
+        self.assertIn("Ecology notes, p. 5", app.question_view(context, 3)[3])
 
     def test_review_crops_are_bound_to_the_graded_pdf_and_selected_referral(self):
         with tempfile.TemporaryDirectory() as directory, patch(

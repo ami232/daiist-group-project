@@ -1,9 +1,10 @@
 """Local Component 2 workbench and course-compatible Gradio app."""
-from collections import Counter
+from collections import Counter, defaultdict
 from html import escape
 import math
 import os
 import tempfile
+import threading
 from pathlib import Path
 from subprocess import SubprocessError
 from time import perf_counter
@@ -260,7 +261,7 @@ def display(raw_input, library=None, course=BUILTIN, exam_state=None):
                 suggestion = dict(mark=item["suggested_mark"], feedback=item.get("suggested_feedback") or "",
                                   source=cite.get("title", "") + (f", p. {cite['page']}" if cite.get("page") else ""),
                                   quote=cite.get("quote", ""))
-            # A written answer the reader held back can get a suggestion when the teacher opens it (question_view).
+            # A written answer the reader held back can get a suggestion when the teacher opens it (fetch_suggestion).
             suggestable = (not custom and 21 <= q <= 35 and q not in (32, 34) and len(item["readings"]) == 1
                            and item["readings"][0].strip() != ""
                            and item["reason"] in {"uncertain_question_id", "low_read_confidence"})
@@ -311,26 +312,66 @@ def display(raw_input, library=None, course=BUILTIN, exam_state=None):
     return status, evidence, marks, context, None
 
 _SUGGESTIONS = {}  # (request id, question) -> suggestion, so reopening a question doesn't ask Gemini again
+_SUGGESTION_LOCKS = defaultdict(threading.Lock)  # one Gemini call per question, even when two events ask at once
+LOADING = ('<div class="suggestion loading"><p>Getting a suggestion from the course notes, you can already read '
+           'the answer and mark it.</p></div>')
+
+
+def wants_suggestion(context, item):
+    return bool(item and not item.get("suggestion") and item.get("suggestable") and (context or {}).get("remote_ok"))
 
 
 def on_demand_suggestion(context, question, item):
-    """Ask Gemini for one suggestion when the teacher opens a held-back written answer (pipeline.suggest_written)."""
-    if item.get("suggestion") or not item.get("suggestable") or not context.get("remote_ok"):
-        return item.get("suggestion")
+    """Ask Gemini for one suggestion for a held-back written answer (pipeline.suggest_written)."""
+    if not wants_suggestion(context, item):
+        return (item or {}).get("suggestion")
     key = (context.get("id"), question)
-    if key not in _SUGGESTIONS:
-        if len(_SUGGESTIONS) > 500:
-            _SUGGESTIONS.clear()
-        try:
-            found = pipeline.suggest_written(question, item["reading"])
-        except Exception:  # noqa: BLE001 - a failed suggestion leaves the card as it was
-            found = None
-        cite = (found or {}).get("citation") or {}
-        _SUGGESTIONS[key] = None if found is None else dict(
-            mark=found["mark"], feedback=found.get("feedback") or "",
-            source=cite.get("title", "") + (f", p. {cite['page']}" if cite.get("page") else ""),
-            quote=cite.get("quote", ""))
+    with _SUGGESTION_LOCKS[key]:
+        if key not in _SUGGESTIONS:
+            if len(_SUGGESTIONS) > 500:
+                _SUGGESTIONS.clear()
+            try:
+                found = pipeline.suggest_written(question, item["reading"])
+            except Exception:  # noqa: BLE001 - a failed suggestion leaves the card as it was
+                found = None
+            cite = (found or {}).get("citation") or {}
+            _SUGGESTIONS[key] = None if found is None else dict(
+                mark=found["mark"], feedback=found.get("feedback") or "",
+                source=cite.get("title", "") + (f", p. {cite['page']}" if cite.get("page") else ""),
+                quote=cite.get("quote", ""))
     return _SUGGESTIONS[key]
+
+
+def suggestion_box(context, question):
+    """What shows under the card: the suggestion once it is ready, a loading line while Gemini is still on it.
+    It only reads the cache, so the card never waits for Gemini."""
+    item = (context or {}).get("referrals", {}).get(question)
+    if not item:
+        return ""
+    key = (context.get("id"), question)
+    if wants_suggestion(context, item) and key not in _SUGGESTIONS:
+        return LOADING
+    return suggestion_html(item.get("suggestion") or _SUGGESTIONS.get(key), dict(context["limits"])[question])
+
+
+def fetch_suggestion(context, question):
+    """Runs after the card is on screen. The box is filled by suggestion_box for whatever question is open by then,
+    so a slow answer for a question the teacher already left never lands on the wrong card."""
+    item = (context or {}).get("referrals", {}).get(question)
+    if wants_suggestion(context, item):
+        on_demand_suggestion(context, question, item)
+
+
+def prefetch_next(context, question, sheet):
+    """Ask for the next held-back answer's suggestion while the teacher is still marking this one, skipping the
+    questions that never get one."""
+    referrals = (context or {}).get("referrals", {})
+    marks = {row[0]: row[1] for row in sheet or [] if len(row) == 2}
+    waiting = sorted((q for q in referrals if q != question and marks.get(q) in (None, "")
+                      and wants_suggestion(context, referrals[q]) and (context.get("id"), q) not in _SUGGESTIONS),
+                     key=lambda q: (not referrals[q]["reading"].strip(), q))
+    if waiting:
+        fetch_suggestion(context, waiting[0])
 
 
 def suggestion_html(suggestion, maximum):
@@ -347,22 +388,22 @@ def suggestion_html(suggestion, maximum):
 def question_view(context, question):
     item = (context or {}).get("referrals", {}).get(question)
     if not item:
-        return "", "", "", gr.update(choices=[], value=None), gr.update(interactive=False)
+        return "", "", "", "", gr.update(choices=[], value=None), gr.update(interactive=False)
     maximum = dict(context["limits"])[question]
     reading = item["reading"] or "No answer was transcribed. Check the original paper."
     card = (f'<article class="review-question"><h3>Question {question}</h3>'
             f'<p class="question-prompt">{escape(item["question"])}</p>'
             '<div class="answer-pair"><div><h4>Student answer</h4>'
             f'<p>{escape(reading)}</p></div><div><h4>Answer key</h4><p>{escape(item["key"])}</p></div></div>'
-            f'<p class="review-reason"><strong>What to check</strong> {escape(item["action"])}</p>'
-            f'{suggestion_html(on_demand_suggestion(context, question, item), maximum)}</article>')
+            f'<p class="review-reason"><strong>What to check</strong> {escape(item["action"])}</p></article>')
     support = list(item["sources"])
     if item["passages"]:
         support += ["Retrieved passages for teacher inspection (unverified)", *item["passages"]]
     guide = "\n".join(item["rubric"]) or item["key"]
     choices = [(f"{point:g}", point) for point in
                ([0, 1] if maximum == 1 else [n / 2 for n in range(int(2 * maximum) + 1)])]
-    return (card, guide, "\n\n".join(support) or "No verified teaching passage available.",
+    return (card, suggestion_box(context, question), guide,
+            "\n\n".join(support) or "No verified teaching passage available.",
             gr.update(choices=choices, value=None, label=f"Your mark, out of {maximum:g}"),
             gr.update(interactive=False))
 
@@ -691,6 +732,7 @@ def build_app():
                         with gr.Column(visible=False, elem_classes="desk-card", elem_id="active-review") as review:
                             gr.HTML('<p class="panel-kicker">Needs your mark</p>')
                             reading = gr.HTML()
+                            suggested = gr.HTML(elem_id="suggestion-box")
                             review_point = gr.Radio(label="Your mark", choices=[], interactive=True,
                                                     elem_classes="mark-pills", elem_id="review-point")
                             with gr.Row(elem_classes="mark-actions"):
@@ -740,15 +782,25 @@ def build_app():
                                                                "170px", "72px", "180px", "260px", "200px", "280px"])
 
             outputs = [status, evidence, teacher_marks, ctx, signed]
-            detail_outputs = [reading, standard, support, review_point, record_point]
+            detail_outputs = [reading, suggested, standard, support, review_point, record_point]
             view_outputs = [progress_steps, band, answer_map]
 
+            def with_suggestion(shown):
+                """The card is already on screen: ask Gemini in the background, fill the box, then warm up the next
+                held-back answer so it is often ready by the time the teacher saves."""
+                shown.success(fetch_suggestion, [ctx, review_q], None, api_name=False, show_progress="hidden",
+                              concurrency_limit=None).then(
+                    suggestion_box, [ctx, review_q], suggested, api_name=False, show_progress="hidden").then(
+                    prefetch_next, [ctx, review_q, teacher_marks], None, api_name=False, show_progress="hidden",
+                    concurrency_limit=None)
+                return shown
+
             def refresh_after(event, *, scroll=False):
-                event.success(results_view, [ctx, teacher_marks, review_q, signed, status],
-                              [results, summary_card, review, review_q, sheet_tab, approve, signed_sheet],
-                              scroll_to_output=scroll, api_name=False).success(
-                                  question_view, [ctx, review_q], detail_outputs, api_name=False).success(
-                                  paper_view, [ctx, teacher_marks, review_q, focus, signed], view_outputs, api_name=False)
+                shown = with_suggestion(event.success(results_view, [ctx, teacher_marks, review_q, signed, status],
+                                                      [results, summary_card, review, review_q, sheet_tab, approve,
+                                                       signed_sheet], scroll_to_output=scroll, api_name=False).success(
+                    question_view, [ctx, review_q], detail_outputs, api_name=False))
+                shown.success(paper_view, [ctx, teacher_marks, review_q, focus, signed], view_outputs, api_name=False)
 
             graded = go.click(display, [upload, library, course, exam_state], outputs, api_name="run",
                               show_progress_on=upload)
@@ -763,16 +815,17 @@ def build_app():
             for event in (graded, picked):
                 event.success(lambda: gr.update(visible=False), None, start_box, api_name=False)
             another.click(lambda: gr.update(visible=True), None, start_box, api_name=False)
-            review_q.input(question_view, [ctx, review_q], detail_outputs, api_name=False).success(
+            with_suggestion(review_q.input(question_view, [ctx, review_q], detail_outputs, api_name=False)).success(
                 paper_view, [ctx, teacher_marks, review_q, focus, signed], view_outputs, api_name=False)
             review_point.input(lambda point: gr.update(interactive=point is not None),
                                review_point, record_point, api_name=False)
             refresh_after(record_point.click(apply_review_mark, [ctx, review_q, review_point, teacher_marks],
                                              [teacher_marks, review_q, review_point, signed], api_name=False))
             # The answer map: a click opens that question in the review panel or in the check panel.
-            answer_map.change(open_question, [ctx, answer_map, teacher_marks],
+            opened = answer_map.change(open_question, [ctx, answer_map, teacher_marks],
                               [focus, review_q, check_panel, check_card, check_point], api_name=False).success(
-                question_view, [ctx, review_q], detail_outputs, api_name=False).success(
+                question_view, [ctx, review_q], detail_outputs, api_name=False)
+            with_suggestion(opened).success(
                 paper_view, [ctx, teacher_marks, review_q, focus, signed], view_outputs, api_name=False)
             refresh_after(check_save.click(apply_check_mark, [ctx, focus, check_point, teacher_marks],
                                            [teacher_marks, focus], api_name=False).success(

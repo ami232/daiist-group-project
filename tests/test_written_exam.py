@@ -37,7 +37,7 @@ class WrittenTransfer(unittest.TestCase):
                 status, _, marks, ctx, _ = app.display(p, library, course, state)
                 self.assertIn("1 of 2", status)
                 self.assertEqual(marks, [[1,0],[32,None]])
-                reading, guide, _, points, save = app.question_view(ctx, 32)
+                reading, _, guide, _, points, save = app.question_view(ctx, 32)
                 self.assertIn("SVM", reading)
                 self.assertIn(exam.questions[1].reference_answer, reading)
                 self.assertEqual([point for _, point in points["choices"]], [0, .5, 1, 1.5, 2])

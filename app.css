@@ -278,3 +278,7 @@ body { background: var(--paper); font-family: var(--sans); }
 .suggestion p { margin: 0 0 6px; line-height: 1.45; }
 .suggestion blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--blue); border-radius: 0; }
 .suggestion-note { font-size: 13px; color: var(--muted); margin: 0 !important; }
+.suggestion.loading { border-style: dashed; background: transparent; }
+.suggestion.loading p { color: var(--muted); margin: 0; animation: suggestion-pulse 1.6s ease-in-out infinite; }
+@keyframes suggestion-pulse { 50% { opacity: .45; } }
+#suggestion-box:empty, #suggestion-box .prose:empty { display: none; }

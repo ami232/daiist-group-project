@@ -105,14 +105,28 @@ def live_features(logs: pd.DataFrame) -> pd.DataFrame:
     return logs[columns].tail(WINDOW).rename(columns=lambda c: c[2:])
 
 
+def answers_to_review(logs: pd.DataFrame) -> pd.DataFrame:
+    """How many questions each paper had and how many of them went to the teacher. Every request logs its share
+    of questions sent to review (features.review_share); an old log without it counts as all or nothing."""
+    def total(outputs):
+        grader = outputs.get("component_b") if isinstance(outputs, dict) else None
+        answers = grader.get("answers") if isinstance(grader, dict) else None
+        return len(answers) if isinstance(answers, list) and answers else 1
+    totals = logs["outputs"].map(total).astype(float)
+    share = logs["f_review_share"].astype(float) if "f_review_share" in logs else pd.Series(float("nan"), logs.index)
+    share = share.fillna(logs["review"].astype(float))
+    return pd.DataFrame({"answers": totals, "referred": share * totals}, index=logs.index)
+
+
 def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
     """Quality signals per period, in long format (time, signal, value) for a line plot."""
     if logs.empty:
         return pd.DataFrame(columns=["time", "signal", "value"])
     df = logs.set_index("timestamp")
     rated = df["feedback"].dropna().astype(float)
+    counts = answers_to_review(df).resample(freq).sum()
     signals = pd.DataFrame({
-        "share sent to review": df["review"].astype(float).resample(freq).mean(),
+        "share of answers sent to review": counts["referred"] / counts["answers"].where(counts["answers"] > 0),
         "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
     if "f_confidence" in df:
@@ -134,9 +148,11 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
         return isinstance(component, dict) and component.get("cost_known") is True
     known = logs["outputs"].map(known_price)
     priced = logs.loc[known,"cost_eur"]
+    counts = answers_to_review(logs)
     rows = {
         "requests": len(logs),
-        "sent to review": f"{logs['review'].mean():.0%}",
+        "answers sent to review": f"{counts['referred'].sum() / counts['answers'].sum():.0%}",
+        "papers with an answer to review": f"{logs['review'].mean():.0%}",
         "rated 👍/👎": len(rated),
         "share 👎 (of rated)": f"{(rated < 0).mean():.0%}" if len(rated) else "-",
         "median latency (s)": round(float(logs["latency_s"].median()), 2),

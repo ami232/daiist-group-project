@@ -155,7 +155,7 @@ def alert_banner(message: str, alerts: list[str]) -> str:
 
 def tiles(summary) -> str:
     """The request summary as tiles: the numbers a teacher or the team checks first."""
-    wanted = ["requests", "sent to review", "rated 👍/👎", "share 👎 (of rated)", "median latency (s)",
+    wanted = ["requests", "answers sent to review", "rated 👍/👎", "share 👎 (of rated)", "median latency (s)",
               "mean known request cost (€)"]
     values = dict(zip(summary["metric"], summary["value"])) if len(summary) else {}
     cells = "".join(f'<li><span class="tile-v">{escape(str(values.get(k, "–")))}</span>'
