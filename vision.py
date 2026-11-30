@@ -176,10 +176,14 @@ def _classify_roboflow(image_path: str, retries: int = 3) -> dict:
     try:
         if "top" in body:
             model_label, confidence = body["top"], float(body["confidence"])
+        elif isinstance(body["predictions"], dict):
+            # Classification format: {"damagedpackages": {"confidence": ...}, ...}
+            model_label, best = max(body["predictions"].items(), key=lambda kv: kv[1]["confidence"])
+            confidence = float(best["confidence"])
         else:
             best = max(body["predictions"], key=lambda p: p["confidence"])
             model_label, confidence = best["class"], float(best["confidence"])
-    except (KeyError, IndexError, ValueError) as error:
+    except (KeyError, IndexError, ValueError, TypeError) as error:
         raise VisionError(f"Unexpected response from Roboflow: {error}") from error
 
     result = {
