@@ -22,3 +22,5 @@
 | 2026-11-30 | Tomás | Review band 0.12–0.22 chosen on validation under a 15% capacity cap; component A test metrics |
 | 2026-11-30 | Tomás | `eval/reference.csv` (200), `eval/shifted.csv` (15), reference features, sampling and false-alarm scripts |
 | 2026-11-30 | Tomás | REPORT: Business case, Architecture, Data and Components (A); TASKS.md |
+| 2026-11-30 | Tomás | Render deployment (https://retention-copilot.onrender.com), collaborators added |
+| 2026-11-30 | Tomás | Validation fixes after review (unknown categories, empty fields, grade ranges); REPORT turned into fact sheets for the team's own prose; AI use declaration |
