@@ -18,4 +18,7 @@
 
 | Date | Who | What |
 |---|---|---|
-| | | |
+| 2026-11-30 | Moritz | RL bonus: contextual Thompson-sampling bandit for the act-now cut-off, one learner per hub and context (same-day rebook vs overnight) (`bandit.py`), reward model with per-action costs from the schedule |
+| 2026-11-30 | Moritz | Offline replay simulator of Jan–Mar 2026 and warm start with the comparison against a fixed 40% cut-off, a rule set in advance and cost scenarios (`data_prep/simulate_bandit.py`, `eval/bandit_value.csv`, `eval/bandit_learners.csv`, `eval/bandit_sim.csv`, `eval/bandit_unreviewed.csv`, `eval/bandit_sim.png`, `monitoring/bandit_prior.json`) |
+| 2026-11-30 | Moritz | Wiring: learned cut-off into `compare_costs`, `flagged` and the fallback (`pipeline.py`); `rewards` log table (`logbook.py`); reviewer approve/override, "Show what happened" and the RL Monitoring views (`app.py`) |
+| 2026-11-30 | Moritz | REPORT.md: draft of the reinforcement-learning bonus section |

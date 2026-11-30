@@ -34,7 +34,8 @@ MODEL_META = ROOT / "models" / "miss_risk.json"
 # --- Decisions (see DECISIONS.md; justify the numbers in REPORT.md) ---------------
 TRAINED_HUBS = {"ORD", "DEN"}  # the model only knows these hubs; anything else goes to a person
 MCT = 35                       # minimum connection time, minutes (same as in the data)
-FLAG_AT = 0.4                  # risk at or above this = "will probably miss" (chosen from data_prep/threshold_table.py)
+FLAG_AT = 0.4                  # risk at or above this = "will probably miss" (chosen from data_prep/threshold_table.py).
+                               # The default act-now cut-off; with RL_BANDIT=on the bandit picks it per case (bandit.py)
 AGENT_FROM = 0.2               # below this, with minutes to spare, the connection is safe: keep it, no Gemini call
 REVIEW_BAND = (0.3, 0.5)       # the model is unsure here, around the threshold: a person checks the decision
 # Costs: the same numbers as the business case (one set everywhere).
@@ -51,7 +52,7 @@ GEMINI_CALL_TIMEOUT_S = 20     # one call to Gemini
 GEMINI_TOTAL_BUDGET_S = 60     # all attempts together; after this the rules fallback answers
 PRICE_USD_PER_M = {"input": 0.75, "output": 3.75}  # Gemini Flash, through Dec 2026; check the pricing page
 USD_PER_EUR = 1.11
-PROMPT_VERSION = "agent-v2"
+PROMPT_VERSION = "agent-v3"  # v3: compare_costs recommends using the act-now cut-off (RL)
 MAX_AGENT_TURNS = 6
 
 # What the drift check watches: continuous features only (a feature with <= 5 distinct
@@ -128,8 +129,8 @@ def component_a(row: pd.Series) -> dict:
 
 # --- Component B: the rebooking agent --------------------------------------------
 
-def _tools_for(row: pd.Series, risk: float):
-    """The agent's tools, bound to this connection (hub, date, flight being missed) and its risk."""
+def _tools_for(row: pd.Series, risk: float, cutoff: float = FLAG_AT):
+    """The agent's tools, bound to this connection (hub, date, flight being missed), its risk and the act-now cut-off."""
     hub, date, dest, missing = str(row["hub"]), str(row["date"]), str(row["out_dest"]), str(row["out_flight"])
 
     def find_next_flights(destination: str = dest, earliest_departure: str = "00:00") -> dict:
@@ -152,7 +153,11 @@ def _tools_for(row: pd.Series, risk: float):
         }
 
     def compare_costs() -> dict:
-        """Expected cost of keeping the booking vs acting now, for this passenger's risk."""
+        """Expected cost of keeping the booking vs acting now, and the desk's recommendation.
+
+        The recommendation uses the act-now cut-off (one number drives the action: the same as
+        `flagged` and the rules fallback). The cut-off is 40% by default, or learned from past
+        outcomes by the bandit (bandit.py), which also counts the cost of the rebooking itself."""
         p = float(risk)
         keep = p * MISS_COST_EUR
         act = p * MISS_COST_EUR * (1 - EARLY_SAVING) + (1 - p) * FALSE_ALARM_COST_EUR
@@ -160,8 +165,8 @@ def _tools_for(row: pd.Series, risk: float):
             "risk_of_missing": round(p, 3),
             "expected_cost_if_keep_eur": round(keep, 2),
             "expected_cost_if_act_now_eur": round(act, 2),
-            "cheaper_option": "keep" if keep <= act else "act now (rebook or overnight)",
-            "break_even_risk": round(BREAK_EVEN_RISK, 3),
+            "act_now_cut_off": round(float(cutoff), 3),
+            "recommendation": "act now (rebook or overnight)" if p >= cutoff else "keep",
             "assumptions": {"cost_of_a_miss_handled_after_landing_eur": MISS_COST_EUR,
                             "share_saved_by_acting_before_landing": EARLY_SAVING,
                             "cost_of_rebooking_someone_who_would_have_made_it_eur": FALSE_ALARM_COST_EUR},
@@ -178,7 +183,7 @@ Decide ONE action for them:
 - overnight: no flight is left today; book the first flight tomorrow and a hotel.
 How to work:
 1. Call rebooking_policy to read the rules.
-2. Call compare_costs to see whether keeping the booking or acting now is cheaper for this risk.
+2. Call compare_costs and follow its recommendation on whether to keep the booking or act now.
 3. Unless you keep the booking, call find_next_flights with the destination and the earliest departure
    the passenger can make (estimated arrival + the minimum connection time, as HH:MM).
 4. Finish by calling submit_decision. Only use flights returned by find_next_flights; never invent one.
@@ -215,7 +220,7 @@ def _situation(row: pd.Series, a: dict) -> str:
         f"Connecting flight {row['out_flight']} to {row['out_dest']}, departs {row['out_sched_dep']}.\n"
         f"Minutes to spare after the {MCT}-minute minimum connection time: {a['minutes_to_spare']}.\n"
         f"Risk model: {a['risk']:.0%} probability of missing the connection "
-        f"({'above' if a['flagged'] else 'below'} the {FLAG_AT:.0%} flag threshold)."
+        f"({'above' if a['flagged'] else 'below'} the {a.get('cutoff', FLAG_AT):.0%} act-now cut-off)."
     )
 
 
@@ -245,7 +250,7 @@ def _gemini_agent(row: pd.Series, a: dict, model_name: str) -> dict:
     from google import genai
     from google.genai import types
 
-    tools = _tools_for(row, a["risk"])
+    tools = _tools_for(row, a["risk"], a.get("cutoff", FLAG_AT))
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                           http_options=types.HttpOptions(timeout=GEMINI_CALL_TIMEOUT_S * 1000))  # ms
     config = types.GenerateContentConfig(
@@ -284,11 +289,11 @@ def _gemini_agent(row: pd.Series, a: dict, model_name: str) -> dict:
 
 def _fallback_agent(row: pd.Series, a: dict, why: str) -> dict:
     """Rule-based stand-in when Gemini is unavailable: same tools, same rules, no LLM."""
-    tools = _tools_for(row, a["risk"])
+    tools = _tools_for(row, a["risk"], a.get("cutoff", FLAG_AT))
     if not a["flagged"]:
         decision = {"decision": "keep", "new_flight": "",
                     "message_to_passenger": f"Your inbound flight is running late, but you should still make {row['out_flight']} to {row['out_dest']} at {row['out_sched_dep']}. Please head straight to your connecting gate.",
-                    "reason_for_desk": f"Risk {a['risk']:.0%} is below the flag threshold."}
+                    "reason_for_desk": f"Risk {a['risk']:.0%} is below the {a.get('cutoff', FLAG_AT):.0%} act-now cut-off."}
     else:
         earliest = _hhmm(_minutes(a["estimated_arrival"][:5]) + MCT)[:5]
         found = tools["find_next_flights"](str(row["out_dest"]), earliest)
@@ -364,18 +369,31 @@ def run(raw_input: str) -> dict:
     row["hub"] = str(row["hub"])
 
     a = component_a(row)
+    # RL: the act-now cut-off for this case (fixed 40% unless the app turns the bandit on),
+    # learned per hub and context (is a same-day rebooking left, or would acting mean an overnight?).
+    # It sets `flagged`, compare_costs' recommendation and the fallback: one number drives the action.
+    import bandit  # here, not at the top: bandit.py imports this module
+    rl = bandit.choose_cutoff(row, a)
+    a["cutoff"] = float(rl["cutoff"])
+    a["flagged"] = bool(a["risk"] >= a["cutoff"])
     b = component_b(row, a)
     reasons = review_reasons(a, b)
     b_out = {k: v for k, v in b.items() if k not in ("tokens", "cost_eur")}
     b_out["reply"] = b.get("message_to_passenger", "")
     b_out["review_reasons"] = reasons
+    rl_out = {"cutoff": a["cutoff"], "source": str(rl["source"]), "hub": a["hub"],
+              "context": str(rl["context"]), "learner": str(rl["learner"]),
+              "informative": bool(rl["context"] in bandit.CONTEXTS and bandit.informative(a["risk"], rl["context"])),
+              "followed_recommendation": bool((b.get("decision") in ("rebook", "overnight")) == a["flagged"])}
+    if "p_best" in rl:
+        rl_out["p_best"] = rl["p_best"]
 
     _, meta = model()
     return {
         "input_summary": (f"{conn_id}: {row['in_flight']} {row['in_origin']}->{row['hub']} left +{int(row['in_dep_delay_min'])} min, "
                           f"connecting {row['out_flight']}->{row['out_dest']} {row['out_sched_dep']}"),
         "features": {name: float(row[name]) for name in DRIFT_FEATURES} | {"risk": float(a["risk"])},
-        "outputs": {"component_a": a, "component_b": b_out},
+        "outputs": {"component_a": a, "component_b": b_out, "rl": rl_out},
         "versions": {"component_a": str(meta.get("version", "unknown")),
                      "component_b": (f"{b['model']}/{PROMPT_VERSION}" if b["mode"] == "gemini"
                                      else "no-agent-low-risk" if b["mode"].startswith("low risk") else f"rules-fallback/{PROMPT_VERSION}")},

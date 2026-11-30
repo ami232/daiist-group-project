@@ -1,0 +1,11 @@
+scenario,hub,fixed_40_total_eur_per_1000,advance_gain_eur_per_1000,bandit_gain_eur_per_1000,hindsight_gain_eur_per_1000,advance_gain_pct,bandit_gain_pct,hindsight_gain_pct
+"assumed costs (EUR 10/h, hotel EUR 180)",DEN,3347.0,63.0,59.0,88.0,1.88,1.76,2.63
+"assumed costs (EUR 10/h, hotel EUR 180)",ORD,4054.4,74.5,40.1,74.5,1.84,0.99,1.84
+cheaper hotel (EUR 100),DEN,3583.5,20.9,6.8,20.9,0.58,0.19,0.58
+cheaper hotel (EUR 100),ORD,4309.7,41.4,16.3,69.8,0.96,0.38,1.62
+dearer hotel (EUR 300),DEN,2992.1,126.0,170.6,209.1,4.21,5.7,6.99
+dearer hotel (EUR 300),ORD,3671.3,124.2,97.8,144.9,3.38,2.66,3.95
+dearer delays (EUR 25/h),DEN,3187.1,-1.5,35.8,73.0,-0.05,1.12,2.29
+dearer delays (EUR 25/h),ORD,3919.5,16.2,5.2,16.2,0.41,0.13,0.41
+free delays (EUR 0/h),DEN,3453.6,105.9,86.8,131.0,3.07,2.51,3.79
+free delays (EUR 0/h),ORD,4144.3,113.4,70.8,113.4,2.74,1.71,2.74

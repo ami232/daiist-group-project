@@ -40,7 +40,7 @@ REQUIRED_FIELDS = {
     "cost_eur": (int, float),
 }
 
-TABLES = ("requests", "feedback")
+TABLES = ("requests", "feedback", "rewards")  # rewards: the RL bandit's outcome and review events (bandit.py)
 _run_id = uuid.uuid4().hex[:8]
 _lock = threading.Lock()
 
@@ -133,6 +133,12 @@ def log_feedback(request_id: str, value: int) -> None:
     })
 
 
+def log_reward(event: dict) -> None:
+    """An RL event (bandit.py): the revealed outcome of a request and its reward, or a reviewer's
+    approve/override. `event` must hold the request's `id`."""
+    _write("rewards", {"timestamp": datetime.now(timezone.utc).isoformat()} | event)
+
+
 # --- Reading -------------------------------------------------------------------
 
 def _read(table: str) -> list[dict]:
@@ -147,6 +153,11 @@ def _read(table: str) -> list[dict]:
             except json.JSONDecodeError:
                 continue
     return rows
+
+
+def load_rewards() -> list[dict]:
+    """All RL events, oldest first (see log_reward)."""
+    return _read("rewards")
 
 
 def load() -> pd.DataFrame:
