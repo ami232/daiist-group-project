@@ -8,7 +8,7 @@
 |---|---|---|
 | Yasmin | yastandon | Vision component, pipeline, app wiring, evaluation harness, datasets |
 | Manu | Manucallej | LLM component (decision + reply), LLM judge, review rule, cost tracking |
-| | | |
+| Eva | <eviigarrudo> | Business case, REPORT.md, quality charts and failure analysis, presentation |
 | | | |
 | | | |
 
@@ -27,3 +27,7 @@
 | 2026-11-28 | Yasmin | App tab (photo upload, claim, order value, decision + reply view) keeping `/run` compatible with check.py; `render.yaml` service name; `make_shifted.py` and `sample_reference.py` for the eval files. |
 | 2026-11-29 | Yasmin | `evaluate.py`: component A accuracy, end-to-end correctness by kind, judge wiring and agreement with human labels, baseline cost comparison. |
 | 2026-11-30 | Yasmin | Gemini Vision fallback when Roboflow is unavailable; eval photos, `cases.csv` (32), `reference.csv` (35), `shifted.csv` (40), `human_labels.csv` (22); ran reference, evaluate and drift-demo (`check.py` passes); filled REPORT evaluation, failures and decision. |
+| 2026-11-30 | Eva | Business case in REPORT.md: baseline (4–6 min/claim, €1.70–2.50), success metrics, value in euros |
+| 2026-11-30 | Eva | Reviewed monitor.py quality-signal charts (review rate, 👎 share, LLM escalations over time) |
+| 2026-11-30 | Eva | Reviewed failures.py and the Failures section of REPORT.md (causes and what to fix first) |
+| 2026-11-30 | Eva | Presentation script and backup video |
