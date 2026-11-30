@@ -64,7 +64,7 @@ REASONS = {
     "CLIENT_MEAL_SUSPECTED": "A meal for 3 or more people, or over €100: possibly a client or group meal.",
     "NOT_AN_INVOICE": "A pre-bill or card slip, not an invoice: ask for the real invoice.",
     "NOT_A_MEAL": "A supermarket receipt that does not look like food for the trip.",
-    "AGENT_REQUESTED_REVIEW": "The agent thinks it should be rejected; a person confirms.",
+    "AGENT_REQUESTED_REVIEW": "The agent asked for a person to check: it would reject it, or it has a doubt the rules don't cover (see its explanation).",
 }
 FIELD_ORDER = ("is_receipt", "document_type", "merchant", "city", "category", "date", "time",
                "total", "currency", "vat", "diners")

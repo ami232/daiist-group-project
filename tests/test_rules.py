@@ -153,6 +153,19 @@ def test_AGENT_REQUESTED_REVIEW():
     assert d.decision == "pending_review" and d.reason_codes == ["AGENT_REQUESTED_REVIEW", "CITY_MISMATCH"]
 
 
+def test_an_agent_only_review_is_never_shown_as_OK():
+    # c14 on strict (task 7.4): the agent's only code is OVER_CAP, which the code owns and drops
+    d = decide(receipt(total=59.5, date="2026-11-05"), trip_id="T-103",
+               agent={"recommendation": "pending_review", "reason_codes": ["OVER_CAP"]})
+    assert (d.decision, d.reason_codes, d.ignored_agent_codes) == ("pending_review", ["AGENT_REQUESTED_REVIEW"], ["OVER_CAP"])
+    assert d.proposed_eur == 26.67  # the reviewer still sees what would be paid
+
+
+def test_an_agent_review_with_its_own_reason_gets_no_extra_code():
+    d = decide(agent={"recommendation": "pending_review", "reason_codes": ["CITY_MISMATCH"]})
+    assert d.reason_codes == ["CITY_MISMATCH"]
+
+
 # --- the agent's codes ------------------------------------------------------------
 
 @pytest.mark.parametrize("code", ["CLIENT_MEAL_SUSPECTED", "NOT_AN_INVOICE", "NOT_A_MEAL"])

@@ -18,7 +18,9 @@ Precedence (§7.3):
 2. a hard `rejected` rule resting on a less confident field → pending_review (LOW_CONFIDENCE)
 3. any hard `review` rule, an agent review code, or an agent failure → pending_review
 4. the agent recommends `rejected` → pending_review (AGENT_REQUESTED_REVIEW)
-5. the agent recommends `pending_review` → pending_review
+5. the agent recommends `pending_review` → pending_review; if no other code explains the review
+   (e.g. strict's only code was OVER_CAP, which the code owns and drops), AGENT_REQUESTED_REVIEW,
+   so the reviewer never sees "Pending review" with "OK"
 6. else to_pay, amount = min(total, cap) (+ OVER_CAP)
 
 Every rule that fired is listed in reason_codes (REQ-6.5). Codes that belong to the code
@@ -31,7 +33,7 @@ from datetime import date
 
 from receipts import policy
 
-RULES_VERSION = "rules-v1"
+RULES_VERSION = "rules-v2"  # v2 (task 7.4): an agent-only review is named AGENT_REQUESTED_REVIEW
 
 # Set in task 5.1 from the vision calibration (REQ-13.2, eval/vision_calibration.csv), agreed
 # with the team: the [0.90, 0.95) band has 18 values, all right, and below 0.9 there are only
@@ -126,6 +128,8 @@ def apply(fields, quality_failed: list[str] | None, trip_id: str | None, agent: 
         codes.append("AGENT_REQUESTED_REVIEW")
         review = True
     if recommendation == PENDING:
+        if not codes and not [c for c in agent_codes if c != "OK"]:
+            codes.append("AGENT_REQUESTED_REVIEW")  # nothing else says why
         review = True
     if review:
         return _decision(PENDING, codes, agent_codes, hits, ignored, fields, trip)

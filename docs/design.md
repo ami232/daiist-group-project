@@ -206,7 +206,7 @@ hard 'rejected' hits whose fields have conf ≥ T → rejected
 hard 'rejected' hits with low-conf fields    → pending_review LOW_CONFIDENCE
 any hard 'review' hit                       → pending_review
 agent recommends rejected                   → pending_review AGENT_REQUESTED_REVIEW
-agent recommends pending_review             → pending_review
+agent recommends pending_review             → pending_review (AGENT_REQUESTED_REVIEW if no other code explains it)
 else                                        → to_pay, amount = min(total, cap)  (+OVER_CAP)
 ```
 `review = (decision == "pending_review")`. T is the confidence threshold, set from the calibration in REQ-13.2.
