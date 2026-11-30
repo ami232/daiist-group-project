@@ -1,0 +1,134 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 1.0,
+   "evidence": "Servicio de mantenimiento y evolución de los sistemas de interoperabilidad de Lanbide.",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "72267000",
+   "confidence": 0.7,
+   "evidence": "Servicio de mantenimiento y evolución de los sistemas",
+   "evidence_found": true
+  },
+  "cpv_division": {
+   "value": "72",
+   "confidence": 0.7,
+   "evidence": "Servicio de mantenimiento y evolución de los sistemas",
+   "evidence_found": true
+  },
+  "contract_type": {
+   "value": "services",
+   "confidence": 1.0,
+   "evidence": "Servicio de mantenimiento",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 1676800.0,
+   "confidence": 1.0,
+   "evidence": "Valor estimado sin IVA: 1 676 800,00 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": null,
+   "confidence": 0.0,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 1.0,
+   "evidence": "Tipo de procedimiento: abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 55.0,
+   "confidence": 1.0,
+   "evidence": "precio 55 %, calidad 45 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 1.0,
+   "evidence": "Acuerdo marco: no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": "ES21",
+   "confidence": 1.0,
+   "evidence": "ES213 (País Vasco)",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "regional_government",
+   "confidence": 0.8,
+   "evidence": "LANBIDE, Servicio Vasco de Empleo - Lanbide",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 1.0,
+   "evidence": "Servicio de mantenimiento y evolución de los sistemas de interoperabilidad de Lanbide.",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In IT services (CPV 72), similar Spanish tenders typically attract a median of 2 bidders.",
+ "steps": [
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "1 676 800,00 EUR"
+   },
+   "result": {
+    "amount": 1676800.0,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "mantenimiento y evolución de sistemas de interoperabilidad"
+   },
+   "result": "{'results': [{'code': '50324100', 'division': '50', 'es': 'Servicios de mantenimiento de sistemas', 'en': 'System maintenance services'}, {'code': '50842000', 'division': '50', 'es': 'Servicios de reparación y mantenimiento de sistemas de armas', 'en': 'Repair and maintenance services of weapon systems'}, {'code': '50334400', 'division': '50', 'es': 'Servicios de mantenimiento de sistemas de comunicaciones', 'en': 'Communications system maintenance services'}, {'code': '48444000', 'division': '48', 'es': 'Sistema de contabilidad', 'en': 'Accounting system'}, {'code': '50311000', 'division': '5…"
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "72",
+    "contract_type": "services"
+   },
+   "result": {
+    "scope": "CPV division 72, services",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 5212,
+     "q25": 1.0,
+     "median": 2.0,
+     "q75": 4.0
+    }
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "servicios de software mantenimiento y evolucion"
+   },
+   "result": "{'results': [{'code': '72267000', 'division': '72', 'es': 'Servicios de mantenimiento y reparación de software', 'en': 'Software maintenance and repair services'}, {'code': '50000000', 'division': '50', 'es': 'Servicios de reparación y mantenimiento', 'en': 'Repair and maintenance services'}, {'code': '72212932', 'division': '72', 'es': 'Servicios de desarrollo de software de entretenimiento', 'en': 'Entertainment software development services'}, {'code': '50324100', 'division': '50', 'es': 'Servicios de mantenimiento de sistemas', 'en': 'System maintenance services'}, {'code': '77313000', 'di…"
+  }
+ ],
+ "tokens_in": 8807,
+ "tokens_out": 524,
+ "latency_s": 5.189,
+ "requests": 3,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

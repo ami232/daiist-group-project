@@ -1,0 +1,200 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 1.0,
+   "evidence": "Título: Suministro de equipos de electrónica de red de datos corporativa",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "32580000",
+   "confidence": 0.7,
+   "evidence": "equipos de electrónica de red de datos corporativa",
+   "evidence_found": true
+  },
+  "cpv_division": {
+   "value": "32",
+   "confidence": 0.7,
+   "evidence": "equipos de electrónica de red de datos corporativa",
+   "evidence_found": true
+  },
+  "contract_type": {
+   "value": "supplies",
+   "confidence": 1.0,
+   "evidence": "Suministro de equipos",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 299998.97,
+   "confidence": 1.0,
+   "evidence": "299 998,97 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": 12.0,
+   "confidence": 1.0,
+   "evidence": "12 meses",
+   "evidence_found": true
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 1.0,
+   "evidence": "abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.8,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 93.0,
+   "confidence": 1.0,
+   "evidence": "precio 93 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 1.0,
+   "evidence": "no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": null,
+   "confidence": 0.0,
+   "evidence": "ES511 (Cataluña)",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "other",
+   "confidence": 0.8,
+   "evidence": "Ferrocarrils de la Generalitat de Catalunya",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 1.0,
+   "evidence": "Título: Suministro de equipos de electrónica de red de datos corporativa",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In past Spanish supplies tenders in CPV division 32, the median number of bidders was 3.",
+ "steps": [
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "299 998,97 EUR"
+   },
+   "result": {
+    "amount": 299998.97,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "equipos de electrónica de red de datos corporativa"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "18222000",
+      "division": "18",
+      "es": "Indumentaria corporativa",
+      "en": "Corporate clothing"
+     },
+     {
+      "code": "31710000",
+      "division": "31",
+      "es": "Equipo electrónico",
+      "en": "Electronic equipment"
+     },
+     {
+      "code": "48613000",
+      "division": "48",
+      "es": "Gestión electrónica de datos",
+      "en": "Electronic data management (EDM)"
+     },
+     {
+      "code": "79342410",
+      "division": "79",
+      "es": "Servicios de subasta electrónica",
+      "en": "Electronic auction services"
+     },
+     {
+      "code": "30237131",
+      "division": "30",
+      "es": "Fichas electrónicas",
+      "en": "Electronic cards"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "red de datos"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "32580000",
+      "division": "32",
+      "es": "Equipo de datos",
+      "en": "Data equipment"
+     },
+     {
+      "code": "72300000",
+      "division": "72",
+      "es": "Servicios relacionados con datos",
+      "en": "Data services"
+     },
+     {
+      "code": "32582000",
+      "division": "32",
+      "es": "Soportes de datos",
+      "en": "Data carriers"
+     },
+     {
+      "code": "72322000",
+      "division": "72",
+      "es": "Servicios de gestión de datos",
+      "en": "Data management services"
+     },
+     {
+      "code": "72315200",
+      "division": "72",
+      "es": "Servicios de gestión de redes de datos",
+      "en": "Data network management services"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "32",
+    "contract_type": "supplies"
+   },
+   "result": {
+    "scope": "CPV division 32, supplies",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 853,
+     "q25": 2.0,
+     "median": 3.0,
+     "q75": 5.0
+    }
+   }
+  }
+ ],
+ "tokens_in": 11777,
+ "tokens_out": 504,
+ "latency_s": 3.237,
+ "requests": 4,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

@@ -1,0 +1,207 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 1.0,
+   "evidence": "Título: Suministro único de un sistema de ventilación pulmonar",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "33157400",
+   "confidence": 0.8,
+   "evidence": "sistema de ventilación pulmonar",
+   "evidence_found": true
+  },
+  "cpv_division": {
+   "value": "33",
+   "confidence": 0.8,
+   "evidence": "sistema de ventilación pulmonar",
+   "evidence_found": true
+  },
+  "contract_type": {
+   "value": "supplies",
+   "confidence": 1.0,
+   "evidence": "Suministro único de un sistema de ventilación pulmonar",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 336540.0,
+   "confidence": 1.0,
+   "evidence": "Valor estimado sin IVA: 336 540,00 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": 36.0,
+   "confidence": 1.0,
+   "evidence": "Duración del contrato: 36 meses",
+   "evidence_found": true
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 1.0,
+   "evidence": "Tipo de procedimiento: abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 1.0,
+   "evidence": "Suministro único",
+   "evidence_found": true
+  },
+  "price_weight_pct": {
+   "value": 100.0,
+   "confidence": 1.0,
+   "evidence": "Criterios de adjudicación: precio 100 %, calidad 0 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 1.0,
+   "evidence": "Acuerdo marco: no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": "ES51",
+   "confidence": 1.0,
+   "evidence": "Lugar de ejecución: ES511 (Cataluña)",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "other",
+   "confidence": 0.8,
+   "evidence": "Imatge Mèdica Intercentres, SL",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 1.0,
+   "evidence": "Título: Suministro único de un sistema de ventilación pulmonar",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In CPV division 33 supplies, Spanish tenders typically receive a median of 2 bidders.",
+ "steps": [
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "sistema de ventilación pulmonar"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "71315410",
+      "division": "71",
+      "es": "Inspección del sistema de ventilación",
+      "en": "Inspection of ventilation system"
+     },
+     {
+      "code": "42520000",
+      "division": "42",
+      "es": "Equipo de ventilación",
+      "en": "Ventilation equipment"
+     },
+     {
+      "code": "39563530",
+      "division": "39",
+      "es": "Conductos de ventilación",
+      "en": "Ventilation ducting"
+     },
+     {
+      "code": "45331210",
+      "division": "45",
+      "es": "Trabajos de instalación de ventilación",
+      "en": "Ventilation installation work"
+     },
+     {
+      "code": "39714100",
+      "division": "39",
+      "es": "Mecanismos de ventilación",
+      "en": "Ventilators"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "336 540,00 EUR"
+   },
+   "result": {
+    "amount": 336540.0,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "33",
+    "contract_type": "supplies"
+   },
+   "result": {
+    "scope": "CPV division 33, supplies",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 8014,
+     "q25": 1.0,
+     "median": 2.0,
+     "q75": 4.0
+    }
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "ventilación pulmonar"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "42520000",
+      "division": "42",
+      "es": "Equipo de ventilación",
+      "en": "Ventilation equipment"
+     },
+     {
+      "code": "39563530",
+      "division": "39",
+      "es": "Conductos de ventilación",
+      "en": "Ventilation ducting"
+     },
+     {
+      "code": "45331210",
+      "division": "45",
+      "es": "Trabajos de instalación de ventilación",
+      "en": "Ventilation installation work"
+     },
+     {
+      "code": "39714100",
+      "division": "39",
+      "es": "Mecanismos de ventilación",
+      "en": "Ventilators"
+     },
+     {
+      "code": "71321400",
+      "division": "71",
+      "es": "Servicios de consultoría en ventilación",
+      "en": "Ventilation consultancy services"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "respirador pulmonar"
+   },
+   "result": "{'results': [{'code': '85121232', 'division': '85', 'es': 'Servicios de neumología', 'en': 'Pulmonary specialists services'}, {'code': '33195110', 'division': '33', 'es': 'Monitores de respiración', 'en': 'Respiratory monitors'}, {'code': '33157400', 'division': '33', 'es': 'Respiradores para uso médico', 'en': 'Medical breathing devices'}, {'code': '33670000', 'division': '33', 'es': 'Medicamentos para el aparato respiratorio', 'en': 'Medicinal products for the respiratory system'}, {'code': '85121230', 'division': '85', 'es': 'Servicios cardiológicos o de neumología', 'en': 'Cardiology servi…"
+  }
+ ],
+ "tokens_in": 12368,
+ "tokens_out": 549,
+ "latency_s": 5.718,
+ "requests": 4,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

@@ -1,0 +1,167 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 0.95,
+   "evidence": "Gestión del servicio de Urretxu para adolescentes",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "85320000",
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "cpv_division": {
+   "value": "85",
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "contract_type": {
+   "value": "services",
+   "confidence": 0.9,
+   "evidence": "Gestión del servicio",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 380454.54,
+   "confidence": 0.95,
+   "evidence": "380 454,54 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": 12.0,
+   "confidence": 0.95,
+   "evidence": "12 meses",
+   "evidence_found": true
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 0.95,
+   "evidence": "abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.8,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 100.0,
+   "confidence": 0.95,
+   "evidence": "precio 100 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 0.95,
+   "evidence": "no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": "ES21",
+   "confidence": 0.9,
+   "evidence": "ES212",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "city_council",
+   "confidence": 0.95,
+   "evidence": "Ayuntamiento de Urretxu",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 0.95,
+   "evidence": "Gestión del servicio de Urretxu para adolescentes",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In CPV division 85 services, Spanish tenders typically receive a median of 2 bidders (interquartile range 1 to 4).",
+ "steps": [
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "380 454,54 EUR"
+   },
+   "result": {
+    "amount": 380454.54,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "servicios para adolescentes juventud urgretxu gaztebidean"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "80310000",
+      "division": "80",
+      "es": "Servicios de enseñanza para la juventud",
+      "en": "Youth education services"
+     },
+     {
+      "code": "55210000",
+      "division": "55",
+      "es": "Servicios de albergues juveniles",
+      "en": "Youth hostel services"
+     },
+     {
+      "code": "31532910",
+      "division": "31",
+      "es": "Tubos fluorescentes",
+      "en": "Fluorescent tubes"
+     },
+     {
+      "code": "31532900",
+      "division": "31",
+      "es": "Luces fluorescentes",
+      "en": "Fluorescent lights"
+     },
+     {
+      "code": "31532510",
+      "division": "31",
+      "es": "Cebadores para lámparas fluorescentes",
+      "en": "Starters for fluorescent lamps"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "85",
+    "contract_type": "services"
+   },
+   "result": {
+    "scope": "CPV division 85, services",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 3548,
+     "q25": 1.0,
+     "median": 2.0,
+     "q75": 4.0
+    }
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "servicios sociales juventud"
+   },
+   "result": "{'results': [{'code': '85320000', 'division': '85', 'es': 'Servicios sociales', 'en': 'Social services'}, {'code': '80310000', 'division': '80', 'es': 'Servicios de enseñanza para la juventud', 'en': 'Youth education services'}, {'code': '85310000', 'division': '85', 'es': 'Servicios de asistencia social', 'en': 'Social work services'}, {'code': '45215200', 'division': '45', 'es': 'Trabajos de construcción de edificios para servicios sociales', 'en': 'Construction work for social services buildings'}, {'code': '85300000', 'division': '85', 'es': 'Servicios de asistencia social y servicios cone…"
+  }
+ ],
+ "tokens_in": 8795,
+ "tokens_out": 501,
+ "latency_s": 2.549,
+ "requests": 3,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

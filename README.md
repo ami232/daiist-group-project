@@ -1,3 +1,68 @@
+# BidSense
+
+A bid / no-bid tool for Spanish companies that sell to the public sector: paste the text of a public
+tender and it answers **BID**, **DON'T BID** or **SEND TO REVIEW**, with reasons. Built on the DAIIST
+group-project template; the assignment brief is kept below.
+
+**Live app:** <https://bidsense-ira5.onrender.com> (Render free plan; every push to `main` redeploys it).
+
+```
+tender text -> redact personal data -> Gemini agent (fields + confidence + evidence; tools: lookup_cpv,
+parse_amount, market_stats) -> scikit-learn model (expected bidders) -> decision and review rule
+```
+
+## How to run
+
+```bash
+uv sync
+cp .env.example .env                 # paste your GEMINI_API_KEY (free: https://aistudio.google.com/apikey)
+uv run python app.py                 # the app, at http://127.0.0.1:7860
+uv run python check.py               # what the professor runs
+uv run python main.py evaluate       # components, end to end, judge, cost -> eval/metrics.json
+uv run python main.py reference      # features of eval/reference.csv -> monitoring/reference_features.csv
+uv run python main.py drift-demo     # quiet on normal cases, alert on eval/shifted.csv
+```
+
+Only `GEMINI_API_KEY` is needed. Everything else the app uses is in the repo: the models
+(`models/*.joblib`, 6 MB), the CPV list (`data/cpv_2008.csv`) and the market statistics
+(`data/market_stats.json`). Gemini answers for the evaluation inputs are cached in `cache/`, so
+`check.py`, `evaluate` and `drift-demo` run in seconds and do not use up the free-tier quota; delete
+`cache/` to call Gemini again (a full run then takes several minutes on the free tier).
+
+Optional, offline only (the app never does this):
+
+```bash
+uv run python scripts/warm_cache.py          # fill cache/ for the eval inputs (run after editing eval/*.csv; resumable, throttled)
+uv run python scripts/train.py               # rebuild the models from TED open data (downloads 1.1 GB to data/raw/, a few minutes)
+uv run python scripts/fetch_candidates.py --annotate   # refresh which candidates are already used (plain run: collect them again, replaces the files)
+uv run --with openpyxl python scripts/build_case_picker.py             # eval/case_picker.xlsx: the unused candidates, for the team to fill in
+uv run --with openpyxl python scripts/cases_from_picker.py --write     # eval/cases.csv from the filled sheet
+uv run --with openpyxl python scripts/label_sheet.py                   # eval/labelling_sheet.xlsx: the app's answers, for the team's 1/0 labels
+uv run --with openpyxl python scripts/label_sheet.py --write           # eval/human_labels.csv from the filled sheet
+uv run python tests/test_monitor.py                                    # the Monitoring tab survives missing values in the logs
+uv run python tests/test_evidence.py                                   # the evidence check is display only; no confidence for out-of-scope answers
+uv run python tests/test_bandit.py                                     # the bandit chooses for served requests only, and real thumbs move it
+uv run python scripts/compare_prompts.py                               # bonus: both prompts on the same 40 notices -> eval/prompt_comparison.json
+uv run python scripts/simulate_bandit.py                               # bonus: warm-up of the prompt bandit, expected counts from eval/prompt_comparison.json -> monitoring/bandit_warmup.json
+```
+
+| Where | What |
+|---|---|
+| `config.py` | every setting: model names, prices, decision and review thresholds, drift thresholds (**TEAM TO SET** marks the team's decisions) |
+| `pipeline.py` | the flow above; `run()` keeps the template's return format |
+| `bidsense/agent.py`, `prompts.py`, `tools.py` | component 1: the Gemini agent, its prompts and its three tools |
+| `bidsense/redact.py` | removes emails, phones, ids and contact names before Gemini and before logging |
+| `bidsense/model.py`, `features.py` | component 2: the bidders model and the features it shares with training |
+| `bidsense/decision.py` | expected value, BID / DON'T BID, and the review rule |
+| `bidsense/judge.py`, `evaluate.py` | LLM judge and the evaluation |
+| `monitor.py`, `logbook.py` | drift check, KPIs, alerts; request and feedback logs |
+| `bidsense/bandit.py` | bonus: epsilon-greedy choice between two prompts for the requests the app serves (`BANDIT_ENABLED` in `config.py`); the evaluation always uses the default prompt |
+| `scripts/` | training, candidate collection, bandit warm-up (offline) |
+| `assets/fonts/` | the interface's two fonts, Public Sans and Big Shoulders Display (SIL Open Font License, licence files alongside), served by the app itself: the page loads nothing from outside |
+| `eval/candidates/` | real TED notices to choose test cases from (see its README) |
+
+---
+
 # Group assignment: Build and run an AI product
 
 As a team, build a small AI product for one business process, put it online, and run it like a product: it logs its own use, watches itself for drift, and you decide, with evidence, whether anyone should rely on it.

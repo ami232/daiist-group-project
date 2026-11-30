@@ -1,0 +1,50 @@
+{
+ "without_buyer_type": {
+  "validation_mae": 2.3078,
+  "test_mae": 2.2572,
+  "settings": {
+   "params": {
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 100,
+    "l2_regularization": 5.0
+   },
+   "n_trees": 336,
+   "validation_score": 1.1539
+  }
+ },
+ "with_buyer_type": {
+  "validation_mae": 2.2837,
+  "test_mae": 2.2433,
+  "settings": {
+   "params": {
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 100,
+    "l2_regularization": 5.0
+   },
+   "n_trees": 578,
+   "validation_score": 1.1418
+  }
+ },
+ "validation_gain_with_buyer_type": {
+  "mae_gain": 0.0242,
+  "ci95": [
+   0.0141,
+   0.0341
+  ]
+ },
+ "test_gain_with_buyer_type": {
+  "mae_gain": 0.0138,
+  "ci95": [
+   0.0049,
+   0.0224
+  ]
+ },
+ "keep_buyer_type": true,
+ "rule": "keep only if the validation MAE gain is positive with a 95% bootstrap interval above zero",
+ "buyer_type_share": {
+  "other": 0.339,
+  "regional_government": 0.307,
+  "city_council": 0.23,
+  "ministry": 0.123
+ }
+}

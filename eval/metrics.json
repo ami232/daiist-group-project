@@ -1,0 +1,152 @@
+{
+ "model": {
+  "test_year": 2023,
+  "n": 19786,
+  "baseline_median_per_cpv_division": {
+   "mae": 2.4189,
+   "rmse": 5.5023,
+   "poisson_deviance": 3.6368,
+   "bucket_accuracy": 0.4851
+  },
+  "model_median": {
+   "mae": 2.2433,
+   "rmse": 5.1164,
+   "poisson_deviance": 2.7029,
+   "bucket_accuracy": 0.5239
+  },
+  "model_poisson_mean": {
+   "mae": 2.4613,
+   "rmse": 4.9656,
+   "poisson_deviance": 2.4903,
+   "bucket_accuracy": 0.4481
+  },
+  "range_80": {
+   "coverage": 0.9099,
+   "share_below_low": 0.0,
+   "share_above_high": 0.0901,
+   "mean_width": 7.1
+  }
+ },
+ "agent": {
+  "n": 40,
+  "errors": 0,
+  "is_tender_rate": 0.975,
+  "field_accuracy": {
+   "cpv_division": {
+    "accuracy": 0.75,
+    "n": 40
+   },
+   "cpv_group (3 digits)": {
+    "accuracy": 0.575,
+    "n": 40
+   },
+   "contract_type": {
+    "accuracy": 0.975,
+    "n": 40
+   },
+   "estimated_value_eur (within 1%)": {
+    "accuracy": 1.0,
+    "n": 40
+   },
+   "duration_months (within 1)": {
+    "accuracy": 1.0,
+    "n": 37
+   },
+   "procedure": {
+    "accuracy": 1.0,
+    "n": 40
+   },
+   "lots_number": {
+    "accuracy": 1.0,
+    "n": 40
+   },
+   "price_weight_pct (within 2)": {
+    "accuracy": 1.0,
+    "n": 37
+   },
+   "is_framework_agreement": {
+    "accuracy": 1.0,
+    "n": 40
+   },
+   "region": {
+    "accuracy": 1.0,
+    "n": 40
+   },
+   "buyer_type": {
+    "accuracy": 0.6154,
+    "n": 39
+   }
+  },
+  "handoff": {
+   "mae_with_agent_fields": 1.72,
+   "mae_with_official_fields": 1.675,
+   "mae_baseline": 1.788,
+   "bucket_accuracy_with_agent_fields": 0.525
+  },
+  "evidence": {
+   "quotes": 421,
+   "not_found_in_text": 2,
+   "share_found": 0.9952
+  }
+ },
+ "end_to_end": {
+  "n": 31,
+  "errors": 0,
+  "review_rate": 0.3226,
+  "product_accuracy": 0.7097,
+  "baseline_today_accuracy": 0.5161,
+  "baseline_median_accuracy": 0.6452,
+  "wrong_direction": {
+   "product": {
+    "total": 3,
+    "bid_when_dont_bid_expected": 2,
+    "dont_bid_when_bid_expected": 1
+   },
+   "baseline_median": {
+    "total": 4,
+    "bid_when_dont_bid_expected": 2,
+    "dont_bid_when_bid_expected": 2
+   },
+   "baseline_today": {
+    "total": 7,
+    "bid_when_dont_bid_expected": 7,
+    "dont_bid_when_bid_expected": 0
+   },
+   "cases_expecting_bid_or_dont_bid": 19
+  },
+  "evidence": {
+   "quotes": 335,
+   "not_found_in_text": 7,
+   "share_found": 0.9791,
+   "found_only_as_shortened_quotes": 12
+  },
+  "judge": {
+   "judged": 31,
+   "judge_match_rate": 0.8387,
+   "human_labels": 31,
+   "agreement": 0.5806,
+   "cohen_kappa": 0.0098
+  },
+  "judge_v2_tuned_on_the_same_labels": {
+   "judged": 31,
+   "judge_match_rate": 0.6452,
+   "human_labels": 31,
+   "agreement": 0.8387,
+   "cohen_kappa": 0.6548
+  },
+  "cost_per_request": {
+   "tokens_in": 9583.5,
+   "tokens_out": 501.9,
+   "cost_eur": 0.003799,
+   "latency_s_mean": 3.45,
+   "latency_s_median": 3.35,
+   "total_cost_eur": 0.1178
+  }
+ },
+ "versions": {
+  "agent_model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract-v3",
+  "model_version": "bidders-hgb-v3",
+  "judge_version": "judge-v1"
+ }
+}
