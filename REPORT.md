@@ -203,4 +203,4 @@ Brissa (Part B): Claude set up the project, explained the cases, and ran the eva
 
 Maria (Part C): Claude explained the review rule, the alerts and the threshold table and helped me with the arithmetic.
 
-Felipe (part D) used Claude to understand the project, to group the failed cases by cause, to find sourced figures (INE, PayScale, Klipfolio), to check the arithmetic and to correct the English. The baselines, the success metric and the assumptions were chosen by Felipe.
+Felipe (part D) used Claude to understand the project, to group the failed cases by cause, to find sourced figures (INE, PayScale, Klipfolio). The baselines, the success metric and the assumptions were chosen by Felipe.
