@@ -10,7 +10,7 @@
 | Manuela |mcarreiraieu2022| Part A · evaluation cases (see TAREAS.md) |
 | Brissa | brissajames | Part B · human labels (24 router replies graded pass/fail with reasons) and check of the LLM judge against them; judge analysis in REPORT.md |
 | Maria | mfernandezg | Part C · thresholds and go / no-go decision |
-| | | Part D · business case and failure analysis |
+| Felipe | Feligomez | Part D · business case and failure analysis |
 | | | Part E · online operation and presentation |
 
 ## Log
@@ -32,3 +32,4 @@
 | 2026-11-28 | Maria | Part C: chose the review rule and threshold (kept `disagree_or_p<t`, `REVIEW_BELOW_P` from 0.35 to 0.10) from the threshold sweep, and re-ran the evaluation |
 | 2026-11-28 | Maria | Part C: set the alert thresholds (agreement 0.6, thumbs-down 0.3, PSI 0.25) and removed the placeholder comments in `monitor.py` and `pipeline.py` |
 | 2026-11-28 | Maria | Part C: estimated the daily call volume from city 010 data, the share sent to review and the monthly cost; wrote "Other alerts", the cost and the "Decision" (go with conditions) in REPORT.md; ran drift-demo and check.py |
+| 2026-11-30 | Felipe | Part D: business case (user, decision, baselines, success metric, value in euros with sourced assumptions) and failure analysis in REPORT.md |
