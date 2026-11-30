@@ -135,8 +135,10 @@ def _tools_for(row: pd.Series, risk: float, cutoff: float = FLAG_AT):
 
     def find_next_flights(destination: str = dest, earliest_departure: str = "00:00") -> dict:
         s = schedule()
-        s = s[(s["hub"] == hub) & (s["dest"] == str(destination).upper()) & (s["flight"] != missing)]  # never the flight being missed
-        today = s[(s["date"] == date) & (s["crs_dep_min"] >= _minutes(earliest_departure))].head(5)
+        s = s[(s["hub"] == hub) & (s["dest"] == str(destination).upper())]
+        # Never today's flight being missed. Tomorrow the same flight number is a new, valid flight:
+        # on a once-a-day route (e.g. Chicago-Honolulu) it is the only option.
+        today = s[(s["date"] == date) & (s["flight"] != missing) & (s["crs_dep_min"] >= _minutes(earliest_departure))].head(5)
         if len(today):
             return {"same_day": True, "flights": [{"flight": f, "departs": d} for f, d in zip(today["flight"], today["sched_dep"])]}
         nxt = s[s["date"] > date]
@@ -303,9 +305,11 @@ def _fallback_agent(row: pd.Series, a: dict, why: str) -> dict:
                         "message_to_passenger": f"Your inbound flight is running late and you are unlikely to make {row['out_flight']}. We have moved you to {f['flight']} to {row['out_dest']}, departing at {f['departs']}.",
                         "reason_for_desk": f"Risk {a['risk']:.0%}; earliest feasible same-day flight."}
         else:
-            f = found["flights"][0] if found["flights"] else {"flight": "", "departs": "tomorrow"}
+            f = found["flights"][0] if found["flights"] else {"flight": "", "departs": ""}
+            booked = (f"We have booked you on {f['flight']} at {f['departs']} tomorrow" if f["flight"]
+                      else "A desk agent will book you on the first available flight tomorrow")
             decision = {"decision": "overnight", "new_flight": f["flight"],
-                        "message_to_passenger": f"Your inbound flight is running late and there is no later flight to {row['out_dest']} today. We have booked you on {f['flight']} at {f['departs']} tomorrow and arranged a hotel voucher.",
+                        "message_to_passenger": f"Your inbound flight is running late and there is no later flight to {row['out_dest']} today. {booked} and we have arranged a hotel voucher.",
                         "reason_for_desk": f"Risk {a['risk']:.0%}; no same-day flight left."}
         decision["offered_flights"] = [x["flight"] for x in found["flights"]]
     return {**decision, "confidence": "low", "mode": f"fallback ({why})", "tool_calls": [], "tokens": 0, "cost_eur": 0.0}
@@ -343,7 +347,7 @@ def review_reasons(a: dict, b: dict) -> list[str]:
         reasons.append("overnight stay")
     if b.get("confidence") == "low":
         reasons.append("low confidence")
-    if b.get("decision") in ("rebook", "overnight") and b.get("new_flight") == a.get("missing_flight"):
+    if b.get("decision") == "rebook" and b.get("new_flight") == a.get("missing_flight"):  # same day only
         reasons.append("rebooked onto the flight being missed")
     elif b.get("decision") in ("rebook", "overnight") and b.get("new_flight") not in b.get("offered_flights", []):
         reasons.append("new flight not found in the schedule")
