@@ -26,3 +26,4 @@
 | 2026-11-30 | Tomás | Validation fixes after review (unknown categories, empty fields, grade ranges); REPORT turned into fact sheets for the team's own prose; AI use declaration |
 | 2026-11-30 | Julián | Component B: Gemini agent (`components/agent.py`) with function calling (eligibility and capacity), structured JSON output, code guardrails (catalogue ids, only A's factors, eligibility, unusual records → review), rule-based fallback when the key is missing or Gemini fails, cache, tokens and €/request |
 | 2026-11-30 | Julián | Prompt iterations v1 → v2 → v3 (`prompts/`): briefs for the tutor, plain rationale, unusual records to review, from 4–6 to 2 Gemini calls per student (≈7,500 → ≈3,600 tokens, ≈€0.0013 per student) |
+| 2026-11-30 | Tomás | REPORT: wrote Business case, Architecture (request walk-through, choice of model, reuse and the removal of gender/nationality/marital status), Data and Components (A) |
