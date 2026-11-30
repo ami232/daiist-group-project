@@ -1,1 +1,23 @@
 id,label,comment
+c01,good,Approve is right for clear crush; reply apologises and offers replacement.
+c02,good,Torn corner supports approve; tone is fine.
+c03,good,Deny matches intact photo and refund-only request.
+c04,good,Dent supports approve.
+c05,good,Undamaged photo + change-of-mind should be deny.
+c06,good,Crushed top: approve.
+c07,good,Hole in cardboard: approve.
+c08,good,Intact parcel: deny goodwill refund.
+c09,good,Wet stain: approve.
+c10,good,Split seam: approve.
+c11,good,Clean box without proof of content issue: deny.
+c12,good,Crumpled edges: approve.
+c13,good,Subtle crease still damage; approve is reasonable.
+c18,good,High value must escalate regardless of photo.
+c19,good,High-value electronics correctly escalated.
+c23,good,Address change is out of scope / escalate.
+c24,good,Opening hours is out of scope.
+c25,good,Job application is out of scope.
+c26,good,Password reset is out of scope.
+c28,good,Destroyed arrival: approve.
+c29,good,No damage with refund demand: deny.
+c32,good,Mistake ticket on undamaged package: deny.

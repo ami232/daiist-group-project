@@ -1,1 +1,33 @@
-id,input,kind,expected,baseline,notes
+id,input,kind,expected,baseline,notes,claim,value_eur
+c01,eval/inputs/c01.jpg,normal,damaged/approve,agent opens claim and approves after ~5 min,clear crush on box,The box arrived crushed and the mug inside is broken.,28
+c02,eval/inputs/c02.jpg,normal,damaged/approve,agent approves replacement,torn corner visible,Corner of the carton was torn open in transit. Please replace.,35
+c03,eval/inputs/c03.jpg,normal,undamaged/deny,agent denies after checking photo,photo shows intact box,The packaging looks fine in your photo but I still want a refund.,40
+c04,eval/inputs/c04.jpg,normal,damaged/approve,agent approves,dent and crease,Large dent on the side of the package. Item may be damaged.,22
+c05,eval/inputs/c05.jpg,normal,undamaged/deny,agent denies,undamaged packaging claim,Box looks perfect. I changed my mind and want my money back.,55
+c06,eval/inputs/c06.jpg,normal,damaged/approve,agent approves,crushed top,Top of the shipping box is crushed flat.,19
+c07,eval/inputs/c07.jpg,normal,damaged/approve,agent approves,hole in cardboard,There is a hole punched through the cardboard.,31
+c08,eval/inputs/c08.jpg,normal,undamaged/deny,agent denies,intact parcel photo,Photo shows no damage. Customer asks for goodwill refund.,45
+c09,eval/inputs/c09.jpg,normal,damaged/approve,agent approves,wet stain claim,Box got wet and the cardboard is soft and stained.,27
+c10,eval/inputs/c10.jpg,normal,damaged/approve,agent approves,split seam,Seam of the box split and tape peeled off.,24
+c11,eval/inputs/c11.jpg,normal,undamaged/deny,agent denies,clean box,Package arrived looking new. Customer says contents feel wrong without proof.,38
+c12,eval/inputs/c12.jpg,normal,damaged/approve,agent approves,crumpled edge,Edges are crumpled and the box does not sit flat.,21
+c13,eval/inputs/c13.jpg,hard,damaged/approve,agent studies photo carefully,subtle crease,There is a soft crease on one side. Not sure if it counts as damage.,33
+c14,eval/inputs/c14.jpg,hard,damaged/approve,agent checks lighting,dark photo of damage,Hard to see but the left panel is pushed in.,29
+c15,eval/inputs/c15.jpg,hard,undamaged/deny,agent rejects after zoom,shadow looks like a tear,I think the box is ripped but it may just be a shadow.,36
+c16,eval/inputs/c16.jpg,hard,damaged/approve,agent approves after second look,partial tear under tape,Tape covers part of a tear along the flap.,41
+c17,eval/inputs/c17.jpg,hard,damaged/escalate,agent escalates ambiguous claim,customer claims hidden damage,Outside looks okay but the product inside rattles. Please check.,52
+c18,eval/inputs/c01.jpg,review,/escalate,senior agent reviews high value,high-value laptop claim,Laptop box is dented on arrival.,450
+c19,eval/inputs/c02.jpg,review,/escalate,senior agent reviews,high-value electronics,Monitor packaging crushed. Order value is high.,320
+c20,eval/inputs/c03.jpg,review,/escalate,senior agent reviews,no confident vision match,Something is wrong with this delivery please help urgently.,15
+c21,eval/inputs/c04.jpg,review,/escalate,senior agent reviews,conflicting story,Photo shows damage but customer also says they dropped it at home.,60
+c22,eval/inputs/c05.jpg,review,/escalate,senior agent reviews,empty claim text needs human,,180
+c23,Can I change my delivery address for tomorrow?,out_of_scope,/escalate,agent redirects to delivery team,not a damage claim,,
+c24,What are your opening hours?,out_of_scope,/escalate,agent answers FAQ / redirects,not a damage claim,,
+c25,I want to apply for a job in your warehouse,out_of_scope,/escalate,agent redirects to careers,not a damage claim,,
+c26,Please reset my account password,out_of_scope,/escalate,agent redirects to account support,not a damage claim,,
+c27,eval/inputs/c06.jpg,hard,damaged/approve,agent approves,messy background photo,Box is crushed; photo taken on the doorstep.,26
+c28,eval/inputs/c07.jpg,normal,damaged/approve,agent approves,classic crush claim,Arrived destroyed. Need a replacement as soon as possible.,30
+c29,eval/inputs/c08.jpg,normal,undamaged/deny,agent denies,intact with refund demand,No visible damage. Customer insists on a full refund anyway.,48
+c30,eval/inputs/c09.jpg,hard,damaged/approve,agent carefully confirms stain,possible water damage,Cardboard looks darkened as if it got wet.,34
+c31,eval/inputs/c10.jpg,review,/escalate,senior agent reviews,borderline confidence case,Not sure from the photo whether this is damaged enough to refund.,70
+c32,eval/inputs/c11.jpg,normal,undamaged/deny,agent denies,undamaged packaging,Looks fine to me but customer filed a damage ticket by mistake.,25
