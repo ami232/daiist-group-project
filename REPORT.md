@@ -23,8 +23,9 @@
 
 **Value in euros.** Assumptions: 100 claims/day, 22 working days/month, 5 minutes of agent time saved per auto-resolved claim, €25/hour loaded agent cost.
 
-- Agent time saved: 100 × 50% × 5 min = ~4.2 hours/day ≈ **€2,300/month**.
-- API and hosting cost at that volume: roughly €15–30/month (Gemini calls at ~€0.01/claim plus hosting), i.e. ~1% of the saving.
+- Agent time saved at the 50% target: 100 × 50% × 5 min = ~4.2 hours/day ≈ **€2,300/month**.
+- At the measured automation rate (44%, see Decision): 100 × 44% × 5 min = ~3.7 hours/day ≈ **€2,000/month**. This is a conservative figure, because the test set over-represents hard cases (on `normal` cases only, 67% are resolved automatically).
+- API cost at the measured ~€0.0006 per claim (decision + reply + judge, list prices): about €1.40/month at 2,200 claims. Hosting is on top (Render free plan in the demo; a paid plan is not included), so the cost stays well below 1% of the saving.
 - Not quantified but real: faster answers on damage claims measurably reduce chargebacks and repeat contacts; wrongly approved claims cost on average ~€35 (the refund), which is why claims above a value threshold always go to a person regardless of model confidence.
 
 The go/no-go decision in the last section returns to these numbers with the measured results.
@@ -157,6 +158,14 @@ No missed out-of-scope or missed review cases. First fix: the reply prompt, then
 
 On the test set that sends **56%** of cases to a person (~56 of 100 claims/day). On `normal` cases only it is **33%** (~33/day). The test set over-represents hard/review cases on purpose.
 
+**Success metrics, measured** (`eval/results.csv`, 32 cases):
+
+| Success metric | Target | Measured |
+|---|---|---|
+| Decision agreement on auto-resolved claims | ≥ 90% | **100%** (14 of 14; small sample) |
+| Automation rate | ≥ 50% | **44%** (14 of 32; below target) |
+| Cost and speed per claim | < €0.05 and < 30 s | ~€0.0006 and ~6 s (median) |
+
 **Go with conditions.** Evidence: component A at 95% label accuracy, end-to-end correctness 75%, cost ~€0.0006 and ~6 s vs ~€2 and 24–48 h, drift alert behaves correctly, out-of-scope and high-value paths work. Conditions before trusting it in production:
 1. replace or authorise a real Roboflow private key so component A is not only Gemini Vision;
 2. rewrite the reply prompt until judge agreement with human labels is ≥ 80% with both `good` and `bad` labels present;
@@ -209,4 +218,4 @@ The Monitoring tab shows, for each style, its estimate, its simulated and real c
 
 ## AI use
 
-Cursor (Composer) was used to draft and edit code (`vision.py`, `pipeline.py`, `evaluate.py`, `app.py`, eval tooling, monitoring thresholds) and to help draft REPORT.md sections from measured numbers. The business case, component choice, review thresholds, test cases, claim texts, human labels and the go/no-go decision are the team's. Gemini was also used inside the product (component B, judge, vision fallback), which is part of the system under test, not of the report writing.
+Cursor (Composer) was used to draft and edit code (`vision.py`, `pipeline.py`, `evaluate.py`, `app.py`, eval tooling, monitoring thresholds) and to help draft REPORT.md sections from measured numbers. The business case, component choice, review thresholds, test cases, claim texts, human labels and the go/no-go decision are the team's. Claude was also used to check the business-case figures against the measured results and to word the updated euro-value lines; the assumptions and the go/no-go decision are the team's. Gemini was also used inside the product (component B, judge, vision fallback), which is part of the system under test, not of the report writing.
