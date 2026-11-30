@@ -27,13 +27,19 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-# PLACEHOLDERS (task 2.2). Task 5.7 sets them to about the 2nd percentile of the reference
-# set; REPORT.md justifies the final values. MIN_SIDE must let the photocopies (~260 px) in.
-MIN_BRIGHTNESS = 40.0
-MIN_CONTRAST = 15.0
-MIN_BLUR = 20.0
-MIN_SIDE = 200
-THRESHOLDS_VERSION = "placeholder-v0"
+# Set in task 5.7 (2026-11-30) from the 32 photos of the reference set, whose worst values are
+# brightness 69.2, contrast 21.6, blur 160.3, short side 252 px. Gemini reads every one of them
+# correctly (task 5.1), so each threshold sits just below that minimum: a readable photo is never
+# sent to review for quality. The plain 2nd percentile (71, 23, 211, 254) was rejected: with 32
+# photos it is the second-lowest value, so it flagged 4 readable reference photos and 4 cases
+# (c13 among them) and split the ~255 px photocopies at random. These values catch 8 of the 10
+# synthetic shifted photos (every dark and every blurred one); sideways and tilted photos pass,
+# and Gemini reads them. REPORT.md justifies them.
+MIN_BRIGHTNESS = 60.0
+MIN_CONTRAST = 20.0
+MIN_BLUR = 150.0
+MIN_SIDE = 200  # lets the photocopies (252-260 px on the short side) in
+THRESHOLDS_VERSION = "ref-min-v1"
 
 STATS_SIDE = 1000  # longest side of the grey copy the statistics are computed on
 MODEL_SIDE = 1600  # longest side of the copy sent to Gemini

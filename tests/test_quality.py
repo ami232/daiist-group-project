@@ -107,3 +107,25 @@ def test_summary_is_loggable(tmp_path):
         s = q.summary()
         json.dumps(s, allow_nan=False)  # Postgres JSONB rejects NaN (REQ-8.5)
         assert all(math.isfinite(v) for v in s["stats"].values())
+
+
+# --- the thresholds against the data (task 5.7) -------------------------------------------
+
+def _inputs(name: str, column: str = "input") -> list[str]:
+    import csv
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    with (root / "eval" / name).open(newline="", encoding="utf-8") as f:
+        return [str(root / r[column]) for r in csv.DictReader(f) if r[column].strip()]
+
+
+def test_every_reference_and_labelled_photo_passes_the_gate():
+    photos = _inputs("reference.csv") + _inputs("cases.csv") + _inputs("vision_labels.csv", "image")
+    failed = [(p, quality.check(p).failed) for p in photos if not quality.check(p).passed]
+    assert failed == []
+
+
+def test_every_dark_or_blurred_shifted_photo_fails_the_gate():
+    shifted = [p for p in _inputs("shifted.csv") if any(f"{r}s__" in p for r in ("r15", "r21", "r27", "r22", "r14", "r16", "r23", "r12"))]
+    assert len(shifted) == 8
+    assert all(not quality.check(p).passed for p in shifted)
