@@ -271,6 +271,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
   - [ ] 7.3 Real feedback session on the live app
     - The team acts as reviewers, ≥30 rated requests; `export-logs`; posteriors before and after
     - _Requirements: REQ-12.6_ · _Depends on: 7.2, 4.3_ · ~1 h
+    - **Status 2026-11-30 11:00:** pushed `0238cde`; Render serves the bandit (live `/run` on r15a/T-101 → To pay €18.54, variant balanced, state `thompson`). **Before:** the live logs hold 4 requests, 0 rated, so the posteriors are the prior (strict 0.721, balanced 0.744, lenient 0.744, `n_real` 0). Rating sheet: `eval/feedback_session.md` (the 33 cases: photo, trip, right answer; 👍 only if decision and amount match; ~20 s between receipts for the free tier; don't rate a `TOOL_ERROR`, rerun it). **Waiting for:** the team's ≥30 ratings, then `LOGS_DATABASE_URL` in `.env` (Render login) and `main.py export-logs` for the after. Caveat for REPORT.md: the session reuses the evaluation photos that the prior was built from (with labelled fields there, Gemini's here)
 
   - [ ] 7.4 Find a borderline receipt whose decision changes between arms, for the demo
     - _Requirements: REQ-12.6_ · _Depends on: 7.3_ · ~0.5 h
