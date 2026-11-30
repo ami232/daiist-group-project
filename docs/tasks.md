@@ -177,7 +177,7 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - _Requirements: REQ-18.1, NFR-1, NFR-3_ · _Depends on: 4.2_ · ~0.5 h
     - **Status 2026-11-29:** pushed `f23ce1a`; Render redeployed on its own (`autoDeployTrigger: commit`). The live page has the new App tab. `/run` via `gradio_client`, as `check.py --url` does: `r05a__T-103.jpg` → To pay €26.67 `OVER_CAP` from the committed cache (3.4 s app latency, 4.1 s round trip); `r12a__T-104.jpg` → Pending review `CLIENT_MEAL_SUSPECTED`, agent called live from Render (€0.0012, 2.1 s, 2.5 s round trip). After 6.3, **`check.py --url` passes all 6 steps** (the deployed app answered c01 in 5.4 s). **Still open:** memory on Render's Metrics page (needs the team's login)
 
-- [ ] **5. Evaluation** — *Sun 29*
+- [x] **5. Evaluation** — *Sun 29*
 
   - [x] 5.1 Vision evaluation
     - Exact match, category accuracy, merchant CER, `is_receipt`; accuracy by confidence band → choose the threshold T
