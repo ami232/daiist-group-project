@@ -20,8 +20,13 @@ import pipeline
 env.load_env()
 LOG_TARGET = logbook.start()
 
-TITLE = "Your product's name"  # TODO
-DESCRIPTION = "One sentence: who it is for and what it does."  # TODO
+TITLE = "Retention Copilot"
+DESCRIPTION = ("For a university's student success office: at the end of the 1st semester, it estimates each "
+               "student's dropout risk and proposes the intervention a tutor should offer, or sends the case to a person.")
+
+# TODO (Antonio): replace the JSON textbox with a form; it must still send this JSON to pipeline.run().
+EXAMPLE = ('{"course": "Nursing", "age_at_enrollment": 19, "scholarship": false, "evening": false, '
+           '"s1_units_enrolled": 6, "s1_units_evaluated": 8, "s1_units_approved": 3, "s1_grade_average": 11.2}')
 
 
 def serve(raw_input: str) -> dict:
@@ -41,7 +46,7 @@ def on_run(raw_input):
     status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
     return (
         outputs["component_a"],
-        outputs["component_b"]["reply"],
+        outputs["component_b"],
         f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
         record["id"],
     )
@@ -82,11 +87,11 @@ with gr.Blocks(title=TITLE) as demo:
     with gr.Tab("App"):
         request_id = gr.State("")
         # TODO: your input. For images: gr.Image(type="filepath"); for files: gr.File(type="filepath").
-        raw_input = gr.Textbox(label="Customer message", lines=4)
+        raw_input = gr.Textbox(label="Student record (JSON, anonymous)", lines=6, value=EXAMPLE)
         run_button = gr.Button("Run", variant="primary")
         with gr.Row():
-            out_a = gr.JSON(label="Component A")
-            out_b = gr.Textbox(label="Component B", lines=4)
+            out_a = gr.JSON(label="A. Dropout risk")
+            out_b = gr.JSON(label="B. Recommended action")
         status = gr.Markdown()
         with gr.Row():
             up = gr.Button("👍")

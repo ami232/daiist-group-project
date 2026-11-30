@@ -1,0 +1,40 @@
+{
+  "_note": "Catalogue of support the student success office can offer after the 1st semester. Costs and capacities are the team's assumptions (REPORT.md, 'Business case'), for a cohort of about 450 new students.",
+  "interventions": [
+    {
+      "id": "academic_tutoring",
+      "name": "Academic tutoring",
+      "for": "students failing or skipping units: low approval rate, low grade, evaluations not taken",
+      "cost_eur": 300,
+      "capacity_per_cohort": 120
+    },
+    {
+      "id": "financial_support",
+      "name": "Financial support and scholarship advice",
+      "for": "students without a scholarship whose risk is driven by money or by living away from home",
+      "cost_eur": 400,
+      "capacity_per_cohort": 50
+    },
+    {
+      "id": "career_guidance",
+      "name": "Career and programme guidance",
+      "for": "students in a programme that was not their first choice, or whose programme itself carries the risk (possible change of course)",
+      "cost_eur": 150,
+      "capacity_per_cohort": 60
+    },
+    {
+      "id": "working_student_mentoring",
+      "name": "Mentoring for mature and working students",
+      "for": "mature (23+) or evening students balancing study with work or family",
+      "cost_eur": 250,
+      "capacity_per_cohort": 40
+    },
+    {
+      "id": "none",
+      "name": "No intervention",
+      "for": "students below the risk threshold",
+      "cost_eur": 0,
+      "capacity_per_cohort": null
+    }
+  ]
+}

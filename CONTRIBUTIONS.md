@@ -6,11 +6,10 @@
 
 | First name | GitHub username | Main areas |
 |---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Tomás | tomasroschge | Component A (dropout model), A→B contract, drift reference/shifted sets, business case |
+| Julián | | Component B (Gemini agent), cost per request, RL bonus |
+| Antonio | | App and Monitoring tabs, alert rule, drift demo, deployment checks, submission |
+| Juampi | | Evaluation cases, human labels, LLM judge, end-to-end evaluation, decision, report |
 
 ## Log
 
@@ -18,4 +17,8 @@
 
 | Date | Who | What |
 |---|---|---|
-| | | |
+| 2026-11-30 | Tomás | Fork, Render service name, A→B contract in `pipeline.py`, placeholder agent |
+| 2026-11-30 | Tomás | Component A: assignment 1 model ported to sklearn-only, record validation and refusals, risk factors; gender/nationality/marital status removed (fairness) |
+| 2026-11-30 | Tomás | Review band 0.12–0.22 chosen on validation under a 15% capacity cap; component A test metrics |
+| 2026-11-30 | Tomás | `eval/reference.csv` (200), `eval/shifted.csv` (15), reference features, sampling and false-alarm scripts |
+| 2026-11-30 | Tomás | REPORT: Business case, Architecture, Data and Components (A); TASKS.md |
