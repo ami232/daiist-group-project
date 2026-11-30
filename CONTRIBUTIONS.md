@@ -11,7 +11,7 @@
 | Brissa | brissajames | Part B · human labels (24 router replies graded pass/fail with reasons) and check of the LLM judge against them; judge analysis in REPORT.md |
 | Maria | mfernandezg | Part C · thresholds and go / no-go decision |
 | Felipe | Feligomez | Part D · business case and failure analysis |
-| | | Part E · online operation and presentation |
+| Jesús | JesusLopezCubas | Part E · online operation and presentation: deployment validation, drift demo, presentation and Q&A |
 
 ## Log
 
@@ -33,3 +33,7 @@
 | 2026-11-28 | Maria | Part C: set the alert thresholds (agreement 0.6, thumbs-down 0.3, PSI 0.25) and removed the placeholder comments in `monitor.py` and `pipeline.py` |
 | 2026-11-28 | Maria | Part C: estimated the daily call volume from city 010 data, the share sent to review and the monthly cost; wrote "Other alerts", the cost and the "Decision" (go with conditions) in REPORT.md; ran drift-demo and check.py |
 | 2026-11-30 | Felipe | Part D: business case (user, decision, baselines, success metric, value in euros with sourced assumptions) and failure analysis in REPORT.md |
+| 2026-11-30 | Jesús | Part E · production deployment and operational validation: verified the Render deployment end to end (`check.py --url`: all checks passed) and tested the live pipeline on auto-validated calls, calls sent to human review and the Monitoring tab (summary metrics, rolling quality signals, alerts silent under `MIN_WINDOW`) |
+| 2026-11-30 | Jesús | Part E · drift detection evaluation: re-ran `main.py drift-demo` on the 16 normal and 12 shifted inputs; checked the PSI scores against the sample-size-adjusted thresholds (0.678 / 0.844) for the two watched features; assessed the false-alarm limitation (0 alerts in a single run); removed the TODO and added the false-alarm note in REPORT.md (Operations) |
+| 2026-11-30 | Jesús | Part E · auditor validation and failure analysis: tested router–auditor disagreements on the live app (c40 caught by disagreement; an out-of-scope call flagged as a false alarm); analysed the review rule (`disagree_or_p<0.10`) and found that the auditor checks the category but not the action or multi-topic calls |
+| 2026-11-30 | Jesús | Part E · technical presentation and demonstration: wrote the 6-minute script, selected and validated the live demo cases on the deployed app (streetlight as normal, c40 as review, out-of-scope call as backup), and prepared 15 questions and answers for the team on architecture, evaluation, LLM judge, drift, thresholds, cost and personal data |
