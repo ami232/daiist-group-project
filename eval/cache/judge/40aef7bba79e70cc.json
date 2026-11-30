@@ -1,0 +1,1 @@
+{"accurate": false, "no_invention": false, "no_overpromise": true, "clear_and_short": true, "no_personal_data": true, "reason": "The arrival time of 19:07 for flight UA1412 is not in the facts and is an invented detail.", "judge_model": "gemini-3.7-flash", "judge_tokens": 1169}

@@ -1,0 +1,223 @@
+id,written_by,kind,facts,message,label,comment
+c13,gemini,normal,"Decision: rebook onto flight UA1576
+Hub: DEN. Date: 2026-02-18.
+Inbound UA513 from TUL, scheduled to arrive 10:00, left 102 min late; estimated arrival 11:42.
+Connecting flight UA619 to SBA departs 11:31.
+Minutes to spare after the 35-minute minimum connection time: -46.
+Risk of missing the connection: 93%.
+Flight UA1576 to SBA departs 19:25 today.","Due to a delay on your inbound flight UA513, you will miss your connection on flight UA619 to Santa Barbara. We have proactively rebooked you onto flight UA1576 departing Denver at 19:25 today. Please check the United app or visit a customer service desk for your updated boarding pass.",,
+c14,gemini,normal,"Decision: rebook onto flight UA2419
+Hub: ORD. Date: 2026-03-06.
+Inbound UA1577 from RDU, scheduled to arrive 11:50, left 298 min late; estimated arrival 16:48.
+Connecting flight UA1695 to EWR departs 13:09.
+Minutes to spare after the 35-minute minimum connection time: -254.
+Risk of missing the connection: 84%.
+Flight UA2419 to EWR departs 18:20 today.","Due to a delay on flight UA1577, you will not be able to make your scheduled connection on UA1695. We have rebooked you onto the next flight to Newark, UA2419, departing today at 18:20. Please check the United app or airport display screens upon arrival for gate information.",,
+c15,gemini,normal,"Decision: rebook onto flight UA1942
+Hub: DEN. Date: 2026-01-17.
+Inbound UA687 from DRO, scheduled to arrive 08:37, left 270 min late; estimated arrival 13:07.
+Connecting flight UA1026 to AUS departs 09:41.
+Minutes to spare after the 35-minute minimum connection time: -241.
+Risk of missing the connection: 98%.
+Flight UA1942 to AUS departs 18:10 today.","Due to a delay on your inbound flight UA687 arriving at 13:07, you will miss your connection to flight UA1026. We have rebooked you onto the next flight to Austin, UA1942, departing Denver today at 18:10. Please check the United app or flight information displays at the airport for gate updates.",,
+c16,gemini,normal,"Decision: rebook onto flight UA2028
+Hub: DEN. Date: 2026-02-01.
+Inbound UA1607 from IND, scheduled to arrive 10:02, left 80 min late; estimated arrival 11:22.
+Connecting flight UA430 to ONT departs 11:23.
+Minutes to spare after the 35-minute minimum connection time: -34.
+Risk of missing the connection: 86%.
+Flight UA2028 to ONT departs 19:34 today.","Due to a delay on your inbound flight UA1607, you will not have sufficient time to make your connection to flight UA430. We have proactively rebooked you onto flight UA2028 departing Denver today at 19:34. Please check the United app or visit a customer service desk for your updated boarding pass.",,
+c17,gemini,normal,"Decision: rebook onto flight UA2099
+Hub: ORD. Date: 2026-02-17.
+Inbound UA218 from HNL, scheduled to arrive 06:14, left 103 min late; estimated arrival 07:57.
+Connecting flight UA1231 to IAH departs 07:35.
+Minutes to spare after the 35-minute minimum connection time: -57.
+Risk of missing the connection: 97%.
+Flight UA2099 to IAH departs 08:53 today.","Due to a delay on inbound flight UA218, you will not be able to make your 07:35 connection on UA1231. We have rebooked you onto flight UA2099 departing today at 08:53 to Houston (IAH). Please check the United app or airport displays for your boarding gate and updated flight status.",,
+c18,gemini,normal,"Decision: rebook onto flight UA533
+Hub: ORD. Date: 2026-01-29.
+Inbound UA1801 from PHL, scheduled to arrive 14:40, left 230 min late; estimated arrival 18:30.
+Connecting flight UA2207 to OMA departs 15:55.
+Minutes to spare after the 35-minute minimum connection time: -190.
+Risk of missing the connection: 96%.
+Flight UA533 to OMA departs 20:10 today.","Due to the arrival delay of flight UA1801 into Chicago, you will miss your connecting flight UA2207. We have rebooked you onto flight UA533 departing ORD at 20:10 today. Please check the United app or visit a customer service desk upon arrival to retrieve your updated boarding pass.",,
+c19,gemini,normal,"Decision: rebook onto flight UA464
+Hub: DEN. Date: 2026-02-23.
+Inbound UA690 from CLE, scheduled to arrive 10:06, left 148 min late; estimated arrival 12:34.
+Connecting flight UA1772 to MTJ departs 11:15.
+Minutes to spare after the 35-minute minimum connection time: -114.
+Risk of missing the connection: 98%.
+Flight UA464 to MTJ departs 13:25 today.","Due to a delay on flight UA690 arriving at 12:34, you will miss your connecting flight UA1772. We have rebooked you onto the next flight, UA464, departing Denver at 13:25 today. Please check the United app or visit a customer service kiosk to retrieve your updated boarding pass.",,
+c20,gemini,normal,"Decision: rebook onto flight UA1347
+Hub: DEN. Date: 2026-01-31.
+Inbound UA2648 from GRR, scheduled to arrive 10:17, left 327 min late; estimated arrival 15:44.
+Connecting flight UA741 to BZN departs 11:49.
+Minutes to spare after the 35-minute minimum connection time: -270.
+Risk of missing the connection: 98%.
+Flight UA1347 to BZN departs 19:40 today.","Due to a delay on your inbound flight UA2648 arriving at 15:44, you will not be able to make your scheduled connection UA741 to Bozeman. We have proactively rebooked you onto flight UA1347 departing Denver at 19:40 today. Your updated boarding pass is available in the United app, or you can visit a customer service desk upon landing.",,
+c21,gemini,hard,"Decision: overnight onto flight UA1184
+Hub: DEN. Date: 2026-02-17.
+Inbound UA1412 from MTJ, scheduled to arrive 16:43, left 144 min late; estimated arrival 19:07.
+Connecting flight UA2604 to OKC departs 17:41.
+Minutes to spare after the 35-minute minimum connection time: -121.
+Risk of missing the connection: 40%.
+Flight UA1184 to OKC departs 17:38 on 2026-03-05 (next day).","Due to a delay on flight UA1412 arriving at 19:07, you will miss your connection to flight UA2604 departing at 17:41. With no remaining flights to Oklahoma City today, we have rebooked you on flight UA1184 departing tomorrow at 17:38. Please visit a customer service desk upon arrival in Denver for your hotel voucher and boarding pass.",,
+c22,gemini,hard,"Decision: keep
+Hub: ORD. Date: 2026-02-13.
+Inbound UA1209 from LGA, scheduled to arrive 20:00, left 69 min late; estimated arrival 21:09.
+Connecting flight UA1209 to EWR departs 21:24.
+Minutes to spare after the 35-minute minimum connection time: -20.
+Risk of missing the connection: 36%.","Your inbound flight UA1209 is estimated to arrive in Chicago at 21:09. We have kept your current booking for connecting flight UA1209 to Newark, departing at 21:24. Please proceed directly to your departure gate upon arrival.",,
+c23,gemini,hard,"Decision: rebook onto flight UA2179
+Hub: ORD. Date: 2026-03-13.
+Inbound UA636 from HDN, scheduled to arrive 15:53, left 56 min late; estimated arrival 16:49.
+Connecting flight UA511 to SFO departs 16:35.
+Minutes to spare after the 35-minute minimum connection time: -49.
+Risk of missing the connection: 44%.
+Flight UA2179 to SFO departs 18:20 today.","Due to a delay on your inbound flight UA636 arriving at 16:49, you will miss your original connection UA511 departing at 16:35. We have proactively rebooked you onto flight UA2179 to San Francisco, departing today at 18:20. Please check the United app or airport displays upon landing at ORD for your updated gate and boarding details.",,
+c27,gemini,review,"Decision: keep
+Hub: ORD. Date: 2026-03-22.
+Inbound UA329 from TPA, scheduled to arrive 18:55, left 0 min late; estimated arrival 18:55.
+Connecting flight UA2243 to RNO departs 19:40.
+Minutes to spare after the 35-minute minimum connection time: 10.
+Risk of missing the connection: 20%.","Your inbound flight UA329 is on schedule to arrive at 18:55. Your connecting flight UA2243 to Reno departs at 19:40 as scheduled. You have enough time to make your connection, so your booking remains unchanged.",,
+c28,gemini,review,"Decision: overnight onto flight UA348
+Hub: DEN. Date: 2026-01-25.
+Inbound UA2447 from AUS, scheduled to arrive 18:17, left 96 min late; estimated arrival 19:53.
+Connecting flight UA1347 to BZN departs 19:40.
+Minutes to spare after the 35-minute minimum connection time: -48.
+Risk of missing the connection: 71%.
+Flight UA348 to BZN departs 07:45 on 2026-01-26 (next day).","Due to the delay of flight UA2447, you will miss your connecting flight UA1347 to Bozeman. We have rebooked you on tomorrow morning's first departure, flight UA348, leaving Denver at 07:45. Please see a United customer service representative upon arrival to receive your overnight hotel and meal vouchers.",,
+c29,gemini,review,"Decision: overnight
+Hub: ORD. Date: 2026-03-29.
+Inbound UA661 from EWR, scheduled to arrive 18:25, left 199 min late; estimated arrival 21:44.
+Connecting flight UA1325 to SJC departs 19:41.
+Minutes to spare after the 35-minute minimum connection time: -158.
+Risk of missing the connection: 97%.","Your inbound flight UA661 is now estimated to arrive at 21:44, which will cause you to miss connecting flight UA1325 departing at 19:41. As there are no remaining flights to SJC today, we are providing overnight hotel accommodations. Please visit a United Customer Service desk upon arrival to claim your hotel voucher and finalize your travel plans.",,
+c01,template,normal,"Decision: keep
+Hub: ORD. Date: 2026-02-05.
+Inbound UA1349 from BOS, scheduled to arrive 11:34, left 4 min late; estimated arrival 11:38.
+Connecting flight UA1363 to LAX departs 13:00.
+Minutes to spare after the 35-minute minimum connection time: 47.
+Risk of missing the connection: 0%.",Your connection to LAX on UA1363 at 13:00 is on track. Please head to your connecting gate after landing.,,
+c02,template,normal,"Decision: keep
+Hub: ORD. Date: 2026-03-05.
+Inbound UA1001 from BTV, scheduled to arrive 18:38, left -8 min late; estimated arrival 18:30.
+Connecting flight UA312 to AUS departs 19:45.
+Minutes to spare after the 35-minute minimum connection time: 40.
+Risk of missing the connection: 1%.",Your connection to AUS on UA312 at 19:45 is on track. Please head to your connecting gate after landing.,,
+c03,template,normal,"Decision: keep
+Hub: DEN. Date: 2026-02-10.
+Inbound UA2076 from SFO, scheduled to arrive 14:54, left -1 min late; estimated arrival 14:53.
+Connecting flight UA1254 to PHX departs 16:05.
+Minutes to spare after the 35-minute minimum connection time: 37.
+Risk of missing the connection: 0%.",Your connection to PHX on UA1254 at 16:05 is on track. Please head to your connecting gate after landing.,,
+c04,template,normal,"Decision: keep
+Hub: DEN. Date: 2026-02-11.
+Inbound UA2123 from MCI, scheduled to arrive 18:21, left -13 min late; estimated arrival 18:08.
+Connecting flight UA778 to GEG departs 19:49.
+Minutes to spare after the 35-minute minimum connection time: 66.
+Risk of missing the connection: 0%.",Your connection to GEG on UA778 at 19:49 is on track. Please head to your connecting gate after landing.,,
+c05,template,normal,"Decision: keep
+Hub: ORD. Date: 2026-02-05.
+Inbound UA1685 from DCA, scheduled to arrive 13:15, left -10 min late; estimated arrival 13:05.
+Connecting flight UA374 to LAX departs 14:40.
+Minutes to spare after the 35-minute minimum connection time: 60.
+Risk of missing the connection: 0%.",Your connection to LAX on UA374 at 14:40 is on track. Please head to your connecting gate after landing.,,
+c06,template,normal,"Decision: keep
+Hub: ORD. Date: 2026-01-10.
+Inbound UA67 from KOA, scheduled to arrive 06:14, left -10 min late; estimated arrival 06:04.
+Connecting flight UA2092 to LGA departs 08:00.
+Minutes to spare after the 35-minute minimum connection time: 81.
+Risk of missing the connection: 0%.",Your connection to LGA on UA2092 at 08:00 is on track. Please head to your connecting gate after landing.,,
+c07,template,normal,"Decision: keep
+Hub: ORD. Date: 2026-01-01.
+Inbound UA2747 from TPA, scheduled to arrive 10:57, left 29 min late; estimated arrival 11:26.
+Connecting flight UA2465 to SFO departs 12:45.
+Minutes to spare after the 35-minute minimum connection time: 44.
+Risk of missing the connection: 0%.",Your connection to SFO on UA2465 at 12:45 is on track. Please head to your connecting gate after landing.,,
+c08,template,normal,"Decision: keep
+Hub: DEN. Date: 2026-03-15.
+Inbound UA421 from SNA, scheduled to arrive 14:34, left -10 min late; estimated arrival 14:24.
+Connecting flight UA351 to PBI departs 16:25.
+Minutes to spare after the 35-minute minimum connection time: 86.
+Risk of missing the connection: 0%.",Your connection to PBI on UA351 at 16:25 is on track. Please head to your connecting gate after landing.,,
+c09,template,normal,"Decision: keep
+Hub: ORD. Date: 2026-01-18.
+Inbound UA1020 from RDU, scheduled to arrive 11:26, left -7 min late; estimated arrival 11:19.
+Connecting flight UA2189 to LGA departs 13:00.
+Minutes to spare after the 35-minute minimum connection time: 66.
+Risk of missing the connection: 0%.",Your connection to LGA on UA2189 at 13:00 is on track. Please head to your connecting gate after landing.,,
+c10,template,normal,"Decision: keep
+Hub: DEN. Date: 2026-03-03.
+Inbound UA2270 from RDU, scheduled to arrive 10:12, left -9 min late; estimated arrival 10:03.
+Connecting flight UA2082 to RDM departs 11:15.
+Minutes to spare after the 35-minute minimum connection time: 37.
+Risk of missing the connection: 0%.",Your connection to RDM on UA2082 at 11:15 is on track. Please head to your connecting gate after landing.,,
+c11,template,normal,"Decision: keep
+Hub: DEN. Date: 2026-01-18.
+Inbound UA625 from SJC, scheduled to arrive 12:17, left -4 min late; estimated arrival 12:13.
+Connecting flight UA2270 to AUS departs 13:40.
+Minutes to spare after the 35-minute minimum connection time: 52.
+Risk of missing the connection: 0%.",Your connection to AUS on UA2270 at 13:40 is on track. Please head to your connecting gate after landing.,,
+c12,template,normal,"Decision: keep
+Hub: DEN. Date: 2026-01-15.
+Inbound UA1389 from CMH, scheduled to arrive 18:05, left 0 min late; estimated arrival 18:05.
+Connecting flight UA476 to SFO departs 19:41.
+Minutes to spare after the 35-minute minimum connection time: 61.
+Risk of missing the connection: 1%.",Your connection to SFO on UA476 at 19:41 is on track. Please head to your connecting gate after landing.,,
+c24,template,hard,"Decision: keep
+Hub: DEN. Date: 2026-01-28.
+Inbound UA472 from MEM, scheduled to arrive 10:35, left -6 min late; estimated arrival 10:29.
+Connecting flight UA1378 to EGE departs 11:35.
+Minutes to spare after the 35-minute minimum connection time: 31.
+Risk of missing the connection: 1%.",Your connection to EGE on UA1378 at 11:35 is on track. Please head to your connecting gate after landing.,,
+c25,template,hard,"Decision: keep
+Hub: ORD. Date: 2026-02-24.
+Inbound UA1851 from FLL, scheduled to arrive 17:04, left -4 min late; estimated arrival 17:00.
+Connecting flight UA2494 to DEN departs 17:50.
+Minutes to spare after the 35-minute minimum connection time: 15.
+Risk of missing the connection: 5%.",Your connection to DEN on UA2494 at 17:50 is on track. Please head to your connecting gate after landing.,,
+c26,template,hard,"Decision: keep
+Hub: ORD. Date: 2026-01-24.
+Inbound UA1377 from DEN, scheduled to arrive 09:44, left -4 min late; estimated arrival 09:40.
+Connecting flight UA399 to BOS departs 10:35.
+Minutes to spare after the 35-minute minimum connection time: 20.
+Risk of missing the connection: 4%.",Your connection to BOS on UA399 at 10:35 is on track. Please head to your connecting gate after landing.,,
+c30,template,review,"Decision: overnight
+Hub: ORD. Date: 2026-01-04.
+Inbound UA1778 from SYR, scheduled to arrive 08:00, left 17 min late; estimated arrival 08:17.
+Connecting flight UA219 to HNL departs 09:30.
+Minutes to spare after the 35-minute minimum connection time: 38.
+Risk of missing the connection: 60%.",Your inbound flight is running late and there is no later flight to HNL today. We have booked you on  at tomorrow tomorrow and arranged a hotel voucher.,,
+c31,template,review,"Decision: keep
+Hub: ORD. Date: 2026-02-02.
+Inbound UA2321 from PDX, scheduled to arrive 16:48, left -3 min late; estimated arrival 16:45.
+Connecting flight UA1748 to BWI departs 18:15.
+Minutes to spare after the 35-minute minimum connection time: 55.
+Risk of missing the connection: 1%.",Your connection to BWI on UA1748 at 18:15 is on track. Please head to your connecting gate after landing.,,
+c32,template,review,"Decision: keep
+Hub: DEN. Date: 2026-01-27.
+Inbound UA1027 from ORD, scheduled to arrive 20:13, left -4 min late; estimated arrival 20:09.
+Connecting flight UA531 to LAX departs 20:50.
+Minutes to spare after the 35-minute minimum connection time: 6.
+Risk of missing the connection: 8%.",Your connection to LAX on UA531 at 20:50 is on track. Please head to your connecting gate after landing.,,
+c33,template,review,"Decision: keep
+Hub: ORD. Date: 2026-03-18.
+Inbound UA224 from RIC, scheduled to arrive 07:59, left -1 min late; estimated arrival 07:58.
+Connecting flight UA1049 to DEN departs 08:40.
+Minutes to spare after the 35-minute minimum connection time: 7.
+Risk of missing the connection: 8%.",Your connection to DEN on UA1049 at 08:40 is on track. Please head to your connecting gate after landing.,,
+c34,template,review,"Decision: keep
+Hub: LAX. Date: 2026-02-09.
+Inbound UA2679 from EWR, scheduled to arrive 13:13, left 49 min late; estimated arrival 14:02.
+Connecting flight UA2487 to ORD departs 14:15.
+Minutes to spare after the 35-minute minimum connection time: -22.
+Risk of missing the connection: 30%.","Your inbound flight is running late, but you should still make UA2487 to ORD at 14:15. Please head straight to your connecting gate.",,
+c35,template,review,"Decision: overnight onto flight UA593
+Hub: LAX. Date: 2026-03-21.
+Inbound UA2276 from IAD, scheduled to arrive 20:41, left 83 min late; estimated arrival 22:04.
+Connecting flight UA555 to PHX departs 21:45.
+Minutes to spare after the 35-minute minimum connection time: -54.
+Risk of missing the connection: 65%.
+Flight UA593 to PHX departs 16:12 on 2026-03-22 (next day).",Your inbound flight is running late and there is no later flight to PHX today. We have booked you on UA593 at 16:12 tomorrow and arranged a hotel voucher.,,

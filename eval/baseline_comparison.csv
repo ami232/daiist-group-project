@@ -1,0 +1,5 @@
+policy,cases,acted,misses_acted_on,false_alarms,missed_not_acted_on,total_cost_eur,cost_per_case_eur,saving_vs_today_eur
+today (act only after the miss),35,0,0,0,17,3825.0,109.29,0.0
+hand rule (slack - delay - 35 < 0),35,15,11,4,6,3242.5,92.64,582.5
+our product (agent's decision),35,14,12,2,5,3095.0,88.43,730.0
+perfect hindsight (lower bound),35,17,17,0,0,2677.5,76.5,1147.5
