@@ -6,7 +6,7 @@
 
 | First name | GitHub username | Main areas |
 |---|---|---|
-| | | |
+| Matias | marevalo22 | Calibration of component A; evaluation |
 | | | |
 | | | |
 | | | |
@@ -18,4 +18,4 @@
 
 | Date | Who | What |
 |---|---|---|
-| | | |
+| 2026-11-30 | Matias | Calibration check of component A (data_prep/calibrate.py): reliability per hub on Jan-Mar 2026, out-of-fold calibration on 2025 (not applied: it doesn't fix Denver's 2026 shift), value of each cut-off per hub for the RL bonus; results and charts in eval/ |
