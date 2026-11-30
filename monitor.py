@@ -33,7 +33,10 @@ REVIEW_RATE_ALERT = 0.6
 # Roboflow model was trained on, so its confidence on them is higher than on any new photo,
 # and a confidence alert would fire on perfectly normal traffic. Low confidence is already
 # handled per request by the review rule and tracked over time in the quality chart.
-ALERT_FEATURES = ("has_photo", "brightness", "contrast", "sharpness")
+# `sharpness` is shown but does not alert either: fine texture differs enough between phone
+# photos and reference crops that PSI fires on normal traffic, while brightness/contrast
+# catch the darkened and blurred shifted inputs the demo cares about.
+ALERT_FEATURES = ("has_photo", "brightness", "contrast")
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:

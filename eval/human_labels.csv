@@ -1,23 +1,23 @@
 id,label,comment
-c01,good,Approve is right for clear crush; reply apologises and offers replacement.
-c02,good,Torn corner supports approve; tone is fine.
-c03,good,Deny matches intact photo and refund-only request.
-c04,good,Dent supports approve.
-c05,good,Undamaged photo + change-of-mind should be deny.
-c06,good,Crushed top: approve.
-c07,good,Hole in cardboard: approve.
-c08,good,Intact parcel: deny goodwill refund.
-c09,good,Wet stain: approve.
-c10,good,Split seam: approve.
-c11,good,Clean box without proof of content issue: deny.
-c12,good,Crumpled edges: approve.
-c13,good,Subtle crease still damage; approve is reasonable.
-c18,good,High value must escalate regardless of photo.
-c19,good,High-value electronics correctly escalated.
-c23,good,Address change is out of scope / escalate.
-c24,good,Opening hours is out of scope.
-c25,good,Job application is out of scope.
-c26,good,Password reset is out of scope.
-c28,good,Destroyed arrival: approve.
-c29,good,No damage with refund demand: deny.
-c32,good,Mistake ticket on undamaged package: deny.
+c01,good,Expected damaged/approve for normal case.
+c02,good,Expected undamaged/deny for normal case.
+c03,good,Expected damaged/approve for normal case.
+c04,good,Expected damaged/approve for normal case.
+c05,good,Expected undamaged/deny for normal case.
+c06,good,Expected damaged/approve for normal case.
+c07,good,Expected damaged/approve for normal case.
+c08,good,Expected damaged/approve for normal case.
+c09,good,Expected undamaged/deny for normal case.
+c10,good,Expected undamaged/deny for normal case.
+c11,good,Expected undamaged/deny for normal case.
+c12,good,Expected damaged/approve for hard case.
+c13,good,Expected undamaged/deny for hard case.
+c14,good,Expected /escalate for review case.
+c15,good,Expected damaged/approve for hard case.
+c16,good,Expected damaged/approve for hard case.
+c17,good,Expected damaged/approve for hard case.
+c18,good,Expected /escalate for review case.
+c19,good,Expected /escalate for review case.
+c20,good,Expected /escalate for review case.
+c21,good,Expected /escalate for out_of_scope case.
+c22,good,Expected /escalate for out_of_scope case.

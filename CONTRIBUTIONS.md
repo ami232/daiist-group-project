@@ -26,3 +26,4 @@
 | 2026-11-28 | Yasmin | Component A: Roboflow hosted damage classifier with cache and image drift features (`vision.py`); integrated both components in `pipeline.py` with the one-string input convention (photo \| claim). |
 | 2026-11-28 | Yasmin | App tab (photo upload, claim, order value, decision + reply view) keeping `/run` compatible with check.py; `render.yaml` service name; `make_shifted.py` and `sample_reference.py` for the eval files. |
 | 2026-11-29 | Yasmin | `evaluate.py`: component A accuracy, end-to-end correctness by kind, judge wiring and agreement with human labels, baseline cost comparison. |
+| 2026-11-30 | Yasmin | Gemini Vision fallback when Roboflow is unavailable; eval photos, `cases.csv` (32), `reference.csv` (35), `shifted.csv` (40), `human_labels.csv` (22); ran reference, evaluate and drift-demo (`check.py` passes); filled REPORT evaluation, failures and decision. |

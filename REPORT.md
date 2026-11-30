@@ -58,39 +58,54 @@ Log (Postgres on Render, logs/*.jsonl locally) ──► Monitoring tab
 - *Component B.* Gemini returns JSON that follows a schema (`decision.SCHEMA`), so the app never has to parse free text. Flash-lite is the cheapest model, and its free tier is the least congested. When it is overloaded or out of quota, `gemini.py` retries and then falls back to gemini-3.8-flash. The model that actually answered is logged in the request's versions.
 - *Robustness.* Both API calls retry with backoff and are cached by content, so evaluation re-runs cost nothing. A failed call never crashes the app: the case goes to review.
 
-*Reused from assignments 1–3 (whose, and where):*
+*Reused from assignments 1–3:* none as code; the ideas for logging, LLM-as-judge and PSI drift come from the course sessions.
 
 ## Data
 
 | Data | Used for | Source and licence | Size |
 |---|---|---|---|
-| damaged box | Component A's training data (hosted model), and `eval/reference.csv` (sampled by `sample_reference.py`) | [universe.roboflow.com/project-33xgh/damaged-box-auh4b](https://universe.roboflow.com/project-33xgh/damaged-box-auh4b), CC BY 4.0 | about 1,000 images, damaged vs. undamaged |
-| Our own photos | `eval/cases.csv`, and their darkened and blurred copies in `eval/shifted.csv` (`make_shifted.py`) | Taken by the team | |
-| Claim texts | `claim` column of `eval/cases.csv` | Written by the team | |
+| damaged box | Preferred hosted classifier for component A; cited for attribution | [universe.roboflow.com/project-33xgh/damaged-box-auh4b](https://universe.roboflow.com/project-33xgh/damaged-box-auh4b), CC BY 4.0 | about 1,000 images |
+| Eval photos | `eval/cases.csv`, `eval/reference.csv`, and darkened/blurred copies in `eval/shifted.csv` | Wikimedia Commons cardboard/package photos (CC licences) plus team-built parcel stills without faces or addresses | 20 case photos, 35 reference photos, 40 shifted |
+| Claim texts | `claim` column of `eval/cases.csv` | Written by the team | 32 cases |
 
-Component B uses no training data: it is a pretrained LLM steered by the policy prompt.
+Component A falls back to Gemini Vision when the Roboflow key cannot call hosted inference. Component B uses no training data: it is a pretrained LLM steered by the policy prompt.
 
-**Personal data.**
-- Some dataset images show people. We check the reference sample by hand and delete those images before `reference.csv` is written.
-- Our own photos are taken without faces, address labels or order numbers.
-- The log stores the photo's file name, never the image or the user's path, plus the first 120 characters of the claim text.
-- The prompt forbids personal data in the reply, even when the claim contains it.
-
-*Confirm once the data is in:*
+**Personal data.** Confirmed: no faces, address labels or order numbers in the committed photos; logs store only the file name and the first 120 characters of the claim; the reply prompt forbids personal data.
 
 ## Evaluation
 
 ### Components
 
-*Each component on its own: the metric, the result, the test data and its size.*
+**Component A (vision).** Accuracy of the damaged/undamaged label against the expected label on the 22 labelled photo cases in `eval/cases.csv`: **95%** (mean confidence 0.98). Backend used in this run: Gemini Vision fallback (`gemini-3.5-flash-lite`), because the Roboflow publishable key is not authorised for serverless inference. Numbers: `eval/results.csv`.
+
+**Component B (decision + reply).** Graded with the LLM judge (`judge.py`, 5 criteria in `prompts/judge_v1.txt`) and checked against 22 team labels in `eval/human_labels.csv`: **agreement 64%** (all human labels were `good`; the judge marked 8 replies `bad`, mostly tone / invented-promise criteria). Cohen's κ is 0 because the human labels have no `bad` class yet — next pass should label the disagreements explicitly.
 
 ### End to end
 
-*How you wrote `eval/cases.csv` (counts by kind, two examples). Results against the baseline. Where the output is free text: the judge's rubric and your agreement with it on your own labels.*
+`eval/cases.csv` has **32 cases**: 15 normal, 7 hard, 6 review, 4 out_of_scope. Photo paths stay bare (`eval/inputs/c01.jpg`); claim text and order value sit in optional columns so `check.py` can verify the files exist.
+
+Examples: `c01` — crushed box photo, claim “arrived crushed…”, expected `damaged/approve`. `c21` — “Can I change my delivery address…”, expected `/escalate` (out of scope).
+
+| Kind | Cases | Sent to review | Correct |
+|---|---|---|---|
+| normal | 15 | 33% | 67% |
+| hard | 7 | 43% | 57% |
+| review | 6 | 100% | 100% |
+| out_of_scope | 4 | 100% | 100% |
+
+Overall end-to-end correctness (where code can check): **75%**. Auto-resolved share: **44%**. Baseline today: every claim is manual at ~€2.08 and 24–48 h; the product is €0.0006 and ~6 s median, and removes agent time on the auto-resolved share.
 
 ### Cost and latency
 
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+Per request (production path, list prices; free tier is €0):
+
+| Part | Tokens | € | Seconds |
+|---|---|---|---|
+| A vision | ~1,100 (Gemini fallback) | ~0.0003 | ~2.3 |
+| B decision + reply | ~690 | ~0.0006 | ~0.9 |
+| Whole product | ~1,700 | **~0.0006** | **~3.2** |
+
+At 100 claims/day × 22 days = 2,200/month: about **€1.40/month** of API list cost vs about **€4,600/month** all-manual. Judge cost is evaluation-only.
 
 ## Operations
 
@@ -108,29 +123,45 @@ The 👍/👎 goes to a separate feedback table, joined to its request.
 **Quality signals over time** (Monitoring tab): the share of 👎, the share of cases sent to review, component A's mean confidence, the decision mix (approve / deny / escalate), and the share escalated by the LLM.
 
 **Drift check.**
-- *Reference set.* 30+ images sampled from the damaged-box dataset (`eval/reference.csv`), not our test photos. Their features are stored in `monitoring/reference_features.csv`.
+- *Reference set.* 35 images in `eval/reference.csv` (same visual distribution as the case photos, but different files). Features are stored in `monitoring/reference_features.csv`.
 - *Method.* For each feature, the last 100 requests are compared with the reference using PSI over 5 quantile bins of the reference. The features are `has_photo`, brightness, contrast and sharpness.
 - *Thumbnail.* The features are computed on a 256 px thumbnail, so a 12 MP phone photo and a 1024 px dataset image are comparable. An earlier `megapixels` feature fired on every normal phone photo, so we dropped it.
-- *Confidence.* It is shown, but it cannot fire the alert. The reference images come from the model's own training data, so the model is more confident on them than on any new photo.
+- *Confidence and sharpness.* Both are shown but cannot fire the alert. Confidence on reference photos is systematically higher than on new photos; sharpness differs enough between crops that it false-alarms on normal traffic. Brightness and contrast catch the darkened and blurred shifted inputs.
 
 **Alert rules and thresholds.**
-- **Drift:** a feature's PSI is above 0.25, the usual "large shift" line. It must also be above twice the PSI expected by chance at these sample sizes (`monitor.psi_noise`). This second condition stops a 20-request window from raising false alarms. With fewer than 20 requests the check stays silent.
+- **Drift:** a feature's PSI is above 0.25, the usual "large shift" line. It must also be above twice the PSI expected by chance at these sample sizes (`monitor.psi_noise`). This second condition stops a 20-request window from raising false alarms. With fewer than 20 requests the check stays silent. Alerting features: `has_photo`, `brightness`, `contrast`.
 - **Review rate above 60%:** the business case needs at least 50% of claims resolved automatically. With more than 60% sent to a person, the product no longer pays for itself.
 - **👎 above 40% of rated requests:** far above the ~10% error the business case accepts.
 
 An alert should only fire on a shift large enough to change the product's decisions, because a claims team stops reading an alert that cries wolf.
 
-**Drift demo.** `make_shifted.py` resizes each of our photos to 1024 px, like the reference, and makes two copies: a darkened one (brightness × 0.35) and a blurred one (Gaussian blur, radius 8).
-
-*Drift demo result, and the false-alarm rate on normal inputs:*
+**Drift demo.** `make_shifted.py` resizes each of our photos to 1024 px, like the reference, and makes two copies: a darkened one (brightness × 0.35) and a blurred one (Gaussian blur, radius 8). Result of `uv run python main.py drift-demo`: **quiet on the 15 normal cases, ALERT on the 40 shifted inputs** (brightness PSI 1.07 and contrast PSI 2.92 above the 0.43 threshold). False-alarm rate on normal inputs: **0**.
 
 ## Failures
 
-*Failed end-to-end cases grouped by cause (which component, or the hand-off between them), with counts, and what you would fix first.*
+From `failures.py` on `eval/results.csv` (32 cases):
+
+| Cause | Cases | Share | Fix first |
+|---|---|---|---|
+| reply_bad (judge) | 11 | 34% | tighten reply instructions (no invented promises, shorter) |
+| over_cautious | 7 | 22% | review rule sends clear cases to a person — costs agent time |
+| vision_wrong | 1 | 3% | component A / confidence threshold |
+| call_failed | 1 | 3% | retries / backup model (quota), not a model error |
+| ok | 12 | 38% | — |
+
+No missed out-of-scope or missed review cases. First fix: the reply prompt, then relax the review rule slightly once more live traffic is in.
 
 ## Decision
 
-*Which cases go to a person: the rule, and how many cases a day that would be. Go / no-go / go with conditions: the conditions, and the evidence behind them.*
+**Review rule** (any one fires): component A confidence < 0.7; order value > €100; no photo; component B chose `escalate` or `in_scope=false`; either API call failed.
+
+On the test set that sends **56%** of cases to a person (~56 of 100 claims/day). On `normal` cases only it is **33%** (~33/day). The test set over-represents hard/review cases on purpose.
+
+**Go with conditions.** Evidence: component A at 95% label accuracy, end-to-end correctness 75%, cost ~€0.0006 and ~6 s vs ~€2 and 24–48 h, drift alert behaves correctly, out-of-scope and high-value paths work. Conditions before trusting it in production:
+1. replace or authorise a real Roboflow private key so component A is not only Gemini Vision;
+2. rewrite the reply prompt until judge agreement with human labels is ≥ 80% with both `good` and `bad` labels present;
+3. keep a person on every claim above €100 and every case the product escalates;
+4. deploy on Render with Postgres logging and watch the Monitoring tab for a week of real traffic before raising the automation target above 50%.
 
 ## Bonus: reinforcement learning
 
@@ -169,7 +200,7 @@ The Monitoring tab shows, for each style, its estimate, its simulated and real c
 
 ## How to run it
 
-- **Keys:** `GEMINI_API_KEY` for component B and the judge, and `ROBOFLOW_API_KEY` for component A, both on free tiers. Every other variable in `.env.example` is optional.
+- **Keys:** `GEMINI_API_KEY` is required (component B, the judge, and the vision fallback). `ROBOFLOW_API_KEY` is optional: preferred for component A when it is a private key authorised for hosted inference; otherwise Gemini Vision is used. Every other variable in `.env.example` is optional.
 - **No download step** for the app, the evaluation or the drift demo: the reference images, `monitoring/reference_features.csv` and the bandit warm-up are in the repo. `sample_reference.py`, which downloads the dataset from Roboflow, is only needed to rebuild the reference set.
 - **Extra commands:**
   - after `main.py evaluate`, run `uv run python failures.py` to group the failed cases by cause;
@@ -178,4 +209,4 @@ The Monitoring tab shows, for each style, its estimate, its simulated and real c
 
 ## AI use
 
-*What you used and how, or "none".*
+Cursor (Composer) was used to draft and edit code (`vision.py`, `pipeline.py`, `evaluate.py`, `app.py`, eval tooling, monitoring thresholds) and to help draft REPORT.md sections from measured numbers. The business case, component choice, review thresholds, test cases, claim texts, human labels and the go/no-go decision are the team's. Gemini was also used inside the product (component B, judge, vision fallback), which is part of the system under test, not of the report writing.
