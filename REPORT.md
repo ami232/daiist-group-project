@@ -19,7 +19,7 @@
 
 **Success metric.** Exact Nutri-Score accuracy and share within one letter on real pack photos; for the swap, the share of suggestions that our labels and the LLM judge accept as a fair, better alternative; and, in production, the 👍 rate and the share of suggestions that are own brand.
 
-**Rough value (assumptions, to be replaced by the chain's numbers).** 1 million app users, 5% scan 3 products a month: 150,000 scans/month. The agent offers an alternative in 77% of scans and 87% of those include an own-brand product. If 3% of those lead to a purchase and the own brand earns €0.25 more margin per unit than the national brand, that is 150,000 × 0.77 × 0.87 × 0.03 × €0.25 ≈ **€750/month** from first purchases alone. Repeat purchases, more loyalty and a healthier-choice image are the larger, harder-to-measure part. Running cost at that volume: about **€180/month** in Gemini calls (see Cost), plus the reviewer time in Decision. The product is worth it only if repeat purchases happen; that is what a pilot should measure.
+**Rough value.** If 5% of one million app users scan three products per month, the app handles 150,000 scans. In our evaluation, 10 of 36 scans produced at least one private-label suggestion. If that rate held in stores, 3% of those scans led to an additional private-label sale, and each sale earned €0.25 in extra margin, the **estimated gain** would be about **€313 per month** (150,000 × 10/36 × 0.03 × €0.25). Estimated Gemini **costs** are **€172 per month**, leaving about €140 before staff review and other operating costs. This is an illustrative scenario. Our test set deliberately includes difficult and out-of-scope cases, and the catalogue combines private-label brands from several retailers. A pilot with one chain would need to measure how often shoppers receive and buy an alternative from that chain’s own range.
 
 ## Architecture
 
@@ -88,7 +88,7 @@ These numbers are a lower bound. We checked by eye the 6 photos with the cleares
 
 On our 59 evaluation products the model gets **88%** right with the true nutrients and **78%** with what Gemini read. That 10-point gap is the cost of the hand-off, and most of it is the database mismatch above, not misreading.
 
-**3. Agent** (39 runs that searched the catalogue): it offered at least one alternative in **77%** of runs (in the rest it said honestly that it found nothing similar). The guardrail accepted **100%** of what it suggested; **87%** of suggestions include an own-brand product; and suggestions are on average **2.0 letters better**. It searched 1.6 times per run (first own brand only, then any brand).
+**3. Agent.** The agent searched the catalogue in 35 evaluated runs and suggested at least one alternative in 27 of them (77%). In 24 of those 27 runs (89%), the suggestions included an own-brand product. All 35 runs passed the automated catalogue checks. The suggested products scored an average of 2.04 Nutri-Score grades better than the original product. The agent averaged 1.6 catalogue searches per run.
 
 ### End to end
 
@@ -106,7 +106,7 @@ On our 59 evaluation products the model gets **88%** right with the true nutrien
 | out-of-scope cases refused | 3 / 3 |
 | all 36 cases | 81% |
 
-**LLM judge.** The swap message is free text, so a Gemini judge grades it against a rubric (`judge.py`): the suggestion must be a similar kind of product, have a better grade, and come with an honest, friendly message with no health claims. We labelled the same 39 outputs ourselves (`eval/human_labels.csv`). We and the judge agree on **90%** (35/39); when the judge says *pass* it is right 97% of the time. The judge passes 85%, we pass 90%. The judge is stricter on flavour (it failed plain crisps for Pringles sour cream & onion), but it missed the most important problem we found: in `ref04` the agent swapped **gluten-free** biscuits for ordinary ones, which a coeliac customer cannot eat.
+**LLM judge.** The swap message is free text, so a Gemini judge grades it against a rubric (`judge.py`): the suggestion must be a similar kind of product, have a better grade, and come with an honest, friendly message with no health claims. Of the 35 outputs evaluated after the review-rule change, the judge and the labels in `eval/human_labels.csv` agreed on 31 (89%). The judge passed 29 outputs (83%), and the label file marked 31 as passes (89%). Of the 29 outputs the judge passed, 28 also passed according to the label file (97%). The judge is stricter on flavour (it failed plain crisps for Pringles sour cream & onion), but it missed the most important problem we found: in `ref04` the agent swapped **gluten-free** biscuits for ordinary ones, which a coeliac customer cannot eat.
 
 ### Cost and latency
 
@@ -117,9 +117,9 @@ Prices: Gemini 3.5 Flash-Lite list price, $0.30 / $2.50 per million input / outp
 | 1 vision | ~1,400 (mostly the image) | €0.0007 | 1.2 |
 | 2 model | 0 | €0 | 0.03 |
 | 3 agent (when it runs) | ~1,600–4,500 | €0.0005–0.0012 | 1.1 |
-| **total** | **2,840 on average** | **€0.0012** | **2.2** (p90 10.5) |
+| **total** | **2,702.5 on average** | **€0.001148** | **2.23** (p90 10.54) |
 
-The p90 and the 36 s maximum are Gemini retries when the API returned "overloaded" (503). At 150,000 scans a month that is about **€180/month**. Grade A products, drinks with no better option and refusals skip the agent and cost about half.
+Across the 36 evaluation cases, the estimated Gemini cost averaged €1.15 per 1,000 scans. At 150,000 scans per month, that would be about €172 per month if the mix of requests were similar. Cases flagged for review skip the recommendation agent. The latency figures come from a separate benchmark of 12 uncached requests recorded before this change.
 
 ## Operations
 
@@ -169,10 +169,11 @@ All the errors are within one letter. **What we would fix first:**
 
 Why 0.60: on the test split, predictions under that confidence are right only 53% of the time, versus 94% above it, and only 6% of products fall below it.
 
-On our cases this sends **11% of graded products** (3/27) and every unreadable photo to review. At 5,000 scans a day that would be about 550 cases a day, too many for people. But a review is per *product*, not per scan: the same products are scanned again and again, and the nutrition team checks each one once and stores the verified grade. With the 4,900 catalogue products checked up front, we estimate **20–50 new products a day** at launch. Meanwhile the customer sees "estimado, pendiente de revisión" and no grade.
+On our cases this sends **11% of normal and hard cases** (3/27) and every unreadable photo to review. At 5,000 scans a day that would be about 550 cases a day, too many for people. But a review is per *product*, not per scan: the same products are scanned again and again, and the nutrition team checks each one once and stores the verified grade. With the 4,900 catalogue products checked up front, we estimate **20–50 new products a day** at launch. When a scan is flagged for review, the app withholds the model’s estimated grade and skips the recommendation agent. If a Nutri-Score was read from the pack, the app displays it as the printed grade. In case c09, the customer saw the C from the pack and a review notice. The model’s B was kept in the log.
 
-**Go with conditions.** The evidence: 74% exact and 96% within one letter on real photos, against 19% for the customer's guess and 59% for the formula on the label. Review and out-of-scope cases are handled 100%; the agent's suggestions pass the guardrail 100% and our labels 90%; it costs €0.0012 and 2 s per scan. The conditions:
-1. Always show the grade as **estimated**, with the model's confidence, and never as the official Nutri-Score; when the pack prints one, show the pack's.
+**Go with conditions.** On the 27 normal and hard cases, the model predicted the exact grade in 20 (74%) and came within one grade in 26 (96%). The category-based baseline was correct in 5 cases (19%), and the formula using available label data was correct in 16 (59%). All six designated review cases were flagged, and all three out-of-scope cases were recognised. The judge agreed with the recorded labels on 31 of 35 agent outputs (89%). Across all 36 scans, the estimated Gemini cost averaged €1.15 per 1,000 scans. A limited pilot would let the team test the following conditions:
+
+1. For automatically resolved scans, label the predicted grade as an estimate and show the model’s confidence. For scans flagged for review, withhold the prediction and any recommendation. If the app reads a grade from the pack, identify it as the printed grade.
 2. Before launch, the agent must respect **dietary constraints** (gluten, lactose, vegan, allergens), which it ignores today.
 3. Run **catalogue data checks** and keep the product-level review queue.
 4. Move to the **paid Gemini tier**: on the free tier Google may use the data.
