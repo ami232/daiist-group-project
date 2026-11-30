@@ -214,7 +214,7 @@ def settings_title(bid_cost_eur=None, margin_pct=None) -> str:
 def serve(raw_input: str, bid_cost_eur: float | None = None, margin_pct: float | None = None) -> dict:
     """Run one request through the pipeline, log it, and return the logged record."""
     started = time.perf_counter()
-    result = pipeline.run(raw_input, bid_cost_eur, margin_pct)
+    result = pipeline.run(raw_input, bid_cost_eur, margin_pct, prompt_version=bandit.choose())   # the default prompt when the bandit is off
     return logbook.log_request(result | {"latency_s": round(time.perf_counter() - started, 3)})
 
 

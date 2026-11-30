@@ -1,0 +1,207 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 1.0,
+   "evidence": "Título: Servicios de asesoramiento jurídico",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "79111000",
+   "confidence": 0.8,
+   "evidence": "Servicios de asesoramiento jurídico",
+   "evidence_found": true
+  },
+  "cpv_division": {
+   "value": "79",
+   "confidence": 0.8,
+   "evidence": "Servicios de asesoramiento jurídico",
+   "evidence_found": true
+  },
+  "contract_type": {
+   "value": "services",
+   "confidence": 1.0,
+   "evidence": "Servicios de asesoramiento jurídico",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 517200.0,
+   "confidence": 1.0,
+   "evidence": "517 200,00 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": 12.0,
+   "confidence": 1.0,
+   "evidence": "12 meses",
+   "evidence_found": true
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 1.0,
+   "evidence": "abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.8,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 35.0,
+   "confidence": 1.0,
+   "evidence": "precio 35 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 1.0,
+   "evidence": "no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": "ES51",
+   "confidence": 0.9,
+   "evidence": "ES511",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "other",
+   "confidence": 0.8,
+   "evidence": "BARCELONA ACTIVA SAU SPM",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 1.0,
+   "evidence": "Servicios de asesoramiento jurídico",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In past Spanish service tenders for legal services, the median number of bidders was 3.",
+ "steps": [
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "517 200,00 EUR"
+   },
+   "result": {
+    "amount": 517200.0,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "asesoramiento jurídico protección de datos"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "79100000",
+      "division": "79",
+      "es": "Servicios jurídicos",
+      "en": "Legal services"
+     },
+     {
+      "code": "79111000",
+      "division": "79",
+      "es": "Servicios de asesoría jurídica",
+      "en": "Legal advisory services"
+     },
+     {
+      "code": "85312320",
+      "division": "85",
+      "es": "Servicios de asesoramiento",
+      "en": "Counselling services"
+     },
+     {
+      "code": "79140000",
+      "division": "79",
+      "es": "Servicios de asesoría e información jurídica",
+      "en": "Legal advisory and information services"
+     },
+     {
+      "code": "31219000",
+      "division": "31",
+      "es": "Cajas de protección",
+      "en": "Protection boxes"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "protección de datos"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "31219000",
+      "division": "31",
+      "es": "Cajas de protección",
+      "en": "Protection boxes"
+     },
+     {
+      "code": "33711510",
+      "division": "33",
+      "es": "Productos de protección solar",
+      "en": "Sun protection products"
+     },
+     {
+      "code": "35113490",
+      "division": "35",
+      "es": "Vestidos de protección",
+      "en": "Protective frock"
+     },
+     {
+      "code": "18143000",
+      "division": "18",
+      "es": "Indumentaria de protección",
+      "en": "Protective gear"
+     },
+     {
+      "code": "18830000",
+      "division": "18",
+      "es": "Calzado de protección",
+      "en": "Protective footwear"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "servicios jurídicos"
+   },
+   "result": "{'results': [{'code': '79100000', 'division': '79', 'es': 'Servicios jurídicos', 'en': 'Legal services'}, {'code': '79111000', 'division': '79', 'es': 'Servicios de asesoría jurídica', 'en': 'Legal advisory services'}, {'code': '66513100', 'division': '66', 'es': 'Servicios de seguros de defensa jurídica', 'en': 'Legal expenses insurance services'}, {'code': '79112000', 'division': '79', 'es': 'Servicios de representación jurídica', 'en': 'Legal representation services'}, {'code': '79140000', 'division': '79', 'es': 'Servicios de asesoría e información jurídica', 'en': 'Legal advisory and info…"
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "79",
+    "contract_type": "services"
+   },
+   "result": {
+    "scope": "CPV division 79, services",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 5286,
+     "q25": 2.0,
+     "median": 3.0,
+     "q75": 5.0
+    }
+   }
+  }
+ ],
+ "tokens_in": 15320,
+ "tokens_out": 481,
+ "latency_s": 3.993,
+ "requests": 5,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

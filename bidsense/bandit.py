@@ -10,7 +10,10 @@ extraction prompts using the thumbs up/down the app collects.
 The counts are rebuilt from the request and feedback logs each time, so the policy
 survives restarts and learns only from what is in the logs. A simulated warm-up
 (scripts/simulate_bandit.py) is kept in its own file, monitoring/bandit_warmup.json, and
-is reported separately from real feedback. Off by default: config.BANDIT_ENABLED.
+is reported separately from real feedback. Switch: config.BANDIT_ENABLED.
+
+The bandit chooses for the requests the app serves (app.serve calls choose()). The evaluation
+and the offline commands of main.py do not go through it: they read with config.PROMPT_VERSION.
 """
 
 import json

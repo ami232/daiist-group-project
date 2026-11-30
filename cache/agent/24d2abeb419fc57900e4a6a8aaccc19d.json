@@ -1,0 +1,134 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 0.9,
+   "evidence": "Título: IMPARTICIÓN DE ACCIONES DE DESARROLLO DE COMPETENCIAS",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "80500000",
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "cpv_division": {
+   "value": "80",
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "contract_type": {
+   "value": "services",
+   "confidence": 0.9,
+   "evidence": "IMPARTICIÓN DE ACCIONES DE DESARROLLO DE COMPETENCIAS",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 600000.0,
+   "confidence": 0.9,
+   "evidence": "600 000,00 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": null,
+   "confidence": 0.0,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 0.9,
+   "evidence": "abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 100.0,
+   "confidence": 0.9,
+   "evidence": "precio 100 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 0.9,
+   "evidence": "no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": null,
+   "confidence": 0.0,
+   "evidence": "ES300 (Madrid)",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "other",
+   "confidence": 0.8,
+   "evidence": "ASOCIACIÓN INSERTA EMPLEO",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 1.0,
+   "evidence": "Título: IMPARTICIÓN DE ACCIONES DE DESARROLLO DE COMPETENCIAS",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In Spanish education and training services tenders, the median number of bidders is 3.",
+ "steps": [
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "impartición de acciones de desarrollo de competencias formación empleo jóvenes"
+   },
+   "result": "{'results': [{'code': '72212931', 'division': '72', 'es': 'Servicios de desarrollo de software de formación', 'en': 'Training software development services'}, {'code': '72212983', 'division': '72', 'es': 'Servicios de desarrollo de software de desarrollo', 'en': 'Development software development services'}, {'code': '72212930', 'division': '72', 'es': 'Servicios de desarrollo de software de formación y entretenimiento', 'en': 'Training and entertainment software development services'}, {'code': '75314000', 'division': '75', 'es': 'Prestaciones de indemnización por desempleo', 'en': 'Unemployme…"
+  },
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "600 000,00 EUR"
+   },
+   "result": {
+    "amount": 600000.0,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "contract_type": "services",
+    "cpv_division": "80"
+   },
+   "result": {
+    "scope": "CPV division 80, services",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 1317,
+     "q25": 1.0,
+     "median": 3.0,
+     "q75": 5.0
+    }
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "formación inserción laboral jóvenes"
+   },
+   "result": "{'results': [{'code': '75231240', 'division': '75', 'es': 'Servicios de reinserción', 'en': 'Probation services'}, {'code': '71900000', 'division': '71', 'es': 'Servicios de laboratorio', 'en': 'Laboratory services'}, {'code': '85311300', 'division': '85', 'es': 'Servicios de bienestar social proporcionados a niños y jóvenes', 'en': 'Welfare services for children and young people'}, {'code': '80500000', 'division': '80', 'es': 'Servicios de formación', 'en': 'Training services'}, {'code': '51430000', 'division': '51', 'es': 'Servicios de instalación de equipo técnico de laboratorio', 'en': 'In…"
+  }
+ ],
+ "tokens_in": 10182,
+ "tokens_out": 498,
+ "latency_s": 49.491,
+ "requests": 3,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

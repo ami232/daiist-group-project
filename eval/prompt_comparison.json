@@ -1,0 +1,133 @@
+{
+ "notices": "the first 40 of eval/extraction_truth.csv",
+ "model": "gemini-3.5-flash-lite",
+ "all_key_fields_right": "CPV division, contract type and estimated value (within 1%) all match TED's official fields",
+ "prompts": [
+  {
+   "prompt_version": "extract-v3",
+   "notices": 40,
+   "agent_errors": 0,
+   "recognised_as_tender": 0.975,
+   "field_accuracy": {
+    "cpv_division": {
+     "accuracy": 0.75,
+     "n": 40
+    },
+    "cpv_group (3 digits)": {
+     "accuracy": 0.575,
+     "n": 40
+    },
+    "contract_type": {
+     "accuracy": 0.975,
+     "n": 40
+    },
+    "estimated_value_eur (within 1%)": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "duration_months (within 1)": {
+     "accuracy": 1.0,
+     "n": 37
+    },
+    "procedure": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "lots_number": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "price_weight_pct (within 2)": {
+     "accuracy": 1.0,
+     "n": 37
+    },
+    "is_framework_agreement": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "region": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "buyer_type": {
+     "accuracy": 0.6154,
+     "n": 39
+    }
+   },
+   "all_key_fields_right": 0.75,
+   "all_key_fields_right_cpv_3_digits": 0.575,
+   "evidence_quotes": 421,
+   "evidence_not_found": 2,
+   "mae_expected_bidders_with_agent_fields": 1.72,
+   "tokens_in_mean": 10011.1,
+   "tokens_out_mean": 508.2,
+   "cost_eur_per_notice": 0.003932,
+   "cost_eur_total": 0.1573,
+   "latency_s_mean": 4.99,
+   "latency_s_median": 3.64
+  },
+  {
+   "prompt_version": "extract-v4",
+   "notices": 40,
+   "agent_errors": 0,
+   "recognised_as_tender": 0.975,
+   "field_accuracy": {
+    "cpv_division": {
+     "accuracy": 0.725,
+     "n": 40
+    },
+    "cpv_group (3 digits)": {
+     "accuracy": 0.575,
+     "n": 40
+    },
+    "contract_type": {
+     "accuracy": 0.95,
+     "n": 40
+    },
+    "estimated_value_eur (within 1%)": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "duration_months (within 1)": {
+     "accuracy": 1.0,
+     "n": 37
+    },
+    "procedure": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "lots_number": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "price_weight_pct (within 2)": {
+     "accuracy": 1.0,
+     "n": 37
+    },
+    "is_framework_agreement": {
+     "accuracy": 1.0,
+     "n": 40
+    },
+    "region": {
+     "accuracy": 0.925,
+     "n": 40
+    },
+    "buyer_type": {
+     "accuracy": 0.6154,
+     "n": 39
+    }
+   },
+   "all_key_fields_right": 0.7,
+   "all_key_fields_right_cpv_3_digits": 0.575,
+   "evidence_quotes": 423,
+   "evidence_not_found": 0,
+   "mae_expected_bidders_with_agent_fields": 1.658,
+   "tokens_in_mean": 10530.2,
+   "tokens_out_mean": 511.2,
+   "cost_eur_per_notice": 0.004082,
+   "cost_eur_total": 0.1633,
+   "latency_s_mean": 4.33,
+   "latency_s_median": 2.67
+  }
+ ]
+}

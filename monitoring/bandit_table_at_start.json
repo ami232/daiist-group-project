@@ -1,0 +1,65 @@
+{
+ "what": "The bandit table when the bandit was turned on, before any feedback given under it.",
+ "taken": "2026-11-30",
+ "epsilon": 0.1,
+ "warmup": {
+  "simulated": true,
+  "created": "2026-11-30",
+  "rounds": 20,
+  "epsilon": 0.1,
+  "assumed_thumbs_up_probability": {
+   "extract-v3": 0.75,
+   "extract-v4": 0.7
+  },
+  "seed": 0,
+  "arms": {
+   "extract-v3": {
+    "n": 17,
+    "reward": 13.0
+   },
+   "extract-v4": {
+    "n": 3,
+    "reward": 0.0
+   }
+  }
+ },
+ "table_from_the_simulated_warmup_only": {
+  "extract-v3": {
+   "simulated_n": 17,
+   "real_n": 0,
+   "real_thumbs_up": 0.0,
+   "mean_reward": 0.765
+  },
+  "extract-v4": {
+   "simulated_n": 3,
+   "real_n": 0,
+   "real_thumbs_up": 0.0,
+   "mean_reward": 0.0
+  }
+ },
+ "real_ratings_already_in_the_live_logs": {
+  "note": "Given on 27 Nov 2026, before the bandit was on, on requests read with extract-v3. 17 requests logged, 2 rated.",
+  "extract-v3": {
+   "rated": 2,
+   "thumbs_up": 1
+  },
+  "extract-v4": {
+   "rated": 0,
+   "thumbs_up": 0
+  }
+ },
+ "table_in_the_live_app": {
+  "extract-v3": {
+   "simulated_n": 17,
+   "real_n": 2,
+   "real_thumbs_up": 1.0,
+   "mean_reward": 0.737
+  },
+  "extract-v4": {
+   "simulated_n": 3,
+   "real_n": 0,
+   "real_thumbs_up": 0.0,
+   "mean_reward": 0.0
+  }
+ }
+}

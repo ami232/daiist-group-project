@@ -31,7 +31,7 @@ import math
 from pathlib import Path
 
 import config
-from bidsense import agent, bandit, decision, lang, model
+from bidsense import agent, decision, lang, model
 from bidsense.redact import redact
 
 DECISION_RULE_VERSION = "ev-rule-v1"
@@ -73,7 +73,9 @@ def run(raw_input: str, bid_cost_eur: float | None = None, margin_pct: float | N
         prompt_version: str | None = None, default_model_only: bool = False) -> dict:
     bid_cost_eur = config.DEFAULT_BID_COST_EUR if bid_cost_eur is None else float(bid_cost_eur)
     margin_pct = config.DEFAULT_MARGIN_PCT if margin_pct is None else float(margin_pct)
-    prompt_version = prompt_version or bandit.choose()
+    # The default prompt unless the caller names one. The bonus bandit chooses only for the requests the app
+    # serves (app.serve); the evaluation, `main.py reference` and `drift-demo` always read with the default prompt.
+    prompt_version = prompt_version or config.PROMPT_VERSION
 
     # Personal data is removed before anything else sees the text: Gemini, the logs, the cache.
     text, removed = redact(read_input(raw_input))

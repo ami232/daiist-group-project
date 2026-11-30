@@ -1,0 +1,127 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 0.9,
+   "evidence": "Licitación del Acuerdo Marco de Organismos de Control Técnico (O.C.T.)",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "71356100",
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "cpv_division": {
+   "value": "71",
+   "confidence": 0.7,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "contract_type": {
+   "value": "services",
+   "confidence": 0.8,
+   "evidence": "Acuerdo Marco de Organismos de Control Técnico (O.C.T.)",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 1298184.0,
+   "confidence": 0.9,
+   "evidence": "Valor estimado sin IVA: 1 298 184,00 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": 48.0,
+   "confidence": 0.9,
+   "evidence": "48 meses",
+   "evidence_found": true
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 0.9,
+   "evidence": "abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.6,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 0.0,
+   "confidence": 0.9,
+   "evidence": "precio 0 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": true,
+   "confidence": 0.9,
+   "evidence": "Acuerdo marco: sí",
+   "evidence_found": true
+  },
+  "region": {
+   "value": "ES21",
+   "confidence": 0.9,
+   "evidence": "ES213 (País Vasco)",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "other",
+   "confidence": 0.8,
+   "evidence": "VISESA - Vivienda y Suelo de Euskadi, S.A.",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 0.9,
+   "evidence": "Título: Licitación del Acuerdo Marco",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In CPV division 71 services, Spanish tenders typically attract a median of 6 bidders (ranging from 3 for q25 to 11 for q75).",
+ "steps": [
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "Organismos de Control Técnico OCT control de calidad construcción"
+   },
+   "result": "{'results': [{'code': '71356100', 'division': '71', 'es': 'Servicios de control técnico', 'en': 'Technical control services'}, {'code': '71731000', 'division': '71', 'es': 'Servicios de control de calidad industrial', 'en': 'Industrial quality control services'}, {'code': '45213332', 'division': '45', 'es': 'Trabajos de construcción de torres de control de aeropuerto', 'en': 'Airport control tower construction work'}, {'code': '31211110', 'division': '31', 'es': 'Tableros de control', 'en': 'Control panels'}, {'code': '90714500', 'division': '90', 'es': 'Servicios de control de la calidad medi…"
+  },
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "1 298 184,00 EUR"
+   },
+   "result": {
+    "amount": 1298184.0,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "71",
+    "contract_type": "services"
+   },
+   "result": {
+    "scope": "CPV division 71, services",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 5136,
+     "q25": 3.0,
+     "median": 6.0,
+     "q75": 11.0
+    }
+   }
+  }
+ ],
+ "tokens_in": 5613,
+ "tokens_out": 518,
+ "latency_s": 1.983,
+ "requests": 2,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}

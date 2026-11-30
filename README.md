@@ -41,7 +41,9 @@ uv run --with openpyxl python scripts/label_sheet.py                   # eval/la
 uv run --with openpyxl python scripts/label_sheet.py --write           # eval/human_labels.csv from the filled sheet
 uv run python tests/test_monitor.py                                    # the Monitoring tab survives missing values in the logs
 uv run python tests/test_evidence.py                                   # the evidence check is display only; no confidence for out-of-scope answers
-uv run python scripts/simulate_bandit.py --p-a 0.70 --p-b 0.75   # bonus: simulated warm-up of the prompt bandit
+uv run python tests/test_bandit.py                                     # the bandit chooses for served requests only, and real thumbs move it
+uv run python scripts/compare_prompts.py                               # bonus: both prompts on the same 40 notices -> eval/prompt_comparison.json
+uv run python scripts/simulate_bandit.py --p-a 0.75 --p-b 0.70 --rounds 20   # bonus: simulated warm-up of the prompt bandit -> monitoring/bandit_warmup.json
 ```
 
 | Where | What |
@@ -54,7 +56,7 @@ uv run python scripts/simulate_bandit.py --p-a 0.70 --p-b 0.75   # bonus: simula
 | `bidsense/decision.py` | expected value, BID / DON'T BID, and the review rule |
 | `bidsense/judge.py`, `evaluate.py` | LLM judge and the evaluation |
 | `monitor.py`, `logbook.py` | drift check, KPIs, alerts; request and feedback logs |
-| `bidsense/bandit.py` | bonus: epsilon-greedy choice between two prompts, off by default |
+| `bidsense/bandit.py` | bonus: epsilon-greedy choice between two prompts for the requests the app serves (`BANDIT_ENABLED` in `config.py`); the evaluation always uses the default prompt |
 | `scripts/` | training, candidate collection, bandit warm-up (offline) |
 | `assets/fonts/` | the interface's two fonts, Public Sans and Big Shoulders Display (SIL Open Font License, licence files alongside), served by the app itself: the page loads nothing from outside |
 | `eval/candidates/` | real TED notices to choose test cases from (see its README) |

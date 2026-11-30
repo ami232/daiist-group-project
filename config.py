@@ -110,5 +110,7 @@ DRIFT_MIN_WINDOW = 20                    # ...and stays silent with fewer than t
 
 # --- Bonus: bandit over two extraction prompts (bidsense/bandit.py) ------------
 
-BANDIT_ENABLED = False                   # TEAM TO SET: turn on once the bonus is ready
-BANDIT_EPSILON = 0.1                     # TEAM TO SET: share of requests that explore
+# On since 30 Nov 2026 (team decision). It chooses the prompt of the requests the app serves; the evaluation and
+# the offline commands of main.py always use PROMPT_VERSION.
+BANDIT_ENABLED = True                    # TEAM DECISION: the app chooses between extract-v3 and extract-v4
+BANDIT_EPSILON = 0.1                     # TEAM DECISION: share of requests that explore

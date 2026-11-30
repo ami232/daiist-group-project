@@ -105,9 +105,12 @@ TRUTH_COLUMN = {"cpv_division": "cpv_code", "cpv_group (3 digits)": "cpv_code"}
 AGENT_FIELD = {"cpv_division": "cpv_code", "cpv_group (3 digits)": "cpv_code"}
 
 
-def evaluate_agent() -> dict:
+def evaluate_agent(prompt_version: str | None = None, results_path: Path = EXTRACTION_RESULTS) -> dict:
+    """Field accuracy of one prompt (the default one unless `prompt_version` says otherwise; scripts/compare_prompts.py
+    measures the bandit's other prompt this way, into its own file)."""
+    prompt_version = prompt_version or config.PROMPT_VERSION
     truth_rows = read_rows(TRUTH)[:EXTRACTION_SAMPLE]
-    print(f"\n=== Component 1: agent, field accuracy on {len(truth_rows)} notices of eval/extraction_truth.csv ===")
+    print(f"\n=== Component 1: agent ({prompt_version}), field accuracy on {len(truth_rows)} notices of eval/extraction_truth.csv ===")
     if not truth_rows:
         print("  eval/extraction_truth.csv is empty: run scripts/fetch_candidates.py.")
         return {}
@@ -115,7 +118,7 @@ def evaluate_agent() -> dict:
     for i, truth in enumerate(truth_rows, 1):
         print(f"  {i}/{len(truth_rows)}", end="\r", flush=True)
         try:
-            extraction = agent.extract(redact(truth["input"])[0], default_model_only=True)
+            extraction = agent.extract(redact(truth["input"])[0], prompt_version, default_model_only=True)
         except agent.AgentError as error:
             errors += 1
             if errors == 1:
@@ -145,7 +148,7 @@ def evaluate_agent() -> dict:
         print(f"  no notice could be read ({errors} agent errors). Is GEMINI_API_KEY set?")
         return {"errors": errors}
     table = pd.DataFrame(rows)
-    table.to_csv(EXTRACTION_RESULTS, index=False)
+    table.to_csv(results_path, index=False)
     accuracy = {}
     for check in FIELD_CHECKS:
         scored = table[check].dropna()

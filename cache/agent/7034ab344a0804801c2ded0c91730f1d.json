@@ -1,0 +1,223 @@
+{
+ "fields": {
+  "is_tender": {
+   "value": true,
+   "confidence": 1.0,
+   "evidence": "Órgano de contratación: Consorci Sanitari del Maresme",
+   "evidence_found": true
+  },
+  "cpv_code": {
+   "value": "72000000",
+   "confidence": 0.6,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "cpv_division": {
+   "value": "72",
+   "confidence": 0.6,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "contract_type": {
+   "value": "services",
+   "confidence": 1.0,
+   "evidence": "Servicio gestionado",
+   "evidence_found": true
+  },
+  "estimated_value_eur": {
+   "value": 695960.0,
+   "confidence": 1.0,
+   "evidence": "Valor estimado sin IVA: 695 960,00 EUR",
+   "evidence_found": true
+  },
+  "duration_months": {
+   "value": 36.0,
+   "confidence": 0.5,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "procedure": {
+   "value": "open",
+   "confidence": 1.0,
+   "evidence": "abierto",
+   "evidence_found": true
+  },
+  "lots_number": {
+   "value": 1,
+   "confidence": 0.8,
+   "evidence": "",
+   "evidence_found": null
+  },
+  "price_weight_pct": {
+   "value": 100.0,
+   "confidence": 1.0,
+   "evidence": "precio 100 %, calidad 0 %",
+   "evidence_found": true
+  },
+  "is_framework_agreement": {
+   "value": false,
+   "confidence": 1.0,
+   "evidence": "Acuerdo marco: no",
+   "evidence_found": true
+  },
+  "region": {
+   "value": "ES51",
+   "confidence": 1.0,
+   "evidence": "ES511 (Cataluña)",
+   "evidence_found": true
+  },
+  "buyer_type": {
+   "value": "other",
+   "confidence": 0.8,
+   "evidence": "Consorci Sanitari del Maresme",
+   "evidence_found": true
+  },
+  "language": {
+   "value": "es",
+   "confidence": 1.0,
+   "evidence": "Servicio gestionado de detección y respuesta de amenazas avanzadas (MDR) al Consorci Sanitari del Maresme",
+   "evidence_found": true
+  }
+ },
+ "is_tender": true,
+ "not_tender_reason": "",
+ "market_note": "In IT services, Spanish tenders of this division typically receive a median of 2 bidders (ranging from 1 to 4).",
+ "steps": [
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "Servicio gestionado de detección y respuesta de amenazas avanzadas MDR"
+   },
+   "result": "{'results': [{'code': '33196100', 'division': '33', 'es': 'Aparatos para las personas de avanzada edad', 'en': 'Devices for the elderly'}, {'code': '90731500', 'division': '90', 'es': 'Servicios de detección de gases tóxicos', 'en': 'Toxic gas detection services'}, {'code': '72212512', 'division': '72', 'es': 'Servicios de desarrollo de software de respuesta vocal interactiva', 'en': 'Interactive voice response software development services'}, {'code': '38543000', 'division': '38', 'es': 'Equipo de detección de gases', 'en': 'Gas-detection equipment'}, {'code': '48512000', 'division': '48', 'e…"
+  },
+  {
+   "tool": "parse_amount",
+   "args": {
+    "text": "695 960,00 EUR"
+   },
+   "result": {
+    "amount": 695960.0,
+    "currency": "EUR"
+   }
+  },
+  {
+   "tool": "market_stats",
+   "args": {
+    "cpv_division": "72",
+    "contract_type": "services"
+   },
+   "result": {
+    "scope": "CPV division 72, services",
+    "source": "Spanish award notices in TED, 2018-2022",
+    "bidders": {
+     "n": 5212,
+     "q25": 1.0,
+     "median": 2.0,
+     "q75": 4.0
+    }
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "Servicios de seguridad informática detección de amenazas MDR"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "80533100",
+      "division": "80",
+      "es": "Servicios de formación informática",
+      "en": "Computer training services"
+     },
+     {
+      "code": "79710000",
+      "division": "79",
+      "es": "Servicios de seguridad",
+      "en": "Security services"
+     },
+     {
+      "code": "72700000",
+      "division": "72",
+      "es": "Servicios de red informática",
+      "en": "Computer network services"
+     },
+     {
+      "code": "63513000",
+      "division": "63",
+      "es": "Servicios de información turística",
+      "en": "Tourist information services"
+     },
+     {
+      "code": "80550000",
+      "division": "80",
+      "es": "Servicios de formación en materia de seguridad",
+      "en": "Safety training services"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "servicios de seguridad informática"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "79710000",
+      "division": "79",
+      "es": "Servicios de seguridad",
+      "en": "Security services"
+     },
+     {
+      "code": "80533100",
+      "division": "80",
+      "es": "Servicios de formación informática",
+      "en": "Computer training services"
+     },
+     {
+      "code": "72700000",
+      "division": "72",
+      "es": "Servicios de red informática",
+      "en": "Computer network services"
+     },
+     {
+      "code": "63513000",
+      "division": "63",
+      "es": "Servicios de información turística",
+      "en": "Tourist information services"
+     },
+     {
+      "code": "80550000",
+      "division": "80",
+      "es": "Servicios de formación en materia de seguridad",
+      "en": "Safety training services"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_cpv",
+   "args": {
+    "query": "72000000"
+   },
+   "result": {
+    "results": [
+     {
+      "code": "72000000",
+      "division": "72",
+      "es": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo",
+      "en": "IT services: consulting, software development, Internet and support"
+     }
+    ]
+   }
+  }
+ ],
+ "tokens_in": 15789,
+ "tokens_out": 554,
+ "latency_s": 4.099,
+ "requests": 5,
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "extract-v4"
+}
