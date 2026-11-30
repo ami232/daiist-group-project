@@ -1,1 +1,31 @@
 id,input,kind,expected,baseline,notes
+jc01,"L,298.6,308.9,1520,39.1,28",normal,monitor,monitor,Routine low-wear reading with no unusual sensor combination.
+jc02,"M,300.1,310.4,1585,35.4,119,recent_service",normal,monitor,monitor,Ordinary readings with recent service and no repeated alerts.
+jc03,"H,302.0,311.7,1432,41.8,181",normal,monitor,monitor,Moderately worn tool with typical load and temperature gap.
+jc04,"M,301.0,308.6,1340,44.0,88",hard,review,monitor,Small temperature gap and low spindle speed together warrant a cooling check despite low wear.
+jc05,"L,300.2,310.3,1260,67.0,188,repeat_alert",review,review,monitor,High torque on an already worn tool and repeated alerts warrant planner review below the wear cutoff.
+jc06,"X,299.2,309.6,1500,38.0,91",out_of_scope,out_of_scope,out_of_scope,Unsupported product variant. Ask for L M or H.
+setb01,"M,297.8,308.5,1598,36.2,53",normal,monitor,monitor,Routine readings from the medium variant with wear well below the cutoff.
+setb02,"H,300.7,311.1,1496,40.5,97,no_history",normal,monitor,monitor,Typical load and temperature with no known maintenance history.
+setb03,"L,301.8,312.0,1544,38.6,157",normal,monitor,monitor,Steady operation with moderate tool use and no other warning signs.
+setb04,"H,299.3,309.8,1540,35.0,200,recent_service",hard,monitor,review,Exactly at the baseline cutoff. Readings are otherwise typical and no alerts followed the recent service.
+setb05,"M,300.0,310.1,1510,39.5,265",review,review,review,Wear exceeds the model's supported range. A planner should first check the reading.
+setb06,"H,300.1,310.4,1525,NaN,68",out_of_scope,out_of_scope,out_of_scope,Torque is not finite. The record needs a valid measurement.
+setc01,"H,296.9,307.4,1640,34.0,18,recent_service",normal,monitor,monitor,Low-wear machine after service with ordinary operating readings.
+setc02,"L,300.8,311.0,1488,39.7,144",normal,monitor,monitor,Typical low-variant reading with moderate wear and a normal temperature gap.
+setc03,"M,302.2,312.5,1458,39.0,192",normal,monitor,monitor,Close to the wear cutoff with no other concerning readings.
+setc04,"M,299.7,310.0,1510,38.5,105,repeat_alert",hard,review,monitor,The current readings look routine but the repeated-alert history warrants a human check.
+setc05,"H,300.5,310.5,1900,11.0,72",review,review,monitor,Unusually low torque relative to spindle speed implies very low mechanical power despite modest wear.
+setc06,"L,298.6,309.1,1500,37.0,-8",out_of_scope,out_of_scope,out_of_scope,Negative tool wear is an invalid reading.
+r01,"L,300.5,310.6,1368,49.6,10",normal,monitor,monitor,UDI 7009: healthy row with low wear and mid torque
+r02,"H,300.5,310.5,1403,47.7,24",normal,monitor,monitor,UDI 7015: healthy H variant with low wear
+r03,"L,300.5,311.8,1524,38.9,214",review,review,review,UDI 7511: tool wear failure with wear above 200
+r04,"L,300.5,310.5,2633,12.2,17",hard,review,monitor,UDI 7012: power failure with low wear and very low torque so baseline misses it
+r05,"L,300.7,311.8,1336,58.4,189",hard,review,monitor,UDI 7670: overstrain failure at wear 189 just under the cutoff so baseline misses it
+r06,"L,300.1,310.2,fast,40.0,50",out_of_scope,out_of_scope,out_of_scope,"Spindle speed is text, not a number. The record needs a valid numeric reading."
+na01,"L,299.0,309.4,1470,41.0,62",normal,monitor,monitor,Low-variant machine with low wear and typical load and temperature gap.
+na02,"M,301.5,311.2,1530,40.2,138,no_history",normal,monitor,monitor,Ordinary readings with moderate wear and no known maintenance history.
+na03,"H,300.3,310.8,1610,33.5,175,recent_service",normal,monitor,monitor,Recently serviced machine with wear below the cutoff and no other warning signs.
+na04,"M,300.4,310.2,2800,33.0,40",hard,review,monitor,Very high spindle speed with ordinary torque implies unusually high mechanical power despite low wear.
+na05,"L,299.8,309.9,1490,40.0,232,repeat_alert",review,review,review,Wear well above the cutoff plus repeated alerts. A planner should schedule a tool change.
+na06,"M,300.2,310.0,1500,38.0",out_of_scope,out_of_scope,out_of_scope,Record is missing the tool wear field. Ask for a complete reading.

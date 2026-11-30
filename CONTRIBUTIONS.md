@@ -18,4 +18,4 @@
 
 | Date | Who | What |
 |---|---|---|
-| | | |
+| 2026-11-30 | Nico | Wrote cases na01–na06, merged the team's 30 cases into `eval/cases.csv`, added the scoring rules to `evaluate.py`, drafted the end-to-end evaluation and failures sections |

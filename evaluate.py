@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 import statistics
 import time
 from collections import Counter
@@ -25,14 +26,65 @@ class CaseScores:
     failure_cause: str | None = None
 
 
-def score_case(case: dict, result: dict) -> CaseScores:
-    """Add the team's scoring rules once the product and baseline are agreed.
+LABELS = ("monitor", "review", "out_of_scope")
+REVIEW_THRESHOLD = 0.08  # fault score at which routing_agent stops offering `monitor`
 
-    Use None if a case cannot be scored. Compare the product and the baseline
-    to the same expected outcome. For free text, use the team's validated judge.
-    If the product fails, identify a cause when the evidence supports one.
+
+def product_label(result: dict) -> str:
+    """Collapse the queue action into the three labels used in eval/cases.csv.
+
+    review, priority_review and data_review all send the reading to a planner,
+    so they all count as `review`.
     """
-    return CaseScores()
+    action = result["outputs"]["component_b"]["action"]
+    return action if action in ("monitor", "out_of_scope") else "review"
+
+
+def score_case(case: dict, result: dict) -> CaseScores:
+    """Team scoring rules.
+
+    - Product: correct when its label (product_label) equals `expected`.
+    - Baseline: correct when the `baseline` column equals `expected`.
+    - Component A (fault model): correct when its own signal agrees with
+      `expected`. It signals review when fault_score >= REVIEW_THRESHOLD or
+      the reading is outside the training range. For out_of_scope cases it is
+      correct when the input was rejected as invalid.
+    - Component B (routing agent): only scored when it had a real choice
+      (`monitor` was among its allowed queues) and actually answered. When the
+      fault model forces the queue, B is not scored (None).
+    """
+    expected = (case["expected"] or "").strip().lower()
+    baseline = (case["baseline"] or "").strip().lower()
+    label = product_label(result)
+    a = result["outputs"]["component_a"]
+    b = result["outputs"]["component_b"]
+    product_ok = label == expected
+    baseline_ok = baseline == expected
+
+    if a.get("status") == "invalid_input":
+        a_ok = expected == "out_of_scope"
+        cause = None if product_ok else "input validation rejected a valid reading"
+        return CaseScores(a_ok, None, product_ok, baseline_ok, cause)
+    if expected == "out_of_scope":
+        return CaseScores(False, None, False, baseline_ok, "input validation accepted an invalid reading")
+
+    a_says_review = a["outside_training_range"] or a["fault_score"] >= REVIEW_THRESHOLD
+    a_ok = a_says_review == (expected == "review")
+    b_had_choice = not a_says_review
+    b_answered = b.get("status") == "agent"
+    b_ok = product_ok if (b_had_choice and b_answered) else None
+
+    cause = None
+    if not product_ok:
+        if not b_answered:
+            cause = f"agent unavailable ({b.get('status')}), fallback queue used"
+        elif not b_had_choice:
+            cause = "fault model false alarm (agent had no monitor option)"
+        elif expected == "review":
+            cause = "fault model missed it and the agent kept it in monitor"
+        else:
+            cause = "routing agent escalated a reading the fault model scored low"
+    return CaseScores(a_ok, b_ok, product_ok, baseline_ok, cause)
 
 
 def load_cases() -> list[dict]:
@@ -63,6 +115,7 @@ def evaluate_case(case: dict) -> dict:
         "id": case["id"].strip(),
         "kind": (case["kind"] or "").strip().lower(),
         "review": result["review"],
+        "product_label": product_label(result),
         "component_a_correct": scores.component_a_correct,
         "component_b_correct": scores.component_b_correct,
         "product_correct": scores.product_correct,
@@ -82,6 +135,24 @@ def evaluate_case(case: dict) -> dict:
 def score_summary(rows: list[dict], field: str) -> str:
     scores = [row[field] for row in rows if row[field] is not None]
     return f"{sum(scores)}/{len(scores)} correct" if scores else "unscored"
+
+
+def print_errors(rows: list[dict]) -> None:
+    """Confusion matrix and the errors that matter to a maintenance planner."""
+    for name, field in (("Product", "product_label"), ("Baseline", "baseline")):
+        pairs = [(row["expected"].strip().lower(), row[field].strip().lower()) for row in rows]
+        cells = Counter(pairs)
+        print(f"\n{name} confusion (rows = expected, columns = predicted):")
+        print(" " * 14 + "".join(f"{label:>14}" for label in LABELS))
+        for exp in LABELS:
+            print(f"{exp:<14}" + "".join(f"{cells[(exp, pred)]:>14}" for pred in LABELS))
+        missed = [row["id"] for row, (e, p) in zip(rows, pairs) if e == "review" and p != "review"]
+        alarms = [row["id"] for row, (e, p) in zip(rows, pairs) if e == "monitor" and p == "review"]
+        accepted = [row["id"] for row, (e, p) in zip(rows, pairs) if e == "out_of_scope" and p != "out_of_scope"]
+        reviews = sum(e == "review" for e, _ in pairs)
+        print(f"  review recall {reviews - len(missed)}/{reviews}; missed reviews {missed or 'none'}; "
+              f"false alarms {alarms or 'none'}; invalid accepted {accepted or 'none'}")
+    print()
 
 
 def print_summary(rows: list[dict]) -> None:
@@ -108,6 +179,8 @@ def print_summary(rows: list[dict]) -> None:
     else:
         print("Product vs baseline: no cases with both outcomes scored.")
 
+    print_errors(rows)
+
     failures = Counter(
         row["failure_cause"] or "unclassified"
         for row in rows if row["product_correct"] is False
@@ -123,6 +196,9 @@ def print_summary(rows: list[dict]) -> None:
 
 def main() -> None:
     env.load_env()
+    if not os.environ.get("GEMINI_API_KEY", "").strip():
+        print("WARNING: GEMINI_API_KEY is not set. The routing agent falls back to `review` "
+              "for every valid reading, so these results do not measure the product.\n")
     cases = load_cases()
     rows = []
     for index, case in enumerate(cases, 1):
