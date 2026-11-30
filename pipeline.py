@@ -114,6 +114,25 @@ def run(raw_input: str) -> dict:
     if printed and printed != pred["grade"]:
         reasons.append(f"pack shows Nutri-Score {printed}, model says {pred['grade']}")
 
+    
+    if reasons:
+        outputs.update(
+            nutriscore=pred,
+            agent=None,
+            status="review",
+            message="La estimación está pendiente de revisión.",
+            review_reasons=reasons,
+        )
+        return {
+            "input_summary": _summary(label, pred),
+            "features": features,
+            "outputs": outputs,
+            "versions": dict(VERSIONS),
+            "review": True,
+            "tokens": int(tokens),
+            "cost_eur": round(cost, 6),
+        }
+    
     t0 = time.perf_counter()
     swap = agent.suggest(label, pred)
     timings["agent_s"] = round(time.perf_counter() - t0, 3)

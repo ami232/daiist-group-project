@@ -69,6 +69,21 @@ def grade_badge(grade: str | None, confidence: float | None) -> str:
 
 def render(record: dict) -> tuple[str, str, dict, str]:
     o = record["outputs"]
+    if o.get("status") == "review":
+        label = o.get("vision") or {}
+        printed = label.get("printed_nutriscore")
+
+        if printed in ("A", "B", "C", "D", "E"):
+            badge = f"<div>Nutri-Score leído en el envase: <b>{printed}</b></div>"
+        else:
+            badge = "<div>Nutri-Score pendiente de revisión</div>"
+
+        msg = "<p>La recomendación queda pendiente hasta que se revise la estimación.</p>"
+        status = (
+            f"⚠️ **Pendiente de revisión humana** · {record['latency_s']} s · "
+            f"€{record['cost_eur']:.4f} · {record['tokens']} tokens"
+        )
+        return badge, msg, label, status
     pred = o.get("nutriscore")
     badge = grade_badge(pred["grade"], pred["confidence"]) if pred else '<div style="font-size:15px">Sin Nutri-Score</div>'
     swap = o.get("agent") or {}
