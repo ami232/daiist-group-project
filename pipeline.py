@@ -6,7 +6,7 @@ ExpenseFlow's pipeline: one receipt photo in, one decision and its log record ou
     run(raw_input, variant=None) -> {
         "input_summary": "receipt image 1536x2048, trip T-101",   # no personal data (REQ-4.3)
         "features": {brightness, contrast, blur, min_confidence, is_eur, log_total, n_missing},
-        "outputs":  {"quality", "vision", "agent", "guardrails"},
+        "outputs":  {"quality", "vision", "agent", "guardrails", "bandit" (live requests only)},
         "versions": {vision_model, vision_prompt, agent_model, agent_prompt, variant, policy, ...},
         "review": decision == "pending_review",
         "tokens": int, "cost_eur": float,                          # vision + agent
@@ -19,8 +19,8 @@ upload as `upload__T-104.jpg`; eval/ inputs are named the same way). No valid tr
 receipt goes to review (NO_TRIP). A path that is not a readable image raises InputError: the app
 shows it as an error and logs nothing (design §12).
 
-`variant=None` means a live request: the bandit picks the agent's prompt variant (task 7; until
-then "balanced"). The evaluation, the reference set and the drift demo pass EVAL_VARIANT (REQ-12.5).
+`variant=None` means a live request: the Thompson bandit (receipts/bandit.py, task 7) picks the
+agent's prompt variant from the prior and every rated live request in the logs. The evaluation, the reference set and the drift demo pass EVAL_VARIANT (REQ-12.5).
 
 Features are left out when they can't be computed, never NaN (REQ-8.5): an unreadable field has
 no log_total, a failed vision call has no min_confidence.
@@ -30,13 +30,13 @@ import math
 import re
 from pathlib import Path
 
-from receipts import agent, llm, policy, quality, rules, vision
+from receipts import agent, bandit, llm, policy, quality, rules, vision
 
 ROOT = Path(__file__).resolve().parent
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 TRIP_ID = re.compile(r"^T-\d{3}$")
 EVAL_VARIANT = "balanced"  # fixed variant for evaluate, reference and drift-demo (REQ-12.5)
-BANDIT_VERSION = "none"  # task 7 replaces this with the Thompson bandit
+BANDIT_VERSION = bandit.VERSION
 
 # Fields counted in the `n_missing` feature.
 COUNTED_FIELDS = ("merchant", "city", "date", "time", "total", "currency")
@@ -55,8 +55,9 @@ def run(raw_input: str, variant: str | None = None) -> dict:
         raise InputError(f"{path.name} is not an image that can be read (JPEG or PNG)")
     v = vision.extract(q)
 
+    snapshot = None
     if variant is None:
-        variant, bandit_state = choose_variant()
+        variant, bandit_state, snapshot = choose_variant()
     else:
         bandit_state = "fixed"
     a = agent.decide(v.fields, trip_id, variant)
@@ -70,6 +71,7 @@ def run(raw_input: str, variant: str | None = None) -> dict:
             "vision": v.summary(),
             "agent": a.summary(),
             "guardrails": d.summary(),
+            **({"bandit": snapshot} if snapshot else {}),
         },
         "versions": versions(variant),
         "review": d.review,
@@ -109,9 +111,9 @@ def trip_id_from(path: Path) -> str | None:
     return candidate if TRIP_ID.match(candidate) else None
 
 
-def choose_variant() -> tuple[str, str]:
-    """(variant, bandit_state) for a live request. Task 7 puts the Thompson bandit here."""
-    return EVAL_VARIANT, "not_built"
+def choose_variant() -> tuple[str, str, dict]:
+    """(variant, bandit_state, snapshot) for a live request: Thompson sampling (REQ-12.1)."""
+    return bandit.choose()
 
 
 def features(q: quality.Quality, v: vision.Vision) -> dict[str, float]:

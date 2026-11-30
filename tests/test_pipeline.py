@@ -68,7 +68,7 @@ def test_a_record_the_logbook_accepts(gemini, tmp_path):
     r = pipeline.run(photo(tmp_path))
     full = {"id": "x", "timestamp": "t", "latency_s": 1.0} | r
     assert logbook.validate(full) == []
-    assert set(r["outputs"]) == {"quality", "vision", "agent", "guardrails"}
+    assert set(r["outputs"]) == {"quality", "vision", "agent", "guardrails", "bandit"}  # a live request
     assert (r["decision"], r["amount_eur"], r["reason_codes"], r["review"]) == ("to_pay", 20.0, ["OK"], False)
     json.dumps(r, allow_nan=False)
 
@@ -141,8 +141,11 @@ def test_an_unknown_trip_goes_to_review(gemini, tmp_path):
 def test_live_requests_get_a_variant_and_evaluation_a_fixed_one(gemini, tmp_path):
     live = pipeline.run(photo(tmp_path))
     fixed = pipeline.run(photo(tmp_path), variant=pipeline.EVAL_VARIANT)
-    assert live["variant"] == "balanced" and live["bandit_state"] == "not_built"
+    assert live["variant"] in agent.VARIANTS and live["bandit_state"] in ("thompson", "prior_only")
+    assert set(live["outputs"]["bandit"]["draws"]) == set(agent.VARIANTS)
+    assert live["versions"]["bandit"] == "thompson-v1"
     assert fixed["variant"] == "balanced" and fixed["bandit_state"] == "fixed"
+    assert "bandit" not in fixed["outputs"]
 
 
 def test_the_second_run_comes_from_the_cache(gemini, tmp_path):

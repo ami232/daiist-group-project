@@ -256,15 +256,17 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
 
 - [ ] **7. Bandit (RL bonus)** — *Sun 29*
 
-  - [ ] 7.1 `receipts/bandit.py`
+  - [x] 7.1 `receipts/bandit.py`
     - Reward mapping, posteriors rebuilt from the logs, Thompson choice
     - Prior from 5.3 → `monitoring/bandit_prior.json` (×0.2, `source: sim`)
     - Unit tests
     - _Requirements: REQ-12.1–12.4_ · _Depends on: 5.3_ · ~1.5 h
+    - **Done 2026-11-30:** `reward(decision, feedback)`: 👍 on to_pay/rejected 1, 👍 on pending_review 0.5, 👎 0, unrated None. `posteriors(logs)` = prior + every rated live request (bandit_state ≠ `fixed`), recomputed on every request; the 90 % interval from 4,000 Beta draws (no scipy). `choose()` draws θ per arm and takes the largest; if the logs can't be read → prior only, `bandit_state: "prior_only"`. **Prior** (`uv run python -m receipts.bandit`, also written by `evaluate.py agent`): Beta(1, 1) + 0.2 × the 33 rewards of 5.3 → strict Beta(6.2, 2.4) mean 0.721, balanced and lenient Beta(6.4, 2.2) mean 0.744: nearly flat, as 5.3 predicted, so live ratings decide. 17 tests in `tests/test_bandit.py` (reward, prior = committed file, posteriors, fixed runs ignored, Thompson converges to the arm reviewers like, every arm explored on a flat history, the fallback)
 
-  - [ ] 7.2 Wire it into the live path
+  - [x] 7.2 Wire it into the live path
     - Show the variant in the App tab; Monitoring view: posterior means and intervals, selection share, `n_real`
     - _Requirements: REQ-12, REQ-10.3_ · _Depends on: 7.1, 6.2_ · ~1.5 h
+    - **Done 2026-11-30:** `pipeline.choose_variant()` → `bandit.choose()` for `variant=None`; the record gets `bandit_state: "thompson"`, `versions.bandit = "thompson-v1"` and `outputs.bandit` (the draws and the posteriors used), so every choice can be traced; fixed-variant runs (evaluate, reference, drift demo) are untouched. App tab already showed the variant and state. Monitoring tab: "Prompt-variant bandit" with the posterior table (mean, 90 % interval, prior mean, simulated weight 6.6, `n_real`, mean real reward) and the share of requests per arm over time. **Loop checked locally:** `serve(r05a__T-103.jpg)` → Thompson picked balanced (draws strict 0.45, balanced 0.86, lenient 0.81) → To pay €26.67; 👍 → balanced α 6.9 → 7.9, `n_real` 1 → 2. `check.py` passes; 274 tests pass. Note: strict and lenient answers aren't in the committed cache, so a live request on those arms calls Gemini (~€0.0012)
 
   - [ ] 7.3 Real feedback session on the live app
     - The team acts as reviewers, ≥30 rated requests; `export-logs`; posteriors before and after

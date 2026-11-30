@@ -28,6 +28,7 @@ import env
 import logbook
 import monitor
 import pipeline
+from receipts import bandit
 from receipts import policy
 
 env.load_env()
@@ -193,7 +194,7 @@ def on_refresh():
     else:
         drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
     return (alert_text, monitor.summary(logs), monitor.quality(logs), monitor.queues(logs),
-            monitor.per_day(logs), drift_table)
+            monitor.per_day(logs), drift_table, bandit.posterior_table(logs), bandit.selection_share(logs))
 
 
 with gr.Blocks(title=TITLE) as demo:
@@ -237,8 +238,16 @@ with gr.Blocks(title=TITLE) as demo:
             queue_plot = gr.BarPlot(x="day", y="requests", color="decision", label="Requests per day and decision", height=300)
             day_table = gr.Dataframe(label="Queues per day", interactive=False)
         drift_table = gr.Dataframe(label=f"Drift: PSI of the last {monitor.WINDOW} requests against the reference set", interactive=False)
+        gr.Markdown(
+            "### Prompt-variant bandit\n"
+            "Thompson sampling picks the agent's prompt (strict / balanced / lenient) for each request. "
+            "Reward from the reviewer: 👍 on an automatic decision = 1, 👍 on *pending review* = 0.5, 👎 = 0. "
+            "The prior is simulated from the 33 evaluation cases, weighted × 0.2; *n_real* counts the rated live requests."
+        )
+        bandit_table = gr.Dataframe(label="Posterior per arm (prior + real ratings)", interactive=False)
+        selection_plot = gr.LinePlot(x="time", y="share", color="arm", label="Share of requests per arm over time", height=260)
         gr.Markdown(f"<small>{LOG_TARGET}</small>")
-        outputs = [alert_box, summary_table, quality_plot, queue_plot, day_table, drift_table]
+        outputs = [alert_box, summary_table, quality_plot, queue_plot, day_table, drift_table, bandit_table, selection_plot]
         refresh.click(on_refresh, None, outputs, api_name=False)
         demo.load(on_refresh, None, outputs, api_name=False)
 

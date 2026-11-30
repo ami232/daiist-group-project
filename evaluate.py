@@ -39,7 +39,7 @@ from pydantic import BaseModel, Field
 
 import env
 import pipeline
-from receipts import agent, llm, policy, quality, rules, vision
+from receipts import agent, bandit, llm, policy, quality, rules, vision
 
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
@@ -269,7 +269,9 @@ def agent_evaluation() -> pd.DataFrame:
 
     confusion = confusion_tables(table)
     confusion.to_csv(AGENT_CONFUSION, index=False)
-    print(f"Wrote {AGENT_CONFUSION.relative_to(ROOT)}.\n")
+    print(f"Wrote {AGENT_CONFUSION.relative_to(ROOT)}.")
+    bandit.write_prior(AGENT_RESULTS)  # REQ-12.4: the bandit's simulated prior, × 0.2
+    print(f"Wrote {bandit.PRIOR_FILE.relative_to(ROOT)}.\n")
     print_agent_summary(table, confusion)
     return table
 
