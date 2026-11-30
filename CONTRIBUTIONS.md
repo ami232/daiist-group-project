@@ -7,7 +7,7 @@
 | Sergio | sergiogarsa | All the code of the prototype: the three components, pipeline, evaluation, monitoring; first draft of REPORT |
 | Eloy | eloysz | Branch with the prototype; review behaviour fix; independent labels of the agent's outputs |
 | Mariano | mdelpreeieu | Fork and collaborators; deploy on Render; final checks and submission |
-| Paul | [pending] | Independent labels of the agent's outputs; agreement between labellers |
+| Paul | Pkh2023 | Independent labels of the agent's outputs; agreement between labellers |
 | Miguel | gordon16 | Test with our own phone photos; demo cases; backup video |
 | Aitana | Aiitanadh | Product idea; coordination; merge into main; REPORT and contributions; presentation |
 
