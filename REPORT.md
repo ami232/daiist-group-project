@@ -3,7 +3,7 @@
 - **Team** (Blackboard group name): Damage Claim Triage (Yasmin, Manu, Eva)
 - **Section**: 
 - **App URL** (on Render): 
-- **Final commit** (tag `final`): `6df7352` (`git rev-parse final`)
+- **Final commit** (tag `final`): see tag `final` on this repo (`git rev-parse final`)
 
 *At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
 
