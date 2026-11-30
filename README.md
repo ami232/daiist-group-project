@@ -43,7 +43,7 @@ uv run python tests/test_monitor.py                                    # the Mon
 uv run python tests/test_evidence.py                                   # the evidence check is display only; no confidence for out-of-scope answers
 uv run python tests/test_bandit.py                                     # the bandit chooses for served requests only, and real thumbs move it
 uv run python scripts/compare_prompts.py                               # bonus: both prompts on the same 40 notices -> eval/prompt_comparison.json
-uv run python scripts/simulate_bandit.py --p-a 0.75 --p-b 0.70 --rounds 20   # bonus: simulated warm-up of the prompt bandit -> monitoring/bandit_warmup.json
+uv run python scripts/simulate_bandit.py                               # bonus: warm-up of the prompt bandit, expected counts from eval/prompt_comparison.json -> monitoring/bandit_warmup.json
 ```
 
 | Where | What |

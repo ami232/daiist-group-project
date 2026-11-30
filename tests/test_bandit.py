@@ -78,13 +78,41 @@ def test_real_thumbs_move_the_policy():
         config.BANDIT_ENABLED, config.BANDIT_EPSILON, bandit.WARMUP_FILE = saved_flag, saved_eps, saved_file
 
 
-def test_committed_warmup_leaves_room_for_real_feedback():
-    """The warm-up in the repo is small and simulated, and the table starts with it."""
+def test_committed_warmup_is_the_expected_counts():
+    """The warm-up in the repo: 10 simulated ratings per prompt, thumbs up = 10 x the prompt's measured share of
+    notices with all key fields right. No random draw, and small enough for one real rating to change the choice."""
     warmup = json.loads((config.ROOT / "monitoring" / "bandit_warmup.json").read_text(encoding="utf-8"))
-    assert warmup["simulated"] is True and warmup["rounds"] <= 20 and warmup["epsilon"] == config.BANDIT_EPSILON
-    assert sum(row["n"] for row in warmup["arms"].values()) == warmup["rounds"]
+    measured = {row["prompt_version"]: row["all_key_fields_right"]
+                for row in json.loads((config.ROOT / "eval" / "prompt_comparison.json").read_text(encoding="utf-8"))["prompts"]}
+    assert warmup["simulated"] is True and warmup["ratings_per_prompt"] == 10 and "seed" not in warmup
+    for arm in bandit.ARMS:
+        assert warmup["arms"][arm]["n"] == 10 and abs(warmup["arms"][arm]["reward"] - 10 * measured[arm]) < 1e-9
     table = bandit.state(NO_LOGS)
-    assert all(table[arm]["simulated_n"] == warmup["arms"][arm]["n"] and table[arm]["real_n"] == 0 for arm in bandit.ARMS)
+    assert table[A] == {"simulated_n": 10, "real_n": 0, "real_thumbs_up": 0.0, "mean_reward": 0.75}
+    assert table[B] == {"simulated_n": 10, "real_n": 0, "real_thumbs_up": 0.0, "mean_reward": 0.7}
+
+    saved_flag, saved_eps = config.BANDIT_ENABLED, config.BANDIT_EPSILON
+    try:
+        config.BANDIT_ENABLED, config.BANDIT_EPSILON = True, 0.0
+        assert bandit.choose(NO_LOGS) == A
+        assert bandit.choose(rated(A, [-1])) == B                 # one real thumbs down on the leader is enough
+        assert bandit.choose(rated(B, [1, 1])) == A and bandit.choose(rated(B, [1, 1, 1])) == B
+        live = rated(A, [1, -1])                                  # the two ratings the live logs had on 30 Nov 2026
+        assert bandit.state(live)[A]["mean_reward"] == 0.708 and bandit.choose(live) == A
+        assert bandit.choose(pd.concat([live, rated(B, [1])], ignore_index=True)) == B
+        assert bandit.choose(pd.concat([live, rated(A, [-1])], ignore_index=True)) == B
+    finally:
+        config.BANDIT_ENABLED, config.BANDIT_EPSILON = saved_flag, saved_eps
+
+
+def test_snapshot_matches_the_warmup():
+    """monitoring/bandit_table_at_start.json is the table the committed warm-up gives, and the seed-0 run is only a record."""
+    snapshot = json.loads((config.ROOT / "monitoring" / "bandit_table_at_start.json").read_text(encoding="utf-8"))
+    assert snapshot["table_from_the_warmup_only"] == bandit.state(NO_LOGS)
+    assert snapshot["table_in_the_live_app"] == bandit.state(rated(A, [1, -1]))
+    record = json.loads((config.ROOT / "monitoring" / "bandit_warmup_random_seed0.json").read_text(encoding="utf-8"))
+    assert record["seed"] == 0 and record["arms"][B] == {"n": 3, "reward": 0.0}
+    assert bandit.WARMUP_FILE.name == "bandit_warmup.json"        # the app reads the expected counts, not the record
 
 
 def _spy_on_agent(seen: list):

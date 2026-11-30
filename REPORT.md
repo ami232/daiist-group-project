@@ -345,7 +345,9 @@ cases a day that would be. Go / no-go / go with conditions: the conditions, and 
 (`bidsense/bandit.py`; on since 30 Nov 2026 with epsilon 0.1: `BANDIT_ENABLED` and `BANDIT_EPSILON` in `config.py`) that chooses,
 for the requests the app serves, between two extraction
 prompts (`extract-v3`, and `extract-v4`, the same with step-by-step instructions); reward 1 for 👍 and 0 for 👎 on the request that used the prompt; the
-policy is rebuilt from the logs before each request; a simulated warm-up (`scripts/simulate_bandit.py`) is
+policy is rebuilt from the logs before each request; a simulated warm-up (`scripts/simulate_bandit.py`: 10 simulated ratings per
+prompt, thumbs up = 10 x the prompt's share of notices with all key fields right, no random draw; the first, random warm-up is kept
+as a record in `monitoring/bandit_warmup_random_seed0.json`) is
 stored apart in `monitoring/bandit_warmup.json` and shown in its own column in the Monitoring tab. The evaluation above does not go
 through the bandit: it reads every input with `extract-v3`. Both prompts measured on the same 40 notices:
 `eval/prompt_comparison.json` (`scripts/compare_prompts.py`). The bandit table when it was turned on:

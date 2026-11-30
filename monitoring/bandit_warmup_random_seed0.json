@@ -1,0 +1,22 @@
+{
+ "note": "Record only: the app does not read this file. First warm-up of the bandit (30 Nov 2026): 20 random rounds of the epsilon-greedy policy, seed 0. extract-v4 got 3 pulls and 0 thumbs up, a 2.7% draw at a probability of 0.70. Over 2,000 seeds the same warm-up leaves extract-v3 ahead in 62%, extract-v4 ahead in 35%, and extract-v4 at exactly 0 in 15%. The team replaced it the same day with expected counts (monitoring/bandit_warmup.json), so no draw decides the start.",
+ "simulated": true,
+ "created": "2026-11-30",
+ "rounds": 20,
+ "epsilon": 0.1,
+ "assumed_thumbs_up_probability": {
+  "extract-v3": 0.75,
+  "extract-v4": 0.7
+ },
+ "seed": 0,
+ "arms": {
+  "extract-v3": {
+   "n": 17,
+   "reward": 13.0
+  },
+  "extract-v4": {
+   "n": 3,
+   "reward": 0.0
+  }
+ }
+}
