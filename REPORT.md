@@ -80,7 +80,7 @@ the procedure families come from Bruno's Moysi Voice AI project. Everything else
 | Training phrases for B (`data/phrases.csv`) | First turn of the synthetic chat tests of Moysi Voice AI (no real callers), plus phrases written for this project (`data/extra_phrases.csv`) | 570 phrases, 16 categories | Own work; synthetic |
 | Drift reference (`eval/reference.csv`) | 45 phrases from the set above, kept out of B's final training | 45 | Own work |
 | Shifted inputs (`eval/shifted.csv`) | The same kind of requests in English, French, German, Portuguese and Catalan | 12 | Own work |
-| Evaluation cases (`eval/cases.csv`) | Written by the team | TODO (part A) | Own work |
+| Evaluation cases (`eval/cases.csv`) | Written by the team | 51 (16 normal, 22 hard, 7 review, 6 out of scope) | Own work |
 
 **No personal data.** Real municipality names were replaced by fictional ones
 (`scripts/build_dataset.py`), phrases with digits that could be phone or ID numbers were dropped,
@@ -173,11 +173,6 @@ Our verdict is go with conditions: revisit the threshold once there is more data
 
 The evidence: at 0.10, across the 51 cases, 19.6% of calls go to review (down from 53%). The product is right 90% of the time (up from 67%), counting false alarms as errors, while the simple switchboard is right 12%; precision rises from 5.6% to 20%. Against this, among the 7 cases that should go to a person, the share sent to review drops from 86% to 57%. Above all, everything rests on a single error, so the evidence is very thin and the threshold may be fitted to that one case.
 
-
-## Bonus: reinforcement learning
-
-> TODO (part F) or delete this section.
-
 ## How to run it
 
 Only `GEMINI_API_KEY` is needed (free key: https://aistudio.google.com/apikey). Follow SETUP.md.
@@ -194,8 +189,7 @@ training script, the app screens, the monitoring changes and the evaluation scri
 the first draft of the training phrases in `data/extra_phrases.csv`, which the team reviewed.
 Gemini is part of the product (component A and the LLM judge). The problem, the components and
 how they connect, the metrics, the thresholds, the review rule, the evaluation cases, our own
-labels and the analysis in this report are the team's. TODO: each member adds how they used AI
-in their part.
+labels and the analysis in this report are the team's. How each member used AI in their part:
 
 Manuela (part A) used Claude to understand the project and the category definitions, to review the format of her cases, add them to the CSV, and guide the evaluation and git steps. The case phrases, their kinds and their expected answers were written and decided by Manuela.
 
