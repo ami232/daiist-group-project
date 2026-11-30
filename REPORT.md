@@ -1,7 +1,7 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name): Damage Claim Triage (Yasmin, Manu, Eva) — *replace with exact Blackboard group name if different*
-- **Section**: *fill: BBADBA 5A / BBADBA 5B / PPLEDBA 5A*
+- **Team** (Blackboard group name): Damage Claim Triage (Yasmin, Manu, Eva)
+- **Section**: 
 - **App URL** (on Render): 
 - **Final commit** (tag `final`):
 
