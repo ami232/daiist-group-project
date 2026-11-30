@@ -192,7 +192,8 @@ def on_refresh():
         drift_table = monitor.drift(reference, monitor.live_features(logs))
     else:
         drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
-    return alert_text, monitor.summary(logs), monitor.quality(logs), drift_table
+    return (alert_text, monitor.summary(logs), monitor.quality(logs), monitor.queues(logs),
+            monitor.per_day(logs), drift_table)
 
 
 with gr.Blocks(title=TITLE) as demo:
@@ -232,9 +233,12 @@ with gr.Blocks(title=TITLE) as demo:
         alert_box = gr.Markdown()
         summary_table = gr.Dataframe(label="Summary", interactive=False)
         quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=300)
+        with gr.Row():
+            queue_plot = gr.BarPlot(x="day", y="requests", color="decision", label="Requests per day and decision", height=300)
+            day_table = gr.Dataframe(label="Queues per day", interactive=False)
         drift_table = gr.Dataframe(label=f"Drift: PSI of the last {monitor.WINDOW} requests against the reference set", interactive=False)
         gr.Markdown(f"<small>{LOG_TARGET}</small>")
-        outputs = [alert_box, summary_table, quality_plot, drift_table]
+        outputs = [alert_box, summary_table, quality_plot, queue_plot, day_table, drift_table]
         refresh.click(on_refresh, None, outputs, api_name=False)
         demo.load(on_refresh, None, outputs, api_name=False)
 

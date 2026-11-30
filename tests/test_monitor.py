@@ -53,3 +53,58 @@ def test_one_per_photo():
     inputs = ["eval/inputs/r15a__T-101.jpg", "eval/inputs/r15a__T-114.jpg", "eval/inputs/r21a__T-101.jpg",
               "eval/inputs/r15a__T-105.jpg", "eval/inputs/foreign/f01__T-112.jpg"]
     assert main.one_per_photo(inputs) == [inputs[0], inputs[2], inputs[4]]
+
+
+# --- Task 6.2: the Monitoring tab's views ---------------------------------------
+
+def _logs():
+    """Four requests over two Madrid days, as logbook.load() returns them."""
+    return pd.DataFrame({
+        "timestamp": pd.to_datetime(["2026-11-29T10:00Z", "2026-11-29T11:00Z", "2026-11-29T23:30Z", "2026-11-30T09:00Z"], utc=True),
+        "decision": ["to_pay", "pending_review", "to_pay", "rejected"],
+        "amount_eur": [26.67, 0.0, 40.0, 0.0],
+        "reason_codes": [["OVER_CAP"], ["CLIENT_MEAL_SUSPECTED"], ["OK"], ["NOT_A_RECEIPT"]],
+        "review": [False, True, False, False],
+        "feedback": [1.0, -1.0, None, None],
+        "f_min_confidence": [0.9, 0.8, 1.0, 0.95],
+        "variant": ["balanced"] * 4,
+        "latency_s": [4.0] * 4,
+        "cost_eur": [0.0024] * 4,
+    })
+
+
+def test_quality_plots_the_four_signals():
+    signals = set(monitor.quality(_logs())["signal"])
+    assert signals == {"share sent to review", "share 👎 (of rated)", "share not a receipt", "mean lowest field confidence"}
+
+
+def test_not_a_receipt_share_comes_from_the_reason_code():
+    q = monitor.quality(_logs(), freq="D")
+    share = q[q["signal"] == "share not a receipt"]["value"]
+    assert share.sum() == 1.0  # the one fine, on the day it was logged
+
+
+def test_queues_count_per_madrid_day():
+    # 23:30 UTC on the 29th is already the 30th in Madrid
+    q = monitor.queues(_logs()).set_index(["day", "decision"])["requests"]
+    assert q[("2026-11-29", "to_pay")] == 1 and q[("2026-11-30", "to_pay")] == 1
+    assert q[("2026-11-30", "rejected")] == 1
+
+
+def test_per_day_sums_only_what_was_approved_automatically():
+    table = monitor.per_day(_logs()).set_index("day")
+    assert table.loc["2026-11-29", "€ approved automatically"] == 26.67
+    assert table.loc["2026-11-30", "€ approved automatically"] == 40.0
+    assert table.loc["2026-11-29", "pending_review"] == 1
+
+
+def test_views_survive_empty_logs():
+    empty = pd.DataFrame()
+    assert monitor.queues(empty).empty and monitor.per_day(empty).empty and monitor.quality(empty).empty
+
+
+def test_thumbs_down_alert_needs_20_ratings():
+    logs = pd.concat([_logs()] * 5, ignore_index=True)  # 20 requests, 10 rated, half 👎
+    assert monitor.alerts(logs, None) == []
+    logs = pd.concat([_logs()] * 10, ignore_index=True)  # 20 rated, half 👎 > 20 %
+    assert any("👎" in message for message in monitor.alerts(logs, None))
