@@ -318,6 +318,11 @@ def component_b(row: pd.Series, a: dict) -> dict:
         return {"decision": "keep", "new_flight": "", "confidence": "high", "mode": "low risk, no agent call",
                 "message_to_passenger": f"Your connection to {row['out_dest']} on {row['out_flight']} at {row['out_sched_dep']} is on track. Please head to your connecting gate after landing.",
                 "reason_for_desk": f"Risk {a['risk']:.0%} is below {AGENT_FROM:.0%}.", "tool_calls": [], "tokens": 0, "cost_eur": 0.0}
+    # Hub the risk model never saw (e.g. LAX): no Gemini call. The rules draft a suggestion
+    # and a person decides (review_reasons always flags these). Fast, and the agent never
+    # acts on a risk score we cannot trust.
+    if not a["hub_trained"]:
+        return {**_fallback_agent(row, a, ""), "mode": f"rules only (model not trained at {a['hub']}; a person decides)"}
     if not os.environ.get("GEMINI_API_KEY", "").strip():
         return _fallback_agent(row, a, "GEMINI_API_KEY not set")
     try:
@@ -396,7 +401,9 @@ def run(raw_input: str) -> dict:
         "outputs": {"component_a": a, "component_b": b_out, "rl": rl_out},
         "versions": {"component_a": str(meta.get("version", "unknown")),
                      "component_b": (f"{b['model']}/{PROMPT_VERSION}" if b["mode"] == "gemini"
-                                     else "no-agent-low-risk" if b["mode"].startswith("low risk") else f"rules-fallback/{PROMPT_VERSION}")},
+                                     else "no-agent-low-risk" if b["mode"].startswith("low risk")
+                                     else "rules-untrained-hub" if b["mode"].startswith("rules only")
+                                     else f"rules-fallback/{PROMPT_VERSION}")},
         "review": bool(reasons),
         "tokens": int(b.get("tokens", 0)),
         "cost_eur": float(round(b.get("cost_eur", 0.0), 6)),

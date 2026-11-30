@@ -15,8 +15,14 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
-NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds 0.25 (the usual "large shift" level)...
+NOISE_MULTIPLE = 3     # ...and 3 times the PSI expected by chance (psi_noise): with 40 reference and 20 live inputs, 0.9
+PSI_SMOOTHING = 0.5    # half a count added to every bin: with 20 inputs and 5 bins a bin is often empty by chance,
+                       # and an empty bin alone gives PSI ~1.5
+MIN_FEATURES = 1       # a drift alert needs at least this many features over their threshold at once
+# Chosen with data_prep/drift_settings.py (eval/drift_settings.csv): on 500 random batches of 20 everyday
+# ORD/DEN connections this gives 5% false alarms (template settings: 76%), and it caught 100% of batches of
+# 12 LAX connections. Smoothing alone: 34% false alarms; requiring 2 features at once: 8%, but only 88% of LAX.
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
 THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
@@ -38,7 +44,7 @@ def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
     return np.searchsorted(edges, values, side="right")
 
 
-def psi(reference, current, bins: int = PSI_BINS) -> float:
+def psi(reference, current, bins: int = PSI_BINS, smoothing: float | None = None) -> float:
     """Population stability index of `current` against `reference`.
 
     0 means the same distribution; the usual rule of thumb is < 0.1 stable,
@@ -51,8 +57,10 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
+    smoothing = PSI_SMOOTHING if smoothing is None else smoothing
+    expected = np.bincount(ref_bins, minlength=n_bins) + smoothing
+    actual = np.bincount(cur_bins, minlength=n_bins) + smoothing
+    expected, actual = expected / expected.sum(), actual / actual.sum()
     expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
@@ -71,20 +79,28 @@ def load_reference() -> pd.DataFrame | None:
     return pd.read_csv(REFERENCE_FILE) if REFERENCE_FILE.is_file() else None
 
 
-def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
+def drift(reference: pd.DataFrame, current: pd.DataFrame, smoothing: float | None = None,
+          multiple: float | None = None, min_features: int | None = None) -> pd.DataFrame:
     """PSI per feature, and whether it alerts. Both frames have one column per feature (no `f_` prefix).
 
-    The rule: alert when PSI exceeds PSI_ALERT *and* NOISE_MULTIPLE times what
-    chance alone would give with these sample sizes.
+    The rule: a feature is over its threshold when its PSI exceeds PSI_ALERT *and*
+    NOISE_MULTIPLE times what chance alone would give with these sample sizes; it
+    alerts when at least MIN_FEATURES features are over their thresholds at once.
+    The keyword arguments override the settings above (data_prep/drift_settings.py uses them).
     """
+    multiple = NOISE_MULTIPLE if multiple is None else multiple
+    min_features = MIN_FEATURES if min_features is None else min_features
     rows = []
     for feature in reference.columns:
         if feature in current.columns:
-            value = psi(reference[feature], current[feature])
+            value = psi(reference[feature], current[feature], smoothing=smoothing)
             noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
-            threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
+            threshold = max(PSI_ALERT, multiple * noise)
             rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": bool(value > threshold)})
-    return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
+    report = pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
+    if report["alert"].sum() < min_features:
+        report["alert"] = False
+    return report
 
 
 def live_features(logs: pd.DataFrame) -> pd.DataFrame:
@@ -103,8 +119,8 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
         "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
-    if "f_confidence" in df:
-        signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+    if "f_risk" in df:  # our model's mean predicted risk: a sudden change is worth a look
+        signals["mean risk"] = df["f_risk"].resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 

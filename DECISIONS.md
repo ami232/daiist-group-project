@@ -60,13 +60,15 @@ Also chosen by Tomás on 27 Nov: the agent keeps three actions (keep / rebook / 
 | 26 | **Drift set: LAX, same months as the test** | Different flight lengths, congestion and weather; same months, so the shift is the hub, not the season | Newark during its spring-2025 crisis | chosen by Tomás |
 | 27 | **Drift features: continuous ones only** (slack, departure delay, flight time, distance, recent hub delay, scheduled arrivals per hour) **plus the risk** | `monitor.py` treats a feature with 5 or fewer distinct values as categories, and any new value then looks like drift (false alarms) | Fewer, the clearest 3–4 | chosen by Tomás |
 | 28 | **One set of costs everywhere:** the agent's `compare_costs` tool uses the business case's numbers (€225 per miss handled after landing, 30% saved by acting early, €40 per false alarm); break-even risk ≈ 37% | Consistent numbers in the app, the report and the presentation | Separate agent costs (€15 rebooking, €180 overnight) | chosen by Tomás |
+| 29 | **No Gemini at hubs the model was not trained on** (e.g. LAX): the rules draft a suggestion and a person decides | The risk score is not reliable there, so the agent should not act on it; it also keeps the drift demo (and `check.py`, which stops after 15 minutes) fast, since every LAX case used to call Gemini | LOW thinking for every call; Gemini 3.6 as the main model; no change | chosen by Tomás |
+| 30 | **Drift alert: smoothing (half a count per bin) and 3 times the chance level** (PSI above 0.25 and above 3 × what chance gives) | Tested on the real data with `data_prep/drift_settings.py`: 5% false alarms on random batches of 20 everyday ORD/DEN connections, and 100% of LAX batches caught. The template settings gave 76% false alarms, because with 20 inputs a bin is often empty by chance | Smoothing only (34% false alarms); 2 features at once (8%, but caught only 88% of LAX); both (0%, but caught only 31% of LAX) | chosen by Tomás |
 
 ## Still open
 
 - Rerun `data_prep/threshold_table.py` to see how many reviews a day the 30–50% band gives (#25)
 - Ranges for the value assumptions (#6)
 - Product name
-- Test cases (`eval/cases.csv`, 30+), reference and shifted sets, LLM judge and our 20+ labels
+- LLM judge and our 20+ labels (the test cases, reference and shifted sets are done)
 - RL bonus: a bandit that learns the threshold or the message style from feedback
 
 ## Limitations (for the report)
