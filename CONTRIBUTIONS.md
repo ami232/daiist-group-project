@@ -29,5 +29,5 @@ Project period: 18–30 November 2026
 | 18–30 Nov 2026 | Wilrick | Analysed system failures, limitations and potential improvements. |
 | 18–30 Nov 2026 | Jimena | Presentation preparation and organisation of project findings (pending confirmation). |
 | 18–30 Nov 2026 | Jimena | Demo preparation and final documentation review (pending confirmation). |
-| 28 Nov 2026 | Adam | Prepared the data section, covering data sources, training periods, privacy measures and limitations. |
-| 30 Nov 2026 | Adam | Completed the application instructions, AI use disclosure and team contribution documentation. |
+| 18-30 Nov 2026 | Adam | Prepared the data section, covering data sources, training periods, privacy measures and limitations. |
+| 20-30 Nov 2026 | Adam | Completed the application instructions, AI use disclosure and team contribution documentation. |
