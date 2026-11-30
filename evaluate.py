@@ -20,6 +20,8 @@ Optional columns of cases.csv:
     claim      the customer's claim text, when `input` is a photo path. Keep `input`
                a bare path (`eval/inputs/c01.jpg`): check.py checks that every input
                starting with `eval/` is an existing file, so `photo | text` fails there.
+               If the claim is inside `input` instead, either order works
+               (`photo | claim` or `claim | photo`); see pipeline.parse_input.
     value_eur  the order value, to exercise the high-value review rule.
 
 Everything is written to eval/results.csv (one row per case) and printed, so

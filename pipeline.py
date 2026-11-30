@@ -19,13 +19,16 @@ check.py all read it:
         "cost_eur": float,             # cost of this request in euros
     }
 
-`raw_input` is one string (the App tab builds it this way; in eval/cases.csv keep
-`input` a bare photo path and put the text in the `claim` column, because check.py
-requires every `eval/...` input to be an existing file, see eval/README.md):
+`raw_input` is one string. Both photo-first and claim-first are accepted:
 
     eval/inputs/c01.jpg                      a photo, no claim text
     eval/inputs/c01.jpg | arrived crushed    a photo plus the claim text
+    arrived crushed | eval/inputs/c01.jpg    the same, claim text first
     the box arrived crushed                  text only: no photo, so it goes to review
+
+In eval/cases.csv keep `input` a bare photo path and put the text in the `claim`
+column. check.py treats any input that starts with `eval/` as a file path and
+fails if that whole string is not a file (see eval/README.md).
 """
 
 from pathlib import Path
@@ -52,6 +55,9 @@ def parse_input(raw_input: str) -> tuple[str | None, str]:
     left, sep, right = raw.partition("|")
     if sep and vision.is_image(left.strip()):
         return left.strip(), right.strip()
+    claim, sep, photo = raw.rpartition("|")  # claim text first (the order check.py accepts)
+    if sep and vision.is_image(photo.strip()):
+        return photo.strip(), claim.strip()
     if vision.is_image(raw):
         return raw, ""
     return None, raw
