@@ -65,7 +65,9 @@ def component_a(image_path: str | None) -> dict:
         result = vision.classify(image_path)
     except vision.VisionError as error:
         return {"label": "vision_error", "confidence": 0.0, "error": str(error)}
-    return {k: result[k] for k in ("label", "confidence", "model_label", "latency_s", "cached")}
+    keys = ("label", "confidence", "model_label", "version", "latency_s", "cached",
+            "tokens", "cost_eur", "damage_type", "severity", "fallback_reason")
+    return {k: result[k] for k in keys if k in result}
 
 
 def component_b(claim_text: str, a: dict, claim_value_eur: float | None = None, style: str | None = None) -> dict:
@@ -120,8 +122,8 @@ def run(
         "input_summary": f"[{photo_name}] {claim}"[:120],
         "features": features,
         "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS | {"component_b": b["version"]},
+        "versions": VERSIONS | {"component_a": a.get("version", vision.VERSION), "component_b": b["version"]},
         "review": needs_review(a, b, claim_value_eur),
-        "tokens": usage["tokens"],
-        "cost_eur": usage["cost_eur"],
+        "tokens": usage["tokens"] + int(a.get("tokens", 0)),
+        "cost_eur": round(usage["cost_eur"] + float(a.get("cost_eur", 0.0)), 6),
     }

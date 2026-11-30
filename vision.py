@@ -3,15 +3,20 @@ Component A: is the parcel in the photo damaged?
 
 Calls the Roboflow hosted classification model `damaged-box-auh4b/1`
 (https://universe.roboflow.com/project-33xgh/damaged-box-auh4b, CC BY 4.0),
-the day-one choice from the Step 1 comparison (compare_vision.py).
+the day-one choice from the Step 1 comparison (compare_vision.py). If the
+Roboflow call fails (key not authorised, quota, outage), it falls back to
+Gemini Vision zero-shot, so one bad key or one API outage does not take the
+product down; the record says which backend answered (`version`).
 
 Mirrors gemini.py: httpx (no new dependency), retries with backoff, and a
 git-ignored cache keyed by the image's content, so evaluation re-runs and
 `main.py reference` do not burn the free tier. Roboflow's free hosted
-inference has no per-call price, so component A reports cost 0.
+inference has no per-call price, so component A reports cost 0 there; the
+Gemini fallback reports its real tokens and cost.
 
-Also computes the image features (brightness, size) that the drift check
-watches: a darker or blurrier stream of photos is our main drift scenario.
+Also computes the image features (brightness, contrast, sharpness) that the
+drift check watches: a darker or blurrier stream of photos is our main drift
+scenario.
 """
 
 import base64
@@ -30,6 +35,23 @@ CACHE_FILE = ROOT / "logs" / "vision_api_cache.json"  # logs/ is git-ignored
 MODEL = "damaged-box-auh4b/1"
 VERSION = f"roboflow-{MODEL}"
 API_URL = f"https://classify.roboflow.com/{MODEL}"
+
+# The fallback: Gemini Vision zero-shot, same models as decision.py.
+FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+FALLBACK_PROMPT = (
+    "You are inspecting the photo of a parcel or product for a damage claim. "
+    "Judge only what is visible. Answer in JSON."
+)
+FALLBACK_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "label": {"type": "STRING", "enum": ["damaged", "undamaged"]},
+        "damage_type": {"type": "STRING", "enum": ["crushed", "torn", "wet", "hole", "burned", "other", "none"]},
+        "severity": {"type": "STRING", "enum": ["none", "low", "medium", "high"]},
+        "confidence": {"type": "NUMBER"},
+    },
+    "required": ["label", "damage_type", "severity", "confidence"],
+}
 
 # The model's class names, normalised to what decision.py expects.
 LABELS = {"damagedpackages": "damaged", "undamagedpackages": "undamaged"}
@@ -99,11 +121,23 @@ def _save_cache(cache: dict) -> None:
 
 
 def classify(image_path: str, retries: int = 3) -> dict:
-    """Label and confidence for one photo: {"label", "confidence", "model_label", "latency_s", "cached"}.
+    """Label and confidence for one photo, from Roboflow or the Gemini fallback.
 
-    Raises VisionError if the key is missing or the API keeps failing; the
-    caller (pipeline.component_a) turns that into a reviewed case, never a crash.
+    Returns {"label", "confidence", "model_label", "version", "latency_s", "cached",
+    "tokens", "cost_eur"} (+ "damage_type"/"severity"/"fallback_reason" from the
+    fallback). Raises VisionError only when BOTH backends fail; the caller
+    (pipeline.component_a) turns that into a reviewed case, never a crash.
     """
+    try:
+        return _classify_roboflow(image_path, retries)
+    except VisionError as roboflow_error:
+        try:
+            return _classify_gemini(image_path) | {"fallback_reason": str(roboflow_error)[:160]}
+        except VisionError as gemini_error:
+            raise VisionError(f"roboflow: {roboflow_error} | gemini: {gemini_error}") from gemini_error
+
+
+def _classify_roboflow(image_path: str, retries: int = 3) -> dict:
     api_key = os.environ.get("ROBOFLOW_API_KEY", "").strip()
     if not api_key:
         raise VisionError("ROBOFLOW_API_KEY is not set (see SETUP.md).")
@@ -152,9 +186,50 @@ def classify(image_path: str, retries: int = 3) -> dict:
         "label": LABELS.get(model_label, model_label),
         "confidence": round(confidence, 3),
         "model_label": model_label,
+        "version": VERSION,
         "latency_s": round(time.perf_counter() - started, 3),
+        "tokens": 0,
+        "cost_eur": 0.0,
     }
     cache = _load_cache()
     cache[key] = result
     _save_cache(cache)
     return result | {"cached": False}
+
+
+def _classify_gemini(image_path: str) -> dict:
+    """Gemini Vision zero-shot, used only when Roboflow fails."""
+    import gemini  # here, so vision.py works without gemini.py in other projects
+
+    data = Path(image_path).read_bytes()
+    key = hashlib.sha256(data + b"gemini-vision").hexdigest()
+    cache = _load_cache()
+    if key in cache:
+        return cache[key] | {"cached": True}
+
+    suffix = Path(image_path).suffix.lower().lstrip(".")
+    mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}.get(suffix, "image/jpeg")
+    image_part = {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode()}}
+    started = time.perf_counter()
+    try:
+        result = gemini.generate_json(
+            FALLBACK_MODELS, FALLBACK_PROMPT, [image_part, {"text": "Assess this photo."}], FALLBACK_SCHEMA
+        )
+    except gemini.GeminiError as error:
+        raise VisionError(str(error)) from error
+    answer = result["answer"]
+    out = {
+        "label": answer.get("label", "damaged"),
+        "confidence": round(float(answer.get("confidence", 0.0)), 3),
+        "damage_type": answer.get("damage_type", "other"),
+        "severity": answer.get("severity", "none"),
+        "model_label": f"gemini:{answer.get('label', '?')}",
+        "version": f"gemini-vision-{result['model']}+fallback_v1",
+        "latency_s": round(time.perf_counter() - started, 3),
+        "tokens": result["tokens"],
+        "cost_eur": result["cost_eur"],
+    }
+    cache = _load_cache()
+    cache[key] = out
+    _save_cache(cache)
+    return out | {"cached": False}

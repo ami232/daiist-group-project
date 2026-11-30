@@ -105,7 +105,8 @@ def _call(model: str, system: str, prompt: str, schema: dict, temperature: float
 
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        # `prompt` is a string, or a ready list of parts (e.g. an image + a text, see vision.py).
+        "contents": [{"role": "user", "parts": [{"text": prompt}] if isinstance(prompt, str) else prompt}],
         "generationConfig": {
             "temperature": temperature,
             "responseMimeType": "application/json",
