@@ -25,6 +25,7 @@ Output : {
     "tool_calls": [names of the tools the agent called, in order],
     "model": str,              # the model that actually answered ("rules" if no LLM)
     "cached": bool,            # True if the plan came from the local cache
+    "call_seconds": [float],   # seconds of each Gemini call (only when Gemini ran)
 }
 
 Design choices (see REPORT.md, Architecture):
@@ -45,15 +46,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE_PATH = Path(__file__).resolve().parent / "interventions.json"
-PROMPT_VERSION = "prompt-v2"  # v1: first version; v2: brief for the tutor, plain rationale, review unusual records, parallel tool calls
-PROMPT_PATH = ROOT / "prompts" / "agent_v2.md"
+PROMPT_VERSION = "prompt-v3"
+# v1: first version. v2: brief for the tutor, plain rationale, review unusual records, parallel tool calls.
+# v3: catalogue in the prompt and one tool (check_interventions) for several ids at once: 2 Gemini calls instead of 3-6.
+PROMPT_PATH = ROOT / "prompts" / "agent_v3.md"
 CACHE_DIR = ROOT / ".cache" / "agent"
 
 MODEL = "gemini-3.1-flash-lite"       # cheapest current Gemini model with function calling
 FALLBACK_MODEL = "gemini-3.5-flash"  # used if the main model is overloaded or unavailable (the "-latest" aliases return 404)
 VERSION = f"{MODEL}/{PROMPT_VERSION}"
 
-MAX_MODEL_CALLS = 6  # hard limit on Gemini calls per student (tool loop + final answer)
+MAX_MODEL_CALLS = 4  # hard limit on Gemini calls per student (tool loop + final answer)
 
 # Paid-tier price per 1M tokens in USD (ai.google.dev/gemini-api/docs/pricing, 30 Nov 2026).
 # The free tier costs nothing; we report what the same requests would cost on the paid tier.
@@ -209,6 +212,8 @@ def _student_message(record: dict, risk: dict) -> str:
         f"- risk band: {risk['risk_band']}\n"
         f"Risk factors (feature: description), strongest first:\n{lines(risk['risk_factors'])}\n"
         f"Protective factors:\n{lines(risk['protective_factors'])}\n\n"
+        "Intervention catalogue (id, name, who it is for, cost in euros, places per cohort):\n"
+        f"{json.dumps(catalogue(), indent=1)}\n\n"
         "Choose the intervention for this student."
     )
 
@@ -243,29 +248,22 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
     client = genai.Client(
         api_key=os.environ["GEMINI_API_KEY"],
         http_options=types.HttpOptions(
-            timeout=60_000,
-            retry_options=types.HttpRetryOptions(attempts=3, initial_delay=2.0, http_status_codes=[429, 500, 503]),
+            timeout=20_000,  # ms per call: a stuck call fails fast and is retried, instead of hanging
+            retry_options=types.HttpRetryOptions(attempts=2, initial_delay=1.0, http_status_codes=[429, 500, 503, 504]),
         ),
     )
 
-    # The tools the model may call. The record is bound here, so the model cannot change it.
-    def get_intervention_catalogue() -> list[dict]:
-        """List the interventions the office can offer: id, name, who it is for, cost in euros, places per cohort."""
-        return catalogue()
+    # The tool the model may call. The record is bound here, so the model cannot change it.
+    def check_interventions(intervention_ids: list[str]) -> dict:
+        """For each intervention id, whether this student is eligible and how many places are left this cohort."""
+        return {i: eligibility(i, record) | capacity(i) for i in intervention_ids}
 
-    def check_eligibility(intervention_id: str) -> dict:
-        """Check whether this student is eligible for an intervention (by its id)."""
-        return eligibility(intervention_id, record)
-
-    def check_capacity(intervention_id: str) -> dict:
-        """Places per cohort, places already used and places left for an intervention (by its id)."""
-        return capacity(intervention_id)
-
-    tools = {f.__name__: f for f in (get_intervention_catalogue, check_eligibility, check_capacity)}
+    tools = {"check_interventions": check_interventions}
     system = PROMPT_PATH.read_text(encoding="utf-8")
     contents: list = [types.Content(role="user", parts=[types.Part(text=_student_message(record, risk))])]
     prompt_tokens = output_tokens = calls = 0
     tool_calls: list[str] = []
+    call_seconds: list[float] = []  # how long each Gemini call took, to find where the time goes
 
     def count(response):
         nonlocal prompt_tokens, output_tokens, calls
@@ -286,7 +284,9 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
     )
     response = None
     while calls < MAX_MODEL_CALLS - 1:
+        started = time.perf_counter()
         response = client.models.generate_content(model=model, contents=contents, config=tool_config)
+        call_seconds.append(round(time.perf_counter() - started, 1))
         count(response)
         if not response.function_calls:
             break
@@ -308,6 +308,7 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
         answer = None
     if answer is None:
         contents.append(types.Content(role="user", parts=[types.Part(text="Give your final plan now.")]))
+        started = time.perf_counter()
         response = client.models.generate_content(
             model=model, contents=contents,
             config=types.GenerateContentConfig(
@@ -316,6 +317,7 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
                 response_mime_type="application/json", response_json_schema=schema,
             ),
         )
+        call_seconds.append(round(time.perf_counter() - started, 1))
         count(response)
         answer = json.loads(response.text)
     answer["review_reason"] = answer.get("review_reason") or None
@@ -323,6 +325,7 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
         "tokens": prompt_tokens + output_tokens,
         "cost_eur": _price(model, prompt_tokens, output_tokens),
         "tool_calls": tool_calls,
+        "call_seconds": call_seconds,
         "model": response.model_version or model,
     }
 
