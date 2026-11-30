@@ -223,9 +223,11 @@ Deadline: **Mon 30 Nov 2026, 23:59**. Presentations are 1–3 Dec. The team buil
     - **Disagreements (v2):** c09, c16, c26 (the explanation says "requires review" under a rejection: rule 1, which the team didn't apply), c14 ("everything is within policy limits" when the cap cut €59.50 to €26.67: the rubric's own example), c11, c17, c25 (judge noise). κ is low partly because the team's labels are 97 % good, so chance agreement is high
     - **For REPORT.md:** (1) the explanations are mostly sound, but in 3–6 cases the agent writes "requires review" while the guardrails reject; fix for v2: show the guardrails' reason in the app next to the explanation, or tell the agent that rejections are final when a hard rule fires. (2) The judge (same small model as the agent) is not reliable enough to monitor explanations on its own (κ 0.18); use it only to flag explanations for a person. (3) Known limits raised while labelling: explanations aren't standardised (c09 cites the dates, c10 doesn't); alcohol isn't detected (the vision step reads totals, not lines; no policy rule); "outside Spain" has no reason code (c30, c31)
 
-  - [ ] 5.6 Cost and latency
+  - [x] 5.6 Cost and latency
     - Per component, median and p95; the monthly figure at 6,000 receipts
     - _Requirements: REQ-17_ · _Depends on: 5.4_ · ~0.5 h
+    - **Done 2026-11-30:** `evaluate.py cost` (no model calls; the `cases` part also writes it) reads the `live` usage that every Gemini call recorded in `results.csv`, so cached runs report the real cost → a "Cost and latency" section in `eval/summary.md`: median, p95 and mean of tokens, € and seconds for vision, the agent (all its rounds) and the total, and the monthly figures. 2 tests added
+    - **Results (33 cases):** vision 2,802 tokens, €0.00125, 2.2 s median (5.9 s p95); agent 3,190 tokens, €0.00115, 1.6 s (2.2 s p95); **total €0.0024 and 4.0 s per receipt** (7.2 s p95; model time, the app adds ~1 s on Render). **Per month at 6,000 receipts: €14.45 of Gemini** vs €7,500 of manual checking today; with the case set's 33 % review rate the reviewer still costs ~€2,500/month (the case set over-represents review cases on purpose, 12 of 33). One Gemini check is ~500× cheaper than one manual check (€1.25). Not included: hosting (Render free tier) and evaluation-only calls (judge €0.012 per run, Roboflow free tier)
 
   - [ ] 5.7 Set the quality-gate thresholds from the reference set (about the 2nd percentile)
     - _Requirements: REQ-2.2_ · _Depends on: 1.6, 2.2_ · ~0.5 h

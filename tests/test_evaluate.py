@@ -179,3 +179,31 @@ def test_agent_rules_reach_the_judge():
     rules_text = evaluate.agent_rules()
     assert "CLIENT_MEAL_SUSPECTED" in rules_text and "RECOMMENDATION" not in rules_text
     assert evaluate.judge_facts({})["agent_rules"] == rules_text
+
+
+# --- cost and latency (task 5.6) ----------------------------------------------------------
+
+def _outputs(v_in, v_out, v_eur, v_s, a_in, a_out, a_eur, a_s):
+    import json
+    return json.dumps({"vision": {"live": {"in": v_in, "out": v_out, "eur": v_eur, "seconds": v_s}},
+                       "agent": {"live": {"in": a_in, "out": a_out, "eur": a_eur, "seconds": a_s}}})
+
+
+def test_cost_table_and_monthly_figure():
+    results = pd.DataFrame({
+        "outputs": [_outputs(2000, 200, 0.001, 2.0, 3000, 100, 0.001, 1.5),
+                    _outputs(2000, 200, 0.001, 4.0, 3000, 100, 0.001, 1.5)],
+        "decision": ["to_pay", "pending_review"],
+    })
+    t = evaluate.cost_table(results).set_index(["component", "metric"])
+    assert t.loc[("total", "tokens"), "median"] == 5300
+    assert t.loc[("total", "€"), "mean"] == pytest.approx(0.002)
+    assert t.loc[("vision", "seconds"), "median"] == pytest.approx(3.0)
+    md = evaluate.cost_markdown(results)
+    assert "6,000 × €0.0020 = **€12.00**" in md and "50% sent to review" in md and "**€3,750**" in md
+
+
+def test_missing_live_usage_counts_as_zero():
+    import json
+    results = pd.DataFrame({"outputs": [json.dumps({"vision": {}, "agent": {"live": None}})], "decision": ["rejected"]})
+    assert evaluate.component_usage(results).total_eur.iloc[0] == 0.0

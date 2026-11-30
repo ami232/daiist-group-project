@@ -2,7 +2,7 @@
 Evaluation. `uv run python main.py evaluate` (this file, or evaluate.ipynb)
 
     uv run python evaluate.py            # everything
-    uv run python evaluate.py vision     # one part: vision | agent | cases | judge
+    uv run python evaluate.py vision     # one part: vision | agent | cases | cost | judge
 
 Parts (design §10; every file is written to eval/ and committed, so REPORT.md's numbers
 can be traced back):
@@ -15,8 +15,11 @@ can be traced back):
   final decision after the guardrails, the amount, the bandit reward) and eval/agent_confusion.csv
 - cases (task 5.4, REQ-15): every case of eval/cases.csv end to end with the fixed variant, and
   the baseline (approve everything at face value) → eval/results.csv and eval/summary.md
+- cost (task 5.6, REQ-17): median, p95 and mean of tokens, € and seconds per request for vision,
+  the agent and the total, from results.csv (no model calls), and the monthly figure at 6,000
+  receipts → the cost section of eval/summary.md (the cases part writes it too)
 - judge (task 5.5, REQ-16): Gemini labels each explanation of results.csv good or bad with the rubric
-  prompts/judge_v1.txt (against the final decision the reviewer sees) → eval/judge_results.csv,
+  prompts/judge_v2.txt (against the final decision the reviewer sees) → eval/judge_results.csv,
   with accuracy and Cohen's kappa against the team's eval/human_labels.csv; also writes the
   labelling sheet eval/explanations_to_label.md
 
@@ -519,7 +522,109 @@ def summary_markdown(results: pd.DataFrame, table: pd.DataFrame) -> str:
         lines.append(f"- {r.id} ({r.kind}): expected {want}, got {got} ({r.reason_codes})")
     if not len(wrong):
         lines.append("- none")
+    if "outputs" in results:
+        lines += ["", cost_markdown(results)]
     return "\n".join(lines) + "\n"
+
+
+# --- cost and latency (task 5.6) ----------------------------------------------------------
+
+RECEIPTS_PER_MONTH = 6_000  # requirements.md, business case
+REVIEW_MINUTES, CLERK_EUR_PER_HOUR = 3, 25  # requirements.md: ~3 min per receipt, ~€25/h loaded cost
+
+
+def component_usage(results: pd.DataFrame) -> pd.DataFrame:
+    """Per case: tokens, € and seconds of the vision call, the agent (all its rounds) and the total.
+
+    Taken from the `live` usage each call recorded when Gemini produced it, so a cached run
+    reports what the answer really cost. Model time only: the app adds the quality gate and the
+    upload (a few tenths of a second locally, ~1 s more on Render)."""
+    rows = []
+    for raw in results["outputs"]:
+        outputs = json.loads(raw) if isinstance(raw, str) else raw
+        row = {}
+        for component in ("vision", "agent"):
+            live = outputs[component].get("live") or {}
+            row[f"{component}_tokens"] = live.get("in", 0) + live.get("out", 0)
+            row[f"{component}_eur"] = live.get("eur") or 0.0
+            row[f"{component}_s"] = live.get("seconds") or 0.0
+        for metric in ("tokens", "eur", "s"):
+            row[f"total_{metric}"] = row[f"vision_{metric}"] + row[f"agent_{metric}"]
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def cost_table(results: pd.DataFrame) -> pd.DataFrame:
+    """Median, 95th percentile and mean of tokens, € and seconds per request, by component (REQ-17.1)."""
+    usage = component_usage(results)
+    rows = []
+    for component in ("vision", "agent", "total"):
+        for metric, unit in (("tokens", "tokens"), ("eur", "€"), ("s", "seconds")):
+            values = usage[f"{component}_{metric}"]
+            rows.append({
+                "component": component,
+                "metric": unit,
+                "median": float(values.median()),
+                "p95": float(values.quantile(0.95)),
+                "mean": float(values.mean()),
+            })
+    return pd.DataFrame(rows)
+
+
+def cost_markdown(results: pd.DataFrame) -> str:
+    """The cost and latency section of summary.md, with the monthly figure at 6,000 receipts (REQ-17.2)."""
+    table = cost_table(results)
+    usage = component_usage(results)
+
+    def cell(metric: str, value: float) -> str:
+        return f"{value:,.0f}" if metric == "tokens" else (f"€{value:.5f}" if metric == "€" else f"{value:.2f}")
+
+    lines = [
+        "## Cost and latency per receipt",
+        "",
+        f"Over the {len(results)} cases, from the usage each Gemini call recorded when it ran (cached runs keep it). "
+        "Paid-tier prices of `" + llm.MODEL + f"` checked {llm.PRICES_CHECKED}; output tokens include thinking. "
+        "Seconds are model time; the app adds the quality gate and the upload.",
+        "",
+        "| Component | Metric | Median | p95 | Mean |",
+        "|---|---|---|---|---|",
+    ]
+    for r in table.itertuples():
+        lines.append(f"| {r.component} | {r.metric} | {cell(r.metric, r.median)} | {cell(r.metric, r.p95)} "
+                     f"| {cell(r.metric, r.mean)} |")
+    review_rate = float((results["decision"] == rules.PENDING).mean())
+    model_month = usage.total_eur.mean() * RECEIPTS_PER_MONTH
+    review_cost = REVIEW_MINUTES / 60 * CLERK_EUR_PER_HOUR
+    reviews_month = review_rate * RECEIPTS_PER_MONTH * review_cost
+    today_month = RECEIPTS_PER_MONTH * review_cost
+    lines += [
+        "",
+        f"**Per month at {RECEIPTS_PER_MONTH:,} receipts:**",
+        "",
+        f"- Gemini (vision + agent): {RECEIPTS_PER_MONTH:,} × €{usage.total_eur.mean():.4f} = **€{model_month:,.2f}**",
+        f"- Reviewer time still needed: {review_rate:.0%} sent to review × {RECEIPTS_PER_MONTH:,} × "
+        f"{REVIEW_MINUTES} min at €{CLERK_EUR_PER_HOUR}/h (€{review_cost:.2f} each) = **€{reviews_month:,.0f}** "
+        f"(the review rate of the case set, which over-represents hard and review cases on purpose; "
+        f"{int((results['expected'] == rules.PENDING).sum()) if 'expected' in results else '?'} of {len(results)} "
+        "cases should go to review)",
+        f"- Today (every receipt checked by hand): {RECEIPTS_PER_MONTH:,} × €{review_cost:.2f} = **€{today_month:,.0f}**",
+        f"- One Gemini check costs about {review_cost / usage.total_eur.mean():,.0f}× less than one manual check; "
+        "hosting (Render free tier) and the evaluation-only calls (judge, Roboflow) are not included",
+    ]
+    return "\n".join(lines)
+
+
+def cost_evaluation() -> pd.DataFrame:
+    """Rebuild summary.md from eval/results.csv with the cost section, without calling any model."""
+    if not RESULTS.is_file():
+        raise SystemExit("eval/results.csv is missing: run `evaluate.py cases` first.")
+    results = pd.read_csv(RESULTS)
+    SUMMARY.write_text(summary_markdown(results, comparison_table(results)), encoding="utf-8")
+    table = cost_table(results)
+    print(f"Wrote {SUMMARY.relative_to(ROOT)}.\n")
+    print(table.round(5).to_string(index=False))
+    print("\n" + cost_markdown(results).split("**Per month", 1)[1])
+    return table
 
 
 # --- judge (task 5.5) ---------------------------------------------------------------------
@@ -736,7 +841,13 @@ def write_label_sheet(results: pd.DataFrame) -> None:
     print(f"Wrote {LABEL_SHEET.relative_to(ROOT)}.")
 
 
-PARTS = {"vision": vision_evaluation, "agent": agent_evaluation, "cases": end_to_end, "judge": judge_evaluation}
+PARTS = {
+    "vision": vision_evaluation,
+    "agent": agent_evaluation,
+    "cases": end_to_end,
+    "cost": cost_evaluation,
+    "judge": judge_evaluation,
+}
 
 
 def main(parts: list[str] | None = None) -> None:

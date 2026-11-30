@@ -33,3 +33,26 @@ Definitions:
 ## Cases the product got wrong
 
 - c26 (review): expected pending_review, got rejected (DATE_OUTSIDE_TRIP)
+
+## Cost and latency per receipt
+
+Over the 33 cases, from the usage each Gemini call recorded when it ran (cached runs keep it). Paid-tier prices of `gemini-3.5-flash-lite` checked 2026-11-27; output tokens include thinking. Seconds are model time; the app adds the quality gate and the upload.
+
+| Component | Metric | Median | p95 | Mean |
+|---|---|---|---|---|
+| vision | tokens | 2,802 | 2,821 | 2,797 |
+| vision | € | €0.00125 | €0.00127 | €0.00125 |
+| vision | seconds | 2.24 | 5.93 | 2.69 |
+| agent | tokens | 3,190 | 3,240 | 3,181 |
+| agent | € | €0.00115 | €0.00122 | €0.00116 |
+| agent | seconds | 1.56 | 2.18 | 1.64 |
+| total | tokens | 5,980 | 6,055 | 5,979 |
+| total | € | €0.00242 | €0.00249 | €0.00241 |
+| total | seconds | 3.96 | 7.24 | 4.33 |
+
+**Per month at 6,000 receipts:**
+
+- Gemini (vision + agent): 6,000 × €0.0024 = **€14.45**
+- Reviewer time still needed: 33% sent to review × 6,000 × 3 min at €25/h (€1.25 each) = **€2,500** (the review rate of the case set, which over-represents hard and review cases on purpose; 12 of 33 cases should go to review)
+- Today (every receipt checked by hand): 6,000 × €1.25 = **€7,500**
+- One Gemini check costs about 519× less than one manual check; hosting (Render free tier) and the evaluation-only calls (judge, Roboflow) are not included
