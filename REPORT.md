@@ -85,7 +85,16 @@ review? = A's borderline band (0.12 ≤ p < 0.22) OR the agent's own reason
 - **Validation** (`tabular.parse_record`). Refuses free text, missing required fields, unknown programme or category, impossible values (grades outside 95–200, more units approved than enrolled, negative counts), and records with personal or sensitive keys (name, email, ID, gender, nationality…). All 4,424 dataset records pass.
 - **Component A.** 22 features: assignment 1's 25, minus gender, nationality and marital status. L2 logistic regression, C = 0.03. Each factor's contribution is `coef × (value − train mean)` in log-odds, grouped by original feature and turned into a sentence ("failed 3 of 6 1st-semester units").
 - **A → B hand-off.** Probability, threshold, risk band, `in_review_band`, the top 3 risk and top 3 protective factors.
-- **Component B.** *Julián: the model, the tools, the prompt, and why.* A rule-based placeholder with the same output keys runs until then.
+
+**Component B (the agent).** Component B builds upon what Component A was able to construct and identify from raw student data. It is an AI agent that receives the student's data, Component A's results (dropout probability, risk level, top 3 reasons for risk, top 3 reasons against it), and the list of the 5 interventions that were originally established. After receiving the input, the agent checks the student's dropout probability against the minimum threshold of 12%. If a student's dropout probability is below the threshold, Gemini is not called at all and no action is required. If the threshold is met or surpassed, the agent sends the instructions to Gemini, along with the student's data, Component A's results and the list of interventions. With the full picture available, Gemini formulates a final answer mentioning what intervention should be applied, the reason why based on context, the level of priority it should be given, whether the case should be reviewed by a person, and a direct note to the tutor on what to offer and what to talk about with the student.
+
+Based on the needs and capabilities of our product, we chose Gemini 3.1 Flash-Lite. It is the cheapest current Gemini model, it can successfully use the tool we created, `check_interventions`, and it worked in our test. Also, considering that the agent produces relatively simple and structured outputs, there is no need to use a more expensive or demanding model. Per 1M tokens, the cost of reading is $0.25 and the cost of writing is $1.50 under this model. In our scenario, the input and output process for a single student takes about 3,600 tokens, meaning that the cost per student is approximately €0.0013. If our primary model fails, Gemini 3.5 Flash is the backup model, which is more expensive ($0.75 per 1M reads and $4.50 per 1M writes), but it is the other current Gemini model that supports tools and was available with our key.
+
+One of the key interactions throughout the process of producing output is how the model checks with the tool created to ensure an accurate and feasible response. Once Gemini generates the first two intervention alternatives to propose, it has to check with the tool if the student is eligible for that intervention and how many spots are left this year. The eligibility is based on the rules established by our team in which it is specified that interventions such as financial support cannot be given to students who already hold a scholarship and mentoring is only available to students aged 23+ or attending in the evening. For example, for a Nursing student with a scholarship, if Gemini uses the tool for an inquiry about tutoring and financial support, a response would be: "eligible, 120 left" and "not eligible, 50 left". With this response and the context of the student in mind, the agent produces the final answer recommending tutoring based on the check given by the tool.
+
+We tried to build the agent based on cautious decisions to reduce the risk of inaccurate results or sudden failures. First of all, Gemini is very limited since the beginning and it is meant to answer in a fixed format, using interventions provided in the list, and only citing reasons that component A gave. This ensures more of a controlled environment in which Gemini cannot invent interventions or reasons that do not exist. Additionally, the code guardrails we created are another security layer in which Python double checks answers given by Gemini to catch unusual outputs. For example, the case goes to a person if the student isn't eligible or there are no places left for the chosen intervention, if the record of the student is strange or if Gemini directly expresses it isn't confident with the decision. From our test, when the model dealt with a student with a strange background (0 units enrolled or 0 exams taken), both Gemini and the Python check successfully directed the case to a person. On the other hand, if Gemini is down or the model is not functioning properly due to a missing key for example, there are backup rules that make a simple plan and direct the case to a person during the outage to prevent the app from crashing. These measures reduce the risk of wrong or failed answers, and the evaluation on the 30+ cases will show how well they work.
+
+
 - **Logged per request.** Input summary, both outputs, versions, latency, tokens, cost, 👍/👎.
 - **Reused.**
   - Component A comes from Tomás Roschge's assignment 1 (github.com/tomasroschge/daiist-assignment-1, branch `assignment-1`): data, leakage rules, cohort split, model and cost-chosen threshold. Only the scikit-learn version is kept, since PyTorch does not fit in Render's 512 MB. The app needs 246 MB at peak.
@@ -107,7 +116,20 @@ review? = A's borderline band (0.12 ≤ p < 0.22) OR the agent's own reason
 - **`eval/cases.csv`.** Drawn from 2016–2017, so the three sets share no student. `scripts/sample_students.py` draws all three.
 - **Personal data.** Inputs are anonymous. Records with identifying or sensitive keys are refused. The log keeps only programme, age, attendance, scholarship, units approved and grade.
 
-*Component B (Julián): the intervention catalogue and any other source.*
+**Fact sheet (component B, Julián)**
+
+- **Intervention catalogue** (`components/interventions.json`): 5 options, the team's assumptions for a cohort of about 450 new students. No external data.
+
+  | id | For | Cost (€) | Places per cohort |
+  |---|---|---|---|
+  | academic_tutoring | failing or skipping units | 300 | 120 |
+  | financial_support | no scholarship, risk driven by money or living away | 400 | 50 |
+  | career_guidance | programme not first choice, or the programme itself carries the risk | 150 | 60 |
+  | working_student_mentoring | mature (23+) or evening students | 250 | 40 |
+  | none | below the risk threshold | 0 | — |
+
+- **What is sent to Gemini.** Only the anonymous record (no names, emails or IDs; those are refused by A's validation) and A's output. Free-tier Gemini may use inputs to improve Google's products (ai.google.dev pricing page), another reason to keep the records anonymous.
+- **Prompts.** `prompts/agent_v1.md`, `agent_v2.md`, `agent_v3.md` (all kept, the version is logged with every request).
 
 ## Evaluation
 
@@ -134,7 +156,16 @@ review? = A's borderline band (0.12 ≤ p < 0.22) OR the agent's own reason
   - **15% → 0.12–0.22 → €96,410 / 16%**
   - 20% → 0.10–0.20 → €80,550 / 21%
 
-*B. Agent (Julián).*
+**Fact sheet (B. Agent, Julián).** Final metric still to run on `eval/cases.csv` (intervention exact match with `expected`, and rationale supported by A's factors via Juampi's judge). Prompt iterations, 3 at-risk students from the 2016–2017 test cohorts (`.cache/agent_try.py`, not committed):
+
+| Prompt | What changed | Gemini calls per student | Tokens | €/student | Seconds | Problems seen |
+|---|---|---|---|---|---|---|
+| v1 | first version, 3 tools | 4–5 | 6,900–8,400 | ≈0.0020 | 19–33 | one brief addressed to the student; feature names in the rationale; 0-unit record not sent to review |
+| v2 | briefs for the tutor, plain rationale, unusual records to review, tools in one turn | 2–6 | 3,600–11,900 | 0.0015–0.0035 | 6–32 | the model still checked interventions one by one (up to 9 tool calls) |
+| v3 | catalogue in the prompt, one tool for several interventions | 2 | ≈3,600 | ≈0.0013 | 4.5–7 (one 54 s outlier) | none on these 3 |
+
+- In all three versions the agent chose academic tutoring for these 3 students, whose top factors were academic. The 0-unit student goes to review from v2 on.
+- The app on `main` (fresh clone, no key): low-risk → no_action without Gemini; at-risk → rule-based plan sent to review; free text → refused.
 
 ### End to end
 
