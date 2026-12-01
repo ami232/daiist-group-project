@@ -143,7 +143,7 @@ All six review cases were sent to review. Half of the normal cases were also sen
 | Tokens | 0 | about 1,540 | about 1,540 |
 | Cost | €0 | about €0.0008 | about €0.0008 |
 
-Gemini 3.5 Flash-Lite costs $0.30 per million input tokens and $2.50 per million output tokens (ai.google.dev, November 2026). At 20,000 statements a year (100 advisors × 200), the product costs about €16 a year, or about €1.30 a month.
+Gemini 3.5 Flash-Lite costs $0.30 per million input tokens and $2.50 per million output tokens (ai.google.dev, November 2026). At 20,000 statements a year (100 advisors × 200), the product costs about €16 a year, or about €1.30 a month. Gemini's time (about 2.6 s) was measured on the first, uncached run; the saved results reuse cached answers, so they show almost no time for the agent.
 
 ## 5. Operations
 
