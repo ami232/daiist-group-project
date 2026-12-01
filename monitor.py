@@ -15,11 +15,15 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
+PSI_SMOOTHING = 0.5    # added to every bin count before computing shares, so an empty bin is not log(0)
 PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+MIN_DRIFTING_FEATURES = 2  # ...and only when at least this many features do so in the same window
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
 THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+DRIFT_EXCLUDE = {"input_valid"}  # not tested with PSI: refused inputs have their own alert below
+REFUSED_ALERT = 0.20   # alert when more than this share of the window's requests were refused
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -44,6 +48,11 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
     0 means the same distribution; the usual rule of thumb is < 0.1 stable,
     0.1-0.25 moderate, > 0.25 a large shift. With small samples, though, PSI is
     large by chance alone: see `psi_noise`.
+
+    Every bin count, in both samples, gets PSI_SMOOTHING added before it becomes
+    a share. Without it, a bin that is empty in a small window (very common with
+    15 inputs and 5 bins) had to be clipped to a tiny share, and log(share) then
+    blew up the PSI of a perfectly normal window.
     """
     reference, current = np.asarray(reference, float), np.asarray(current, float)
     reference, current = reference[~np.isnan(reference)], current[~np.isnan(current)]
@@ -51,9 +60,9 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
-    expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
+    expected = np.bincount(ref_bins, minlength=n_bins) + PSI_SMOOTHING
+    actual = np.bincount(cur_bins, minlength=n_bins) + PSI_SMOOTHING
+    expected, actual = expected / expected.sum(), actual / actual.sum()
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 
@@ -74,17 +83,29 @@ def load_reference() -> pd.DataFrame | None:
 def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
     """PSI per feature, and whether it alerts. Both frames have one column per feature (no `f_` prefix).
 
-    The rule: alert when PSI exceeds PSI_ALERT *and* NOISE_MULTIPLE times what
-    chance alone would give with these sample sizes.
+    The rule, in two steps:
+    1. A feature *exceeds* (column `exceeds`) when its PSI is above its threshold:
+       the larger of PSI_ALERT and NOISE_MULTIPLE times the PSI that chance
+       alone would give with these sample sizes.
+    2. A feature *alerts* (column `alert`) only if it exceeds AND at least
+       MIN_DRIFTING_FEATURES features exceed in the same window. With several
+       features tested at once, one of them crossing its threshold by chance is
+       common; two at once on normal traffic is rare, while a real shift in who
+       the students are moves several features together.
+
+    Features in DRIFT_EXCLUDE (`input_valid`) are left out: a rise in refused
+    inputs is watched by its own alert in `alerts()`, not by PSI.
     """
     rows = []
     for feature in reference.columns:
-        if feature in current.columns:
+        if feature in current.columns and feature not in DRIFT_EXCLUDE:
             value = psi(reference[feature], current[feature])
             noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
             threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
-            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": bool(value > threshold)})
-    return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
+            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "exceeds": bool(value > threshold)})
+    report = pd.DataFrame(rows, columns=["feature", "psi", "threshold", "exceeds"])
+    report["alert"] = (report["exceeds"] & (report["exceeds"].sum() >= MIN_DRIFTING_FEATURES)).astype(bool)
+    return report
 
 
 def live_features(logs: pd.DataFrame) -> pd.DataFrame:
@@ -126,13 +147,24 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
 
 
 def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
-    """The alert rules. Each fired alert is one message."""
+    """The alert rules. Each fired alert is one message.
+
+    - Drift: see `drift()` (at least MIN_DRIFTING_FEATURES features above their threshold).
+    - Refused inputs: more than REFUSED_ALERT of the last requests were refused
+      (input_valid == 0), e.g. free text or records with personal data.
+    - 👎: more than THUMBS_DOWN_ALERT of the rated requests.
+    All of them wait until there are MIN_WINDOW requests (or ratings).
+    """
     fired = []
     window = logs.tail(WINDOW)
     if reference is not None and len(window) >= MIN_WINDOW:
         report = drift(reference, live_features(window))
         for row in report[report["alert"]].itertuples():
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
+    if len(window) >= MIN_WINDOW and "f_input_valid" in window:
+        refused = (window["f_input_valid"].astype(float) == 0).mean()
+        if refused > REFUSED_ALERT:
+            fired.append(f"{refused:.0%} of the last {len(window)} requests were refused as invalid input (> {REFUSED_ALERT:.0%}).")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
