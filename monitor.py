@@ -1,9 +1,21 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PLACEHOLDERS. Choose yours and justify them in
-REPORT.md: how many false alarms on normal inputs you accept, and how big a
-shift has to be before it matters for your product.
+Drift thresholds measured by drift_calibration.py (eval/drift_calibration.csv): 1,000
+random windows of test-split customers (not in the reference set), with 0-100% of each
+window replaced by senior citizens. Share of windows that alert:
+
+  PSI_ALERT  w50 normal  w100 normal  w100 30% seniors  w100 50% seniors  w100 all seniors
+  0.25 (old)    33%         9.5%           21%               49%              100%
+  0.30          19%         3.0%            9%               27%              99.9%
+  0.35          12%         1.6%            4%               12%               99%
+  0.40           7%         0.7%          1.5%                7%               98%
+  At window 20 every setting gives ~40% false alarms (the noise term dominates).
+
+We chose PSI_ALERT = 0.30 and MIN_WINDOW = 50: 3% false alarms on a full window of 100,
+and a window of traffic from a new segment is caught 99.9% of the time. A partial mix
+is mostly missed (27% at half seniors); the quality signals over time cover that case.
+Below 50 requests the check stays silent instead of alarming on noise.
 """
 
 from pathlib import Path
@@ -15,11 +27,24 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
+PSI_ALERT = 0.30       # alert when a feature's PSI exceeds this (see the table above)...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
-MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+MIN_WINDOW = 50        # ...and stays silent with fewer than this (at 20, ~40% false alarms)
+THUMBS_DOWN_ALERT = 0.4  # alert when more than this share of the last rated requests is 👎...
+MIN_RATED = 20           # ...once at least this many are rated
+# Why 40% and 20: the LLM judge fails 17% of offers (eval/results.csv). If users dislike
+# offers at that normal rate, 20 ratings exceed 40% 👎 with probability 0.3% (binomial),
+# so the alert almost never fires on normal traffic; if half of the offers are bad, it
+# fires 75% of the time at 20 ratings and 97% at 100.
+FALLBACK_ALERT = 0.2     # alert when more than this share of offers is written by the fallback (Gemini down / quota)
+
+
+def _component_b(logs: pd.DataFrame, key: str) -> pd.Series:
+    """One field of component B's output for each logged request (None if absent)."""
+    if "outputs" not in logs:
+        return pd.Series([None] * len(logs), index=logs.index)
+    return logs["outputs"].map(lambda o: ((o or {}).get("component_b") or {}).get(key))
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -105,6 +130,11 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
     })
     if "f_confidence" in df:
         signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+    if "f_churn_probability" in df:
+        signals["mean churn probability"] = df["f_churn_probability"].resample(freq).mean()
+    source = _component_b(df, "source")
+    scored = source.notna()
+    signals["share fallback (no agent)"] = (source[scored] == "fallback").astype(float).resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 
@@ -125,6 +155,19 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"metric": list(rows), "value": [str(v) for v in rows.values()]})
 
 
+def offer_mix(logs: pd.DataFrame) -> pd.DataFrame:
+    """How many requests ended in each action / offer."""
+    if logs.empty:
+        return pd.DataFrame(columns=["action", "requests", "share"])
+    status, offer = _component_b(logs, "status"), _component_b(logs, "offer_id")
+    action = pd.Series(
+        ["refused" if s == "refused" else "review" if r else str(o) for s, r, o in zip(status, logs["review"], offer)],
+        index=logs.index)
+    counts = action.value_counts()
+    return pd.DataFrame({"action": counts.index, "requests": counts.values,
+                         "share": [f"{v / len(logs):.0%}" for v in counts.values]})
+
+
 def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     """The alert rules. Each fired alert is one message."""
     fired = []
@@ -134,6 +177,10 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
         for row in report[report["alert"]].itertuples():
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
-    if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
+    if len(rated) >= MIN_RATED and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
+    source = _component_b(window, "source").dropna() if not window.empty else pd.Series(dtype=object)
+    if len(source) >= 5 and (source == "fallback").mean() > FALLBACK_ALERT:
+        fired.append(f"{(source == 'fallback').mean():.0%} of the last {len(source)} offers came from the rule-based "
+                     f"fallback (> {FALLBACK_ALERT:.0%}): is Gemini down or out of quota?")
     return fired
