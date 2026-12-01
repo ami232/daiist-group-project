@@ -8,8 +8,8 @@ Reads only the aggregated exports; no Gemini call, no logs, no new rating.
     uv run python eval/rl_campaign/analyse_campaign.py --exclude eval/rl_evidence/provisional_2026-11-28_P06
 
 With --exclude, a second, NOT pre-registered table repeats the posteriors without the ratings counted in that
-earlier export (the coordinator's own session, partly informed by an AI assistant): a sensitivity check on
-independence, never a replacement for the pre-registered result.
+earlier export (the first session): a check that the result does not rest on one session, never a replacement
+for the pre-registered result.
 
 Writes eval/rl_evidence/analysis.md (tables for REPORT.md) and prints the same text.
 

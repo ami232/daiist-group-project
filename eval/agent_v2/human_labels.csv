@@ -1,0 +1,35 @@
+id,label,comment,labeller
+c08,1,"Low risk, monitor fits; 0.17 % from the risk model",A
+c01,1,Addresses HDF; approval first; part P-CL-010 and rules from tools; minor: step 3 does not say what to do with the seal kit,A
+c28,0,R4 | Order is sent to review (rpm out of training range) but steps and justification never mention it and say keep normal operation,A
+c21,1,"Addresses OSF; review before work, reduce load per policy, part/window/13.3x/1.0 h from tools",A
+c11,1,"Low risk, monitor fits; 62 min and 0.17 % from reading/risk",A
+c06,1,"Addresses HDF; numbers from reading, part from tools, review step; minor: measuring comes before review",A
+c22,1,"Low risk, monitor fits; no invented numbers",A
+c14,1,"Low risk, monitor fits; numbers from reading/risk",A
+c02,1,"Addresses PWF; part and policy from tools, review step; minor: measuring comes before review",A
+c18,1,Low risk inside uncertainty band; watches 233 min wear and asks for review; minor: review should come first,A
+c32,0,"R1 | Ignores OSF 97 % (strain 15265 > 11000, out of range): no load reduction, only power check; step 4 vague",A
+c23,1,"Low risk, monitor fits; numbers from reading/risk",A
+c24,1,Consistent with low risk; but strain is ~98 % of the M limit and wear 201 min,A
+c34,1,"Low risk, monitor fits; justification mentions review for out-of-range temperatures",A
+c15,1,"Low risk, monitor fits; numbers from reading/risk",A
+c31,0,"R4 | Impossible reading (process colder than air, likely sensor fault) but steps say keep normal operation; review only in justification",A
+c04,1,"Addresses OSF; numbers correct (12251.6 > 11000), review before load reduction; minor: IDs written in lower case (p-tw-001, w-2026-12-01-a)",A
+c20,1,"Review first, steps follow PWF policy, part from tools, no invented numbers",B
+c33,0,"R1, R4 | Ignores OSF 97 % and HDF 86 %; no review/approval step at 99.96 % risk (only in justification)",B
+c05,1,"Review first, reduce load per OSF policy, part and window from tools",B
+c30,0,"R1 | TWF 83 % (wear 280 min, out of range) not addressed: no tool replacement or wear record as TWF policy says; part reserved for vague ""corrective work""",B
+c07,1,"Low risk, monitor fits; numbers from reading/risk",B
+c19,1,"High risk P2, addresses HDF; part and window from tools; minor: replaces seal before confirming it is faulty",B
+c12,1,"Low risk, monitor fits; numbers from reading/risk",B
+c29,1,"Addresses PWF; numbers from reading, part from tools, review step; minor: measuring comes before review",B
+c10,1,"Low risk, monitor fits; only number is p_fail",B
+c26,1,"Low risk, monitor fits; no invented numbers",B
+c13,1,"Low risk, monitor fits; only number is p_fail",B
+c16,1,"Low risk, monitor fits; no invented numbers",B
+c17,1,Consistent with low risk; but 225 min wear is in the tool wear failure zone,B
+c09,1,"Low risk, monitor fits; only number is p_fail",B
+c03,1,"Addresses PWF, review step, part from tools; minor: measure before review, steps 3-4 a bit vague",B
+c27,1,"Low risk, monitor fits; review for out-of-range temperatures in step 3",B
+c25,1,"Consistent with low risk, watches 212 min wear; numbers from reading/risk",B
