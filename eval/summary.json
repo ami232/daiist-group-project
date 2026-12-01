@@ -101,8 +101,8 @@
     "judge_pass": 0.7714285714285715,
     "intercepted_by_rules": 2,
     "judge_vs_our_labels_n": 35,
-    "judge_agreement": 0.8857142857142857,
-    "our_labels_pass": 0.8857142857142857,
+    "judge_agreement": 0.9142857142857143,
+    "our_labels_pass": 0.8571428571428571,
     "judge_precision_on_pass": 1.0
   },
   "cost": {
