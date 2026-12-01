@@ -183,15 +183,24 @@ def on_run(raw_input):
         small_print(record),
         outputs,
         record["id"],
+        rating_text(record["id"], record.get("input_summary", "")),
+        gr.update(interactive=True),
+        gr.update(interactive=True),
     )
 
 
-def on_feedback(request_id, value):
+def rating_text(request_id: str, summary: str) -> str:
+    """Which request the 👍/👎 buttons will rate."""
+    return f"**Rate this result:** request `{request_id[:8]}` ({summary})"
+
+
+def on_feedback(request_id, summary_text, value):
     if not request_id:
         gr.Warning("Run a request first.")
-        return
+        return summary_text
     logbook.log_feedback(request_id, value)
     gr.Info("Thanks for the feedback.")
+    return summary_text.split(" · you rated it")[0] + f" · you rated it {'👍' if value > 0 else '👎'}"
 
 
 # --- Monitoring tab ----------------------------------------------------------
@@ -262,10 +271,12 @@ with gr.Blocks(title=TITLE) as demo:
         out_small = gr.Markdown()
         with gr.Accordion("Raw outputs", open=False):
             out_raw = gr.JSON(label="Outputs of A and B")
+        rating_label = gr.Markdown("**Rate this result:** run a student first.")
         with gr.Row():
-            up = gr.Button("👍")
-            down = gr.Button("👎")
-        run_outputs = [out_banner, out_risk, out_risk_factors, out_protective, out_plan, out_small, out_raw, request_id]
+            up = gr.Button("👍", interactive=False)
+            down = gr.Button("👎", interactive=False)
+        run_outputs = [out_banner, out_risk, out_risk_factors, out_protective, out_plan, out_small, out_raw, request_id,
+                       rating_label, up, down]
         # Run: form -> JSON textbox -> on_run. /run (check.py) is the second step and takes ONE string.
         run_button.click(form_to_json, form_inputs, raw_input, api_name=False).then(
             on_run, raw_input, run_outputs, api_name="run")
@@ -273,8 +284,8 @@ with gr.Blocks(title=TITLE) as demo:
         for label, button in example_buttons.items():
             button.click(lambda r=EXAMPLES[label]: [r[name] for name in tabular.RECORD_FIELDS], None, form_inputs,
                          api_name=False)
-        up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
-        down.click(lambda rid: on_feedback(rid, -1), request_id, None, api_name=False)
+        up.click(lambda rid, text: on_feedback(rid, text, +1), [request_id, rating_label], rating_label, api_name=False)
+        down.click(lambda rid, text: on_feedback(rid, text, -1), [request_id, rating_label], rating_label, api_name=False)
 
     with gr.Tab("Monitoring"):
         refresh = gr.Button("Refresh")
