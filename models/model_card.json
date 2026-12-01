@@ -1,0 +1,55 @@
+{
+  "version": "gradient_boosting-advisor-labels-2026-11-24",
+  "label_source": "advisor",
+  "n_clients": 150,
+  "class_counts": {
+    "1": 29,
+    "2": 41,
+    "3": 32,
+    "4": 34,
+    "5": 14
+  },
+  "features": [
+    "age",
+    "horizon_years",
+    "log10_income",
+    "log10_wealth",
+    "experience",
+    "loss_reaction",
+    "objective",
+    "max_drawdown_ok_pct",
+    "needs_liquidity_2y",
+    "dependents"
+  ],
+  "cross_validation": {
+    "logistic_regression": {
+      "macro_f1_mean": 0.548,
+      "macro_f1_std": 0.092
+    },
+    "random_forest": {
+      "macro_f1_mean": 0.55,
+      "macro_f1_std": 0.092
+    },
+    "gradient_boosting": {
+      "macro_f1_mean": 0.622,
+      "macro_f1_std": 0.05
+    }
+  },
+  "chosen": "gradient_boosting",
+  "held_out_test": {
+    "n": 30,
+    "model": {
+      "accuracy": 0.7,
+      "macro_f1": 0.649,
+      "within_one_class": 0.967,
+      "too_risky_share": 0.133,
+      "expected_calibration_error": 0.178
+    },
+    "grid_baseline": {
+      "accuracy": 0.467,
+      "macro_f1": 0.455,
+      "within_one_class": 0.8,
+      "too_risky_share": 0.5
+    }
+  }
+}
