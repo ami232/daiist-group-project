@@ -1,9 +1,10 @@
 # Group Assignment Report: Vauban Tutor
 
-- **Team** Group 10: ⟨TEAM⟩
+- **Team**: Group 10
 - **Section**: BBADBA 5A
+- **Team members**: Yan Guy Patrick Bernard, Eli Homsi Valencia, Jaime Nicolás López-Baillo Gallego, Deniz Meten, Pablo Torres Pasquau, Matías Viguera Barrientos
 - **App URL** (on Render): https://vauban-tutor.onrender.com
-- **Final commit** (tag `final`): ⟨hash⟩
+- **Final commit**: GitHub tag `final`
 
 *Every number below can be traced to a file in this repo, mostly `eval/summary.json` and `eval/results.csv` (written by `uv run python main.py evaluate`). Members and who did what are in CONTRIBUTIONS.md.*
 
