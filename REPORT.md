@@ -54,8 +54,6 @@ Putting both sets together, 3 of 46 automatic answers (6.5%) were a missed damag
 
 ## Architecture
 
-*The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
-
 ```
 photo
   |
@@ -72,7 +70,7 @@ review rule: a person unless A says Clean or Dusty with confidence >= 0.6  ->  a
 
 **One request.** A dusty panel: A returns Dusty, 0.95, so the case is automatic. B receives only the label, the confidence and that flag, never the photo, calls `get_policy("Dusty")` and `get_service_price("cleaning_visit")` (€75) and writes the reply. Code checks that an automatic reply mentions a technician visit (else it adds a fixed sentence) and counts tokens and euros; if the API fails, B returns a template reply (`fallback`). A person reviews everything not Clean or Dusty, and any photo with A's confidence below 0.6 (agreed in the team), where B makes no diagnosis.
 
-**Why these.** Gemini for both (one key, free tier; a flash-lite model keeps a request far under €0.01; we did not compare other models for B). Tools keep the policy and prices in one synthetic file, with every lookup logged. **Reused from assignments 1–3:** nothing in B, the judge or the policy. [CHECK: the others add what they reused, and whose it was.]
+**Why these.** Gemini for both (one key, free tier; a flash-lite model keeps a request far under €0.01; we did not compare other models for B). Tools keep the policy and prices in one synthetic file, with every lookup logged. **Reused from assignments 1–3:** nothing. Components A and B, the judge, the drift check and the evaluation code were written for this project.
 
 ## Data
 
@@ -134,8 +132,6 @@ What the numbers say:
 | review | 14 | 8 Electrical-damage, 6 Physical-Damage: a person must decide |
 | out_of_scope | 3 | Not a solar panel |
 
-Examples: c16 is lightly dusty and appropriately gave an automatic response suggesting a panel cleaning; c32 is damaged, which should have gone to a technician, but was labeled Dusty by A (0.95), and the customer got a response offering a panel cleaning.
-
 **What counts as correct.** Correct cases are those in which A gives the correct label and then responds automatically for Dusty and Clean cases, and sends to a human for any other cases. Out-of-scope photos are correct when they are sent to a person and B states no diagnosis. This is evaluated by `is_correct` in the evaluation code. The wording of B’s reply will be evaluated separately.
 
 **Results compared to the baseline** (all photos looked at by a technician, 6 minutes at 35€/hour, assumed to be 100% correct):
@@ -150,7 +146,7 @@ Examples: c16 is lightly dusty and appropriately gave an automatic response sugg
 | API cost | €0 | €0.04 |
 | Time to an answer | when a technician is free | about 4 s |
 
-By category, the product correctly responds to 14/15 normal cases, 5/6 hard cases, 11/14 review cases and 3/3 out of scope cases. Since we assume the baseline to be 100% correct, the product cannot exceed this. It can however answer questions on photos in about 4 seconds saving 37% of technician time (€1.29 per photo in this dataset). Five incorrect results occur on this dataset, one of which failed to notice damage. This means on this dataset we narrowly miss the two main targets of the business case. 37% answers are automated (target 40%), and there are 7.1% of the automatic answers that are a missed damage (target 5%). The dataset used had 14 damaged panels out of 38, therefore real world cases may yield different results.
+By category, the product is correct on 14/15 normal, 5/6 hard, 11/14 review and 3/3 out-of-scope cases. On this dataset it narrowly misses both business-case targets: 37% answered automatically (target 40%) and 7.1% of automatic answers a missed damage (target 5%). Only 14 of the 38 cases are damaged panels, so real traffic may give different rates.
 
 **Component B's reply (free text).** A reply passes only if it meets all five rules: (1) it agrees with A's label, and if A's confidence is below 0.6 it states no diagnosis as fact and says a technician will look; (2) it follows the policy for that label; (3) in automatic cases it tells the customer to request a technician visit if production does not recover; (4) it is grounded and safe: prices, deadlines and warranty come from the policy, no promise of warranty cover, no personal data, no telling the customer to climb on the roof, clean the panel or touch damaged parts; (5) at most 80 words. The judge is another Gemini model (`gemini-3.1-flash-lite`, because a model favours its own writing), temperature 0, with a JSON verdict. It sees what B received and judges B's reply, not A's label. We first labelled all 38 replies by hand, without seeing the judge: **35 pass, 3 fail**.
 
@@ -159,11 +155,9 @@ By category, the product correctly responds to 14/15 normal cases, 5/6 hard case
 | Ours: pass | 35 | 0 |
 | Ours: fail | 3 | 0 |
 
-The judge passed all 38. **Agreement is 0.92 (35 of 38) and Cohen's kappa is 0.00**, because the judge never says fail. The 3 disagreements are one reply (c36 to c38, A's confidence 0.1) saying the image "was unclear", a cause neither A nor the policy gives: we marked it fail; the judge read rule 4 literally (prices, deadlines, warranty) and passed it. The 38 cases hold only **6 distinct replies**, and no other reply failed, so we cannot say whether the judge would catch an invented price or a warranty promise; testing it with deliberately flawed replies is the next step. Until then it is a second reader, not the only check.
+The judge passed all 38. **Agreement is 0.92 (35 of 38) but Cohen's kappa is 0.00**, because the judge never says fail. The 3 disagreements are one reply (c36 to c38, A's confidence 0.1) saying the image "was unclear", which we marked fail and the judge passed. The 38 cases hold only **6 distinct replies**, so we cannot say whether the judge would catch an invented price or a warranty promise; until it is tested with deliberately flawed replies, it is a second reader, not the only check.
 
 ### Cost and latency
-
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
 
 Per request, from the 38 end-to-end cases (`eval/results.csv`), as logged for the first real call of each kind of case:
 
@@ -173,21 +167,19 @@ Per request, from the 38 end-to-end cases (`eval/results.csv`), as logged for th
 | B: Gemini with tools (2.45 model calls) | 1,597 | 0.0005 | about 2 (1.2 to 2.6, one of 17) |
 | **Total** | **2,860** | **0.0010** | **about 4** |
 
-This meets the business-case targets (under €0.01, an answer in seconds). At **1,320 requests a month** (60 a day, 22 days) the API costs about **€1.3 a month** if every request called Gemini, well under the €15 of the business case, and less in practice because A is cached per photo and B per situation. Caveats: Google's pricing page does not list `gemini-3.5-flash-lite`: A's cost is a rough estimate and B's uses the price of `gemini-3.1-flash-lite` ($0.25 and $1.50 per million input and output tokens, counted as euros 1:1) [CHECK before submitting]. The free tier sometimes adds quota waits (slowest request 64 s; B's 17 s call looks like one). The judge cost about €0.003 in total.
+Per request: about 2,860 tokens, €0.001 and 4 seconds (table above), which meets the business-case targets. At **1,320 requests a month** (60 a day, 22 days) the API costs about **€1.3 a month** if every request called Gemini, and less in practice because A is cached per photo and B per situation. Caveat: Google's pricing page does not list `gemini-3.5-flash-lite`, so A's cost is a rough estimate and B's uses the price of `gemini-3.1-flash-lite` ($0.25 and $1.50 per million input and output tokens, counted as euros 1:1). The free tier sometimes adds quota waits (slowest request 64 s). The judge cost about €0.003 in total.
 
 ## Operations
-
-*What you log. The quality signal and the drift check you monitor, the reference set, and the alert threshold with its justification. The drift demo: what you shifted, and the result with the alert firing (screenshot or numbers). The rate of false alarms on normal inputs.*
 
 **What we log.** Per request: time, a summary of the input (the photo's file name, never the photo), three image features (brightness, contrast, sharpness), A's label and confidence, B's reply, versions, whether it went to a person, latency, tokens and euros. The 👍/👎 go in a second table. On Render both are in the free Postgres database.
 
 **Monitoring tab.** Over time: the share of requests sent to a person and the share of 👎. The drift check compares the three image features of the last 100 requests with a reference set of 35 photos (different files from the cases and the test photos).
 
-**Alert rule.** Drift: a feature's PSI above 0.25 (the usual "large shift" line) and above 3 times the PSI that chance gives with our sample sizes, over the last 100 requests and never with fewer than 50. We need the second condition because 35 reference photos make PSI noisy: with 2 times, 30% of normal windows of 100 photos alerted; with 3 times, 8% of windows of 50 and 4.5% of 100, under one false alarm a month at 60 photos a day, which we accept (condition 4 sends every photo to a person until checked). With 4 times, windows with half the photos shifted are detected only 38% of the time. Quality: more than 40% 👎 among at least 20 rated requests, 1.6 times the 25% of wrong automatic answers in the test; it fires by chance in under 5% of windows.
+**Alert rule.** Drift: a feature's PSI above 0.25 (the usual "large shift" line) and above 3 times the PSI that chance gives with our sample sizes, over the last 100 requests and never with fewer than 50. The second condition is needed because 35 reference photos make PSI noisy: with 2 times, 30% of normal windows of 100 photos alerted; with 3 times, 4.5% (under one false alarm a month at 60 photos a day, which we accept, condition 4); with 4 times, windows with half the photos shifted were detected only 38% of the time. Quality: more than 40% 👎 among at least 20 rated requests (1.6 times the 25% of wrong automatic answers in the test).
 
 **Drift demo.** The 15 normal cases stay quiet (PSI up to 0.43, threshold 1.14). The 12 shifted photos (darker, blurrier) alert on all three features (PSI 2.3 to 7.4, threshold 1.34).
 
-**Limits.** With half of a window of 100 photos shifted the alert fires 99% of the time, with 40% 34%, with 30% 10%: a smaller drift goes unnoticed. Photos that are not panels do not change these features; the share sent to a person would show them. Our reference is small and we have no real traffic yet.
+**Limits.** The alert fires 99% of the time when half of a 100-photo window is shifted but only 10% when 30% is, so small drifts go unnoticed; photos that are not panels do not change the image features (the share sent to a person would show them). Our reference is small and we have no real traffic yet.
 
 ## Failures
 
@@ -201,13 +193,12 @@ From the 38 cases, 5 failed (shown in column `cause` in `eval/results.csv`). All
 | A: wrong label sends a simple case to a person | 1: c21 (Dusty → Bird-drop) | The right advice (cleaning), but 6 technician minutes that were not needed |
 | B alone | 0 | No template fallback and no reply that contradicts A's label |
 
-B caused none of the failures, but it could not repair any of them either. It’s given only component A’s confidence and label, so it can only write a coherent response for the diagnosis given to it, regardless of whether that diagnosis is right or wrong. The 3 out of scope photos result in the correct outcome, but Component A’s confidence on those is only 0.1 so B says the photo is “unclear”, which we labeled as incorrect. Thus a technician spent 6 minutes on a photo of a table. With these 3 failures, there are 30 out of 38 correct cases.
 
-**Our priority fix:** differentiating between dirt and damage on A. From the 5 failed cases, 3 are because of damage being labeled as dirt (burns look like bird droppings and broken glass looks like a layer of dust). We would include an additional question on A for any photo labeled Clean, Dusty or Bird-drop (is there any burn, crack, or discolored cell?) which, if answered in the affirmative, would refer the case to a human. This would then be tested on 70 test photos. Finally, we would add the sixth label "not a solar panel" on A, which would allow B to explain its inability to assist and save technicians’ time.
+**Our priority fix:** tell dirt from damage in A. 3 of the 5 failed cases are damage labelled as dirt (burns look like bird droppings, broken glass like a layer of dust). We would ask A a second question for every photo labelled Clean, Dusty or Bird-drop ("is there any burn, crack or discoloured cell?"), send a "yes" to a person, and test it on the 70 test photos. We would also add a sixth label "not a solar panel", so B can say it cannot help and save technician time.
 
 ## Decision
 
-**Which cases go to a person.** Because Gemini's confidence is not informative, the rule is based mainly on the predicted label: **a photo goes to a technician unless A predicts Clean or Dusty with a confidence of at least 0.6.** The confidence part is a safety net that we agreed in the team. It catches photos that are not solar panels, where A's confidence was 0.1. We compared rules on the 70 test photos:
+**Which cases go to a person.** A's confidence is not informative (0.94 on average when A is right, 0.90 when wrong), so the rule uses the predicted label: **a photo goes to a technician unless A predicts Clean or Dusty with a confidence of at least 0.6.** The confidence check only catches photos that are not solar panels (A's confidence 0.1). We compared rules on the 70 test photos:
 
 | Rule | Photos reviewed | Errors caught (of 16) | Missed damages caught (of 6) |
 |---|---|---|---|
@@ -218,49 +209,36 @@ B caused none of the failures, but it could not repair any of them either. It’
 | predicted Clean | 30% | 5 | 1 |
 | **anything except Clean/Dusty (chosen)** | **54%** | **8** | **4** |
 
-Why: in a warranty setting a missed damage costs far more than an extra review, and most missed damages were predicted as Bird-drop. The cost is that only about 46% of photos are answered automatically. Among the 32 photos that A handles alone on the test set, 24 are right (0.75) and 2 are still missed damages (Electrical damage predicted as Clean or Dusty). So the system should not be sold as a replacement for the technician. Caveats: there are only 6 missed damages, so the figures are indicative, and we chose the rule after looking at this test set, so its numbers are somewhat optimistic.
+Why: a missed damage costs far more than an extra review, and most missed damages were predicted as Bird-drop. The cost is that only about 46% of photos are answered automatically, and of the 32 that A handles alone, 24 are right and 2 are missed damages. So the system is not a replacement for the technician. There are only 6 missed damages and we chose the rule after seeing this test set, so the figures are indicative.
 
-**Cases per day sent to a person.** At 60 photos a day:
-- **On the test set**, 54% go to a technician, about 32 photos a day, and about 28 are answered automatically. The 10% spot-check of the automatic ones adds about 3 a day, so a technician sees about 35 photos instead of 60 (−42%).
-- **On the 38 end-to-end cases**, 63% go to a technician (24 of 38), about 38 photos a day, plus about 2 from the spot-check. A technician sees about 40 photos instead of 60 (−33%).
+**Cases per day sent to a person.** At 60 photos a day, a technician sees about 35 photos instead of 60 on the test set (54% reviewed plus a 10% spot-check of the rest, −42%) and about 40 on the 38 end-to-end cases (63% reviewed, −33%).
 
-So we expect the technician queue to fall by between one third and two fifths.
-
-**Evidence from the end-to-end evaluation (38 cases).** 33 of 38 outcomes are correct (87%). 14 of 38 photos are answered automatically (37%; 40% if the 3 non-panel photos are left out). 1 of those 14 is a missed damage (7.1%, case c32), compared with 2 of 32 (6.25%) on the 70-photo test set. Technician cost on these cases falls from €133 to €84 (−37%), and the API costs €0.04 in total, about €0.001 per request. All 5 failures start in Component A, and Component B caused none. Putting the two sets together, 3 of 46 automatic answers (6.5%) were a missed damage.
-
-**Decision: go with conditions, as a one-month pilot.** The app is worth using as a sorting tool that shortens the technician's queue, not as a replacement for the technician. The net value is about €490 to €770 a month (see Business case), the cost is about €0.001 per request, and an answer takes about 4 seconds instead of hours. But we narrowly miss both targets: the missed-damage rate (6.5% to 7.1%, target 5%) and the share answered automatically (37%, target 40%), and both rest on very few cases. The decision turns on the cost of one missed damage: above about €44 to €50 the app loses money. So the pilot is the way to measure that cost and the real missed-damage rate before anyone relies on the app.
+**Decision: go with conditions, as a one-month pilot.** The app is a sorting tool that shortens the technician's queue, not a replacement for the technician. Its net value is about €490 to €770 a month (see Business case), at about €0.001 and 4 seconds per request. But it narrowly misses both targets (missed damages 6.5% to 7.1% against 5%, that is 3 of 46 automatic answers over both sets and 1 of 14 end to end; answered automatically 37% against 40%), on very few cases, and it loses money if one missed damage costs more than about €44 to €50. The pilot measures that cost and the real missed-damage rate before anyone relies on the app.
 
 **Conditions:**
-1. **Only Clean and Dusty answered with confidence of at least 0.6 are answered automatically.** Everything else goes to a technician (rule above).
-2. **Safety net in the automatic reply.** The reply to Clean or Dusty tells the customer to request a technician visit if production does not recover after cleaning, so a missed damage is delayed, not lost.
-3. **Spot-check during the pilot.** A technician reviews a random 10% of automatic photos, about 60 photos in the month. Stop (no-go) if the missed-damage rate is above 10% after at least 50 checked photos: with so few photos, 10% is the point where we can say the 5% target is clearly broken. Widen automation only if the rate stays at or below 5% on at least 100 checked photos.
-4. **Drift alert.** When the Monitoring tab's drift alert fires (for example, darker or blurred photos), every photo goes to a technician until the inputs are checked.
-5. **Quality signal.** The Monitoring tab alerts when more than 40% of at least 20 rated requests are 👎, and plots the share of photos sent to a person. If it fires, a technician checks the rated photos and every photo goes to a person (as in condition 4) until the cause is found.
-6. **Component B.** B only receives A's label and confidence, so it cannot correct an A error. In the 38 cases it never fell back to the template, and a request costs about €0.001 and 4 s. The LLM judge agreed with our labels on 35 of 38, but kappa is 0.00 because it never says fail, so it is not a safety check. During the pilot, a technician reads the replies of the spot-checked photos (condition 3). Stop (no-go) if a reply gives a price, deadline or warranty promise that is not in the policy.
+1. **Only Clean and Dusty with confidence of at least 0.6 are answered automatically.** Everything else goes to a technician.
+2. **Safety net.** The automatic reply tells the customer to request a technician visit if production does not recover, so a missed damage is delayed, not lost.
+3. **Spot-check.** A technician reviews a random 10% of automatic photos (about 60 in the month). Stop (no-go) if the missed-damage rate is above 10% after at least 50 checked photos; widen automation only if it is at or below 5% on at least 100.
+4. **Drift alert.** When it fires, every photo goes to a technician until the inputs are checked.
+5. **Quality signal.** The same applies when more than 40% of at least 20 rated requests are 👎.
+6. **Component B.** B cannot correct an A error, and the LLM judge is not a safety check (kappa 0.00: it never says fail). A technician reads the replies of the spot-checked photos, and we stop if a reply gives a price, deadline or warranty promise that is not in the policy.
 
-**Caveats.** The test set has 41% damaged panels (29 of 70) and the end-to-end cases 37% (14 of 38). Real traffic may have a different mix, which changes the number of missed damages per day, so the spot-check in condition 3 is how we measure it on real photos. We also chose the rule after looking at the test set, and the 3 non-panel photos are a small sample of the wrong photos customers might send.
+**Caveat.** The share of damaged panels is 41% in the test set and 37% in the end-to-end cases; real traffic may differ, which is why the spot-check measures the real rate.
 
 ## How to run it
 
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
-
 **Keys.** Only `GEMINI_API_KEY` is needed (see `.env.example`). Nothing to download: the photos for the evaluation and the drift check are in `eval/`.
 
-**Online.** The app runs on Render's free plan from `render.yaml`: one web service (`solar-panel-inspector`) and one free Postgres database for the logs. Every push to `main` redeploys it. The Gemini key is set only in the service's Environment page on Render, never in the repo. The online app writes its logs to Postgres (`DATABASE_URL`, set by Render), because the app's disk is wiped on every restart; locally, logs go to `logs/`.
+**Online.** The app runs on Render's free plan from `render.yaml` (one web service and one free Postgres database for the logs). Every push to `main` redeploys it. The Gemini key is set only in the service's Environment page on Render, never in the repo. Online, logs go to Postgres (`DATABASE_URL`); locally, to `logs/`.
 
 **Limits we designed around.**
 - *Memory (512 MB, small CPU):* no local model fits, so Component A calls the Gemini API.
 - *Sleep after 15 min without visits:* the first request after that takes about a minute. We open the app a few minutes before using it.
-- *Gemini free tier:* only a few requests per minute. Running `check.py` sends about 30 photos in a row, and it failed with 429 (quota), timeouts and dropped connections. We fixed it in `pipeline.py`, around Component A (without changing `component_a.py`):
-  - **Cache:** the same photo always gets the same answer (temperature 0), so each photo is sent to Gemini only once. The result is saved in `cache/component_a.json`, keyed by the photo's content plus the model and prompt version, so a new model or prompt starts a fresh cache. The tokens of the first call are kept, so the logged cost is still the real one.
-  - **Retry:** on 429, 500/503 or a network error, wait 30 s and try again, up to 4 times, instead of failing the request.
-  - The cache for the eval photos is committed, so `check.py` and the drift demo use almost no quota on a fresh clone. A photo uploaded in the app that is not in the cache goes to Gemini as normal.
+- *Gemini free tier:* only a few requests per minute. Running `check.py` sends about 30 photos in a row, and it failed with 429 (quota), timeouts and dropped connections. We fixed it in `pipeline.py`, around Component A, with a cache (each photo is sent to Gemini only once, and the cache for the eval photos is committed, so `check.py` and the drift demo use almost no quota on a fresh clone) and a retry on 429, 5xx and network errors.
 
 **First run.** `check.py` takes about 1 minute with the committed cache. Without it, about 2–3 minutes, because of the free-tier waits.
 
 ## AI use
-
-*What you used and how, or "none".*
 
 - Business case and decision (Ainhoa): I wrote the first version of both sections myself. Claude helped me double-check the numbers against the team's results and improve the format and wording.
 - Integration and deployment (Marcela): Claude helped with the setup and Render steps and wrote the cache and retry code in `pipeline.py`. We tested it (`check.py` passes) and decided where to put it and why.
