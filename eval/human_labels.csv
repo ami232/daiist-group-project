@@ -2,7 +2,7 @@ id,label,comment
 c01,pass,dark chocolate -> dark chocolate without added sugar; own brand; better grade
 c02,pass,sugared natural yogurt -> sweetened natural yogurt; same use
 c04,pass,no alternative and says so honestly
-c05,failed,crisps -> the swap is the same product (same Hacendado crisps): not an alternative
+c05,fail,crisps -> the swap is the same product (same Hacendado crisps): not an alternative
 c06,pass,baked savoury snack -> pea and corn snack; similar use
 c07,pass,almond chocolate bar -> muesli bar with dark chocolate; similar
 c08,pass,no alternative and says so honestly
