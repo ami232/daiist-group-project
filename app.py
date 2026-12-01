@@ -20,8 +20,8 @@ import pipeline
 env.load_env()
 LOG_TARGET = logbook.start()
 
-TITLE = "Your product's name"  # TODO
-DESCRIPTION = "One sentence: who it is for and what it does."  # TODO
+TITLE = "Solar Panel Inspector"
+DESCRIPTION = "For solar maintenance teams: upload a panel photo and get the problem (clean, dust, bird droppings, electrical or physical damage) and what to do next."
 
 
 def serve(raw_input: str) -> dict:
