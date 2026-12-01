@@ -2,7 +2,7 @@
 
 - **Team** (Blackboard group name): ⟨TEAM⟩
 - **Section**: ⟨BBADBA 5A | BBADBA 5B | PPLEDBA 5A⟩
-- **App URL** (on Render): ⟨https://vauban-tutor.onrender.com⟩
+- **App URL** (on Render): https://vauban-tutor.onrender.com
 - **Final commit** (tag `final`): ⟨hash⟩
 
 *Every number below can be traced to a file in this repo, mostly `eval/summary.json` and `eval/results.csv` (written by `uv run python main.py evaluate`). Members and who did what are in CONTRIBUTIONS.md.*
