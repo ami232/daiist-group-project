@@ -118,7 +118,7 @@ def test_every_reason_code_has_an_explanation():
 
 def test_the_trip_dropdown_lists_the_register():
     choices = app.trip_choices()
-    assert len(choices) == 16 and choices[0][1] == "T-101"
+    assert len(choices) == 17 and choices[0][1] == "T-101"
     assert choices[0][0].startswith("T-101 · Madrid · 2026-11-25 → 2026-11-27")
 
 

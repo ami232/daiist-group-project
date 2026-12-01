@@ -15,3 +15,4 @@ T-113,E-051,Valencia,Boadilla del Monte,2026-05-31,2026-06-02,true,train
 T-114,E-017,Valencia,Madrid,2026-11-26,2026-11-26,false,train
 T-115,E-023,Valencia,Malaga,2026-11-27,2026-11-29,true,plane
 T-116,E-031,Valencia,Madrid,2026-11-02,2026-11-03,true,train
+T-117,E-017,Valencia,Madrid,2026-11-29,2026-12-02,true,company_car

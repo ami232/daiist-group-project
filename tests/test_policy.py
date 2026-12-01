@@ -20,7 +20,7 @@ def test_policy_categories_match_the_vision_schema():
 
 
 def test_every_trip_loads():
-    assert len(policy.trip_ids()) == 16
+    assert len(policy.trip_ids()) == 17
     t = policy.trip("T-101")
     assert (t.destination, t.days, t.overnight, t.transport) == ("Madrid", 3, True, "company_car")
 
