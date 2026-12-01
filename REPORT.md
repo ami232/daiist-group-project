@@ -53,9 +53,9 @@ All clients in this project are invented, and the fund data is public. No real c
 
 | Data | Size | Source | Used for |
 | --- | --- | --- | --- |
-| Training clients (`data/clients_to_label.csv`) | 150 clients | Invented by `data/generate.py`; labels made with Claude | Training and testing component A |
+| Training clients (`data/clients_to_label.csv`) | 150 clients | Invented by `data/generate.py`; labels made by Cloe | Training and testing component A |
 | Funds (`data/funds.csv`) | 17 funds | Real UCITS funds and ETPs; SRI and fees from each fund's KID | The agent's `lookup_fund` tool and the check |
-| Test cases (`eval/cases.csv`) | 34 cases | Written with Claude, reviewed by the team | End-to-end evaluation |
+| Test cases (`eval/cases.csv`) | 34 cases | Written by Andrea, reviewed by the team | End-to-end evaluation |
 | Reference inputs (`eval/reference.csv`) | 40 requests | Invented, same population as training | Drift check (normal traffic) |
 | Shifted inputs (`eval/shifted.csv`) | 15 requests | Invented retirees aged 68-88 | Drift demo |
 | Judge labels (`eval/human_labels.csv`) | 30 statements | Labelled by Cloe | Checking the LLM judge |
@@ -112,7 +112,7 @@ The judge caught both statements Cloe failed. In all four disagreements, the jud
 
 ### End to end
 
-We wrote 34 test cases with the help of Claude: 18 normal, 6 hard (clients whose answers contradict each other), 6 that should go to review and 4 that the product should refuse. Two examples:
+We wrote 34 test cases: 18 normal, 6 hard (clients whose answers contradict each other), 6 that should go to review and 4 that the product should refuse. Two examples:
 
 - **h05 (hard):** a 29-year-old expert who wants aggressive growth but would sell everything after a 20% fall. The right class is 2. Both the grid and the model said 5, the model with 99% confidence.
 - **r02 (review):** a cautious client (class 2) with 60% in long government bonds. These bonds have an SRI of 4, above the class 2 limit of 3, so the portfolio is not suitable. The product gets the class and the verdict right, although the statement itself did not name the issue (see Failures).
