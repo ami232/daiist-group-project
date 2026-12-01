@@ -22,4 +22,4 @@
 | 2026-12-01 | Deniz | RAG agent over the aircraft database (Gemini), review rule, App and Monitoring tabs |
 | 2026-12-01 | Deniz | Evaluation: cases, retrieval comparison, LLM judge, cost; drift threshold calibration and false-alarm rate |
 | ⟨date⟩ | ⟨who⟩ | Labelled ⟨N⟩ answers in `eval/human_labels.csv` |
-| ⟨date⟩ | ⟨who⟩ | Deployed on Render, presentation |
+| 2026-12-01 | Jaime | helped Deniz for the evaluation |
