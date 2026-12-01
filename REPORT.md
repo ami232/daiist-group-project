@@ -3,7 +3,7 @@
 - **Team** Group 12
 - **Section**: BBADBA 5A
 - **App URL** (on Render): https://solar-panel-inspector-fpde.onrender.com
-- **Final commit** (tag `final`):
+- **Final commit** (tag `final`):d38d392, the last commit before this line was added
 
 *At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
 
