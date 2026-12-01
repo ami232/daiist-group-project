@@ -236,7 +236,7 @@ The alarm rests on the foreign receipts; brightness and sharpness land just unde
 3. **Rebuild the drift reference set from real phone photos** in the first weeks, so the drift alarm stops firing on normal photos.
 4. **Spot-check a sample of the receipts the app decides on its own**, e.g. 5 % in the first months, to confirm that the test results hold on a real month of receipts.
 
-## Reinforcement learning
+## Bonus: reinforcement learning
 
 **What learns.** The policy agent has three prompt styles, **strict**, **balanced** and **lenient**. For each live receipt, a bandit chooses one, and it learns from the reviewers which style they agree with.
 
