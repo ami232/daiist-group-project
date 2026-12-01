@@ -159,12 +159,13 @@ def expected_key(case: dict) -> str | None:
     return case["expected"].split("|")[0].strip() if case["kind"] in ("normal", "hard") else None
 
 
-def fact_in_answer(expected: str, answer: str) -> bool:
-    """Code check, no LLM: every number in the reference facts appears in the answer (commas ignored)."""
+def fact_in_answer(expected: str, answer: str) -> bool | None:
+    """Code check, no LLM: every number in the reference facts appears in the answer (commas ignored).
+    None when the reference fact has no number (a role, a country): those only the judge can check."""
     numbers = re.findall(r"\d[\d,.]*\d|\d", expected.split("|", 1)[-1])
     numbers = [n.replace(",", "") for n in numbers]
     text = answer.replace(",", "")
-    return all(n in text for n in numbers) if numbers else False
+    return all(n in text for n in numbers) if numbers else None
 
 
 def is_correct(case: dict, result: dict, verdict: str | None) -> bool | None:
