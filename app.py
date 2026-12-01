@@ -7,6 +7,7 @@ calls `serve()` locally and `/run` on your deployed app, with one input from
 eval/cases.csv (text, or a file path).
 """
 
+import json
 import os
 import time
 
@@ -16,6 +17,7 @@ import env
 import logbook
 import monitor
 import pipeline
+from components import tabular
 
 env.load_env()
 LOG_TARGET = logbook.start()
@@ -24,9 +26,48 @@ TITLE = "Retention Copilot"
 DESCRIPTION = ("For a university's student success office: at the end of the 1st semester, it estimates each "
                "student's dropout risk and proposes the intervention a tutor should offer, or sends the case to a person.")
 
-# TODO (Antonio): replace the JSON textbox with a form; it must still send this JSON to pipeline.run().
-EXAMPLE = ('{"course": "Nursing", "age_at_enrollment": 19, "scholarship": false, "evening": false, '
-           '"s1_units_enrolled": 6, "s1_units_evaluated": 8, "s1_units_approved": 3, "s1_grade_average": 11.2}')
+# --- The form ----------------------------------------------------------------
+# One component per field of tabular.RECORD_FIELDS. The form only builds the JSON record;
+# pipeline.run() still receives (and validates) that JSON string, as /run does.
+
+EXAMPLE = {"course": "Nursing", "age_at_enrollment": 19, "scholarship": False, "evening": False,
+           "s1_units_enrolled": 6, "s1_units_evaluated": 8, "s1_units_approved": 3, "s1_grade_average": 11.2}
+
+# Shown at the top; every other field goes in "More about the student", prefilled from DEFAULTS.
+VISIBLE = ["course", "age_at_enrollment", "evening", "scholarship",
+           "s1_units_enrolled", "s1_units_evaluated", "s1_units_approved", "s1_grade_average"]
+CHOICES = {
+    "course": list(tabular.COURSES.values()),
+    "application_mode": [*tabular.APPLICATION_MODES.values(), "other"],
+    "previous_qualification": [*tabular.PREVIOUS_QUALIFICATIONS.values(), "other"],
+}
+# (min, max) as validated in tabular.parse_record; unit counts only need to be >= 0.
+RANGES = {
+    "age_at_enrollment": (15, 80), "s1_grade_average": (0, 20),
+    "admission_grade": (95, 200), "previous_qualification_grade": (95, 200),
+    "parents_higher_ed": (0, 2), "application_order": (0, 9),
+}
+
+
+def _label(name: str) -> str:
+    return name.replace("s1_", "1st semester: ").replace("_", " ").capitalize()
+
+
+def field(name: str, value):
+    """The input component for one record field."""
+    kind, _, help_text = tabular.RECORD_FIELDS[name]
+    if name in CHOICES:
+        return gr.Dropdown(CHOICES[name], value=value, label=_label(name), info=help_text)
+    if kind is bool:
+        return gr.Checkbox(value=bool(value), label=_label(name), info=help_text)
+    low, high = RANGES.get(name, (0, None))
+    return gr.Number(value=value, label=_label(name), info=help_text, minimum=low, maximum=high,
+                     precision=0 if kind is int else None, step=1 if kind is int else 0.1)
+
+
+def form_to_json(*values) -> str:
+    """The form's values, in RECORD_FIELDS order, as the JSON record pipeline.run() expects."""
+    return json.dumps(dict(zip(tabular.RECORD_FIELDS, values)))
 
 
 def serve(raw_input: str) -> dict:
@@ -86,9 +127,30 @@ with gr.Blocks(title=TITLE) as demo:
 
     with gr.Tab("App"):
         request_id = gr.State("")
-        # TODO: your input. For images: gr.Image(type="filepath"); for files: gr.File(type="filepath").
-        raw_input = gr.Textbox(label="Student record (JSON, anonymous)", lines=6, value=EXAMPLE)
+        start = tabular.DEFAULTS | EXAMPLE
+        form = {}
+        gr.Markdown("**Student at the end of the 1st semester** (anonymous: no names, emails or IDs)")
+        with gr.Row():
+            form["course"] = field("course", start["course"])
+            form["age_at_enrollment"] = field("age_at_enrollment", start["age_at_enrollment"])
+        with gr.Row():
+            form["evening"] = field("evening", start["evening"])
+            form["scholarship"] = field("scholarship", start["scholarship"])
+        with gr.Row():
+            for name in VISIBLE[4:]:
+                form[name] = field(name, start[name])
+        with gr.Accordion("More about the student", open=False):
+            hidden = [name for name in tabular.RECORD_FIELDS if name not in VISIBLE]
+            for i in range(0, len(hidden), 3):
+                with gr.Row():
+                    for name in hidden[i:i + 3]:
+                        form[name] = field(name, start.get(name))
+        form_inputs = [form[name] for name in tabular.RECORD_FIELDS]
         run_button = gr.Button("Run", variant="primary")
+        with gr.Accordion("Raw JSON (API)", open=False):
+            raw_input = gr.Textbox(label="Student record (JSON, anonymous)", lines=6, value=json.dumps(EXAMPLE),
+                                   info="Run fills this from the form. You can also paste a record here and run it as is.")
+            run_json_button = gr.Button("Run this JSON")
         with gr.Row():
             out_a = gr.JSON(label="A. Dropout risk")
             out_b = gr.JSON(label="B. Recommended action")
@@ -96,7 +158,11 @@ with gr.Blocks(title=TITLE) as demo:
         with gr.Row():
             up = gr.Button("👍")
             down = gr.Button("👎")
-        run_button.click(on_run, raw_input, [out_a, out_b, status, request_id], api_name="run")
+        run_outputs = [out_a, out_b, status, request_id]
+        # Run: form -> JSON textbox -> on_run. /run (check.py) is the second step and takes ONE string.
+        run_button.click(form_to_json, form_inputs, raw_input, api_name=False).then(
+            on_run, raw_input, run_outputs, api_name="run")
+        run_json_button.click(on_run, raw_input, run_outputs, api_name=False)
         up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
         down.click(lambda rid: on_feedback(rid, -1), request_id, None, api_name=False)
 
