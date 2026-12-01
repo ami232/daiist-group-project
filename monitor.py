@@ -18,6 +18,7 @@ PSI_BINS = 5           # quantile bins of the reference; few, because samples ar
 PSI_SMOOTHING = 0.5    # added to every bin count before computing shares, so an empty bin is not log(0)
 PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+MIN_DRIFTING_FEATURES = 2  # ...and only when at least this many features do so in the same window
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
 THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
@@ -80,8 +81,15 @@ def load_reference() -> pd.DataFrame | None:
 def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
     """PSI per feature, and whether it alerts. Both frames have one column per feature (no `f_` prefix).
 
-    The rule: alert when PSI exceeds PSI_ALERT *and* NOISE_MULTIPLE times what
-    chance alone would give with these sample sizes.
+    The rule, in two steps:
+    1. A feature *exceeds* (column `exceeds`) when its PSI is above its threshold:
+       the larger of PSI_ALERT and NOISE_MULTIPLE times the PSI that chance
+       alone would give with these sample sizes.
+    2. A feature *alerts* (column `alert`) only if it exceeds AND at least
+       MIN_DRIFTING_FEATURES features exceed in the same window. With several
+       features tested at once, one of them crossing its threshold by chance is
+       common; two at once on normal traffic is rare, while a real shift in who
+       the students are moves several features together.
     """
     rows = []
     for feature in reference.columns:
@@ -89,8 +97,10 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
             value = psi(reference[feature], current[feature])
             noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
             threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
-            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": bool(value > threshold)})
-    return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
+            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "exceeds": bool(value > threshold)})
+    report = pd.DataFrame(rows, columns=["feature", "psi", "threshold", "exceeds"])
+    report["alert"] = (report["exceeds"] & (report["exceeds"].sum() >= MIN_DRIFTING_FEATURES)).astype(bool)
+    return report
 
 
 def live_features(logs: pd.DataFrame) -> pd.DataFrame:
