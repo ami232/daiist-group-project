@@ -3,7 +3,7 @@ Train component A (scam probability). `uv run python train.py`
 
 1. Downloads the dataset (if missing) and builds one text per posting.
 2. Stratified train/test split (80/20).
-3. Compares 3 models: keyword rule (baseline), LR on our features, TF-IDF + LR.
+3. Compares 4 models: keyword rule (baseline), LR on our features, TF-IDF + LR, and TF-IDF + our features + LR (the one the app uses).
 4. Picks the decision threshold from costs, and the "unsure" review band.
 5. Saves the chosen model to models/component_a.joblib and the test ids to data/test_ids.csv.
 """
