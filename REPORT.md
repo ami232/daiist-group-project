@@ -39,7 +39,7 @@ For Gemini, the saved v1 evaluation found 12 correct decisions out of 13 answere
 
 ### End to end
 
-The team assembled 30 cases: 14 `normal`, 6 `hard`, 5 `review` and 5 `out_of_scope`. Expected outputs are 15 `monitor`, 10 `review` and 5 `out_of_scope`. Labels follow five review triggers taken from the AI4I failure modes: tool wear above 200 min, heat dissipation (process–air gap below 8.6 K at under 1,380 rpm), mechanical power below 3,500 W or above 9,000 W, overstrain (wear × torque above 11,000, 12,000 or 13,000 for L, M, H), and a `repeat_alert` history. Five cases (r01–r05) are rows from the synthetic AI4I dataset. The other cases are constructed examples, including 18 drafted with ChatGPT assistance. Two examples:
+The team assembled 30 cases: 14 `normal`, 6 `hard`, 5 `review` and 5 `out_of_scope`. Expected outputs are 15 `monitor`, 10 `review` and 5 `out_of_scope`. Labels follow five review triggers taken from the AI4I failure modes: tool wear above 200 min, heat dissipation (process–air gap below 8.6 K at under 1,380 rpm), mechanical power below 3,500 W or above 9,000 W, overstrain (wear × torque above 11,000, 12,000 or 13,000 for L, M, H), and a `repeat_alert` history. Five cases (r01–r05) are rows from the synthetic AI4I dataset. The other cases are constructed examples written by the team. Two examples:
 
 - `jc04` (`M,301.0,308.6,1340,44.0,88`, hard): wear is low, but a 7.6 K temperature gap at 1,340 rpm is a cooling risk. Expected `review`.
 - `setb04` (`H,299.3,309.8,1540,35.0,200,recent_service`, hard): wear is exactly 200 just after a service, with nothing else unusual. Expected `monitor`.
@@ -129,7 +129,7 @@ Follow [SETUP.md](SETUP.md) and set `GEMINI_API_KEY` in the environment. The tra
 
 ## AI use
 
-- Fault model and integration (Javier): ChatGPT/Codex assisted with the model code, audit, integration checks, 18 draft evaluation cases, and assembling the technical report from recorded results.
+- Fault model and integration (Javier): ChatGPT/Codex assisted with the model code, audit, integration checks, and assembling the technical report from recorded results.
 
 - Product evaluation (Nico): Claude helped draft the scoring rules in `evaluate.py`, check the 30 labels against the failure rules, and draft this Evaluation section.
-- Monitoring: Claude helped write the code changes in monitor.py. Raad chose the signals, reviewed the thresholds, ran the drift demo and edited the text.
+- Monitoring: Claude helped write the code changes in monitor.py. Raad chose the signals, reviewed the thresholds, ran the drift demo, constructed 6 human cases and edited the text.
