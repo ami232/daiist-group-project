@@ -93,16 +93,17 @@
   },
   "agent": {
     "runs": 35,
-    "with_a_suggestion": 0.7714285714285715,
-    "guardrail_pass": 1.0,
-    "own_brand_when_suggesting": 0.8888888888888888,
-    "mean_grade_letters_gained": 2.037037037037037,
+    "with_a_suggestion": 0.7142857142857143,
+    "guardrail_pass": 0.9428571428571428,
+    "own_brand_when_suggesting": 0.88,
+    "mean_grade_letters_gained": 2.04,
     "mean_searches": 1.6,
-    "judge_pass": 0.8285714285714286,
+    "judge_pass": 0.7714285714285715,
+    "intercepted_by_rules": 2,
     "judge_vs_our_labels_n": 35,
     "judge_agreement": 0.8857142857142857,
     "our_labels_pass": 0.8857142857142857,
-    "judge_precision_on_pass": 0.9655172413793104
+    "judge_precision_on_pass": 1.0
   },
   "cost": {
     "mean_tokens": 2702.5,

@@ -181,12 +181,13 @@ def main() -> None:
         swap, pred = o.get("agent"), o.get("nutriscore")
         if not swap or swap.get("skipped"):
             continue
-        v = judge.judge(o["vision"], pred["grade"], swap)
+        v = judge.judge(o["vision"], pred["grade"], swap, pred["group"])
         gain = [GRADES.index(pred["grade"]) - GRADES.index(s["nutriscore"]) for s in swap["suggestions"]]
         agent_rows.append({"file": file, "grade": pred["grade"], "n_suggestions": len(swap["suggestions"]),
                            "valid": swap["valid"], "own_brand": any(s["own_brand"] for s in swap["suggestions"]),
                            "grade_gain": np.mean(gain) if gain else 0, "searches": len(swap["tool_calls"]),
-                           "judge": v["verdict"], "judge_reason": v["reason"],
+                           "judge": v["verdict"], "judge_reason": v["reason"], "judge_layer": v.get("layer", "llm"),
+                           "guardrail_issues": "; ".join(swap.get("guardrail_issues", [])),
                            "original": f"{o['vision'].get('product_name')} ({o['vision'].get('brand')})",
                            "suggested": "; ".join(f"{s['name']} ({s['brand']}) {s['nutriscore']}" for s in swap["suggestions"]),
                            "message": swap["message"]})
@@ -200,6 +201,7 @@ def main() -> None:
         "mean_grade_letters_gained": float(ag.loc[ag["n_suggestions"] > 0, "grade_gain"].mean()),
         "mean_searches": float(ag["searches"].mean()),
         "judge_pass": float((ag["judge"] == "pass").mean()),
+        "intercepted_by_rules": int((ag["judge_layer"] == "rules").sum()),
     }
     labels_file = EVAL / "human_labels.csv"
     human = pd.read_csv(labels_file) if labels_file.is_file() else pd.DataFrame()
