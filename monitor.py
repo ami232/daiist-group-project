@@ -1,9 +1,9 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PLACEHOLDERS. Choose yours and justify them in
-REPORT.md: how many false alarms on normal inputs you accept, and how big a
-shift has to be before it matters for your product.
+The thresholds below were chosen with `uv run python main.py drift-demo`, which prints how often
+the drift alert fires on normal windows (false alarms) and on windows with shifted photos
+(detection). The reasons are in REPORT.md, section Operations. If you change one, run the demo again.
 """
 
 from pathlib import Path
@@ -15,11 +15,12 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
-NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
-WINDOW = 100           # the drift check looks at the last WINDOW requests...
-MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds this (the usual "large shift" line)...
+NOISE_MULTIPLE = 3     # ...and this many times the PSI expected by chance (psi_noise): at 100 photos x2 gave 30% false alarms, x3 4.5%
+WINDOW = 100           # the drift check looks at the last WINDOW requests (about 1.7 days at 60 photos a day)...
+MIN_WINDOW = 50        # ...and stays silent with fewer than this (with x3, windows of 20 gave 44% false alarms, of 50 8%)
+MIN_RATED = 20         # the 👎 alert needs at least this many rated requests in the window
+THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎: 1.6 x the 25% of wrong automatic answers in the test
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -87,6 +88,33 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
 
 
+def _window_alerts(reference: pd.DataFrame, window: pd.DataFrame) -> bool:
+    return bool(drift(reference, window)["alert"].any())
+
+
+def false_alarm_rate(reference: pd.DataFrame, normal: pd.DataFrame, n: int, trials: int = 1000, seed: int = 0) -> float:
+    """Share of windows of `n` normal inputs on which the drift rule alerts (every such alert is a false alarm).
+
+    Each window is drawn with replacement from `normal`, the features of normal inputs that are
+    not in the reference set. It uses the current PSI_ALERT and NOISE_MULTIPLE.
+    """
+    rng = np.random.default_rng(seed)
+    hits = sum(_window_alerts(reference, normal.iloc[rng.integers(0, len(normal), n)]) for _ in range(trials))
+    return hits / trials
+
+
+def detection_rate(reference: pd.DataFrame, normal: pd.DataFrame, shifted: pd.DataFrame, n: int, share: float,
+                   trials: int = 1000, seed: int = 0) -> float:
+    """Share of windows of `n` inputs, `share` of them shifted and the rest normal, on which the drift rule alerts."""
+    rng = np.random.default_rng(seed)
+    k = round(n * share)
+    hits = 0
+    for _ in range(trials):
+        window = pd.concat([shifted.iloc[rng.integers(0, len(shifted), k)], normal.iloc[rng.integers(0, len(normal), n - k)]])
+        hits += _window_alerts(reference, window)
+    return hits / trials
+
+
 def live_features(logs: pd.DataFrame) -> pd.DataFrame:
     """The features of the last WINDOW logged requests, without the `f_` prefix."""
     columns = [c for c in logs.columns if c.startswith("f_")]
@@ -134,6 +162,6 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
         for row in report[report["alert"]].itertuples():
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
-    if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
+    if len(rated) >= MIN_RATED and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
     return fired

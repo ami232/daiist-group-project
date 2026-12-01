@@ -1,0 +1,10 @@
+measure,baseline,product
+cases,38,38
+correct outcome,38,33
+photos a technician looks at,38,24
+photos answered automatically,0,14
+damaged panels answered without a technician (missed damage),0,1
+technician minutes,228,144
+technician cost (EUR),133.0,84.0
+API cost (EUR),0,0.0385
+total cost (EUR),133.0,84.04

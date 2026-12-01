@@ -1,91 +1,102 @@
-"""
-Your product's logic: the two components and how one feeds the other.
+"""Your product's logic: the two components and how one feeds the other.
 
-Everything here is a PLACEHOLDER so the template runs end to end without any
-key: component A is a keyword "classifier" and component B a canned "writer".
-Replace both with your real components (or import them from your own modules)
-but keep what `run()` returns, because app.py, evaluate.py, main.py and
-check.py all read it:
+Component A (component_a.py): Gemini vision classifies a solar-panel photo into
+Clean / Dusty / Bird-drop / Electrical-damage / Physical-Damage.
+Component B (component_b.py): an agentic LLM (Gemini with tools). It receives A's label and
+confidence, looks up the policy and the service prices (knowledge/service_policy.json) and writes
+the reply to the customer.
 
-    run(raw_input) -> {
-        "input_summary": str,          # short, no personal data: it is logged
-        "features": {name: number},    # what the drift check watches
-        "outputs": {component: ...},   # each component's output, JSON-serialisable
-        "versions": {component: str},  # model and prompt versions
-        "review": bool,                # does this case go to a person?
-        "tokens": int,                 # tokens spent on this request (0 if none)
-        "cost_eur": float,             # cost of this request in euros
-    }
-
-`raw_input` is what the App tab's input gives you: text, or a file path if you
-switch the input to gr.Image / gr.File with type="filepath". The `input` column
-of eval/cases.csv uses the same convention.
+run(raw_input) keeps the contract that app.py, evaluate.py, main.py and check.py read.
+`raw_input` is a path to a photo (gr.Image(type="filepath"), or the `input` column of eval/cases.csv).
 """
 
+import hashlib
+import json
+import time
 from pathlib import Path
 
+import httpx
+
+import component_a
+import component_b
+
 VERSIONS = {
-    "component_a": "placeholder-keywords-v0",
-    "component_b": "placeholder-template-v0",
+    "component_a": component_a.VERSION,
+    "component_b": component_b.version(),
 }
 
-# Placeholder thresholds. Yours must be justified in REPORT.md.
-REVIEW_BELOW_CONFIDENCE = 0.6
+# Review rule (justified in REPORT.md, "Decision"): Gemini's confidence is not informative
+# (0.94 when right, 0.90 when wrong), so the rule uses the predicted label. A photo is handled
+# automatically only if A says Clean or Dusty; everything else goes to a person.
+AUTO_LABELS = {"Clean", "Dusty"}
 
-_NEGATIVE = {"broken", "late", "missing", "wrong", "refund", "bad", "problem", "error"}
-_POSITIVE = {"thanks", "great", "perfect", "fine", "good", "works"}
-
-
-def read_input(raw_input: str) -> str:
-    """Text as it is; for a file path, the file's text. Replace for images."""
-    path = Path(str(raw_input))
-    if len(str(raw_input)) < 300 and path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    return str(raw_input)
+# Rough price estimate for component A's tokens (mostly the image).
+# [CHECK Google's price page for the model in use.] Component B counts its own cost, per input and output token.
+EUR_PER_1K_TOKENS = 0.0004
 
 
-def input_features(text: str) -> dict[str, float]:
-    """Numbers that describe the input, for the drift check (lengths, brightness, language...)."""
-    words = text.split()
-    letters = [c for c in text if c.isalpha()]
-    return {
-        "n_words": float(len(words)),
-        "share_uppercase": sum(c.isupper() for c in letters) / len(letters) if letters else 0.0,
-    }
+# --- Integration (part 4): cache + retry around Component A ------------------
+# The free Gemini tier allows only a few requests per minute. The same photo always
+# gets the same answer (temperature 0), so each photo is sent to Gemini only once:
+# the result is stored in cache/component_a.json, keyed by the photo's content and
+# the model+prompt version (a new prompt or model gives a fresh cache entry).
+# The tokens of the first call are kept, so the logged cost stays the real one.
+CACHE_FILE = Path(__file__).parent / "cache" / "component_a.json"
 
 
-def component_a(text: str) -> dict:
-    """PLACEHOLDER first component: label the input and say how sure it is."""
-    words = {w.strip(".,!?;:").lower() for w in text.split()}
-    negative, positive = len(words & _NEGATIVE), len(words & _POSITIVE)
-    if negative == positive:
-        return {"label": "unclear", "confidence": 0.5}
-    label = "complaint" if negative > positive else "no_issue"
-    confidence = 0.5 + 0.5 * abs(negative - positive) / (negative + positive)
-    return {"label": label, "confidence": round(confidence, 3)}
+def _load_cache() -> dict:
+    try:
+        return json.loads(CACHE_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
 
 
-def component_b(text: str, a: dict) -> dict:
-    """PLACEHOLDER second component: uses component A's output to write a reply."""
-    replies = {
-        "complaint": "We are sorry about the problem. We will contact you within 48 hours.",
-        "no_issue": "Thank you for your message. No action is needed.",
-        "unclear": "Thank you. A member of the team will review your message.",
-    }
-    return {"reply": replies[a["label"]], "tokens": 0}
+def _save_cache(cache: dict) -> None:
+    try:
+        CACHE_FILE.parent.mkdir(exist_ok=True)
+        CACHE_FILE.write_text(json.dumps(cache, indent=1, sort_keys=True))
+    except OSError:
+        pass  # the cache is only a speed-up; never fail a request because of it
+
+
+def classify_cached(path: str, attempts: int = 4, wait_s: int = 30) -> dict:
+    key = hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16] + "|" + component_a.VERSION
+    cache = _load_cache()
+    if key in cache:
+        return cache[key]
+    for attempt in range(attempts):
+        try:
+            a = component_a.classify(path)
+            break
+        except Exception as e:  # quota (429), Gemini overloaded (5xx) or network error: wait and retry
+            retryable = isinstance(e, httpx.TransportError) or any(c in str(e) for c in ("429", "500", "503"))
+            if not retryable or attempt == attempts - 1:
+                raise
+            time.sleep(wait_s)
+    cache[key] = a
+    _save_cache(cache)
+    return a
 
 
 def run(raw_input: str) -> dict:
-    text = read_input(raw_input)
-    a = component_a(text)
-    b = component_b(text, a)
-    features = input_features(text) | {"confidence": a["confidence"]}
+    path = str(raw_input)
+    a = classify_cached(path)
+    automatic = a["label"] in AUTO_LABELS
+    b = component_b.respond(a, automatic=automatic)  # B's input is A's output
+    tokens = int(a.get("tokens", 0)) + int(b["tokens"])
+    cost_a = int(a.get("tokens", 0)) / 1000 * EUR_PER_1K_TOKENS
+    features = component_a.image_features(path)
     return {
-        "input_summary": text[:120],
+        "input_summary": f"photo {path.rsplit('/', 1)[-1]}",
         "features": features,
-        "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS,
-        "review": a["confidence"] < REVIEW_BELOW_CONFIDENCE,
-        "tokens": b["tokens"],
-        "cost_eur": 0.0,
+        "outputs": {
+            "component_a": {"label": a["label"], "confidence": a["confidence"]},
+            "component_b": b,
+        },
+        "versions": VERSIONS | {"component_b": component_b.version()},
+        # A person reviews every label outside AUTO_LABELS, and also any photo A is not sure about
+        # (B sets `escalate` when A's confidence is below component_b.LOW_CONFIDENCE).
+        "review": (not automatic) or b["escalate"],
+        "tokens": tokens,
+        "cost_eur": round(cost_a + b["cost_eur"], 6),
     }
