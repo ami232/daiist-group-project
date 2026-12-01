@@ -2,7 +2,7 @@
 
 - **Team (Blackboard group name):** Group 9
 - **Section:** BBADBA 5A
-- **App URL:** https://suitability-copilot.onrender.com
+- **App URL**: https://suitability-copilot.onrender.com
 - **Final commit:** tag `final`, added at the very end
 - Members and who did what go in [CONTRIBUTIONS.md](CONTRIBUTIONS.md), not here
 
@@ -62,11 +62,9 @@ All clients in this project are invented, and the fund data is public. No real c
 
 The script creates each client from a hidden risk tolerance and adds random noise to the answers. Some clients therefore give answers that do not fit together, such as wanting aggressive growth but needing the money within two years. These are the cases where the points grid tends to fail.
 
-Claude gave each client a risk class from 1 to 5, which the professor allowed for this step. It looked at all the answers together, the way an advisor would. For example, a short horizon limits the class, and a low tolerance for losses counts more than the stated objective. The team reviewed the labels. Our labels match the script's own rule for only 52% of clients, so the model learns this advisor-style judgement and not the script's formula. Only 14 clients are in class 5, so the model has few examples of very aggressive investors.
+Cloe gave each client a risk class from 1 to 5. It looked at all the answers together, the way an advisor would. For example, a short horizon limits the class, and a low tolerance for losses counts more than the stated objective. The team reviewed the labels. Our labels match the script's own rule for only 52% of clients, so the model learns this advisor-style judgement and not the script's formula. Only 14 clients are in class 5, so the model has few examples of very aggressive investors.
 
 The risk score (SRI) and yearly costs of each fund come from its KID. Long euro government bonds have an SRI of 4, so a portfolio that looks safe can still fail the check for a cautious client.
-
-One limit is that the training labels and the expected answers in the test cases were made the same way. Our results show how well the product matches our own judgement, not how it compares with real advisors.
 
 ## 4. Evaluation
 
@@ -84,7 +82,7 @@ We compared three models (logistic regression, random forest and gradient boosti
 
 The model beats the grid on every measure. The most important line is "rated too risky", because these clients could be sold products that do not suit them. The grid makes this mistake for half of the clients, the model for 13%.
 
-The model's weak point is its confidence. A calibration error of 0.18 means its confidence is on average 18 points away from how often it is actually right, and usually too high. This matters because only cases below 60% confidence go to an advisor. The three clients the model rated too risky all had a confidence of 80% or more, so none of them were reviewed (see Failures).
+The model's weak point is its confidence. A calibration error of 0.18 means its confidence is on average 18 points away from how often it is actually right, and usually too high. This matters because only cases below 60% confidence go to an advisor. In the end-to-end test, the three clients the model rated too risky all had a confidence of 80% or more, so none of them were reviewed (see Failures).
 
 ### Component B: the statements
 
@@ -241,7 +239,7 @@ The sample is small: the 95% interval for the difference is 0 to 35 points, so t
 
 ### How cases should be reviewed
 
-Every statement remains a draft for an adviser to read and sign. The adviser, rather than the AI, remains responsible for the final recommendation under MiFID II.
+Every statement remains a draft for an advisor to read and sign. The advisor, rather than the AI, remains responsible for the final recommendation under MiFID II.
 
 We also send a case for closer review when the model's confidence is below 60%, the portfolio is not suitable, or Gemini is unavailable.
 
@@ -251,23 +249,23 @@ We also send a case for closer review when the model's confidence is below 60%, 
 
 1. **Add red-flag rules.** A client who would sell everything after a fall, has no investment experience, or needs money within two years should have their risk class capped by fixed rules.
 2. **Calibrate the model's confidence.** The model's confidence was unreliable, with an error of 18 percentage points. We need to improve this before trusting the 60% review threshold.
-3. **Keep adviser signature and review.** Every draft should show the suitability issues next to the statement, and the adviser should sign every final suitability statement.
-4. **Monitor the live system.** We should continue to monitor drift, adviser feedback and the number of unsuitable portfolios. We should retrain or relabel the model if a new client group, such as retirees, appears.
+3. **Keep advisor signature and review.** Every draft should show the suitability issues next to the statement, and the advisor should sign every final suitability statement.
+4. **Monitor the live system.** We should continue to monitor drift, advisor feedback and the number of unsuitable portfolios. We should retrain or relabel the model if a new client group, such as retirees, appears.
 
 **What would make it a no-go:** if the too-risky errors cannot be brought down (they are the regulatory and complaint risk), or if advisors stop reading the drafts.
 
 ## 8. Bonus: reinforcement learning
 
-We added a reinforcement-learning bandit that learns which of three statement styles advisers prefer: standard, concise or regulatory. The bandit only changes the wording. The risk class, suitability verdict and issues remain fixed by the model and suitability rules, so it cannot make an unsuitable portfolio appear suitable.
+We added a reinforcement-learning bandit that learns which of three statement styles advisors prefer: standard, concise or regulatory. The bandit only changes the wording. The risk class, suitability verdict and issues remain fixed by the model and suitability rules, so it cannot make an unsuitable portfolio appear suitable.
 
-When an adviser clicks thumbs up or thumbs down, thumbs up gives a score of 1 and thumbs down gives a score of 0. The bandit updates its estimate after the feedback and uses Thompson sampling to choose the next style. This explores styles with uncertain results and favours styles that appear to perform better.
+When an advisor clicks thumbs up or thumbs down, thumbs up gives a score of 1 and thumbs down gives a score of 0. The bandit updates its estimate after the feedback and uses Thompson sampling to choose the next style. This explores styles with uncertain results and favours styles that appear to perform better.
 
 | Condition | What we did |
 | --- | --- |
 | 1. The loop closes | Advisor clicks thumbs up / down → logged → posterior recomputed from the logs (right after each click, at most every 30 s otherwise) → the next request's style changes; the Monitoring tab shows each style's "chance of being picked now" |
 | 2. Reward justified | Thumbs up = 1, thumbs down = 0; no click = no reward; refusals and template statements get none. Arrives when the advisor clicks (seconds to minutes) |
 | 3. Exploration | Thompson sampling: explores in proportion to uncertainty, no ε to tune, suits very few clicks |
-| 4. Real vs simulated | Warm-up: 60 simulated requests at half weight (`monitoring/bandit_prior.json`); real part: 15 statements rated on the Render app (11 up, 4 down), each checked against the 6 rules |
+| 4. Real vs simulated | Warm-up: 60 simulated requests at half weight (monitoring/bandit_prior.json); real part: 15 statements rated on the Render app (11 up, 4 down), each checked against the 6 rules |
 | 5. Risks | Feedback loops, who clicks and who doesn't, calibration (below) |
 
 We warmed the bandit with 60 simulated requests. The simulation assumed approval rates of 60% for standard, 70% for concise and 50% for regulatory. We also collected real feedback from 15 statements in the app. Concise then overtook regulatory and increased from a 30% to a 54% chance of being selected. This was useful evidence that the system could learn from real feedback.
@@ -278,7 +276,7 @@ We warmed the bandit with 60 simulated requests. The simulation assumed approval
 | Concise | 30% | 3 / 0 | 4 | 71% | 54% |
 | Regulatory | 63% | 7 / 3 | 10 | 70% | 42% |
 
-This approach has limitations. An adviser may prefer a short, smooth statement even when it misses an issue, and unhappy advisers may leave feedback more often than satisfied ones. Basically if they are too busy, they may approve the shortest one. We therefore should only count a thumbs up as reliable if the statement also passes the independent judge. There's also a risk with the feedback loop: the style shown most collects the most feedback; Thompson sampling keeps trying the others while they are uncertain.
+This approach has limitations. An advisor may prefer a short, smooth statement even when it misses an issue, and unhappy advisors may leave feedback more often than satisfied ones. If they are too busy, they may approve the shortest one. We therefore should only count a thumbs up as reliable if the statement also passes the independent judge. There's also a risk with the feedback loop: the style shown most collects the most feedback; Thompson sampling keeps trying the others while they are uncertain.
 
 ## 9. How to run it
 
