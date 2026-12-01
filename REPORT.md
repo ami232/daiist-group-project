@@ -129,23 +129,50 @@ The idea is to let the model handle the clear cases and involve a person when it
 
 #### Component B – Gemini
 
-We tested Gemini separately on 34 selected cases.
-
+We tested Gemini separately on the 34 cases in `eval/cases.csv`.
+ 
 The results were quite good:
-
-- It used our checklist tool in 97% of cases.
-- It returned valid JSON responses in 100% of cases.
+ 
+- It used our checklist tool in 97% of cases. The only exception was the cake recipe, where the prompt tells it to refuse before running the checklist.
+- It returned valid JSON responses in 100% of cases, so the app could always read the answer.
 - It correctly refused all four requests that weren't job ads, such as a recipe or a bike sale.
-
-However, our first prompt, b-v1, was too cautious. It classified nine legitimate job ads as "careful".
-
+- It said "apply" on all 16 real job ads, so there were no false alarms.
+- On the 24 job ads, Gemini on its own was right 88% of the time, compared with 71% for component A on its own.
+However, our first prompt, b-v1, was too cautious. It classified nine legitimate job ads as "careful", mostly short ads or ads without a salary. Because of this, the whole product was only 62% correct, worse than a student judging by eye (79%), and it sent 21% of normal cases to review.
+ 
 So we adjusted the prompt in b-v2. We made it clear that Gemini should only give a "careful" verdict when there's a concrete warning sign, such as a request for money, WhatsApp contact or an ID request.
-
+ 
 A short description or missing salary alone isn't enough.
-
-This also explains why case c15 slipped through: it didn't contain any concrete warning signs, so Gemini classified it as safe to apply.
+ 
+With b-v2, the false alarms on real ads dropped from nine to zero, the product went from 62% to 82% correct, and the review rate on normal cases fell from 21% to 7%.
+ 
+This change had a cost. Gemini now warns on five of the eight scams instead of seven. We accepted this because the review rule catches most of what Gemini misses, so 88% of scams are still protected in the end. False alarms, on the other hand, push students away from real jobs and fill the careers office's queue.
+ 
+This also explains why case c15 slipped through: it didn't contain any concrete warning signs, so Gemini classified it as safe to apply. Component A also gave it a low score (7%), so nobody reviewed it. Cases c12 and c16 were similar scams written like normal company ads, but they still reached a person thanks to component A's score.
+ 
+One more thing we noticed: Gemini said it was confident on all 34 cases. This means the "Gemini is not confident" part of our review rule never triggered, so for now Gemini's confidence is not a useful signal.
 
 ### End to end
+
+
+**The LLM judge.** Gemini's reasons and advice are free text, so we used a second Gemini call as a judge to grade them.
+ 
+The judge checks three things:
+ 
+- Is the verdict right?
+- Does every reason refer to something that is really in the ad?
+- Does the answer avoid made-up facts, such as company history, websites or reviews?
+An answer passes only if all three are true. The judge passed 82% of the 34 answers. The verdict was right in 88%, the reasons were faithful to the ad in 91%, and there were no made-up facts in 94%.
+ 
+We used the same model as component B, because the bigger Flash models kept giving "high demand" errors on 30 November. A model can be too kind when it grades its own answers, so we checked the judge against our own labels. Each of the five of us graded about seven answers by hand, 34 in total (`eval/grading_sheet.csv`, `eval/human_labels.csv`). While comparing, we found that some of our labels had been written against the wrong row, so we corrected them first.
+ 
+The judge agreed with us on 94% of the answers (32 of 34), with a Cohen's kappa of 0.77, which means substantial agreement.
+ 
+The judge was a bit stricter than us: we passed 88% of the answers, the judge passed 82%. In both cases where we disagreed (c20 and c30), the judge treated general advice like "check the company website" or "look for reviews" as made-up facts, even though the advice doesn't claim anything about the company.
+ 
+So the judge tends to be too strict rather than too lenient, which is the safer direction. To improve it, we would tell it that advice on what to verify is not a factual claim.
+
+
 
 **How we built the test cases.** `eval/cases.csv` has 34 cases:
 
@@ -197,7 +224,28 @@ We only have 34 cases, so one case changes the result by 3 points. These numbers
 
 ### Cost and latency
 
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+Component A runs on our own server, so it is free and takes about 0.04 seconds. All the cost comes from Gemini.
+ 
+Each request calls Gemini twice. In the first call, Gemini asks to run the checklist tool. In the second call, it gets the checklist result and writes the answer. The second call sends the whole conversation again, so the input is paid twice. We also count Gemini's "thinking" tokens as output, because Google charges them that way.
+ 
+| Per request (34 evaluation cases) | Value |
+|---|---|
+| Tokens (input + output) | 1,810 on average, from 536 (a refusal) to 3,254 (a long ad) |
+| Cost | €0.0009 on average, €0.0021 at most |
+| Price used | Gemini 3.5 Flash Lite paid tier: $0.30 per million input tokens, $2.50 per million output tokens, at €0.86 per dollar |
+| Time, component A | 0.04 seconds |
+| Time, whole request (5 live calls, without the cache) | 1.8 seconds typically, 3.1 seconds at most |
+ 
+Longer ads cost more. Real ads from the dataset use about 2,160 tokens, our shorter hand-written ads about 1,400, and refusals about 1,060.
+ 
+At 200 requests a day, as in our business case, Gemini costs about **€5.40 a month**, or €65 a year. Hosting on Render's free plan costs nothing.
+ 
+The free Gemini plan costs nothing too, but its daily limit is a real risk. During one evaluation run, a request took 16.3 seconds because it had to wait and retry. That's why:
+ 
+- the app retries twice, after 10 and then 20 seconds;
+- if Gemini still fails, the case goes to a person instead of failing silently;
+- using the paid plan is one of the conditions in our decision.
+To save our free quota, every Gemini answer from the evaluation is saved in `eval/llm_cache.json`. If we change the model or the prompt, the old answers are not reused. Because of this cache, the times of about 0.02 seconds in the table of `eval/summary.txt` are just cache reads. The real time is the live measurement above. The online app always calls Gemini live and logs the tokens, cost and time of each request in the Monitoring tab.
 
 ## Operations
 
@@ -324,7 +372,14 @@ This would help the model adapt to newer scam patterns, which is exactly what ou
 
 ## How to run it
 
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
+SETUP.md explains the installation. Beyond that:
+ 
+- **Keys.** You only need `GEMINI_API_KEY`, and a free key from Google AI Studio works. `DATABASE_URL` and `LOGS_DATABASE_URL` are optional: leave them empty on your laptop and the logs are saved in `logs/`. Without a Gemini key the app still opens, but Gemini answers "unavailable" and every case goes to review.
+- **Model and data.** Component A is already in the repo (`models/component_a.joblib`, about 1 MB), so nothing needs to be downloaded to run the app. Only `uv run python train.py` downloads the dataset (17,880 ads, about 50 MB, from Hugging Face), which takes a minute or two.
+- **Checking our results costs nothing.** `main.py evaluate`, `main.py reference` and `main.py drift-demo` read Gemini's answers from `eval/llm_cache.json`, so they run in seconds and use no quota. The only live calls are the five time measurements at the end of `evaluate`. If they fail because of the daily limit, the script says so and still finishes.
+- **First run online.** On Render's free plan the first build takes a few minutes. The app goes to sleep after 15 minutes without visits and takes about a minute to wake up. If Gemini is overloaded, one request can take up to about a minute because of the retries.
+- **Changing the model.** The model name is in one place, `GEMINI_MODEL` in `pipeline.py`. If Google retires Gemini 3.5 Flash Lite, change it there, together with the prices next to it.
+ 
 
 ## AI use
 
