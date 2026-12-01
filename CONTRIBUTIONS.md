@@ -11,7 +11,7 @@
 | Alejandra | Alejandraahe | Evaluation of components, and Cost and latency sections |
 | Celia | celiasanmartin | Data and Failures sections (sources, licences, personal-data review, failure analysis) |
 | María | mariamartinezgonzalez | Business case and Decision sections; editing of the report |
-| Louis | louisdeperier123 | Presentation slides and live demo |
+| Louis | louisdeperier123 | Presentation slides, live demo and backup video; drift-demo run for the Operations screenshot |
 
 ## Log
 
@@ -31,8 +31,10 @@
 | 24 Nov | Celia | Data and Failures sections |
 | 24 Nov | Alejandra | Evaluation: components, and Cost and latency |
 | 24 Nov | Diana | Architecture, Operations and How to run it; drift alert screenshot |
+| 24 Nov | Louis | Ran main.py drift-demo locally with my own Gemini key; the output is the drift alert screenshot (docs/drift_alert.png) |
 | 25 Nov | Lucía | End to end section (draft written with AI help, see AI use); fact-checked and corrected report numbers |
 | 25 Nov | Lucía | AI use section; trimmed the report to ~3,000 words (with AI help, see AI use) |
-| 27 Nov–1 Dec | Louis | Presentation slides and live demo |
+| 27 Nov | Louis | Presentation slides (10 + 2 backup) with speaker notes, and the presenter pack: run of show, demo script, rehearsal plan, likely questions (with AI help, see AI use) |
+| 1 Dec | Louis | Sent 15 normal test photos to the live app so the Monitoring tab had enough data for the drift check; recorded the backup demo video (presentation/); reported the empty Irradiance/Hour boxes bug, fixed by Lucía in 32be743 (with AI help, see AI use) |
 
-AI assistance (Claude) was used for the code and for checking the report's numbers; see "AI use" in REPORT.md.
+AI assistance (Claude) was used for the code, for checking the report's numbers and for the presentation; see "AI use" in REPORT.md.
