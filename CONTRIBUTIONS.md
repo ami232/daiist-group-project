@@ -7,7 +7,7 @@
 | First name | GitHub username | Main areas |
 |---|---|---|
 | Lucía | luciamunozchicote | Repo and deployment on Render; component 1 (Gemini vision) and labelling of 1,000 DeepSolarEye photos; component 2 (regression); € decision threshold; monitoring and drift check; evaluation code; the 45 test cases and their photos; End to end section |
-| Diana | Dianadelorenzo | Architecture, Operations and How to run it sections; drift alert screenshot |
+| Diana | Dianadelorenzo | Architecture, Operations and How to run it sections |
 | Alejandra | Alejandraahe | Evaluation of components, and Cost and latency sections |
 | Celia | celiasanmartin | Data and Failures sections (sources, licences, personal-data review, failure analysis) |
 | María | mariamartinezgonzalez | Business case and Decision sections; editing of the report |
@@ -30,7 +30,7 @@
 | 24 Nov | María | Business case and Decision sections; added herself to contributions |
 | 24 Nov | Celia | Data and Failures sections |
 | 24 Nov | Alejandra | Evaluation: components, and Cost and latency |
-| 24 Nov | Diana | Architecture, Operations and How to run it; drift alert screenshot |
+| 24 Nov | Diana | Architecture, Operations and How to run it |
 | 24 Nov | Louis | Ran main.py drift-demo locally with my own Gemini key; the output is the drift alert screenshot (docs/drift_alert.png) |
 | 25 Nov | Lucía | End to end section (draft written with AI help, see AI use); fact-checked and corrected report numbers |
 | 25 Nov | Lucía | AI use section; trimmed the report to ~3,000 words (with AI help, see AI use) |
