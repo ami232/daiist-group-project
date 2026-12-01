@@ -1,0 +1,6 @@
+setting,false alarms,catches LAX,our demo: normal,our demo: shifted
+now (template settings),0.758,1.0,ALERT,ALERT
+smoothing,0.342,1.0,ALERT,ALERT
+smoothing + multiple 3,0.046,1.0,quiet,ALERT
+smoothing + 2 features together,0.076,0.884,quiet,ALERT
+smoothing + multiple 3 + 2 features,0.0,0.314,quiet,quiet

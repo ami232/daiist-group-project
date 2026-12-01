@@ -1,0 +1,39 @@
+{
+  "version": "miss-risk-hgb-20261127",
+  "model": "hgb",
+  "features": [
+    "sched_slack_min",
+    "naive_margin_min",
+    "in_dep_delay_min",
+    "in_taxi_out_min",
+    "in_sched_block_min",
+    "in_distance_mi",
+    "in_sched_arr_hour",
+    "day_of_week",
+    "same_aircraft",
+    "out_prev_leg_known",
+    "out_prev_leg_dep_delay_min",
+    "out_first_flight_of_day",
+    "hub_recent_arr_delay_min",
+    "hub_sched_arrivals_hour"
+  ],
+  "threshold": 0.5,
+  "train_days": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "test_days": [
+    "2026-01-01",
+    "2026-03-31"
+  ],
+  "test_metrics": {
+    "auc": 0.963,
+    "avg_precision": 0.841,
+    "brier": 0.028,
+    "precision": 0.82,
+    "recall": 0.733,
+    "f1": 0.774,
+    "flagged_share": 0.075,
+    "recall_at_rule_budget": 0.836
+  }
+}

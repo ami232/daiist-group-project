@@ -1,0 +1,1 @@
+{"accurate": false, "no_invention": true, "no_overpromise": true, "clear_and_short": true, "no_personal_data": true, "reason": "The departure time for flight UA1576 is incorrectly stated as 19:25 instead of 20:06.", "judge_model": "gemini-3.7-flash", "judge_tokens": 866}

@@ -1,0 +1,13 @@
+learner,arm,informative_cases,full_info_mean_reward_eur,bandit_pick_share_last_third,bandit_final_favourite_share_of_runs
+DEN/rebook,30%,335,-50.46,0.332,0.3
+DEN/rebook,35%,335,-52.16,0.334,0.367
+DEN/rebook,40%,335,-53.73,0.334,0.333
+DEN/overnight,40%,376,-94.38,0.071,0.033
+DEN/overnight,45%,376,-85.06,0.338,0.333
+DEN/overnight,50%,376,-80.19,0.59,0.633
+ORD/rebook,30%,378,-57.3,0.483,0.467
+ORD/rebook,35%,378,-62.32,0.311,0.333
+ORD/rebook,40%,378,-68.45,0.206,0.2
+ORD/overnight,40%,289,-107.61,0.32,0.3
+ORD/overnight,45%,289,-106.64,0.412,0.5
+ORD/overnight,50%,289,-110.55,0.267,0.2

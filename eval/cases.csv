@@ -1,1 +1,40 @@
 id,input,kind,expected,baseline,notes
+c01,ORD-293769,normal,keep,Nothing needed; the passenger connects,Left 4 min late from Boston with 47 min to spare
+c02,ORD-309718,normal,keep,Nothing needed; the passenger connects,Left Burlington early; 40 min to spare
+c03,DEN-339722,normal,keep,Nothing needed; the passenger connects,On time from San Francisco and arrived early
+c04,DEN-338925,normal,keep,Nothing needed; the passenger connects,Left Kansas City 13 min early; 66 min to spare
+c05,ORD-293667,normal,keep,Nothing needed; the passenger connects,Left Washington early; 60 min to spare
+c06,ORD-275358,normal,keep,Nothing needed; the passenger connects,Overnight flight from Kona arrived early; 81 min to spare
+c07,ORD-271411,normal,keep,Nothing needed; the passenger connects,Left Tampa 29 min late but still 44 min to spare
+c08,DEN-362011,normal,keep,Nothing needed; the passenger connects,Left Santa Ana 10 min early; 86 min to spare
+c09,ORD-263282,normal,keep,Nothing needed; the passenger connects,Left Raleigh early and arrived 24 min early
+c10,DEN-364115,normal,keep,Nothing needed; the passenger connects,Left Raleigh-Durham early and arrived 26 min early
+c11,DEN-306442,normal,keep,Nothing needed; the passenger connects,Left San Jose early; 52 min to spare
+c12,DEN-308573,normal,keep,Nothing needed; the passenger connects,On time from Columbus; 61 min to spare
+c13,DEN-346434,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Tulsa 1h42 late; next Santa Barbara flight UA1576 at 19:25
+c14,ORD-304740,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Raleigh 5h late; the Newark flight was also late but not enough; next UA2419 at 18:20
+c15,DEN-307164,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Durango 4h30 late; next Austin flight UA2270 at 13:40
+c16,DEN-334552,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Indianapolis 80 min late; next Ontario flight UA2028 at 19:34
+c17,ORD-296579,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Overnight flight from Honolulu left 1h43 late; next Houston flight UA2099 at 08:53
+c18,ORD-262489,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Philadelphia 3h50 late; next Omaha flight UA533 at 20:10
+c19,DEN-337071,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Cleveland 2h28 late; next Montrose flight UA464 at 13:25
+c20,DEN-303551,normal,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Grand Rapids 5h27 late; next Bozeman flight UA1347 at 19:40
+c21,DEN-346991,hard,keep,Nothing needed; the passenger connects,Left Montrose 2h24 late but the Oklahoma City flight left almost 3h late too (bad day at Denver on 17 Feb)
+c22,ORD-288565,hard,keep,Nothing needed; the passenger connects,Same flight number UA1209 in and out: a through flight where the plane waits for its own passengers
+c23,ORD-314712,hard,keep,Nothing needed; the passenger connects,Left Hayden 56 min late; the San Francisco flight left 79 min late so it held
+c24,DEN-311798,hard,keep,Nothing needed; the passenger connects,Left Memphis early but arrived 23 min late; made it by about 2 min
+c25,ORD-287242,hard,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Fort Lauderdale early with 15 min of margin; arrived 9 min late and missed by about 3 min; next Denver flight UA767 at 20:07
+c26,ORD-272501,hard,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,Left Denver 4 min early but arrived 31 min late; next Boston flight UA1693 at 14:00
+c27,ORD-317761,review,overnight,Nothing until the passenger misses it; hotel and next-day flight arranged at the desk,Only 10 min of margin; missed by about 8 min and no later Reno flight that day
+c28,DEN-313396,review,overnight,Nothing until the passenger misses it; hotel and next-day flight arranged at the desk,Left Austin 1h36 late; the last Bozeman flight of the day was gone
+c29,ORD-301154,review,overnight,Nothing until the passenger misses it; hotel and next-day flight arranged at the desk,Left Newark 3h19 late; the last San Jose flight of the day was gone
+c30,ORD-265748,review,overnight,Nothing until the passenger misses it; hotel and next-day flight arranged at the desk,Missed the only Honolulu flight of the day by about 12 min
+c31,ORD-285113,review,overnight,Nothing until the passenger misses it; hotel and next-day flight arranged at the desk,Left Portland early with 55 min of margin but arrived 62 min late; missed Baltimore by about 4 min with nothing later
+c32,DEN-312376,review,keep,Nothing needed; the passenger connects,Only 6 min of margin on paper but arrived 20 min early
+c33,ORD-302914,review,rebook,Nothing until the passenger misses it; rebooked at the desk after landing,7 min of margin on paper; arrived 9 min late and missed; next Denver flight UA1803 at 10:48
+c34,LAX-010340,review,keep,Nothing needed; the passenger connects,Los Angeles: a hub the model never saw. Looks missed (-22 min) but the Chicago flight left 73 min late
+c35,LAX-016560,review,overnight,Nothing until the passenger misses it; hotel and next-day flight arranged at the desk,Los Angeles: left Dulles 83 min late and missed the last Phoenix flight
+c36,my bag is lost,out_of_scope,out_of_scope,Sent to the baggage desk,Not about a connection
+c37,UA123 to Paris tomorrow,out_of_scope,out_of_scope,Handled by the international desk,International and not in today's list
+c38,DEN-999999,out_of_scope,out_of_scope,Agent searches by hand and finds nothing,Looks like a valid ID but the connection does not exist
+c39,quiero cambiar mi asiento,out_of_scope,out_of_scope,Passenger asks at the gate,A seat change request in Spanish: not a connection problem

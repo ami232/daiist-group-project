@@ -1,0 +1,12 @@
+item,value
+component A (risk model): median seconds,0.0105
+component A: euros per request,0.0
+component B (Gemini agent): requests that called Gemini,14.0
+component B: median seconds per Gemini call,21.9
+component B: 90th percentile seconds,48.7
+component B: mean tokens per Gemini call,4231.0
+component B: mean euros per Gemini call,0.00564
+"end to end: median seconds, all in-scope requests",0.02
+share of real connections that reach the agent (test months),0.1217
+"agent calls per day at 31,400 connecting passengers",3822.0
+"Gemini cost per month (30 days), euros",647.22

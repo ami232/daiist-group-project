@@ -1,0 +1,8 @@
+metric,value
+labelled messages judged,35.0
+agreement,0.971
+Cohen's kappa,0.873
+both pass,30.0
+both fail,4.0
+"team fail, judge pass (judge too lenient)",1.0
+"team pass, judge fail (judge too strict)",0.0

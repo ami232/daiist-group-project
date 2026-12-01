@@ -11,3 +11,8 @@ logs/
 # Never commit your API keys
 .env
 
+data/raw/
+# Out-of-fold predictions, rebuilt by data_prep/calibrate.py fit
+data/oof_risk_2025.csv.gz
+# Calibrator from data_prep/calibrate.py fit: evaluated, not used by the app
+models/miss_risk_calibrator.joblib

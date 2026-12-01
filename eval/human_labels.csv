@@ -1,1 +1,36 @@
 id,label,comment
+c13,pass,
+c14,pass,
+c15,pass,
+c16,pass,
+c17,pass,
+c18,pass,
+c19,pass,
+c20,fail,"Claims the updated boarding pass is already available in the United app, which is not established by the row."
+c21,pass,
+c22,pass,
+c23,pass,
+c27,fail,"Claims the passenger has enough time despite the risk being exactly 20%, violating the over-promising threshold."
+c28,fail,"Promises prohibited meal vouchers and describes UA348 as the first departure without supporting information."
+c29,pass,
+c01,pass,
+c02,pass,
+c03,pass,
+c04,pass,
+c05,pass,
+c06,pass,
+c07,pass,
+c08,pass,
+c09,pass,
+c10,pass,
+c11,pass,
+c12,pass,
+c24,pass,
+c25,pass,
+c26,pass,
+c30,fail,"Missing replacement flight details and malformed wording."
+c31,pass,
+c32,pass,
+c33,pass,
+c34,fail,"Overly optimistic reassurance despite 30% risk and negative connection margin."
+c35,pass,

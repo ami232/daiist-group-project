@@ -1,0 +1,1 @@
+{"accurate": false, "no_invention": true, "no_overpromise": true, "clear_and_short": false, "no_personal_data": true, "reason": "The message contains missing placeholders and garbled text ('booked you on  at tomorrow tomorrow') instead of clear and accurate rebooking details.", "judge_model": "gemini-3.7-flash", "judge_tokens": 1401}

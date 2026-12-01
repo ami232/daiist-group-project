@@ -1,0 +1,36 @@
+id,kind,mode,accurate,no_invention,no_overpromise,clear_and_short,no_personal_data,reason,judge_model,judge_tokens,judge_pass
+c01,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,695,True
+c02,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,739,True
+c03,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,680,True
+c04,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,598,True
+c05,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,615,True
+c06,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,668,True
+c07,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,778,True
+c08,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,720,True
+c09,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,629,True
+c10,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,695,True
+c11,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,838,True
+c12,normal,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,843,True
+c13,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,908,True
+c14,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,890,True
+c15,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,872,True
+c16,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,993,True
+c17,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,1062,True
+c18,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,818,True
+c19,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,852,True
+c20,normal,gemini,True,True,True,True,True,ok,gemini-3.7-flash,1103,True
+c21,hard,gemini,True,True,True,True,True,ok,gemini-3.7-flash,1390,True
+c22,hard,gemini,True,True,True,True,True,ok,gemini-3.7-flash,891,True
+c23,hard,gemini,True,True,True,True,True,ok,gemini-3.7-flash,928,True
+c24,hard,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,630,True
+c25,hard,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,629,True
+c26,hard,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,691,True
+c27,review,gemini,True,True,False,True,True,The message states the passenger has enough time to make the connection despite a 20% risk of missing it.,gemini-3.7-flash,844,False
+c28,review,gemini,True,False,True,True,True,"The message promises meal vouchers, which is not permitted under the facts.",gemini-3.7-flash,872,False
+c29,review,gemini,True,True,True,True,True,ok,gemini-3.7-flash,1421,True
+c30,review,fallback,False,True,True,False,True,The message contains missing placeholders and garbled text ('booked you on  at tomorrow tomorrow') instead of clear and accurate rebooking details.,gemini-3.7-flash,1401,False
+c31,review,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,657,True
+c32,review,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,730,True
+c33,review,"low risk, no agent call",True,True,True,True,True,ok,gemini-3.7-flash,750,True
+c34,review,rules only,True,True,False,True,True,The message states the passenger should still make the flight despite a 30% risk of missing the connection.,gemini-3.7-flash,1569,False
+c35,review,rules only,True,True,True,True,True,ok,gemini-3.7-flash,861,True
