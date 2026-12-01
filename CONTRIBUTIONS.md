@@ -25,7 +25,7 @@
 | 2026-11-28 | Sergio | First draft of REPORT.md |
 | 2026-11-28 | Eloy | Created `branch/antojo` and pushed Sergio's prototype to the fork |
 | 2026-11-30 | Eloy | Updated `app.py` and `pipeline.py` so that a scan sent to human review withholds the model's estimated grade and skips the recommendation; tested both paths with the yogurt and cashew photos; updated evaluation results and REPORT |
-| 2026-11-30 | [Eloy o Mariano] | Ran the drift demo (quiet on normal inputs, fires on shifted ones) and `check.py` (all five checks passed); tested a new salmon label against its printed values |
+| 2026-11-30 | Eloy, Mariano | Ran the drift demo (quiet on normal inputs, fires on shifted ones) and `check.py` (all five checks passed) |
 | 2026-11-30 | Mariano | Added the team as collaborators; opened the merge pull request; deploy on Render |
 | 2026-11-30 | Aitana | Kept the Render service name and merged the prototype into `main` |
 | 2026-11-30 | Aitana | REPORT header and AI use |
@@ -34,3 +34,5 @@
 | 2026-12-01 | Aitana | Reviewed the agent's labels: changed `c05` to fail (the agent suggested the same crisps, same barcode) |
 | 2026-12-01 | Aitana | Removed the "Reuse" TODO in REPORT; planned the demo for the presentation |
 | 2026-12-01 | Aitana | Re-ran the evaluation and `check.py` locally with my own key: same numbers as REPORT, all five checks passed |
+| 2026-12-01 | Paul | Read the 35 agent outputs against our labels in `eval/human_labels.csv` and agreed with them
+| 2026-12-01 | Miguel | Tested the online app with 5 snacks from home and rated each result
