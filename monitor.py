@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
+PSI_SMOOTHING = 0.5    # added to every bin count before computing shares, so an empty bin is not log(0)
 PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
@@ -44,6 +45,11 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
     0 means the same distribution; the usual rule of thumb is < 0.1 stable,
     0.1-0.25 moderate, > 0.25 a large shift. With small samples, though, PSI is
     large by chance alone: see `psi_noise`.
+
+    Every bin count, in both samples, gets PSI_SMOOTHING added before it becomes
+    a share. Without it, a bin that is empty in a small window (very common with
+    15 inputs and 5 bins) had to be clipped to a tiny share, and log(share) then
+    blew up the PSI of a perfectly normal window.
     """
     reference, current = np.asarray(reference, float), np.asarray(current, float)
     reference, current = reference[~np.isnan(reference)], current[~np.isnan(current)]
@@ -51,9 +57,9 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
-    expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
+    expected = np.bincount(ref_bins, minlength=n_bins) + PSI_SMOOTHING
+    actual = np.bincount(cur_bins, minlength=n_bins) + PSI_SMOOTHING
+    expected, actual = expected / expected.sum(), actual / actual.sum()
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 
