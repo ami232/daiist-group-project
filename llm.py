@@ -74,8 +74,8 @@ def _cached(kind: str, payload: dict, call):
     return result, False
 
 
-def _retry(call, attempts: int = 5):
-    """Retry rate limits and server errors with backoff; anything else fails at once."""
+def _retry(call, attempts: int = 8):
+    """Retry rate limits and server errors with backoff (about 5 minutes in all); anything else fails at once."""
     for attempt in range(attempts):
         try:
             return call()
@@ -83,7 +83,9 @@ def _retry(call, attempts: int = 5):
             code = getattr(error, "code", None)
             if code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
                 raise
-            time.sleep(min(60, 5 * 2 ** attempt))
+            wait = min(60, 5 * 2 ** attempt)
+            print(f"\n  Gemini busy ({code}); retrying in {wait} s ({attempt + 1}/{attempts - 1})...", flush=True)
+            time.sleep(wait)
 
 
 def generate_json(model: str, system: str, prompt: str, schema: dict, temperature: float = 0.0) -> dict:
