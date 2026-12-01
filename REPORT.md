@@ -1,7 +1,7 @@
 # Group Assignment Report: Vauban Tutor
 
-- **Team** (Blackboard group name): ⟨TEAM⟩
-- **Section**: ⟨BBADBA 5A | BBADBA 5B | PPLEDBA 5A⟩
+- **Team** Group 10: ⟨TEAM⟩
+- **Section**: BBADBA 5A
 - **App URL** (on Render): https://vauban-tutor.onrender.com
 - **Final commit** (tag `final`): ⟨hash⟩
 
