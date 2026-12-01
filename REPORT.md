@@ -50,7 +50,7 @@
 
 **Why a model and not the formula** (the obvious question). The formula needs fibre and the % of fruit/vegetables/legumes. Labels usually don't print them, so the formula applied to the label is wrong 27% of the time on the test split (73% accuracy). The model learns what products like this usually contain and reaches **91%** with the same inputs.
 
-**Reuse.** The template's logging, monitoring and checks (course template). No code from assignments 1–3. TODO: if a member reused their own assignment code, say whose and where.
+**Reuse.** The template's logging, monitoring and checks (course template). No code from assignments 1–3 was reused.
 
 ## Data
 
