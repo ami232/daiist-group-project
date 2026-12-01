@@ -2,7 +2,7 @@
 
 - **Team** (Blackboard group name): New Group 10 
 - **Section**: BBADBA 5B 
-- **App URL**: https://daiist-group-project-5g0z.onrender.com.
+- **App URL**: https://daiist-group-project-5g0z.onrender.com
 - **Final commit** (tag `final`): tag `final` in https://github.com/mdelpreeieu/daiist-group-project
 
 *Members and who did what are in CONTRIBUTIONS.md. Every number below comes from a file in `eval/` or `data/` and can be regenerated with `uv run python main.py evaluate`.*
@@ -39,7 +39,10 @@
  [3] AGENT — Gemini 3.5 Flash-Lite with a search_catalog tool (agent.py)
       searches the catalogue for the same type and a better grade (own brand first),
       writes the message; a code guardrail drops any product the tool did not return,
-      of another type, or without a strictly better grade
+      of another type, without a strictly better grade, duplicated, or that loses a
+      dietary claim of the original (gluten-free, lactose-free, vegan); it also checks
+      the message (grades match, no diet/medical claims, no shaming) and rewrites it
+      from a template if anything was intercepted
       ▼
  grade + swap + message  ──►  log (logbook.py)  ──►  Monitoring tab (monitor.py)
 ```
@@ -88,7 +91,7 @@ These numbers are a lower bound. We checked by eye the 6 photos with the cleares
 
 On our 59 evaluation products the model gets **88%** right with the true nutrients and **78%** with what Gemini read. That 10-point gap is the cost of the hand-off, and most of it is the database mismatch above, not misreading.
 
-**3. Agent.** The agent searched the catalogue in 35 evaluated runs and suggested at least one alternative in 27 of them (77%). In 24 of those 27 runs (89%), the suggestions included an own-brand product. All 35 runs passed the automated catalogue checks. The suggested products scored an average of 2.04 Nutri-Score grades better than the original product. The agent averaged 1.6 catalogue searches per run.
+**3. Agent.** The agent searched the catalogue in 35 evaluated runs and suggested at least one alternative in 25 of them (71%). In 22 of those 25 runs (88%), the suggestions included an own-brand product. 33 of the 35 runs (94%) passed the guardrail untouched; the other 2 (`ref04`, `ref25`) proposed ordinary products for a **gluten-free** original, so the guardrail dropped them and told the customer there was no safe alternative. The suggested products scored an average of 2.04 Nutri-Score grades better than the original product. The agent averaged 1.6 catalogue searches per run.
 
 ### End to end
 
@@ -106,7 +109,7 @@ On our 59 evaluation products the model gets **88%** right with the true nutrien
 | out-of-scope cases refused | 3 / 3 |
 | all 36 cases | 81% |
 
-**LLM judge.** The swap message is free text, so a Gemini judge grades it against a rubric (`judge.py`): the suggestion must be a similar kind of product, have a better grade, and come with an honest, friendly message with no health claims. Of the 35 outputs evaluated after the review-rule change, the judge and the labels in `eval/human_labels.csv` agreed on 31 (89%). The judge passed 29 outputs (83%), and the label file marked 31 as passes (89%). Of the 29 outputs the judge passed, 28 also passed according to the label file (97%). The judge is stricter on flavour (it failed plain crisps for Pringles sour cream & onion), but it missed the most important problem we found: in `ref04` the agent swapped **gluten-free** biscuits for ordinary ones, which a coeliac customer cannot eat.
+**Judge.** The swap message is free text, so it is graded in two layers (`judge.py`). First, rule checks with facts the LLM cannot be trusted with: catalogue grades, product type, dietary claims (gluten-free, lactose-free, vegan) and the message rules; if one fires, the output fails without an LLM call. Then a Gemini judge applies a rubric for what code cannot check: the suggestion must be a similar kind of product and the message honest, friendly and free of health claims. The judge grades what the agent *proposed*, before the guardrail, so it measures the agent and not the safety net. On the 35 outputs, the judge and the labels in `eval/human_labels.csv` agreed on 32 (91%). The judge passed 27 outputs (77%), and the label file marked 30 as passes (86%). All 27 outputs the judge passed also passed according to the label file (100% precision on pass). The rule layer intercepted 2 outputs: `ref04`, where the agent swapped **gluten-free** biscuits for ordinary ones (which the LLM judge alone had passed), and `ref25`, gluten-free pastries for ordinary biscuits. The 3 disagreements are all the judge being stricter than us: flavour (`ref20`, plain crisps for Pringles sour cream & onion), a grade it found implausible although it comes from the catalogue (`ref26`, pistachios C → A), and `ref25`, which our labels accepted as borderline but the rules fail because a coeliac customer could not eat it.
 
 ### Cost and latency
 
@@ -156,7 +159,7 @@ The 7 wrong cases out of 27 graded, by cause:
 
 All the errors are within one letter. **What we would fix first:**
 1. **Handle missing fibre explicitly.** Train with fibre randomly hidden, and for drinks treat "not printed" as 0.
-2. **Hard constraints in the agent.** "Gluten-free", "lactose-free" and "vegan" must carry over to the suggestion (`ref04`).
+2. **Hard constraints in the agent.** Done: "gluten-free", "lactose-free" and "vegan" now carry over to the suggestion (search filter + guardrail + judge rule; `ref04`, `ref25`). Allergens such as nuts or soy are not covered yet.
 3. **Catalogue quality checks.** Reject implausible grades such as a milk chocolate graded B (`ref13`).
 
 ## Decision
@@ -171,10 +174,10 @@ Why 0.60: on the test split, predictions under that confidence are right only 53
 
 On our cases this sends **11% of normal and hard cases** (3/27) and every unreadable photo to review. At 5,000 scans a day that would be about 550 cases a day, too many for people. But a review is per *product*, not per scan: the same products are scanned again and again, and the nutrition team checks each one once and stores the verified grade. With the 4,900 catalogue products checked up front, we estimate **20–50 new products a day** at launch. When a scan is flagged for review, the app withholds the model’s estimated grade and skips the recommendation agent. If a Nutri-Score was read from the pack, the app displays it as the printed grade. In case c09, the customer saw the C from the pack and a review notice. The model’s B was kept in the log.
 
-**Go with conditions.** On the 27 normal and hard cases, the model predicted the exact grade in 20 (74%) and came within one grade in 26 (96%). The category-based baseline was correct in 5 cases (19%), and the formula using available label data was correct in 16 (59%). All six designated review cases were flagged, and all three out-of-scope cases were recognised. The judge agreed with the recorded labels on 31 of 35 agent outputs (89%). Across all 36 scans, the estimated Gemini cost averaged €1.15 per 1,000 scans. A limited pilot would let the team test the following conditions:
+**Go with conditions.** On the 27 normal and hard cases, the model predicted the exact grade in 20 (74%) and came within one grade in 26 (96%). The category-based baseline was correct in 5 cases (19%), and the formula using available label data was correct in 16 (59%). All six designated review cases were flagged, and all three out-of-scope cases were recognised. The judge agreed with the recorded labels on 32 of 35 agent outputs (91%), and every output it passed was also a pass in our labels. Across all 36 scans, the estimated Gemini cost averaged €1.15 per 1,000 scans. A limited pilot would let the team test the following conditions:
 
 1. For automatically resolved scans, label the predicted grade as an estimate and show the model’s confidence. For scans flagged for review, withhold the prediction and any recommendation. If the app reads a grade from the pack, identify it as the printed grade.
-2. Before launch, the agent must respect **dietary constraints** (gluten, lactose, vegan, allergens), which it ignores today.
+2. Before launch, extend the agent's **dietary constraints** from gluten-free, lactose-free and vegan (enforced now) to allergens, which need allergen data in the catalogue.
 3. Run **catalogue data checks** and keep the product-level review queue.
 4. Move to the **paid Gemini tier**: on the free tier Google may use the data.
 5. Re-build the drift **reference set from the first two weeks of real customer photos**: 32 photos from Open Food Facts are a small, cleaner-than-real reference.
@@ -188,8 +191,9 @@ We didn't do it.
 Only `GEMINI_API_KEY` is needed (free at <https://aistudio.google.com/apikey>). `uv run python check.py` runs offline-cheap: the Gemini answers for every photo in `eval/` are cached in `cache/gemini.json`, so `evaluate`, `reference` and `drift-demo` spend nothing. New photos in the App tab always call Gemini. To redo everything from scratch: `NO_LLM_CACHE=1`. To rebuild the model and catalogue: `training/01_extract_spain.py` (reads the 7.7 GB Open Food Facts parquet remotely with DuckDB, about 10 minutes), `02_prepare.py`, `03_train.py`, `04_catalog.py`. These need `uv sync` with the dev group (pyarrow, duckdb).
 
 ## AI use
-- Sergio used Claude to write most of the code, build the first version of the evaluation sets and draft this report.
+
+- Sergio used Claude (Anthropic) to write most of the code, build the first version of the evaluation sets and draft this report.
 - Mariano used Claude for the guardrail and judge changes.
 - We used Claude to brainstorm the product idea, plan the tasks, follow the merge and deployment steps, and draft the report and contributions text.
-- We chose the product idea together and reviewed the labels in `eval/human_labels.csv, Aitana changed `c05` to fail because the agent suggested the same crisps (same barcode). We went through the code and the 36 test cases together on Sergio's Computer
+- We chose the product idea together and reviewed the labels in `eval/human_labels.csv`: Aitana changed `c05` to fail because the agent suggested the same crisps (same barcode). We went through the code and the 36 test cases together on Sergio's computer.
 - The product itself uses Gemini as described above.
