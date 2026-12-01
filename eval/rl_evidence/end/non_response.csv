@@ -1,0 +1,10 @@
+dimension,group,eligible,rated,response_rate,data_type
+risk_band,critical,7,7,1.0,measured
+risk_band,high,4,3,0.75,measured
+risk_band,low,23,17,0.7391304347826086,measured
+risk_band,medium,1,1,1.0,measured
+review,automatic,27,20,0.7407407407407407,measured
+review,human review,8,8,1.0,measured
+arm,checklist,1,1,1.0,measured
+arm,cost,27,20,0.7407407407407407,measured
+arm,root_cause,7,7,1.0,measured

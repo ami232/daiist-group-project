@@ -1,0 +1,8 @@
+reason,requests,data_type
+Stub component versions (development),1,measured
+"Degraded mode (template order, no agent)",1,measured
+Out of scope,0,measured
+Not served as real traffic (source ≠ real),0,measured
+Different prompt version (current: agent-v2),3,measured
+No rating given,3,measured
+Over the session cap (15 rated requests per session),0,measured

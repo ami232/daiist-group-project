@@ -1,0 +1,17 @@
+{
+ "call": "write",
+ "created": "2026-11-28",
+ "format": "llm-cache-v1",
+ "model": "gemini-3.5-flash-lite",
+ "output": {
+  "function_calls": [],
+  "text": "{\n  \"steps\": [\n    \"Measure the mechanical power of 2777.0 W and inspect the spindle drive.\",\n    \"A person must review the order. Reason given: Review required: critical risk; a P1 order needs the maintenance supervisor's approval; urgent order without a maintenance window.\",\n    \"Perform the power check and reserve Spindle drive fuse set part id P-PW-020.\",\n    \"Verify the power failure mitigation and check the spindle drive and fuses before restarting.\"\n  ],\n  \"justification\": \"The failure mode is driven by a mechanical power of 2777.0 W and a failure probability of 97.71 %, indicating critical risk. The plant policy mandates a power check and supervisor approval for this P1 priority. This work order executes the required power check and part reservation.\"\n}"
+ },
+ "prompt_version": "agent-v2",
+ "style": "root_cause",
+ "usage": {
+  "tokens_in": 1744,
+  "tokens_out": 183,
+  "tokens_thinking": 0
+ }
+}

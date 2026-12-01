@@ -1,0 +1,4 @@
+step,n_feedback,arm,alpha,beta,mean,ci_low,ci_high,n_real,n_prior,successes,failures,prior_alpha,prior_beta,p_select,data_type
+0,0,checklist,1.0,1.0,0.5,0.025000000000000022,0.975,0.0,0.0,0.0,0.0,1.0,1.0,0.3275,measured
+0,0,cost,1.0,1.0,0.5,0.025000000000000022,0.975,0.0,0.0,0.0,0.0,1.0,1.0,0.3413,measured
+0,0,root_cause,1.0,1.0,0.5,0.025000000000000022,0.975,0.0,0.0,0.0,0.0,1.0,1.0,0.3312,measured

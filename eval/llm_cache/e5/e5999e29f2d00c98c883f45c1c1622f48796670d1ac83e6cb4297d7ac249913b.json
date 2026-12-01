@@ -1,0 +1,17 @@
+{
+ "call": "low_risk",
+ "created": "2026-11-28",
+ "format": "llm-cache-v1",
+ "model": "gemini-3.5-flash-lite",
+ "output": {
+  "function_calls": [],
+  "text": "{\n  \"steps\": [\n    \"Perform a diagnostic re-check of the tool wear of 100.0 min at the next reading.\",\n    \"Keep normal operation.\",\n    \"Review required: reading outside the model's training range.\"\n  ],\n  \"justification\": \"The low risk is supported by the failure probability of 0.14 % and the tool wear of 100.0 min, indicating stable machine conditions. Additionally, the overstrain (tool wear x torque) of 4000.0 min x Nm remains well below the overstrain limit of 12000.0 min x Nm.\"\n}"
+ },
+ "prompt_version": "agent-v2",
+ "style": "root_cause",
+ "usage": {
+  "tokens_in": 1401,
+  "tokens_out": 143,
+  "tokens_thinking": 0
+ }
+}

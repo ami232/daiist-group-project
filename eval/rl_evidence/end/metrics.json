@@ -1,0 +1,238 @@
+{
+  "data_type": "measured",
+  "policy_version": "ts-v1",
+  "prompt_version": "agent-v2",
+  "prior": "neutral Beta(1, 1)",
+  "n_requests": 42,
+  "requests_by_source": {
+    "real": 42
+  },
+  "n_eligible_ratings": 28,
+  "learning_from_real_feedback": true,
+  "response_rate": {
+    "n_eligible": 35,
+    "n_rated": 28,
+    "rate": 0.8,
+    "n_live": 39,
+    "n_live_rated": 29,
+    "live_rate": 0.7435897435897436
+  },
+  "reward_delay": {
+    "n": 28,
+    "median_s": 12.2804415,
+    "p95_s": 262.83990304999975,
+    "mean_s": 63.73696953571429,
+    "n_changed": 2,
+    "n_fast": 1,
+    "n_negative_dropped": 0,
+    "fast_threshold_s": 3.0
+  },
+  "events_error": null,
+  "coverage_by_arm": [
+    {
+      "arm": "checklist",
+      "served": 1,
+      "eligible": 1,
+      "rated": 1,
+      "counted": 1,
+      "positive": 0,
+      "response_rate": 1.0,
+      "share_of_counted": 0.03571428571428571
+    },
+    {
+      "arm": "cost",
+      "served": 28,
+      "eligible": 27,
+      "rated": 20,
+      "counted": 20,
+      "positive": 17,
+      "response_rate": 0.7407407407407407,
+      "share_of_counted": 0.7142857142857143
+    },
+    {
+      "arm": "root_cause",
+      "served": 10,
+      "eligible": 7,
+      "rated": 7,
+      "counted": 7,
+      "positive": 7,
+      "response_rate": 1.0,
+      "share_of_counted": 0.25
+    }
+  ],
+  "belief_comparison": [
+    {
+      "arm": "checklist",
+      "n": 1,
+      "observed": 0.0,
+      "posterior_mean": 0.3333333333333333,
+      "ci_low": 0.01257911709342506,
+      "ci_high": 0.841886116991581,
+      "ips": 0.0,
+      "p_select": 0.0118,
+      "shrinkage": 0.3333333333333333,
+      "prior_dominant": true
+    },
+    {
+      "arm": "cost",
+      "n": 20,
+      "observed": 0.85,
+      "posterior_mean": 0.8181818181818182,
+      "ci_low": 0.6365760129830189,
+      "ci_high": 0.9455364318215932,
+      "ips": 0.8734795557462924,
+      "p_select": 0.2527,
+      "shrinkage": -0.031818181818181746,
+      "prior_dominant": false
+    },
+    {
+      "arm": "root_cause",
+      "n": 7,
+      "observed": 1.0,
+      "posterior_mean": 0.8888888888888888,
+      "ci_low": 0.6305833524471808,
+      "ci_high": 0.9968402764687481,
+      "ips": 1.0,
+      "p_select": 0.7355,
+      "shrinkage": -0.11111111111111116,
+      "prior_dominant": true
+    }
+  ],
+  "non_response": {
+    "table": [
+      {
+        "dimension": "risk_band",
+        "group": "critical",
+        "eligible": 7,
+        "rated": 7,
+        "response_rate": 1.0
+      },
+      {
+        "dimension": "risk_band",
+        "group": "high",
+        "eligible": 4,
+        "rated": 3,
+        "response_rate": 0.75
+      },
+      {
+        "dimension": "risk_band",
+        "group": "low",
+        "eligible": 23,
+        "rated": 17,
+        "response_rate": 0.7391304347826086
+      },
+      {
+        "dimension": "risk_band",
+        "group": "medium",
+        "eligible": 1,
+        "rated": 1,
+        "response_rate": 1.0
+      },
+      {
+        "dimension": "review",
+        "group": "automatic",
+        "eligible": 27,
+        "rated": 20,
+        "response_rate": 0.7407407407407407
+      },
+      {
+        "dimension": "review",
+        "group": "human review",
+        "eligible": 8,
+        "rated": 8,
+        "response_rate": 1.0
+      },
+      {
+        "dimension": "arm",
+        "group": "checklist",
+        "eligible": 1,
+        "rated": 1,
+        "response_rate": 1.0
+      },
+      {
+        "dimension": "arm",
+        "group": "cost",
+        "eligible": 27,
+        "rated": 20,
+        "response_rate": 0.7407407407407407
+      },
+      {
+        "dimension": "arm",
+        "group": "root_cause",
+        "eligible": 7,
+        "rated": 7,
+        "response_rate": 1.0
+      }
+    ],
+    "flags": [],
+    "rule": "gap >= 20% between groups with >= 10 eligible requests (assumption)",
+    "dimensions_with_enough_data": 0
+  },
+  "arm_balance": [
+    {
+      "arm": "checklist",
+      "risk_band": "high",
+      "n": 1,
+      "share": 1.0
+    },
+    {
+      "arm": "cost",
+      "risk_band": "critical",
+      "n": 6,
+      "share": 0.3
+    },
+    {
+      "arm": "cost",
+      "risk_band": "high",
+      "n": 1,
+      "share": 0.05
+    },
+    {
+      "arm": "cost",
+      "risk_band": "low",
+      "n": 12,
+      "share": 0.6
+    },
+    {
+      "arm": "cost",
+      "risk_band": "medium",
+      "n": 1,
+      "share": 0.05
+    },
+    {
+      "arm": "root_cause",
+      "risk_band": "critical",
+      "n": 1,
+      "share": 0.14285714285714285
+    },
+    {
+      "arm": "root_cause",
+      "risk_band": "high",
+      "n": 1,
+      "share": 0.14285714285714285
+    },
+    {
+      "arm": "root_cause",
+      "risk_band": "low",
+      "n": 5,
+      "share": 0.7142857142857143
+    }
+  ],
+  "sessions": {
+    "cap": 15,
+    "n_rated": 28,
+    "n_counted": 28,
+    "n_over_cap": 0,
+    "n_sessions": 6,
+    "n_untagged": 0,
+    "max_per_session": 5,
+    "median_per_session": 5.0
+  },
+  "assumptions": {
+    "fast_rating_s": 3.0,
+    "nonresponse_gap": 0.2,
+    "nonresponse_min_n": 10,
+    "belief_gap": 0.1,
+    "max_ratings_per_session": 15
+  }
+}

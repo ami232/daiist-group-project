@@ -1,0 +1,17 @@
+{
+ "call": "write",
+ "created": "2026-11-28",
+ "format": "llm-cache-v1",
+ "model": "gemini-3.5-flash-lite",
+ "output": {
+  "function_calls": [],
+  "text": "{\"steps\": [\"Measure the temperature difference (process minus air) of 8.5 K and check mechanical power of 8206.5 W to confirm heat dissipation failure.\", \"A person must review the order because Review required: critical risk; a P1 order needs the maintenance supervisor's approval; urgent order without a maintenance window.\", \"Reserve part P-CL-010.\", \"Perform cooling check.\", \"Verify the cooling system before restarting.\"], \"justification\": \"The failure mode is driven by a failure probability of 94.15 %, a temperature difference (process minus air) of 8.5 K, and a mechanical power of 8206.5 W. The decision is to execute a cooling check for heat dissipation failure using part P-CL-010.\"}"
+ },
+ "prompt_version": "agent-v2",
+ "style": "root_cause",
+ "usage": {
+  "tokens_in": 1802,
+  "tokens_out": 169,
+  "tokens_thinking": 0
+ }
+}

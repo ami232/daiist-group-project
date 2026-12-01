@@ -1,0 +1,17 @@
+{
+ "call": "write",
+ "created": "2026-11-28",
+ "format": "llm-cache-v1",
+ "model": "gemini-3.5-flash-lite",
+ "output": {
+  "function_calls": [],
+  "text": "{\"steps\": [\"Measure the overstrain (tool wear x torque) of 12600.0 min x Nm to confirm the overstrain failure mode.\", \"A person must review the order because of the following reason: Review required: critical risk; a P1 order needs the maintenance supervisor's approval; reading outside the model's training range.\", \"Reduce the load until the tool has been inspected during maintenance window W-2026-12-01-A.\", \"Reserve part P-TW-001 for the corrective work.\", \"Verify that the load has been reduced and the system is stable.\"], \"justification\": \"The failure mechanism is driven by an overstrain (tool wear x torque) of 12600.0 min x Nm exceeding the overstrain limit of 11000.0 min x Nm, alongside a tool wear of 280.0 min and a failure probability of 98.32 %. This indicates a critical overstrain failure with a failure probability of 98.32 %. Consequently, the decision is to reduce the load with priority P1.\"}"
+ },
+ "prompt_version": "agent-v2",
+ "style": "root_cause",
+ "usage": {
+  "tokens_in": 1999,
+  "tokens_out": 239,
+  "tokens_thinking": 0
+ }
+}
