@@ -1,0 +1,10 @@
+{
+ "fresh_requests": 36,
+ "mean_tokens": 2732.2,
+ "mean_cost_eur": 0.0009395,
+ "median_latency_s_llm_and_retrieval": 1.01,
+ "vision_cpu_ms_if_run_live": 1194,
+ "requests_per_month": 2000,
+ "cost_per_month_eur": 1.88,
+ "measured_at": "2026-12-01 16:30"
+}

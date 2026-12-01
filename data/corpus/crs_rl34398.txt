@@ -1,0 +1,41 @@
+DOD's KC-46A acquisition strategy poses potential oversight issues for Congress, including What alternatives does the Air Force have to extend KC-135 service life or cope in other ways with the KC-46 delays?
+
+These KC-46As, to be procured at a maximum rate of 15 aircraft per year, are to replace roughly one-third of the Air Force's aging fleet of KC-135 aerial refueling tankers. The Air Force and the U.S. Transportation Command state that replacing the KC-135s is their highest recapitalization priority.
+
+The Air Force's current fleet of large tankers consists of 396 KC-135 Stratotankers. 17 The first KC-135 entered the Air Force inventory in 1956, and the final one was delivered in 1964. Current KC-135s average 57 years of age. 18 The aircraft have received various upgrades and modifications over the years, including new engines. 19 DOD states that if new tankers are procured at a rate of 15 per year, the last KC-135R would be more than 80 years old at retirement. (For a discussion of the potential longevity of the KC-135 fleet, see Appendix A .)
+
+The cost of maintaining those KC-135 aircraft is estimated to be about $10. million per year per aircraft. Additionally, about $12 million per aircraft may also be needed, according to [Air Mobility] Command officials, for depot maintenance activities that are scheduled every 5 years. Command officials stated that the number of depot events that are needed will depend on how quickly Boeing can deliver expected KC-46 aircraft. 20
+
+The Air Force's fleet of large tankers also includes 59 KC-10 Extender aerial refueling aircraft, the first of which entered service in 1981. 21 The KC-10 is a much larger aircraft than the KC-135 or the KC-46A, and is capable of offloading substantially more fuel. 22
+
+DOD originally envisaged replacing the KC-135 fleet in three stages. The 179 new KC-46As procured through the KC-X competition would replace roughly one-third of the KC-135 fleet. A further 179 tankers would be procured in a second competition called KC-Y (envisioned as a KC-46A continuation or follow-on.) A third program, KC-Z, was to be a probable replacement for the KC-10 fleet.
+
+In September 2012, the government of Singapore submitted a request for information to begin evaluating the KC-46A as a possible replacement for Singapore's KC-135 tankers, but ultimately chose the Airbus A330 MRTT. 36 After evaluating the KC-46, South Korea also chose the A330. 37
+
+DOD stated that "with the average age of the [KC-135] inventory over 45 years old, a new Tanker has become an operational necessity as well as a financially prudent decision to meet refueling requirements." 38
+
+Replacing one-third of the 50 year-old KC-135 aerial refueling tanker fleet with the KC-46A is our top Air Force acquisition priority. The KC-46A program will ensure that our Nation retains a tanker fleet able to provide crucial air refueling capacity worldwide for decades to come. In FY14, we programmed $1. billion dollars for the manufacture of four developmental aircraft. The initial flights of the KC46A test aircraft are scheduled to begin in FY14. The program is currently executing as planned, and we are on track to receive 18 operational aircraft by late FY17. Until the KC-46A reaches full operational capability, we are resourcing critical modernization of the KC-10 and KC-135 tanker fleets. 39
+
+A 2004 Defense Science Board (DSB) task force report examined, among other things, the potential longevity of the KC-135 fleet. 50 The 2006 RAND Analysis of Alternatives (AOA) on aerial refueling also examined the technical condition of the KC-135 fleet.
+
+KC-135s, along with their associated B-52 bombers, were originally purchased to give the United States a strategic nuclear strike capability. As a result, both fleets of airplanes spent a significant amount of time during the Cold War on ground alert. Consequently, in 2004, the average KC-135 airframe had flown only about 17, hours of an estimated service life of 36, hours (KC-135E) or 39, hours (KC-135R). On this basis, the DSB report concluded that KC-135 airframes were viable until 2040 at "current usage rates." 51 The 2006 RAND AOA similarly concluded that the KC-135 fleet "can operate into the 2040s," but not without risks. 52
+
+The 2004 DSB report concluded that corrosion did not pose an "imminent catastrophic threat to the KC-135 fleet" and that the Air Force's maintenance practices were postured "to deal with corrosion and other aging problems," 53 but also stated:
+
+A 2004 GAO report stated that KC-135 flying hour costs increased in real (i.e., inflation-adjusted) terms by 29% between 1996 and 2002. 55 The DSB report agreed that KC-135 maintenance costs had increased significantly, but found that they had leveled off due to Air Force changes in KC-135 depot processes. The DSB report forecasted modest growth in maintenance costs in the future. 56
+
+Some observers express about potential problems that may arise in flying 50- to 80-year-old tankers that could possibly ground the entire KC-135 fleet. The DSB report examined the issue and concluded that "although grounding is possible, the task force assesses the probability as no more likely than that of any other aircraft in the inventory of the Services." 57 The 2006 RAND analysis expressed a belief that it is possible that KC-135s will be able to operate into the 2040s, but the report expressed a lack of confidence that KC-135s could continue to be operated that long without risks of major maintenance cost increases, poor fleet availability, or possible fleet-wide grounding. The RAND analysis concluded that "the nation does not currently have sufficient knowledge about the state of the KC-135 fleet to project its technical condition over the next several decades with high confidence." 58 The analysis recommended more thorough scientific and technical study of the KC-135 to provide a more reliable basis for future assessments of the condition of the KC-135 fleet. 59
+
+Air Force Fact sheet on the KC-135, available online at https://go.usa.gov/xVJur . The fact sheet was accessed by CRS on October 16, 2019, at which time it carried a date of May 14, 2018. The fact sheet states that:
+
+Of the original KC-135As, more than 417 were modified with new CFM-56 engines produced by CFM-International. The re-engined tanker, designated either the KC-135R or KC-135T, can offload 50 percent more fuel, is 25 percent more fuel efficient, costs 25 percent less to operate and is 96 percent quieter than the KC-135A.
+
+Under another modification program, a re-engined tanker with the TF-33-PW-102 engine was designated the KC-135E. In 2009, the last KC-135E retired from the inventory.
+
+Through the years, the KC-135 has been altered to do other jobs ranging from flying command post missions to reconnaissance. RC-135s are used for special reconnaissance and Air Force Materiel Command's NKC-135A's are flown in test programs. Air Combat Command operates the OC-135 as an observation platform in compliance with the Open Skies Treaty.
+
+The KC-135R and KC-135T aircraft continue to undergo life-cycle upgrades to expand their capabilities and improve reliability. Among these are improved communications, navigation, autopilot and surveillance equipment to meet future civil air traffic control needs.
+
+Air Force fact sheet on the KC-10, available online at https://go.usa.gov/xVJzt . The fact sheet was accessed by CRS on October 16, 2019, at which time it carried a date of October 1, 2003. The fact sheet states that the KC-10 can transport up to 75 people and nearly 170, pounds (76, kilograms) of cargo a distance of about 4, miles (7, kilometers) unrefueled.
+
+A fuller discussion of the attempts to acquire a KC-135 replacement can be found in Shane Harris, "Own the Sky," Washingtonian , November 1, 2010, https://www.washingtonian.com/2010/11/01/own-the-sky/ .

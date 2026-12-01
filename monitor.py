@@ -1,9 +1,15 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PLACEHOLDERS. Choose yours and justify them in
-REPORT.md: how many false alarms on normal inputs you accept, and how big a
-shift has to be before it matters for your product.
+Thresholds are justified in REPORT.md ("Operations") and calibrated with
+scripts/false_alarm_rate.py on held-out images (eval/false_alarms.csv).
+
+Every feature is logged and shown, but the drift alert watches only the four tied to
+a failure we can act on: image brightness and contrast (night, haze, another sensor),
+the share of common English words in the question (another language) and the
+detector's confidence (the model itself is less sure). The number of detections and
+the question length vary a lot from one normal request to the next and caused most
+false alarms in the calibration.
 """
 
 from pathlib import Path
@@ -15,11 +21,13 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
-NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds this (the usual "large shift" level)...
+NOISE_MULTIPLE = 4     # ...and this many times the PSI expected by chance (psi_noise): ~6% false alarms at 30 requests
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
-MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+MIN_WINDOW = 30        # ...and stays silent with fewer than this (with 20, PSI noise gave false alarms in 20-70% of windows)
+WATCHED = ["brightness", "contrast", "english_share", "confidence"]  # features the drift alert fires on
+THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎
+REVIEW_ALERT = 0.6     # alert when this share of requests goes to an instructor (35% expected, see REPORT.md)
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -83,8 +91,10 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
             value = psi(reference[feature], current[feature])
             noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
             threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
-            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": bool(value > threshold)})
-    return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
+            watched = feature in WATCHED
+            rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3),
+                         "watched": watched, "alert": bool(watched and value > threshold)})
+    return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "watched", "alert"])
 
 
 def live_features(logs: pd.DataFrame) -> pd.DataFrame:
@@ -93,18 +103,39 @@ def live_features(logs: pd.DataFrame) -> pd.DataFrame:
     return logs[columns].tail(WINDOW).rename(columns=lambda c: c[2:])
 
 
-def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
-    """Quality signals per period, in long format (time, signal, value) for a line plot."""
+def quality(logs: pd.DataFrame, freq: str | None = "h") -> pd.DataFrame:
+    """Quality signals per period, in long format (time, signal, value) for a line plot.
+
+    With freq=None, each request is one data point (useful with few logs).
+    """
     if logs.empty:
         return pd.DataFrame(columns=["time", "signal", "value"])
     df = logs.set_index("timestamp")
     rated = df["feedback"].dropna().astype(float)
+
+    if freq is None:
+        # Per-request: each request as its own data point
+        rows = []
+        for _, row in df.iterrows():
+            t = row.name.strftime("%H:%M:%S")
+            rows.append({"time": t, "signal": "sent to review", "value": float(row["review"])})
+            if "f_confidence" in row and pd.notna(row.get("f_confidence")):
+                rows.append({"time": t, "signal": "detector confidence", "value": float(row["f_confidence"])})
+            if pd.notna(row.get("feedback")):
+                rows.append({"time": t, "signal": "thumbs down", "value": 1.0 if float(row["feedback"]) < 0 else 0.0})
+            status = _status(row.get("outputs"))
+            if status == "out_of_scope":
+                rows.append({"time": t, "signal": "refused (out of scope)", "value": 1.0})
+        return pd.DataFrame(rows).dropna()
+
     signals = pd.DataFrame({
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
-        "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
+        "share \U0001f44e (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
     if "f_confidence" in df:
-        signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+        signals["mean detector confidence"] = df["f_confidence"].resample(freq).mean()
+    statuses = df["outputs"].apply(_status)
+    signals["share refused (out of scope)"] = (statuses == "out_of_scope").astype(float).resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 
@@ -118,6 +149,9 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
         "sent to review": f"{logs['review'].mean():.0%}",
         "rated 👍/👎": len(rated),
         "share 👎 (of rated)": f"{(rated < 0).mean():.0%}" if len(rated) else "-",
+        "refused as out of scope": f"{(logs['outputs'].apply(_status) == 'out_of_scope').mean():.0%}",
+        "not in database": f"{(logs['outputs'].apply(_status) == 'not_in_database').mean():.0%}",
+        "mean detector confidence": round(float(logs["f_confidence"].mean()), 3) if "f_confidence" in logs else "-",
         "median latency (s)": round(float(logs["latency_s"].median()), 2),
         "mean cost per request (€)": round(float(logs["cost_eur"].mean()), 5),
         "total cost (€)": round(float(logs["cost_eur"].sum()), 4),
@@ -136,4 +170,26 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
+    if len(window) >= MIN_WINDOW and window["review"].mean() > REVIEW_ALERT:
+        fired.append(f"{window['review'].mean():.0%} of the last {len(window)} requests went to review (> {REVIEW_ALERT:.0%}).")
     return fired
+
+
+def _status(outputs) -> str:
+    return (outputs or {}).get("agent", {}).get("status", "") if isinstance(outputs, dict) else ""
+
+
+def recent(logs: pd.DataFrame, n: int = 20) -> pd.DataFrame:
+    """The last n requests, newest first, for a quick look."""
+    columns = ["time", "input", "detected", "status", "review", "feedback"]
+    if logs.empty:
+        return pd.DataFrame(columns=columns)
+    last = logs.tail(n).iloc[::-1]
+    return pd.DataFrame({
+        "time": last["timestamp"].dt.strftime("%Y-%m-%d %H:%M"),
+        "input": last["input_summary"],
+        "detected": last["outputs"].apply(lambda o: ((o or {}).get("vision") or {}).get("aircraft")),
+        "status": last["outputs"].apply(_status),
+        "review": last["review"],
+        "feedback": last["feedback"].map({1: "👍", -1: "👎", 1.0: "👍", -1.0: "👎"}).fillna(""),
+    })

@@ -11,3 +11,6 @@ logs/
 # Never commit your API keys
 .env
 
+
+# Local cache of Gemini answers and embeddings (llm.py)
+cache/

@@ -1,0 +1,3 @@
+window,windows_drawn,false_alarm_rate,by_feature
+30,1000,0.052,"{""confidence"": 17, ""brightness"": 23, ""english_share"": 7, ""contrast"": 6}"
+100,1000,0.0,{}

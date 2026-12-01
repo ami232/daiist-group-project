@@ -1,0 +1,133 @@
+method,kind,question,expected,retrieved,hit_at_1,hit_at_k
+tfidf,record,What is the wingspan of the Su-35S Flanker-E?,Su-35,Su-35S;Su-35;Su-27;C-5,True,True
+tfidf,record,What role does the Su-35 have?,Su-35,Su-35;C-5;Su-27;F-2A,True,True
+tfidf,record,How fast is the Flanker-E?,Su-35,Su-35S;Su-35;FA-18;F-14A Tomcat,True,True
+tfidf,record,What is the wingspan of the C-130 Hercules / Super Hercules?,C-130,C-130;C-130J;C-130E;KC-130,True,True
+tfidf,record,What role does the C-130 have?,C-130,C-130;C-130E;KC-130;Y-9,True,True
+tfidf,record,What is the wingspan of the C-17 Globemaster III?,C-17,C-17;CC-177;C-5;F-14A Tomcat,True,True
+tfidf,record,What role does the C-17 have?,C-17,C-17;CC-177;C-2;C-5,True,True
+tfidf,record,What is the wingspan of the C-5M Super Galaxy?,C-5,C-5;F/A-18F;FA-18;C-130J,True,True
+tfidf,record,What role does the C-5 have?,C-5,C-5;Su-27;F-2A;E-3,True,True
+tfidf,record,What is the wingspan of the F-16 Fighting Falcon?,F-16,F-16;F-16C;F-16AM;F-16E Block 60,True,True
+tfidf,record,What role does the F-16 have?,F-16,F-16;F-2A;MiG-29;F-16V,True,True
+tfidf,record,What is the wingspan of the Tu-160 White Swan?,Tu-160,Tu-160;C-5;F-14A Tomcat;Su-27,True,True
+tfidf,record,What role does the Tu-160 have?,Tu-160,Tu-160;C-5;Su-27;F-2A,True,True
+tfidf,record,How fast is the Blackjack?,Tu-160,Tu-160;FA-18;F-14A Tomcat;C-5,True,True
+tfidf,record,What is the wingspan of the E-3 Sentry AWACS?,E-3,E-3;E-3A;E-767;E-3F,True,True
+tfidf,record,What role does the E-3 have?,E-3,E-3;E-3A;E-3F;E-7,True,True
+tfidf,record,What is the wingspan of the B-52H Stratofortress?,B-52,B-52;C-5;F-14A Tomcat;Su-27,True,True
+tfidf,record,What role does the B-52 have?,B-52,B-52;C-5;Su-27;F-2A,True,True
+tfidf,record,What is the wingspan of the P-3C Orion?,P-3C,P-3C;P-8A;P-8A Poseidon;C-5,True,True
+tfidf,record,What role does the P-3C have?,P-3C,P-3C;P-8A;P-8A Poseidon;C-5,True,True
+tfidf,record,What is the wingspan of the B-1B Lancer?,B-1B,B-1B;C-5;F-14A Tomcat;Su-27,True,True
+tfidf,record,What role does the B-1B have?,B-1B,B-1B;C-5;Su-27;F-2A,True,True
+tfidf,record,What is the wingspan of the E-8 Joint STARS?,E-8,E-8;C-5;F-14A Tomcat;Su-27,True,True
+tfidf,record,What role does the E-8 have?,E-8,E-8;C-5;Su-27;F-2A,True,True
+tfidf,record,What is the wingspan of the Tu-22M3 Backfire?,Tu-22M,Tu-22M3;Tu-22M;C-5;F-14A Tomcat,True,True
+tfidf,record,What role does the Tu-22M have?,Tu-22M,Tu-22M;C-5;Su-27;F-2A,True,True
+tfidf,record,How fast is the Backfire-C?,Tu-22M,Tu-22M3;Tu-22M;FA-18;F-14A Tomcat,True,True
+tfidf,record,What is the wingspan of the F-15 Eagle / Strike Eagle?,F-15,F-15;F-15E;F-15SA;F-15K,True,True
+tfidf,record,What role does the F-15 have?,F-15,F-15;Su-27;F-15E;F-15SA,True,True
+tfidf,record,What is the wingspan of the KC-135 Stratotanker?,KC-135,KC-135;KC-10;C-5;F-14A Tomcat,True,True
+tfidf,record,What role does the KC-135 have?,KC-135,KC-135;KC-10;C-5;Su-27,True,True
+tfidf,record,What is the wingspan of the F-22 Raptor?,F-22,F-22;C-5;J-20;F-14A Tomcat,True,True
+tfidf,record,What role does the F-22 have?,F-22,F-22;J-20;C-5;Su-27,True,True
+tfidf,record,What is the wingspan of the F/A-18E/F Super Hornet?,FA-18,FA-18;F/A-18F;EF-18;CF-18,True,True
+tfidf,record,What role does the FA-18 have?,FA-18,FA-18;C-5;Su-27;F-2A,True,True
+tfidf,record,What is the wingspan of the Tu-95MS Bear?,Tu-95,Tu-95MS;Tu-95;C-5;F-14A Tomcat,True,True
+tfidf,record,What role does the Tu-95 have?,Tu-95,Tu-95;C-5;Su-27;F-2A,True,True
+tfidf,record,How fast is the Bear-H?,Tu-95,Tu-95MS;Tu-95;FA-18;F-14A Tomcat,True,True
+tfidf,record,What is the wingspan of the KC-10 Extender?,KC-10,KC-10;C-5;F-14A Tomcat;Su-27,True,True
+tfidf,record,What role does the KC-10 have?,KC-10,KC-10;C-5;Su-27;F-2A,True,True
+tfidf,record,What is the wingspan of the Su-34 Fullback?,Su-34,Su-34;Su-24M;Su-24;C-5,True,True
+tfidf,record,What role does the Su-34 have?,Su-34,Su-34;Su-24M;Su-24;C-5,True,True
+tfidf,record,How fast is the Fullback?,Su-34,Su-34;FA-18;F-14A Tomcat;C-5,True,True
+tfidf,record,What is the wingspan of the Su-24M Fencer?,Su-24,Su-24M;Su-24;Su-24MK;C-5,True,True
+tfidf,record,What role does the Su-24 have?,Su-24,Su-24;Su-34;C-5;Su-27,True,True
+tfidf,record,How fast is the Fencer-D?,Su-24,Su-24MK;Su-24M;Su-24;FA-18,False,True
+tfidf,passage,What is the mission and role of the Su-35S Flanker-E?,Su-35,crs_r46937#2;usaf_c130#2;usaf_e8#1;crs_rl33640#10,,True
+tfidf,passage,What is the mission and role of the C-130 Hercules / Super Hercules?,C-130,usaf_c130#2;usaf_c130#1;crs_if13184#2;crs_rl30685#19,,True
+tfidf,passage,What is the mission and role of the C-17 Globemaster III?,C-17,usaf_c17#1;crs_rl34264#9;usaf_c17#3;usaf_c17#2,,True
+tfidf,passage,What is the mission and role of the C-5M Super Galaxy?,C-5,usaf_c5#1;crs_if13184#3;usaf_c5#2;crs_rl34264#12,,True
+tfidf,passage,What is the mission and role of the F-16 Fighting Falcon?,F-16,usaf_f16#1;usaf_f16#4;usaf_f16#3;usaf_f16#2,,True
+tfidf,passage,What is the mission and role of the Tu-160 White Swan?,Tu-160,crs_r45861#2;usaf_c130#2;usaf_e8#1;crs_rl33640#10,,True
+tfidf,passage,What is the mission and role of the E-3 Sentry AWACS?,E-3,usaf_e3#4;usaf_e3#1;usaf_e3#3;crs_if12045#1,,True
+tfidf,passage,What is the mission and role of the B-52H Stratofortress?,B-52,usaf_b52#5;usaf_b52#3;usaf_b52#1;usaf_b52#2,,True
+tfidf,passage,What is the mission and role of the P-3C Orion?,P-3C,usaf_c130#2;usaf_e8#1;crs_rl33640#10;usaf_c17#1,,False
+tfidf,passage,What is the mission and role of the B-1B Lancer?,B-1B,usaf_b1b#1;usaf_b1b#4;usaf_b1b#3;usaf_b1b#2,,True
+tfidf,passage,What is the mission and role of the E-8 Joint STARS?,E-8,usaf_e8#1;usaf_e8#2;crs_r44108#10;crs_r44108#2,,True
+tfidf,passage,What is the mission and role of the Tu-22M3 Backfire?,Tu-22M,usaf_c130#2;usaf_e8#1;crs_rl33640#10;usaf_c17#1,,False
+tfidf,passage,What is the mission and role of the F-15 Eagle / Strike Eagle?,F-15,usaf_f15#1;usaf_f15#3;usaf_f15#2;crs_rl31673#6,,True
+tfidf,passage,What is the mission and role of the KC-135 Stratotanker?,KC-135,crs_rl34398#1;crs_rl34398#5;crs_rl34398#3;crs_rl34398#4,,True
+tfidf,passage,What is the mission and role of the F-22 Raptor?,F-22,crs_rl31673#2;crs_rl31673#8;crs_rl31673#20;crs_rl31673#3,,True
+tfidf,passage,What is the mission and role of the F/A-18E/F Super Hornet?,FA-18,crs_rl30624#2;crs_rl30624#1;crs_rl30624#19;crs_rl30624#20,,True
+tfidf,passage,What is the mission and role of the Tu-95MS Bear?,Tu-95,crs_r45861#2;crs_r45861#1;usaf_c130#2;usaf_e8#1,,True
+tfidf,passage,What is the mission and role of the KC-10 Extender?,KC-10,crs_rl34398#2;crs_rl30685#8;crs_rl34398#6;usaf_c130#2,,True
+tfidf,passage,What is the mission and role of the Su-34 Fullback?,Su-34,crs_rl30730#1;usaf_c130#2;usaf_e8#1;crs_rl33640#10,,True
+tfidf,passage,What is the mission and role of the Su-24M Fencer?,Su-24,usaf_c130#2;usaf_e8#1;crs_rl33640#10;usaf_c17#1,,False
+embedding,record,What is the wingspan of the Su-35S Flanker-E?,Su-35,Su-35S;Su-35;Su-27;Su-30SM,True,True
+embedding,record,What role does the Su-35 have?,Su-35,Su-35;Su-35S;Su-34;Su-27,True,True
+embedding,record,How fast is the Flanker-E?,Su-35,Su-35;Su-35S;Su-27;MiG-29SMT,True,True
+embedding,record,What is the wingspan of the C-130 Hercules / Super Hercules?,C-130,C-130;C-130J;C-130E;KC-130,True,True
+embedding,record,What role does the C-130 have?,C-130,C-130;C-130J;C-130E;KC-130,True,True
+embedding,record,What is the wingspan of the C-17 Globemaster III?,C-17,C-17;CC-177;C-130;C-5,True,True
+embedding,record,What role does the C-17 have?,C-17,C-17;C-5;CC-177;C-2,True,True
+embedding,record,What is the wingspan of the C-5M Super Galaxy?,C-5,C-5;C-17;C-130;C-130J,True,True
+embedding,record,What role does the C-5 have?,C-5,C-5;C-17;C-2;C-130,True,True
+embedding,record,What is the wingspan of the F-16 Fighting Falcon?,F-16,F-16;F-16C;F-16AM;F-16C Block 52,True,True
+embedding,record,What role does the F-16 have?,F-16,F-16;F-16C;F-16AM;F-16V,True,True
+embedding,record,What is the wingspan of the Tu-160 White Swan?,Tu-160,Tu-160;An-124;Il-76;A-50,True,True
+embedding,record,What role does the Tu-160 have?,Tu-160,Tu-160;Tu-22M;Tu-95MS;Tu-22M3,True,True
+embedding,record,How fast is the Blackjack?,Tu-160,Tu-160;B-1B;MiG-31BM;F-22,True,True
+embedding,record,What is the wingspan of the E-3 Sentry AWACS?,E-3,E-3;E-3A;E-3F;E-7 Wedgetail,True,True
+embedding,record,What role does the E-3 have?,E-3,E-3;E-3A;E-8;E-3F,True,True
+embedding,record,What is the wingspan of the B-52H Stratofortress?,B-52,B-52;B-1B;Tu-160;KC-135,True,True
+embedding,record,What role does the B-52 have?,B-52,B-52;B-1B;Tu-160;Tu-95,True,True
+embedding,record,What is the wingspan of the P-3C Orion?,P-3C,P-3C;P-8A Poseidon;P-8A;C-130,True,True
+embedding,record,What role does the P-3C have?,P-3C,P-3C;P-8A Poseidon;P-8A;P-1,True,True
+embedding,record,What is the wingspan of the B-1B Lancer?,B-1B,B-1B;B-52;Tu-160;C-17,True,True
+embedding,record,What role does the B-1B have?,B-1B,B-1B;B-52;Tu-160;Tu-22M,True,True
+embedding,record,What is the wingspan of the E-8 Joint STARS?,E-8,E-8;E-3;E-3A;E-7 Wedgetail,True,True
+embedding,record,What role does the E-8 have?,E-8,E-8;E-3;E-7;E-7 Wedgetail,True,True
+embedding,record,What is the wingspan of the Tu-22M3 Backfire?,Tu-22M,Tu-22M3;Tu-22M;Tu-160;Su-24M,True,True
+embedding,record,What role does the Tu-22M have?,Tu-22M,Tu-22M;Tu-22M3;Tu-160;Su-24,True,True
+embedding,record,How fast is the Backfire-C?,Tu-22M,Tu-22M;Tu-22M3;Tu-160;MiG-31BM,True,True
+embedding,record,What is the wingspan of the F-15 Eagle / Strike Eagle?,F-15,F-15;F-15E;F-15SA;F-15K,True,True
+embedding,record,What role does the F-15 have?,F-15,F-15;F-15E;F-15K;F-15SA,True,True
+embedding,record,What is the wingspan of the KC-135 Stratotanker?,KC-135,KC-135;KC-10;KC-130;Voyager,True,True
+embedding,record,What role does the KC-135 have?,KC-135,KC-135;KC-130;KC-10;Voyager,True,True
+embedding,record,What is the wingspan of the F-22 Raptor?,F-22,F-22;F-15;Su-35S;Su-35,True,True
+embedding,record,What role does the F-22 have?,F-22,F-22;F-15E;F-15;Su-35,True,True
+embedding,record,What is the wingspan of the F/A-18E/F Super Hornet?,FA-18,FA-18;F/A-18F;EF-18;CF-18,True,True
+embedding,record,What role does the FA-18 have?,FA-18,FA-18;F/A-18F;CF-18;EF-18,True,True
+embedding,record,What is the wingspan of the Tu-95MS Bear?,Tu-95,Tu-95MS;Tu-95;Tu-160;Tu-22M3,True,True
+embedding,record,What role does the Tu-95 have?,Tu-95,Tu-95;Tu-95MS;Tu-160;Tu-22M,True,True
+embedding,record,How fast is the Bear-H?,Tu-95,Tu-95MS;Tu-95;Ka-52;MiG-31BM,True,True
+embedding,record,What is the wingspan of the KC-10 Extender?,KC-10,KC-10;KC-135;KC-130;C-130,True,True
+embedding,record,What role does the KC-10 have?,KC-10,KC-10;KC-135;KC-130;KC-330,True,True
+embedding,record,What is the wingspan of the Su-34 Fullback?,Su-34,Su-34;Su-24;Su-24M;Su-35,True,True
+embedding,record,What role does the Su-34 have?,Su-34,Su-34;Su-24;Su-25;Su-24M,True,True
+embedding,record,How fast is the Fullback?,Su-34,Su-34;F-22;F-15E;C-17,True,True
+embedding,record,What is the wingspan of the Su-24M Fencer?,Su-24,Su-24M;Su-24;Su-24MK;Su-25,True,True
+embedding,record,What role does the Su-24 have?,Su-24,Su-24;Su-24M;Su-24MK;Su-25,True,True
+embedding,record,How fast is the Fencer-D?,Su-24,Su-24M;Su-24;Su-24MK;Rafale DM,True,True
+embedding,passage,What is the mission and role of the Su-35S Flanker-E?,Su-35,crs_r46937#2;crs_rl31673#6;usaf_f15#1;crs_r46937#1,,True
+embedding,passage,What is the mission and role of the C-130 Hercules / Super Hercules?,C-130,usaf_c130#1;usaf_c130#2;crs_if13184#2;crs_if13184#1,,True
+embedding,passage,What is the mission and role of the C-17 Globemaster III?,C-17,usaf_c17#1;usaf_c17#3;usaf_c17#5;usaf_c17#4,,True
+embedding,passage,What is the mission and role of the C-5M Super Galaxy?,C-5,usaf_c5#1;crs_if13184#3;usaf_c5#2;usaf_c5#4,,True
+embedding,passage,What is the mission and role of the F-16 Fighting Falcon?,F-16,usaf_f16#1;usaf_f16#4;usaf_f16#5;usaf_f16#3,,True
+embedding,passage,What is the mission and role of the Tu-160 White Swan?,Tu-160,crs_r45861#2;usaf_b1b#1;usaf_b52#1;crs_r45861#1,,True
+embedding,passage,What is the mission and role of the E-3 Sentry AWACS?,E-3,usaf_e3#2;crs_r44108#17;usaf_e3#4;usaf_e3#1,,True
+embedding,passage,What is the mission and role of the B-52H Stratofortress?,B-52,usaf_b52#1;usaf_b52#2;usaf_b52#3;usaf_b52#4,,True
+embedding,passage,What is the mission and role of the P-3C Orion?,P-3C,crs_r41284#1;crs_r44108#2;usaf_e3#4;crs_r44108#18,,True
+embedding,passage,What is the mission and role of the B-1B Lancer?,B-1B,usaf_b1b#1;usaf_b1b#5;usaf_b1b#2;usaf_b1b#4,,True
+embedding,passage,What is the mission and role of the E-8 Joint STARS?,E-8,usaf_e8#1;usaf_e8#2;usaf_e8#3;crs_r44108#4,,True
+embedding,passage,What is the mission and role of the Tu-22M3 Backfire?,Tu-22M,crs_r45861#2;crs_r45861#1;crs_r45861#3;usaf_b1b#1,,True
+embedding,passage,What is the mission and role of the F-15 Eagle / Strike Eagle?,F-15,usaf_f15#1;usaf_f15#3;usaf_f15#4;usaf_f15#2,,True
+embedding,passage,What is the mission and role of the KC-135 Stratotanker?,KC-135,crs_rl34398#6;crs_rl34398#1;crs_rl34398#4;crs_rl34398#3,,True
+embedding,passage,What is the mission and role of the F-22 Raptor?,F-22,crs_rl31673#7;crs_rl31673#6;crs_rl31673#5;crs_rl31673#2,,True
+embedding,passage,What is the mission and role of the F/A-18E/F Super Hornet?,FA-18,crs_rl30624#19;crs_rl30624#2;crs_rl30624#6;crs_rl30624#1,,True
+embedding,passage,What is the mission and role of the Tu-95MS Bear?,Tu-95,crs_r45861#2;crs_r45861#1;usaf_b52#1;crs_rl33640#1,,True
+embedding,passage,What is the mission and role of the KC-10 Extender?,KC-10,crs_rl34398#2;crs_rl34398#6;crs_if13184#1;crs_r44108#11,,True
+embedding,passage,What is the mission and role of the Su-34 Fullback?,Su-34,crs_rl30730#1;crs_rl31673#6;crs_r46937#1;usaf_f16#1,,True
+embedding,passage,What is the mission and role of the Su-24M Fencer?,Su-24,crs_rl30730#1;crs_r46937#1;usaf_f16#1;crs_rl31673#6,,True

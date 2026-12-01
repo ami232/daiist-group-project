@@ -1,1 +1,25 @@
 id,label,comment
+c01,correct,
+c02,correct,
+c03,correct,
+c04,correct,
+c05,correct,
+c06,correct,
+c07,correct,
+c08,correct,
+c09,incorrect,wrong aircraft
+c10,correct,
+c11,correct,
+c12,correct,
+c13,correct,
+c14,correct,
+c15,correct,
+c16,correct,
+h02,correct,
+h03,correct,
+h04,correct,
+h05,correct,
+h06,incorrect,wrong aircraft
+h07,correct,
+h08,incorrect,wrong aircraft
+h01,incorrect,gave crusing speed instead fo top speed
