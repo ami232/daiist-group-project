@@ -28,3 +28,9 @@
 | 2026-11-30 | Julián | Prompt iterations v1 → v2 → v3 (`prompts/`): briefs for the tutor, plain rationale, unusual records to review, from 4–6 to 2 Gemini calls per student (≈7,500 → ≈3,600 tokens, ≈€0.0013 per student) |
 | 2026-11-30 | Tomás | REPORT: wrote Business case, Architecture (request walk-through, choice of model, reuse and the removal of gender/nationality/marital status), Data and Components (A) |
 | 2026-12-01 | Juampi | eval/cases.csv: 30 cases (12 normal, 7 hard, 6 review with the sampling script, 5 out_of_scope written by hand) and my own expected labels |
+| 2026-12-01 | Antonio | #10: removed leftover merge-conflict markers from the CONTRIBUTIONS.md log, keeping every row in date order |
+| 2026-12-01 | Antonio | #11: drift alert rule in `monitor.py`: smoothed PSI (+0.5 per bin), alert only when ≥ 2 features exceed, `input_valid` out of PSI with its own refused-input alert (> 20%); false alarms on normal windows from 83% to 1% (window 12) and 71% to 8% (window 20); `drift-demo` passes |
+| 2026-12-01 | Antonio | #12: App tab: student form built from `RECORD_FIELDS`, raw JSON box with `/run` kept as one string, readable outputs with the review banner, 4 example students from the test cohorts, 👍/👎 unlocked after a run; found that `check.py --url` crashes on long JSON inputs |
+| 2026-12-01 | Antonio | #13: short review-banner line when the agent falls back to rules because Gemini failed; the full error stays in Raw outputs and the logs |
+| 2026-12-01 | Antonio | #14: Monitoring tab: four quality signals over time, summary with refusals, intervention mix, tokens and p95 latency, the drift rule in plain words with live vs reference charts, alerts with next steps, `scripts/replay.py`; drift window set to 50 requests |
+| 2026-12-01 | Antonio | This PR: 👎 alert at 30% over 20+ rated requests (binomial check); REPORT Operations section (facts checked against the code) |
