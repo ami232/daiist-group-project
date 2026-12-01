@@ -1,25 +1,25 @@
 id,judge,label,judge_reason,comment
 c01,correct,correct,The tutor correctly identified the aircraft as the B-1B and accurately stated its role as a strategic/conventional bomber.,
-c02,correct,correct,The tutor correctly identified the aircraft as a B-52 and provided the exact wingspan of 56.4 m matching the reference and records.,
-c03,correct,correct,The tutor correctly identified the aircraft as the C-130 and accurately stated it has a crew of 5 based on the database records.,
-c04,correct,correct,The tutor correctly identified the aircraft as the C-17 and accurately provided the maximum payload of 77519 kg from the database.,
-c05,correct,correct,The tutor correctly identified the aircraft as the E-8 and accurately stated its role and supporting facts from the database.,
-c06,correct,correct,The tutor correctly identified the aircraft as the F-15 and accurately stated the maximum speed supported by the database records.,
-c07,correct,correct,The tutor correctly identified the aircraft and accurately stated its country of origin based on the database records.,
-c08,correct,correct,"The tutor correctly identified the aircraft as an F-22 and stated that it belongs to the 5th generation, which matches the reference facts and database records.",
-c09,incorrect,incorrect,The tutor identified the aircraft as an F-16 instead of the correct reference aircraft FA-18.,
+c02,correct,correct,The tutor correctly identified the aircraft as the B-52 and stated its wingspan accurately according to both the database and the official document.,
+c03,correct,correct,The tutor correctly identifies the aircraft as the C-130 and provides accurate crew sizes for the various models as supported by both the database and official documentation.,
+c04,correct,correct,"The tutor correctly identified the aircraft as a C-17 and provided the accurate maximum payload of 77,519 kg as supported by the sources.",
+c05,correct,correct,The tutor correctly identifies the E-8 and accurately states its role in ground surveillance and battle management using supported facts.,
+c06,correct,correct,The tutor correctly identifies the aircraft as an F-15 and states its maximum speed accurately according to the database and sources.,
+c07,correct,correct,The tutor correctly identifies the USA as the country of origin and provides accurate supplementary details supported by the sources about the NATO consortium.,
+c08,correct,correct,"The tutor correctly identifies the aircraft as the F-22 Raptor and states that it is a fifth-generation fighter, which matches the reference answer and is fully supported by the provided sources.",
+c09,incorrect,incorrect,"The reference answer specifies the aircraft as an FA-18 with a combat radius of 722 km, whereas the tutor identified it as an F-16 with a combat radius of 550 km.",wrong aircraft
 c10,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its role as an aerial refueling tanker.,
-c11,correct,correct,The tutor correctly identified the aircraft as the P-3C and accurately stated its service ceiling as 8625 m based on the records.,
-c12,correct,correct,"The tutor correctly identified the aircraft as the Tu-95 and provided the correct NATO reporting name, Bear-H, supported by the records.",
-c13,correct,correct,The tutor correctly identified the aircraft as the E-8 and accurately stated its length as 46.6 m based on the database records.,
-c14,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its crew size as 3 based on the database records.,
-c15,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its maximum speed as 933 km/h according to the records.,
-c16,correct,correct,"The tutor correctly identified the aircraft as the C-17 and stated it originates from the USA, aligning with the reference facts and database.",
-h01,incorrect,incorrect,"The tutor incorrectly stated that the database does not contain the top speed in mph and passed the question to an instructor, whereas the speed can be easily converted.",didn't answer in requested units
-h02,incorrect,incorrect,"The tutor failed to answer the question, claiming the information about the F-16 is not available in the database.",failed to answer the comparison
-h03,correct,correct,The tutor correctly identified the aircraft as the Tu-160 and provided the accurate NATO name Blackjack and maximum speed of 2220 km/h supported by the database.,
-h04,correct,correct,The tutor correctly identified the aircraft as the C-5 and accurately compared its maximum payload to the C-17 using the provided database.,
-h05,incorrect,incorrect,The tutor failed to provide the wingspan in feet and incorrectly claimed the database does not contain the information needed for conversion.,did not convert measurements to ft
-h06,incorrect,incorrect,The tutor misidentified the aircraft as a Su-35 instead of the correct Su-34 and gave the wrong crew count.,wrong aircraft
-h07,correct,correct,The tutor correctly identified the aircraft as the Su-35 and accurately stated its NATO name and role according to the reference facts.,
-h08,incorrect,incorrect,The tutor misidentified the aircraft as a KC-135 instead of the KC-10 and provided the wrong role.,wrong aircraft and incomplete role
+c11,correct,correct,The tutor correctly identified the P-3C and stated its exact service ceiling from the database record.,
+c12,correct,correct,"The tutor correctly identified the aircraft as the Tu-95 and provided its correct NATO reporting name, Bear-H.",
+c13,correct,correct,The tutor correctly identified the aircraft as an E-8 and provided the correct length of 46.6 meters.,
+c14,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its crew size as 3.,
+c15,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its maximum speed as 933 km/h.,
+c16,correct,correct,The tutor correctly identified the aircraft as the C-17 and stated that it is built in the USA.,
+h01,correct,incorrect,The tutor correctly identified the E-3 and provided its speed in mph as supported by the official fact sheet.,gave cruising speed instead of top speed
+h02,correct,correct,The tutor correctly identified the aircraft as the Su-24 and accurately compared its combat radius of 560 km with the F-16's 550 km.,
+h03,correct,correct,The tutor correctly identified the aircraft as the Tu-160 and accurately provided both its NATO reporting name (Blackjack) and maximum speed (2220 km/h).,
+h04,correct,correct,The tutor correctly identified the aircraft as a C-5 and accurately compared its payload to that of the C-17 using both database figures and supporting documents.,
+h05,correct,correct,The tutor correctly identifies the aircraft as a Tu-22M and accurately provides the wingspan in both meters and feet.,
+h06,incorrect,incorrect,"The tutor identified the aircraft as an Su-35 with a crew of 1, whereas the reference aircraft is the Su-34 with a crew of 2.",wrong aircraft
+h07,correct,correct,"The tutor correctly identified the aircraft as the Su-35, and accurately provided its NATO reporting name (Flanker-E) and role (air superiority / multirole).",
+h08,incorrect,incorrect,"The tutor misidentified the aircraft as a KC-135 instead of the correct reference aircraft, the KC-10.",wrong aircraft
