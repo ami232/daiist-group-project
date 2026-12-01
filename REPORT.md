@@ -1,38 +1,33 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name):
-- **Section**: [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
+- **Team** Group 8
+- **Section**: BBADBA 5A 
 - **App URL** (on Render): https://retention-copilot.onrender.com
 - **Final commit** (tag `final`):
 
 *At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
 
-> **How to use the fact sheets below.** Each section owned by Tomás is a fact sheet, not text for the report: the numbers, where each one comes from, and the decisions the team still has to confirm. The course requires that "the report's analysis must be the team's", so the prose (the explanation, the reasoning, the interpretation) is written by the section owner in their own words. Delete the fact sheet once the prose replaces it. Every number can be reproduced with the command next to it.
-
 ## Business case
 
-*Owner: Tomás.* *Who uses it, which decision or task it supports, what happens today without it (the baseline), the success metric, and a rough value in euros with the assumptions behind it.*
+This project consists on creating an AI copilot for the 'Student Success' office at a Portuguese university. The goal is to reduce dropout: to find, early enough to act, the students who are likely to drop out, and to offer each of them the support that addresses why they are at risk, rather than the same tutoring for everyone. At the end of the 1st semester, the copilot analyzes each student case individually and determines whether the office has to intervene, which type of intervention must take place, and whether the case needs human review.
 
-**Fact sheet**
+The end user is the Student Success Office, which manages between 362-571 new students per cohort (depending on which; 442 on average) and tutors with limited hours. For each student, the office has to choose an intervention (it can be academic tutoring, financial support, career guidance, mentoring for mature and working students, or none), and the level of priority. The final decision is made at the end of the 1st semester because at the time of enrollment there is not enough/relevant information to predict behavior, and by the end of the 2nd semester many students will have already dropped out.  
 
-- **Setting.** Student success office of a Portuguese public polytechnic (the institution in the UCI data). New students per year: 362–571 per cohort, 442 on average (`data/students.csv`).
-- **Decision moment.** End of each student's 1st semester. Options: academic tutoring, financial support and scholarship advice, career and programme guidance, mentoring for mature and working students, or nothing (`components/interventions.json`).
-- **Baseline (today).** Academic tutoring for every student who failed 2 or more 1st-semester units, nothing for the rest, and the same intervention for everyone flagged.
-- **Volume.** About 88 records a day during the week after 1st-semester grades (442 students ÷ 5 days). About 14 a day would go to review (16% of 88).
-- **Intervention capacity.** 270 places per cohort in the catalogue (120 + 50 + 60 + 40), about 60% of an average cohort.
+The baseline against which we will measure and compare the product has 1 rule over the grading sheet: if the student failed 2 or more units, there is a need for academic tutoring. If not, nothing. Same intervention for everyone who was flagged, without looking at the cause. On the test cohort, the rule reaches 69% of students who end up dropping out, with an 88% precision. This means it is cheap and rarely wrong when it flags someone, but it tends to miss students who pass their units and still leave, and it offers tutoring to students whose problems are not academic.
 
-**Cost assumptions**
+**How do we measure success?** As the expected cost per student of the whole decision, in €, compared with the baseline of those same students. The reason we don't use accuracy and we focus on cost is due to the fact that the two errors are not equally expensive: if the university misses a student who drops out, it costs about €3,000 (as it is a lost tuition). On the other hand, offering an intervention to a student who would have graduated anyway costs about €300. Accuracy treats both errors equally, so the model could look good while missing the most important case, and the ones that cost the university the most money.
+There are three secondary measures that keep the product honest: the share of dropouts it reaches (recall), the share of cases it sends to review (which must stay below 15% because tutors' time is limited), and how often the agent proposes the intervention that matches the student's situation, which we check on the end-to-end cases. The table below lists the assumptions behind the monetary costs:
 
 | Item | Value | Source |
 |---|---|---|
 | Missed dropout (FN) | €3,000 | Tomás's assignment 1 |
 | Intervention offered to a student who would have graduated (FP) | €300 | Tomás's assignment 1 |
-| A tutor reviewing one case | €10 (20 min at €30/h) | Proposed by Claude, to confirm |
-| Intervention costs (€150–400) and places per cohort | see `components/interventions.json` | Proposed by Claude, to confirm |
+| A tutor reviewing one case | €10 (20 min at €30/h) | Team assumption |
+| Intervention costs (€150–400) and places per cohort | see `components/interventions.json` | Team assumption |
 | Intervention effectiveness | 100% headline; 50% and 33% as sensitivity | Sensitivity analysis |
 | Tutor's decision on a reviewed case | Always right | Optimistic assumption behind the review band's saving |
 
-**Cost of each policy.** Test cohorts 2016–2017, 638 students with a known outcome, 34.3% dropouts (`uv run python -m components.tabular evaluate`; review band from the validation search).
+We estimated the value of the two test cohorts (2016–2017, 638 students whose outcome is known, 34% of whom dropped out), which the model never saw during training. Today's rule costs €210,300; the product costs €96,410, a saving of about €114,000, or roughly €57,000 a year for one cohort. The case of intervening for everyone looks close in cost (€125,700) but as the office has about 270 intervention places per cohort, around 60% of an average cohort, and while the product contacts 41% of students, it is just not feasible. The results hold when the interventions work less often than we assume; if only half of those keep the student, the overall product costs €58,540 against €108,300 for today's rule, and if only a third do, €42,800 against €74,300. This means about 88 student records a day during the week after 1st semester grades, of which about 14 go to a tutor for review.
 
 | Policy | Students contacted | Dropouts reached | Cost (€) | €/student |
 |---|---|---|---|---|
@@ -43,27 +38,9 @@
 | Component A alone (threshold 0.12) | 54% | 89% | 120,600 | 189 |
 | Component A + review band 0.12–0.22 | 41% (38% directly + 3% after review); 16% reviewed | 89% | 96,410 | 151 |
 
-- **Saving against today's rule.** €113,890 on the two test cohorts, about €57,000 a year (one cohort).
-- **Sensitivity (FN cost scaled by effectiveness, thresholds re-chosen on validation).**
-
-  | Effectiveness | Today's rule | Product (A + review band) |
-  |---|---|---|
-  | 100% (FN €3,000) | €210,300 | €96,410 |
-  | 50% (FN €1,500) | €108,300 | €58,540 |
-  | 33% (FN €1,000) | €74,300 | €42,800 |
-
-- **Not in these numbers.** The value of the agent choosing the *right* intervention. The data has no record of interventions, so that part is measured on the end-to-end cases (Evaluation).
-
-**Decisions the team must confirm** (and be able to defend in the Q&A):
-1. The baseline rule (≥ 2 failed units).
-2. The success metric: expected cost per student, plus recall, review share ≤ 15% and intervention match.
-3. The review-cost and catalogue assumptions above.
-4. Removing gender, nationality and marital status from the model (see Architecture).
-5. The 15% review capacity cap behind the review band (see Decision).
+These numbers have two main limits. The first one refers to what they value: only who is contacted, not what they are offered. The data records whether each student graduated or dropped out, but not which support they received, so the benefit of the right choosing of intervention by the agent is not in the table: we measure it just on the end-to-end cases (Evaluation). The second one is about how the saving of the review band assumes that a tutor always makes the right call when the agent sends the case for human review. Without the band the product costs €120,600, with it €96,410. That difference depends mainly on this optimistic assumption, which we recognize to be the weakest one out of the whole business case. The other assumptions, however, matter less: in case we would want to double the cost of a review, the total would change by only about €1,000, and the effectiveness of interventions is covered by the sensitivity analysis.
 
 ## Architecture
-
-*Owner: Tomás (contract and component A); Julián completes component B.* *The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
 
 ```
 student record (anonymous JSON, end of 1st semester)
@@ -73,49 +50,64 @@ A. Dropout model ─ components/tabular.py ─ scikit-learn logistic regression
    │  dropout probability, risk band (low / borderline / medium / high),
    │  top risk factors and protective factors (contribution to the log-odds)
    ▼
-B. Agent ─ components/agent.py ─ Gemini with tools (intervention catalogue, capacity)
+B. Agent ─ components/agent.py ─ Gemini 3.1 Flash-Lite with a tool (eligibility, places left)
    │  decision, intervention, priority, rationale, brief for the tutor, own review flag
    ▼
 review? = A's borderline band (0.12 ≤ p < 0.22) OR the agent's own reason
 ```
 
-**Fact sheet**
+**How one request works**. The tutor enters the student's record (anonymous to protect privacy and avoid biased due to tutor-student relationships) at the end of the 1st semester: programme, age, attendance, scholarship, admission grade and the 1st-semester units enrolled, evaluated and approved. The product first validates it and refuses anything it has not been built to use: free text, missing fields, unknown programme, impossible values, or a record containing personal data such as a name or a gender (which were excluded from the data to prevent bias). Then, Component A's job is to estimate the probability that the student drops out and explains it with the three factors that move it up and the three that move it down, each written as a sentence a tutor can read. For example, a student who passed 3 of 6 units with an average grade of 11.2 gets a probability of 0.64, explained by "failed 3 of 6 1st-semester units". This output transforms into the input of component B, the agent, which is in charge of choosing the intervention that addresses those factors specifically and writes a brief for the tutor. The case goes to a person if A's probability falls in the borderline band (0.12–0.22, chosen on the validation cohorts as the cheapest band that sends at most 15% of students to review) or if the agent has its own reason to doubt. Every request is logged with both outputs, the model versions, the latency and the cost.
 
-- **Input.** One anonymous student record, 18 fields (`components.tabular.RECORD_FIELDS`). The contract is in `pipeline.py`.
-- **Validation** (`tabular.parse_record`). Refuses free text, missing required fields, unknown programme or category, impossible values (grades outside 95–200, more units approved than enrolled, negative counts), and records with personal or sensitive keys (name, email, ID, gender, nationality…). All 4,424 dataset records pass.
-- **Component A.** 22 features: assignment 1's 25, minus gender, nationality and marital status. L2 logistic regression, C = 0.03. Each factor's contribution is `coef × (value − train mean)` in log-odds, grouped by original feature and turned into a sentence ("failed 3 of 6 1st-semester units").
-- **A → B hand-off.** Probability, threshold, risk band, `in_review_band`, the top 3 risk and top 3 protective factors.
-- **Component B.** *Julián: the model, the tools, the prompt, and why.* A rule-based placeholder with the same output keys runs until then.
-- **Logged per request.** Input summary, both outputs, versions, latency, tokens, cost, 👍/👎.
-- **Reused.**
-  - Component A comes from Tomás Roschge's assignment 1 (github.com/tomasroschge/daiist-assignment-1, branch `assignment-1`): data, leakage rules, cohort split, model and cost-chosen threshold. Only the scikit-learn version is kept, since PyTorch does not fit in Render's 512 MB. The app needs 246 MB at peak.
-  - Component B reuses the harness design of Julián Consuegra's assignment 3 (github.com/julianconsuegraa/daiist-assignment-3).
-- **Change from assignment 1 (decision to confirm).** Gender, nationality and marital status removed. Cost of the change on test: AUC 0.895 → 0.891, €114,600 → €120,600.
+**Which models, and why those?** For component A we kept a logistic regression rather than a more complex model for three reasons.
+
+1. It is interpretable: each factor's contribution to the risk can be computed exactly, which is what lets the agent reason about the cause of the risk and not only its size (this helps component B to determine the type of help suited for each case). 
+2. It performs well on students it never saw (ROC AUC 0.891 on the 2016–2017 cohorts). 
+3. It is small: the whole app uses about 246 MB at its peak, within the 512 MB of Render's free plan, where PyTorch would not fit.
+
+**What we reused, and whose it was.** Component A reuses Tomás Roschge's assignment 1: the same dataset, leakage rules, cohort split, model and cost-based threshold. Only the scikit-learn version of the model was kept. We made one big change to make it more realistic and avoid a possible real-life problem application: gender, nationality and marital status are no longer inputs. The product decides who is offered support, and that decision should not depend on those attributes as all students have the same rights to receive it. Removing them cost little, with AUC going from 0.895 to 0.891 and the test cost from €114,600 to €120,600. The counterpart to this is that removing the gender variable by itself does not make a model fair, because the programme is strongly linked to gender (Basic Education has no men in test cohorts, Informatics Engineering only men, Nursing mostly women). However, the error rates by gender on the test cohorts stay close: recall is 87% for women and 91% for men. Component B reuses the agent design of Julián Consuegra's assignment 3.
+
+**Component B: how the agent works.** Component B builds upon what Component A was able to construct and identify from raw student data. It is an AI agent that receives the student's data, Component A's results (dropout probability, risk level, top 3 reasons for risk, top 3 reasons against it), and the list of the 5 interventions that were originally established. After receiving the input, the agent checks the student's dropout probability against the minimum threshold of 12%. If a student's dropout probability is below the threshold, Gemini is not called at all and no action is required. If the threshold is met or surpassed, the agent sends the instructions to Gemini, along with the student's data, Component A's results and the list of interventions. With the full picture available, Gemini formulates a final answer mentioning what intervention should be applied, the reason why based on context, the level of priority it should be given, whether the case should be reviewed by a person, and a direct note to the tutor on what to offer and what to talk about with the student.
+
+**Why Gemini 3.1 Flash-Lite?** Based on the needs and capabilities of our product, we chose Gemini 3.1 Flash-Lite. It is the cheapest current Gemini model, it can successfully use the tool we created, `check_interventions`, and it worked in our test. Also, considering that the agent produces relatively simple and structured outputs, there is no need to use a more expensive or demanding model. Per 1M tokens, the cost of reading is $0.25 and the cost of writing is $1.50 under this model. In our scenario, the input and output process for a single student takes about 3,600 tokens, meaning that the cost per student is approximately €0.0013. If our primary model fails, Gemini 3.5 Flash is the backup model, which is more expensive ($0.75 per 1M reads and $4.50 per 1M writes), but it is the other current Gemini model that supports tools and was available with our key.
+
+**The tool and the eligibility rules.** One of the key interactions throughout the process of producing output is how the model checks with the tool created to ensure an accurate and feasible response. Once Gemini generates the first two intervention alternatives to propose, it has to check with the tool if the student is eligible for that intervention and how many spots are left this year. The eligibility is based on the rules established by our team in which it is specified that interventions such as financial support cannot be given to students who already hold a scholarship and mentoring is only available to students aged 23+ or attending in the evening. For example, for a Nursing student with a scholarship, if Gemini uses the tool for an inquiry about tutoring and financial support, a response would be: "eligible, 120 left" and "not eligible, 50 left". With this response and the context of the student in mind, the agent produces the final answer recommending tutoring based on the check given by the tool.
+
+**When Gemini is wrong or fails.** We tried to build the agent based on cautious decisions to reduce the risk of inaccurate results or sudden failures. First of all, Gemini is very limited since the beginning and it is meant to answer in a fixed format, using interventions provided in the list, and only citing reasons that component A gave. This ensures more of a controlled environment in which Gemini cannot invent interventions or reasons that do not exist. Additionally, the code guardrails we created are another security layer in which Python double checks answers given by Gemini to catch unusual outputs. For example, the case goes to a person if the student isn't eligible or there are no places left for the chosen intervention, if the record of the student is strange or if Gemini directly expresses it isn't confident with the decision. From our test, when the model dealt with a student with a strange background (0 units enrolled or 0 exams taken), both Gemini and the Python check successfully directed the case to a person. On the other hand, if Gemini is down or the model is not functioning properly due to a missing key for example, there are backup rules that make a simple plan and direct the case to a person during the outage to prevent the app from crashing. These measures reduce the risk of wrong or failed answers, and the evaluation on the 30+ cases will show how well they work.
 
 ## Data
 
-*Where each component's data comes from, with links, licences and sizes. Confirm that there is no personal data in your inputs or logs.*
+**Component A.** We use the "Predict Students' Dropout and Academic Success" dataset from the UCI Machine Learning Repository (#697, Realinho et al., 2022, https://archive.ics.uci.edu/dataset/697, licence CC BY 4.0), committed as data/students.csv. It holds 4,424 anonymous students of a Portuguese polytechnic who enrolled between 2008 and 2017: 2,209 graduated, 1,421 dropped out and 794 were still enrolled.
 
-**Fact sheet (component A, Tomás)**
+We split the data by enrollment year rather than at random, because the product will be used on future cohorts, and by doing a random split we would be mixing students of the same year in training and test. The year comes from the three macro-economic columns, which take one value per year.
 
-- **Dataset.** "Predict Students' Dropout and Academic Success", UCI Machine Learning Repository #697 (Realinho et al., 2022), https://archive.ics.uci.edu/dataset/697, CC BY 4.0. Committed as `data/students.csv`: 4,424 students, 37 columns, enrolled 2008–2017. Outcomes: Graduate 2,209, Dropout 1,421, Enrolled 794.
-- **Cohort.** The three macro-economic columns take 10 values, one per enrollment year (assignment 1).
-- **Split.** Train 2008–2013 (2,311 labelled), validation 2014–2015 (681), test 2016–2017 (638). "Enrolled" students are excluded from training and metrics (outcome unknown) but are valid product inputs.
-- **Fields dropped.** Every 2nd-semester column (not known at decision time), tuition and debtor flags (likely recorded after dropout, assignment 1), parents' occupations, and gender, nationality and marital status.
-- **`eval/reference.csv`.** 200 random students from 2014–2015. 7% evening, 26% aged 23+.
-- **`eval/shifted.csv`.** 15 mature (23+) evening students from 2008–2013.
-- **`eval/cases.csv`.** Drawn from 2016–2017, so the three sets share no student. `scripts/sample_students.py` draws all three.
-- **Personal data.** Inputs are anonymous. Records with identifying or sensitive keys are refused. The log keeps only programme, age, attendance, scholarship, units approved and grade.
+- Training: 2008–2013 (2,311 students with a known outcome)
+- Validation: 2014–2015 (681), used to choose the threshold and the review band
+- Test: 2016–2017 (638), used only for the final results
 
-*Component B (Julián): the intervention catalogue and any other source.*
+Students who are still enrolled are left out of training and metrics because their outcome is yet unknown. We drop every 2nd-semester column, since it does not exist yet when the decision is made, as well as the tuition and debtor flags, which are likely recorded after a student leaves. The drift check and the evaluation use three sets with no student in common: eval/reference.csv (200 random students from 2014–2015), eval/shifted.csv (15 mature evening students from 2008–2013) and eval/cases.csv (2016–2017).
+
+There is no personal data. The inputs are anonymous academic records, the product actively refuses any record that contains a name, an ID, an email, a gender or a nationality, and the log keeps only a short summary (programme, age, attendance, scholarship, units approved and grade).
+
+**Fact sheet (component B, Julián)**
+
+- **Intervention catalogue** (`components/interventions.json`): 5 options, the team's assumptions for a cohort of about 450 new students. No external data.
+
+  | id | For | Cost (€) | Places per cohort |
+  |---|---|---|---|
+  | academic_tutoring | failing or skipping units | 300 | 120 |
+  | financial_support | no scholarship, risk driven by money or living away | 400 | 50 |
+  | career_guidance | programme not first choice, or the programme itself carries the risk | 150 | 60 |
+  | working_student_mentoring | mature (23+) or evening students | 250 | 40 |
+  | none | below the risk threshold | 0 | — |
+
+- **What is sent to Gemini.** Only the anonymous record (no names, emails or IDs; those are refused by A's validation) and A's output. Free-tier Gemini may use inputs to improve Google's products (ai.google.dev pricing page), another reason to keep the records anonymous.
+- **Prompts.** `prompts/agent_v1.md`, `agent_v2.md`, `agent_v3.md` (all kept, the version is logged with every request).
 
 ## Evaluation
 
 ### Components
 
-*Each component on its own: the metric, the result, the test data and its size.*
-
-**Fact sheet (A. Dropout model, Tomás).** Test cohorts 2016–2017, 638 students, 34.3% dropouts (`uv run python -m components.tabular evaluate` → `eval/component_a_metrics.json`).
+**Component A.** Dropout model. We evaluate component A on the test cohorts (2016–2017, 638 students, 34.3% of whom dropped out), which were used neither to train the model nor to choose its settings (uv run python -m components.tabular evaluate).
 
 | Metric | Value |
 |---|---|
@@ -128,13 +120,28 @@ review? = A's borderline band (0.12 ≤ p < 0.22) OR the agent's own reason
 | Dropouts reached: model vs today's rule | 194 vs 151 of 219 |
 | Unneeded interventions: model vs today's rule | 152 vs 21 |
 
-- The cost-minimising threshold is unstable near the optimum: in assignment 1, one validation student moved it between 0.11 and 0.13.
-- Review band search on validation (capacity cap → band → test cost / share reviewed):
-  - 10% → 0.12–0.17 → €103,560 / 10%
-  - **15% → 0.12–0.22 → €96,410 / 16%**
-  - 20% → 0.10–0.20 → €80,550 / 21%
+A ROC AUC of 0.891 means that if we pick one student at random who dropped out and one who graduated, the model gives the higher risk to the one who dropped out 89% of the time. Compared with today's rule (baseline), the model is able to reach 43 more students who drop out (194 against 151 of 219), at the price of 131 more interventions for students who would have graduated anyway, intervention or not (152 against 21). With a cost ratio of 10 to 1, that trade is worth it, and it is also why the threshold is so low (0.12): because flagging a student costs much less than missing one. The threshold should be checked again for each new cohort, because near the optimum level a single student can move it (between 0.11 and 0.13 in assignment 1).
 
-*B. Agent (Julián).*
+The review band was chosen on the validation cohorts with the same cost logic, for three limits on how many students tutors can review:
+
+| Review cap | Band | Test cost | Share reviewed |
+|---|---|---|---|
+| 10% | 0.12–0.17 | €103,560 | 10% |
+| **15%** | **0.12–0.22** | **€96,410** | **16%** |
+| 20% | 0.10–0.20 | €80,550 | 21% |
+
+We chose 15%, about 66 students or 22 hours of tutor time per cohort, as the most the office can absorb in the week after grades.
+
+**Fact sheet (B. Agent, Julián).** Final metric still to run on `eval/cases.csv` (intervention exact match with `expected`, and rationale supported by A's factors via Juampi's judge). Prompt iterations, 3 at-risk students from the 2016–2017 test cohorts (`.cache/agent_try.py`, not committed):
+
+| Prompt | What changed | Gemini calls per student | Tokens | €/student | Seconds | Problems seen |
+|---|---|---|---|---|---|---|
+| v1 | first version, 3 tools | 4–5 | 6,900–8,400 | ≈0.0020 | 19–33 | one brief addressed to the student; feature names in the rationale; 0-unit record not sent to review |
+| v2 | briefs for the tutor, plain rationale, unusual records to review, tools in one turn | 2–6 | 3,600–11,900 | 0.0015–0.0035 | 6–32 | the model still checked interventions one by one (up to 9 tool calls) |
+| v3 | catalogue in the prompt, one tool for several interventions | 2 | ≈3,600 | ≈0.0013 | 4.5–7 (one 54 s outlier) | none on these 3 |
+
+- In all three versions the agent chose academic tutoring for these 3 students, whose top factors were academic. The 0-unit student goes to review from v2 on.
+- The app on `main` (fresh clone, no key): low-risk → no_action without Gemini; at-risk → rule-based plan sent to review; free text → refused.
 
 ### End to end
 
