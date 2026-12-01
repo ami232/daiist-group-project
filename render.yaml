@@ -3,7 +3,7 @@
 # Render also creates the logs database declared at the end of this file.
 services:
   - type: web
-    name: daiist-group-project
+    name: too-good-to-be-true
     runtime: python          # Python version from .python-version, packages from uv.lock
     plan: free
     region: frankfurt
@@ -15,8 +15,6 @@ services:
     # A key you add later goes in the service's Environment page on Render, not here.
     envVars:
       - key: GEMINI_API_KEY
-        sync: false
-      - key: ROBOFLOW_API_KEY
         sync: false
       - key: DATABASE_URL       # the logs database below; logbook.py writes to it
         fromDatabase:

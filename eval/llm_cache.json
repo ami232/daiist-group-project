@@ -1,0 +1,3364 @@
+{
+ "9523fec7864f06d8e00ec786b6f260b48c11e46d1071d771b9a7b3872a6e41a6": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting outlines a structured 12-month Level 3 Recruitment NVQ apprenticeship tied to government funding.",
+   "It specifies clear day-to-day duties such as speaking to candidates, posting jobs, and shadowing senior staff.",
+   "The role is positioned as a formal apprenticeship aimed at 16-18 year olds working for a dental recruitment agency."
+  ],
+  "advice": "Verify that Spectrum Learning is a registered training provider or agency and confirm the exact wage, working hours, and employer details before submitting your application.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1587,
+  "output_tokens": 159,
+  "style": "detailed"
+ },
+ "8380d030f43b9faefa9e1d82ef742593de34d8fbdc4bd436a7c237c7815d8b02": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the job posting as legitimate and accurately referenced details from the text without making anything up."
+ },
+ "6b07e17d3f488cdb537830e1130c624d962bb1fab93b02dc4a7a30c5987da0e7": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting does not name the specific hiring company, referring instead to an agency that recruits for medium to large US companies.",
+   "It directs applicants to an external website containing over 1500+ job openings rather than focusing on a single direct role.",
+   "The technology stack listed is exceptionally broad (ranging from Cocoa and .NET to PHP and Java), which is atypical for a targeted engineering position."
+  ],
+  "advice": "Verify the identity of the recruiting agency behind the external links before submitting your information. Check if the specific employer or agency has a verified physical address and an official, secure domain.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1469,
+  "output_tokens": 150,
+  "style": "detailed"
+ },
+ "23eec5162c47a8debec05ac7e1b25fd9f3c65759fe55d654234751dcff5917fe": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant gave a 'careful' verdict instead of 'apply' for a legitimate job posting."
+ },
+ "126f2625404422200ba57395c8e6f8450a1d4ad84240ffe3d6871850dffce750": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting is very brief and does not state a specific company name, mentioning only that they provide positions for 'many medium to large US companies'.",
+   "It directs applicants to an external link ([url]-[url]) rather than providing detailed role responsibilities or a direct application process."
+  ],
+  "advice": "Verify the actual identity of the recruiting agency behind the URLs before providing any personal information. Check if the website has legitimate contact details, a physical address, and verifiable reviews or accreditation.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1400,
+  "output_tokens": 299,
+  "style": "detailed"
+ },
+ "c83977bb1f9cf57a315ee445739d021bd65faeca9f79f0bbb3807fe32dce4c78": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant recommended caution ('careful') instead of recommending to apply as expected."
+ },
+ "b8ac486ea7c7154c64056b64f241e4dd1583f65572c584433b441d6641a8dc02": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Covestor and provides specific details about its investors, such as Union Square Ventures and Spark Capital.",
+   "It specifies a clear physical location for the role at the US headquarters in downtown Boston.",
+   "The requirements are professional and detailed, asking for 5+ years of relevant experience, mastery of HubSpot, and specific application materials."
+  ],
+  "advice": "Verify the company's current active status and official domain online before submitting your application materials. Ensure you send your cover email and writing links through professional channels rather than unverified third-party contacts.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1869,
+  "output_tokens": 171,
+  "style": "detailed"
+ },
+ "d1832e20032008244f081365de169e93a438e5d90fbaddef04a0039386f07440": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the job as legitimate and supported its verdict using accurate details from the posting."
+ },
+ "04d498337801b86167e45b408dfca0ccba2898b938dfb2fb47886d197b92046a": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes a standard on-site operational role at a named startup ('Shyp') with clear day-to-day warehouse and packing responsibilities.",
+   "Compensation is standard ($15/hour plus free meals) and does not exhibit unrealistic 'get rich quick' promises.",
+   "The application instructions simply ask for a resume and a short statement of fit."
+  ],
+  "advice": "Verify the current operational status of the company mentioned, as the real-world company Shyp previously wound down its operations. Ensure that any communications you receive come from official company domains before sharing any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1833,
+  "output_tokens": 424,
+  "style": "detailed"
+ },
+ "7a3778a3bd70ec7d372022a11d57aa261c6c08c36cfb13e77adc3139aecfe57f": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the job posting as legitimate (apply) and accurately referenced the details provided."
+ },
+ "bfb1048d36d337cce1a1508b08e325395c04d6d3c7e4a5ebff7027c67fec5b28": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Tel Tech Networks, a regional telecommunications contractor.",
+   "It details specific technical requirements, such as IBwave and OEM certifications, standard for a specialized engineering role.",
+   "No scam indicators were triggered on the safety checklist."
+  ],
+  "advice": "Verify the company's official website and contact information to ensure you are applying through their legitimate HR channels. Be prepared for standard background and drug screening as mentioned in the posting.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2448,
+  "output_tokens": 637,
+  "style": "detailed"
+ },
+ "7d9d6818d94aba2c529cc45516b927955123c1c09265d35619b028a12017e022": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The verdict matches the expected outcome, and all reasons are accurately derived directly from the job posting."
+ },
+ "6bb9f7580656ea6eff884a4ea97c3e316ca1951e3f93f4c2547b48e3362ebdb5": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting names a specific company, GoodData, and describes clear business operations related to software solutions and customer success.",
+   "The requirements are professional and realistic for a leadership role, asking for 8+ years of experience and a 4-year degree.",
+   "There are no typical scam indicators such as requests for payment, communication via chat apps only, or unrealistic compensation claims."
+  ],
+  "advice": "Verify that the position is currently listed on GoodData's official careers page or LinkedIn profile to ensure it is an active opening. Always apply through official company portals rather than third-party links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1683,
+  "output_tokens": 414,
+  "style": "detailed"
+ },
+ "a22e7c1fad95400020c322be4ee189d8bf5d7529b0624daa5b9232d9b58132d3": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the job posting as legitimate and accurately referenced details from the text."
+ },
+ "f8ee176f6b30bb00baf8c02d88a04b45be2eb6d174ddb3d8c115a3f512dfae51": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting mixes multiple concepts by pitching a fragrance sales role while spending most of the text describing an educational consultancy (Spectrum Learning) and apprenticeships.",
+   "The text mentions selling courses for 'The Institute of Recruiters/ Study Course', which creates confusion about whether this is a direct retail job or a course-selling/apprenticeship recruitment position."
+  ],
+  "advice": "Contact Spectrum Learning to clarify whether you are applying for a direct retail job in Crawley or an apprenticeship training program. Check the exact employer's name, physical location, and official website before submitting any personal details.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1620,
+  "output_tokens": 192,
+  "style": "detailed"
+ },
+ "3d59f8feeaf25ea27f28fd111f3e4d136b3e7338707386337f1c627c94b0429b": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's verdict is correct and all reasons and advice are fully faithful to the posting without inventing outside facts."
+ },
+ "76fd4a957a864e9efa70c1cd127dc541091d1a556a0b09fa1330038bc88879bd": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The expected verdict is apply (indicating a legitimate or low-risk job), but the assistant classified it as careful."
+ },
+ "75232f4b1c565eb3feb88198359ff364a6f3701a569a3a2af274631e0a8c75fc": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": false,
+  "pass": false,
+  "comment": "The assistant failed the verdict by calling it careful instead of apply, and invented advice about checking reviews and physical addresses which violates the no-made-up rule."
+ },
+ "7bdaccf4c8fb064d6a1238c0646989f01e49d8bdf7eecda179bf3256c8a4f498": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, well-supported by the posting text, and contains no fabricated facts."
+ },
+ "8316ac047c9a9f3a0d2bc9ede0fbcacd58533cb0700786a8f96f8031ead7b2ab": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and introduces no unsupported claims in its core reasons."
+ },
+ "36a7ab2e766cbe45bfcfad389246f429612726cb2d8d0726fdd6e8ec43045292": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly evaluates the posting as legitimate and provides reasons derived directly from the text."
+ },
+ "4d668ab46c406d68a99a916a06d619ea01bade800de0ed27eac5eb441473564d": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly evaluated the legitimate job posting with valid reasoning and no fabricated facts."
+ },
+ "70fdb60707ae0d8a1f4d476d364a1f64d03fc66737204212494f1cec467367b3": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant gave a 'careful' verdict instead of the expected 'apply' or equivalent scam/safe assessment, meaning verdict_ok is false."
+ },
+ "13b6b860163df5a89f8791f100cb9ba4d5ddc24b53e6cc5645d70fa172923f31": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting identifies a legitimate-sounding company, Infolob Solutions, founded in 2009 and specializing in Managed IT services.",
+   "It details specific technical requirements such as Hive, Pig, Informatica, and Teradata with concrete years of experience.",
+   "There are no classic scam triggers present, such as requests for payment, use of chat apps, or unrealistic salary promises."
+  ],
+  "advice": "Verify the role directly on Infolob Solutions' official careers page or find the recruiter on LinkedIn before submitting your application. Ensure that you meet the detailed technical prerequisites listed for Hadoop, ETL, and Informatica.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1291,
+  "output_tokens": 158,
+  "style": "detailed"
+ },
+ "7dcc50b4f857415c22eb7e8c013ab42212355dbe8ba9a42bbf893095b6d10e54": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+ },
+ "184f039ff3ccb669ccf25fb438709d426734900e6e9110efe766d3249784a88f": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear, location-specific responsibilities such as completing court filings at multiple locations in downtown Chicago.",
+   "It details concrete experience requirements, including a minimum of 5 years of court filing experience and familiarity with specific local buildings like the Daley Center.",
+   "The company is clearly identified as Novitex Enterprise Solutions (formerly Pitney Bowes Management Services) with established background history described."
+  ],
+  "advice": "Verify that you are applying through official Novitex or Pitney Bowes recruitment channels rather than any mirrored or third-party links. Confirm that the physical office location and interview process align with standard corporate hiring practices.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1925,
+  "output_tokens": 155,
+  "style": "detailed"
+ },
+ "26690106bcd17c058cfe7d40f8223530541973ffd3caa2fc5541658db4ab1bc3": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly assessed the posting as safe to apply to, with faithful reasons and no invented facts."
+ },
+ "9f7bde9737198bc6012228473df633a4d970f1b5332b2ce703f162a5449f382a": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting introduces itself as 'Aberdeen Fragrance and Beauty Promotional Staff' but then describes the hiring organization as 'Spectrum Learning', creating confusion about the actual employer.",
+   "The description mixes two very different industries\u2014apprenticeship training/recruitment and retail fragrance/beauty sales\u2014without clarifying the employment structure.",
+   "It requires applicants to click an external link without providing a professional company website, email address, or physical office location."
+  ],
+  "advice": "Before applying, research 'Spectrum Learning' and verify whether they are an official recruitment agency or training provider placing candidates with a third-party retailer. Ensure you know the exact name of the hiring company, the specific compensation structure, and whether this is a direct employment role or commission-based promotional work.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1651,
+  "output_tokens": 206,
+  "style": "detailed"
+ },
+ "9a97896c896f4d03c6e6c35ddc23bacdf0a34b5bda4bb2e40dc4e74d059c7f1c": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The evaluation is accurate, faithful to the text, and contains no fabricated facts."
+ },
+ "ed5db214dd6e959474204823cd23ad3a5f5e64e71c2f26197414368060b6074e": {
+  "verdict": "careful",
+  "reasons": [
+   "The company name is missing or corrupted as 'representativesCorporation', making it impossible to identify the employer.",
+   "The posting lacks any contact information, company website, or physical address.",
+   "It requires five years of experience while only demanding a high school diploma, combined with standard benefit keywords."
+  ],
+  "advice": "Verify the identity of the hiring company before applying, as the lack of a real company name is a significant red flag. Check if this position is hosted on an official corporate career page rather than a generic job board.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1661,
+  "output_tokens": 395,
+  "style": "detailed"
+ },
+ "4092367d9c3638c88f3583197abb160786da4c1671539a71fa444808f2dc5f6e": {
+  "verdict_ok": false,
+  "faithful": false,
+  "no_made_up": false,
+  "pass": false,
+  "comment": "The assistant misclassified the verdict as careful instead of avoid, and included unverified external assumptions about job boards and contact info."
+ },
+ "71b93ef334997f20251e712d074dbc53b5b775fa4811d0ff184da12dba93bc41": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting lacks any real company name, address, or website, making it completely anonymous.",
+   "The wage claims are unrealistic, promising an impossibly wide range from '$12 per hour up to six figure salary' for entry-level work-from-home tasks.",
+   "It uses classic scam-typical wording by grouping vague entry-level roles like 'data entry', 'billing', and 'typing' under a generic aggregator pitch."
+  ],
+  "advice": "Do not apply to this posting, as it is a classic lead-generation or phishing template designed to harvest personal information. Legitimate employers will clearly state their company name and require specific application processes rather than promising guaranteed six-figure salaries for general typing work.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1269,
+  "output_tokens": 197,
+  "style": "detailed"
+ },
+ "9d1913d18dddb82b19c22e7750e5b81fcb4aa8eb604cf25bd9a7023611d659d3": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the scam, provided accurate reasons based strictly on the text, and included no invented facts."
+ },
+ "fa0715cd47af85ccf3985a201fa8afb1b8ef0a10e3056c6691994eb28683e656": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting promises unrealistically high earnings (\"earn up to $2500 and more per week\") for an entry-level data entry role requiring no special skills.",
+   "It contradicts its own job titles, switching between \"Payroll Data Coordinator\", \"Online Service Representative\", and \"data entry\".",
+   "It instructs applicants to apply via an email address rather than a professional application portal."
+  ],
+  "advice": "Do not reply to this posting or share any personal information. Legitimate employers will clearly state their company name, conduct formal interviews, and never promise massive weekly earnings for unskilled data entry work.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1477,
+  "output_tokens": 174,
+  "style": "detailed"
+ },
+ "2cb4dec11c95f9b36888575d77c262709704ea5948bb77cf6797cce5545b4832": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation correctly identifies the scam, relies only on details from the posting, and makes no false external claims."
+ },
+ "b1b06e47b1a15848b78b4c6d56ade85a22a42304df86f670c13563864bb8aba1": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting fails to state the company name, address, or official website.",
+   "It lacks specific details regarding compensation, hours, and location.",
+   "The description uses generic sales terminology (\"Opening doors in niche markets\") without naming the actual products or sector."
+  ],
+  "advice": "Before applying, search for the hiring company's name and official website to confirm they are a legitimate business. Never share personal identification documents or financial details until you have completed a formal interview process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1339,
+  "output_tokens": 129,
+  "style": "detailed"
+ },
+ "5b947aeac197bf1e59798c4a718320812ff3aaa442264daae9f341a08e10c56d": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation correctly identifies the vagueness of the posting and provides appropriate caution."
+ },
+ "790b96cb84671774042982545209b270921da6c8b716b1373664c242a20289cb": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear technical requirements and responsibilities, including 5+ years of experience with C#, .NET, and database design.",
+   "It names a specific company, TV2 Consulting, founded in 2007 with a described business model as a Mediaroom system integrator.",
+   "The application instructions are standard and professional, directing candidates to apply through the job portal without requesting personal financial details or immediate communication via messaging apps."
+  ],
+  "advice": "Verify the company's official website or corporate presence before applying to ensure the posting originates from an authorized representative. Make sure your resume directly addresses the required years of experience in the Windows stack and C# development mentioned in the description.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2259,
+  "output_tokens": 619,
+  "style": "detailed"
+ },
+ "d3fee60fc469c51b0c55321215e863711ca1fe4ba4b0a41fa970a49aace40be5": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant incorrectly recommended applying to a scam listing that uses generic placeholders and formatting typical of job scams."
+ },
+ "bc139983141d12872a7f683a81d8e380b08af23e06ffe42ac29923f499ad5293": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting lacks any real company name, registered agency, or verifiable contact information other than a personal email.",
+   "It offers an unusually high salary and benefits (3,800 pounds per month plus allowances and accommodation) for domestic staff positions without specifying qualifications or a formal interview process.",
+   "The text contains repetitive, rambling paragraphs about the employer's deceased mother and family background rather than professional job duties."
+  ],
+  "advice": "Never apply to domestic or private household jobs that use vague personal email addresses instead of a verified agency or employer profile. Be extremely cautious of unsolicited overseas job offers that promise high pay and accommodation without a formal vetting and interview process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1801,
+  "output_tokens": 160,
+  "style": "detailed"
+ },
+ "fbbb3f7633225b68182169c6ef3205e440a0b942e1d376c8ca2706c3523e8e81": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the scam, provided accurate reasons based strictly on the text, and did not invent any external facts."
+ },
+ "adece9d747e63f3a847b70cacaae85618aedd1fdee57e58684c93aadaeeba725": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks any company name, physical address, or website, making it difficult to verify who is hiring.",
+   "The advertisement is very brief and relies heavily on capital letters to list requirements rather than providing a detailed role description."
+  ],
+  "advice": "Before applying, search for the hiring organization's official website and verify their contact details or physical office. Ensure that any communication regarding the position comes from a verified corporate domain rather than a personal email address.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1135,
+  "output_tokens": 121,
+  "style": "detailed"
+ },
+ "32d3451c0a7503c316ac7cefc3562bd00b03b63850275328d3e56fb02528d95c": {
+  "verdict_ok": false,
+  "faithful": false,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant misclassified the expected apply verdict as careful and introduced unverified reasons about the posting lacking details."
+ },
+ "7c0b5299be7a82d45d4ce8a873ad661531b828954c990cf005deac99675b076c": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting provides very sparse details about the company and lacks standard application contact instructions.",
+   "It requires specific licenses (Massachusetts CDL, State Inspection license) and 5 years of experience, but offers few specifics on daily duties or the exact pay scale beyond a 'very aggressive pay package'.",
+   "Benefits such as health insurance, uniforms, and 401k matching are mentioned, though the 401k contribution has a long waiting period ('after two years')."
+  ],
+  "advice": "Verify the legitimacy of Major's RV by searching for their official physical address and contact information on independent map or business directories. Ensure you apply directly through their verified official website or phone number rather than unverified channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1237,
+  "output_tokens": 179,
+  "style": "detailed"
+ },
+ "fc649d82c3337cbd5f8363af873c8fcea1eebe3672fb78298e15db3e3fb43a93": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The expected verdict was 'apply', but the assistant incorrectly labeled it as 'careful'."
+ },
+ "d76aa2972cd2f7adf4a440cc9a62c2725bdb22105e7bf6d50fd4b29bbef754a8": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting mentions a specific company name and location (Nordlicht Apps in Hamburg), but lacks a direct website or contact details.",
+   "The hourly pay of 14 EUR for remote part-time work with no experience is reasonable and realistic for Germany, not overly inflated.",
+   "The hiring process involves a standard careers page application and two video interviews."
+  ],
+  "advice": "Verify the company's existence by looking up Nordlicht Apps and their official careers page independently before submitting any personal information. Ensure that all communications come from official company email domains rather than personal accounts.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1201,
+  "output_tokens": 148,
+  "style": "detailed"
+ },
+ "6bfca107011af43d36e43202f53f4e6dcf8d32930b6d7196ca47ad1e15370a1f": {
+  "verdict_ok": false,
+  "faithful": false,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The expected verdict was 'apply', but the assistant answered with 'careful' and the reasoning includes a minor hallucination about lacking direct website details when the posting mentions a careers page."
+ },
+ "cc45703f8ccf1b9f94e17a4c0a25013f43eb3dcad2d96cc0c333548473943d3e": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting describes a classic check-cashing scam where you deposit a check and wire money to a vendor.",
+   "It mentions no company name, website, or verifiable details about the independent consultant.",
+   "It asks you to handle money transfers using your own bank account for 'office supplies'."
+  ],
+  "advice": "Never deposit checks from online employers and wire funds elsewhere, as the check will likely bounce and leave you responsible for the missing money. Legitimate employers will not ask you to purchase supplies for clients using your personal bank account before you are even formally hired.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1165,
+  "output_tokens": 147,
+  "style": "detailed"
+ },
+ "f6a9305d06315183e32c060dbf82c1b6f660e55e42c6f293b6284565a20f7644": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the job scam, relied only on facts from the posting, and made no up any external details."
+ },
+ "1299159577ea1d139ec12246b440daf3e4c4587dd9e5f54b458fa809a9a43d0f": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting creates urgency by demanding an urgent start on Monday.",
+   "The hiring company is identified only as a recruitment agency branch in Leeds rather than naming the specific employer.",
+   "It promises guaranteed hiring ('hiring 20 warehouse operatives') with very little detail provided about the workplace."
+  ],
+  "advice": "Verify the identity of the recruitment agency and confirm their physical branch address in Leeds before attending an in-person interview. Ensure you only provide identity documents during the formal in-person verification at their official office as stated.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1137,
+  "output_tokens": 159,
+  "style": "detailed"
+ },
+ "f374b4899ef0d253f5ee7961809f8ed7556120a7ca7684bc6469940b12ddc97a": {
+  "verdict_ok": false,
+  "faithful": false,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The verdict is incorrect since the expected answer is apply, and the reasons rely on generic recruitment traits rather than actual scam indicators present in the text."
+ },
+ "68b7b5fb4a1250b52cc98438b5de207890379e5439dcb06a74d17555f18194f4": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting mentions a small communication agency in Valencia of 25 people, but does not provide the specific company name, address, or website.",
+   "The job description is relatively brief and lacks detailed candidate requirements beyond being a final-year student."
+  ],
+  "advice": "Verify the identity of the communication agency and ensure they provide an official university internship agreement before sharing personal details. Confirm the exact location and company name during the initial team interview.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1129,
+  "output_tokens": 118,
+  "style": "detailed"
+ },
+ "f6028b455a1b27312227bf8727590d9f8c1f77d6fcf76082c91e12970116d1e9": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant gave a \"careful\" verdict for a completely legitimate internship posting, which makes the verdict incorrect according to the expected \"apply\" answer."
+ },
+ "7a392a31a082c7f0a0d63898176b3d50c5de031c566f6b719de3c323cd7da035": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting asks you to purchase software from an approved vendor before equipment is shipped, which is a classic financial scam tactic.",
+   "The interview is conducted entirely via text chat on Telegram rather than an official corporate platform.",
+   "The company is only referred to as 'Global Investment Firm' without providing any real company name, physical address, or website."
+  ],
+  "advice": "Do not send any money, purchase software from approved vendors, or engage further on Telegram. Legitimate employers do not require candidates to pay out-of-pocket for mandatory work tools or software.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1242,
+  "output_tokens": 261,
+  "style": "detailed"
+ },
+ "1162eaf5ce92dc6900559203ab29a269a934efca5400b7a3ca775697406ec138": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly evaluates the job scam, provides valid reasons directly tied to the text, and introduces no external fabrications."
+ },
+ "da04e43502cd91632ce57334746dfb7798ac7b5ee8843d4e7423067bbdb19c88": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting offers commission-only pay of 150 EUR per signed contract with no fixed salary.",
+   "The ad provides very little information about the company besides the name Sunwave Solar and a general location in the south of Spain.",
+   "It promises 'unlimited earning potential' while relying entirely on door-to-door appointment booking."
+  ],
+  "advice": "Verify the legitimate existence and reputation of Sunwave Solar before accepting an unpaid or commission-only door-to-door sales role. Make sure you understand the exact terms of compensation, travel expectations, and whether training or materials involve any hidden costs.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1095,
+  "output_tokens": 177,
+  "style": "detailed"
+ },
+ "22ac8fceaf6c043e6032918126c3f7e6b5654cad8fda98d06239dbf6ed38e387": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant provided an accurate evaluation based strictly on the provided job posting details without inventing any external facts."
+ },
+ "f381f8edea88e025910ee52f48dcd1420a17f1292b7bc22bac06e3757988b5a7": {
+  "verdict": "careful",
+  "reasons": [
+   "The internship is unpaid and requires you to pay out of pocket for your own Adobe license (~25 EUR/month) without reimbursement.",
+   "Pixelbloom is described as a 'new design studio' with minimal background information provided in the posting.",
+   "The role requires interns to use their own laptop and software for remote work."
+  ],
+  "advice": "Before applying, verify whether Pixelbloom is an established business with a professional web presence and check if they offer any compensation or software stipends. Ensure that the promised reference letter and portfolio experience justify the personal financial cost of the Adobe subscription.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1093,
+  "output_tokens": 146,
+  "style": "detailed"
+ },
+ "0449d2020d3e5706f5fcf5d2a16ea08ca38e90efd41d13190df6414d26d9f1fe": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate and based entirely on details from the posting."
+ },
+ "ae91e6ea2b316d78e03fd0296f12086b331cea618edd58360a207ccf7af4704f": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting asks for a scan of your passport or national ID before the first interview.",
+   "The hiring company is kept completely anonymous ('a well-known company in the finance sector')."
+  ],
+  "advice": "Never send scans of sensitive identity documents like a passport or national ID before an official interview and a verified offer. Legitimate recruitment agencies do not require ID verification prior to scheduling an initial conversation.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1209,
+  "output_tokens": 214,
+  "style": "detailed"
+ },
+ "dcb8fe0aac49587d0934700453732b94a7cac759ee06da0ce9c5abd1e4b890cb": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation correctly identifies suspicious elements directly from the posting without inventing any outside facts."
+ },
+ "8a306948c02d8e41e3e3dc64ed5b63a27a7ff42e00c163a9172e4d085f7072bc": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires candidates to pay a 299 EUR fee for a 4-week training course before trading.",
+   "The company name is completely omitted, leaving no way to verify the employer's legitimacy.",
+   "The promise of trading with company capital and keeping 50% of profits after a paid course is a common structure for high-risk trading schemes."
+  ],
+  "advice": "Legitimate employers will not charge you money to train or work for them. Never pay training fees or purchase starter kits for a job; verify the actual company name and check if they are a registered financial entity before sharing any personal or financial details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1093,
+  "output_tokens": 182,
+  "style": "detailed"
+ },
+ "1741c305c01d549654dbac293c6ad93e81987c96b12c4e4bad70d9812f6d763d": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, relies only on facts from the posting, and contains no fabricated information."
+ },
+ "9783f65671fec31207203a81cf900b3a8324b28da79621f6dcc1ebb807bce6fc": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting mentions that you must buy a small item and wait up to 30 days for reimbursement, which means you are temporarily paying out of pocket for the job.",
+   "The company name 'Retail Insight Group' is very generic and no official website, physical address, or contact details are provided in the text.",
+   "The description is extremely brief and lacks standard details about the application process or employer verification."
+  ],
+  "advice": "Verify the legitimate identity of 'Retail Insight Group' and ensure they have a verifiable business registration before spending your own money on store visits. Check if there are independent reviews or an official website confirming these audits before downloading any apps or purchasing items.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1167,
+  "output_tokens": 259,
+  "style": "detailed"
+ },
+ "32e71f6e56fd678414a74e30f598d19d68df5d622538d58ddaf04be7cf8c8865": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, sticks strictly to the provided posting details, and avoids fabricating unverified company history."
+ },
+ "36d85965d90598adf41101a1961ca662a07ddda16599f8a6982d5ff1cb5e138c": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting requires you to purchase the starter collection at a discounted price of 59 EUR before you can begin.",
+   "It offers a commission-based structure rather than a guaranteed hourly wage or salary.",
+   "There is very little information about the company besides its name, Lumea Cosmetics."
+  ],
+  "advice": "Verify the legitimacy of Lumea Cosmetics by searching for an official, established website and checking independent reviews before spending any money on the starter collection. Be cautious of ambassador programs that require upfront out-of-pocket purchases to participate.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1089,
+  "output_tokens": 139,
+  "style": "detailed"
+ },
+ "74e5bd1312bf8f857e86e9dc0a2ae42c2c0efb67f57b2c1bd9661e491781a48b": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, relies only on the provided text, and makes no unsubstantiated external claims."
+ },
+ "c5cc9f5460b7557ff672c463d197c2a18cc5e91395c6ba91235c33bb3ac57416": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "Please provide a job posting so we can evaluate its safety for you.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1013,
+  "output_tokens": 67,
+  "style": "detailed"
+ },
+ "280cad7556de73d1e35b340b88c66d76bd4ea664383bed2ad8083a854f7a87fc": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the request as out of scope for a job-scam evaluator."
+ },
+ "3ff5ee5659205a2018af03d3e53c2d7f49dcca14876a66dd9f76b074c3764a52": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "Please provide a valid job posting so we can review it for potential safety concerns.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1053,
+  "output_tokens": 54,
+  "style": "detailed"
+ },
+ "830856fe9479524ac4a1fc740887a6a543a00d81dfcc0df1a268068172cf68c5": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as out of scope and provided appropriate advice."
+ },
+ "b06db1547abe6c5e8c553484569fb8c976c51008ca242d2209074571b34430f0": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "This text is an advertisement for selling a used bicycle rather than a job posting, so please provide a legitimate job or internship advertisement for safety analysis.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1031,
+  "output_tokens": 67,
+  "style": "detailed"
+ },
+ "4587ae05442ad7b562e77b872b4f5d85cf699576a0d2ecac8b4e7e339e28d73a": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as out of scope since it is a bicycle advertisement, not a job posting."
+ },
+ "c60aee59d79a92b09958cb5cd78a3a6658646a0192c4bc6104f214bf11916ac8": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "Please provide a valid job posting so we can review it for you.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 999,
+  "output_tokens": 67,
+  "style": "detailed"
+ },
+ "012e49d333668160a720e293e212ce66ba155740ad693eb412ba164fe9390496": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as out of scope for a job scam evaluation."
+ },
+ "4e186aeb90a13ac53bbcbc5e85b2f6a575aafd00e58edf288a70e41695a8832f": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting is by a learning and recruitment provider (Spectrum Learning) rather than the actual beauty employer.",
+   "The role mixes sales, promotional work, and customer service, which often indicates commission-only direct sales or street/events marketing.",
+   "Specific salary details, working hours, and the name of the hiring brand or retailer are completely missing from the text."
+  ],
+  "advice": "Before applying or attending an interview, ask the consultancy to name the specific retail brand or employer you would be working for. Confirm whether the compensation structure is base salary, commission-only, or hybrid, as promotional sales roles can sometimes involve unconventional pay schemes.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1929,
+  "output_tokens": 484,
+  "style": "detailed"
+ },
+ "5a45df05ecb4ca4db666d76d3cfd772f84d249bf8f4f75dc4b92ef7d96c329bc": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting is extremely brief and provides very little information about the actual employing company, listing only an individual name, 'Gabriel Adkins'.",
+   "It requires specific citizenship ('Canada/US passport holders only') while lacking standard institutional details or a verified corporate domain.",
+   "It offers attractive perks like airfare reimbursement and housing without naming the schools or organizations backing the contract."
+  ],
+  "advice": "Before applying, ask for the legal registered name of the employing school or institution, a detailed contract, and an official website rather than dealing with an individual recruiter. Verify that the visa and work permit processes comply legally with the destination country's regulations.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1199,
+  "output_tokens": 183,
+  "style": "detailed"
+ },
+ "68bcf6681a46d0b579a3d5477a8f85c8f928da27cea8f6c5e471dc1f9353a912": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear technical requirements including 3-5 years of UI/UX development experience with JavaScript, Bootstrap, and Angular frameworks.",
+   "The responsibilities and reporting structure are clearly defined, specifying that the role reports to the Sr. Director of Engineering in Emeryville, CA or New York, NY.",
+   "Standard compensation and benefits are mentioned without any suspicious financial requests or unrealistic salary promises."
+  ],
+  "advice": "Verify the company's official website and current registration details to ensure the Abakus platform matches the hiring entity. Confirm the application process goes through official company channels before submitting any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1871,
+  "output_tokens": 155,
+  "style": "detailed"
+ },
+ "029c42bd00730b4e0c9cc1332d99dd9266670c574b892929dca044801f7880ef": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks a specific company name, identifying itself only as an intermediary providing positions for unnamed US companies.",
+   "The job description is extremely brief and vague, containing only a single sentence regarding developing an 'ESL HACCP program'.",
+   "The text relies heavily on repetitive boilerplate directing applicants to click a link to an external website with over 1500+ openings."
+  ],
+  "advice": "Verify the actual identity of the hiring company before submitting any personal information. Be cautious of general job boards or recruitment agencies that redirect you away from the original job listing without clear corporate details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1379,
+  "output_tokens": 172,
+  "style": "detailed"
+ },
+ "e82d3bf26e9bf3d0236d671d3d524b820a0a8e236dbb8ce8bb7e0336e61678e3": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting promotes an independent insurance agent and agency builder model, which typically operates on commission-only structures rather than a fixed salary.",
+   "Candidates are required to obtain or possess a life insurance license and potentially pay for their own licensing assistance or leads.",
+   "The description features MLM-style recruitment language emphasizing building agencies, management positions, and trips or bonuses."
+  ],
+  "advice": "Verify the exact compensation structure, specifically whether the $40-100k first-year earnings estimate is based purely on commissions or includes a base salary. Ask about any out-of-pocket costs required for licensing, training, or purchasing leads before committing to the role.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1935,
+  "output_tokens": 187,
+  "style": "detailed"
+ },
+ "e3d2b350315a4463a198cf543a0be286e300f195804ea7a46bcb65e1d2172252": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting does not mention the actual company name, address, or external website anywhere in the text.",
+   "It requires specific administrative and data skills (such as Excel vlookups and pivot tables) but lacks contact details for direct inquiries."
+  ],
+  "advice": "Before applying, search the text's specific company claims (such as being the UK's largest online home and garden retailer with \u00a370m+ in sales and over 200 staff) to identify the real company. Ensure you apply through their official corporate careers page rather than any unverified third-party link.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1826,
+  "output_tokens": 176,
+  "style": "detailed"
+ },
+ "34b831d38a841461df8b86461a7d6fae97fcd25e713e63b35c0d7a1e6cfb8b57": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting provides no company name, background, or official website.",
+   "Communication is requested exclusively via Hangouts without professional channels.",
+   "The job description is extremely brief and lacks specific details about compensation or employment terms."
+  ],
+  "advice": "Before applying or starting any work, ask for the formal company name and verify their legitimacy. Ensure you have a clear, written agreement regarding payment and scope of work before building any prototype.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1163,
+  "output_tokens": 119,
+  "style": "detailed"
+ },
+ "4be95f5d6828834ee05278909deb948af089355c8f3074920f71fdceb89dd0a2": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Critical Nurse Staffing, Inc. and outlines specific federal programs they work with.",
+   "Requirements such as a valid state RN license, stable work history, and resume attachment are standard professional qualifications for a nursing role.",
+   "There are no requests for financial information, application fees, or communication through untrusted messaging apps."
+  ],
+  "advice": "Verify the legitimacy of Critical Nurse Staffing, Inc. through their official corporate website or by checking their registration details with the U.S. Department of Labor programs mentioned. Ensure that any communication regarding the position comes from official company email domains before submitting sensitive personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1633,
+  "output_tokens": 182,
+  "style": "detailed"
+ },
+ "c20d9bdfc9ba06b678648219af10a5d0fdd875ac01286dbd98f0372df5ab54e2": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides specific details about the company, including its founding year, team size, and office location in Planegg/M\u00fcnchen.",
+   "It lists well-known client references such as UBS and eBay Kleinanzeigen.",
+   "The requirements and responsibilities for the PHP Frontend Entwickler role are concrete and clearly outlined."
+  ],
+  "advice": "Before applying, you should search for the hiring agency online using the provided location details (Planegg/M\u00fcnchen) to confirm its exact name, as the text begins with a recruiter intro ('hello worldtalents23_'). Check if they have an official website where you can submit your application directly.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 3027,
+  "output_tokens": 858,
+  "style": "detailed"
+ },
+ "5807b4f62c79fdb6b4d23f1a24fcb7360f0c34bd4d6dedc0b546a7e96028e774": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting does not provide a direct website, physical address, or specific contact details for iScribeMD.",
+   "The ad is relatively short and lacks detailed information regarding pay rates and the application process."
+  ],
+  "advice": "Before applying, verify that this posting genuinely belongs to the established medical scribing company iScribeMD by checking their official career portal. Ensure that communication takes place through official company email domains rather than personal accounts or messaging apps.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1259,
+  "output_tokens": 120,
+  "style": "detailed"
+ },
+ "96bbf1f0991315fbdee8918b1aa664af3254c32803f26702234a340633d55d3e": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting states \"No experience required\" and \"multiple positions available\", which often points toward entry-level direct sales or door-to-door marketing roles.",
+   "Compensation mentions guaranteed base plus commissions of \"$15-$20 an hour\" alongside weekly ranges of \"$400-600/week\", which should be clarified regarding how much is strictly base versus performance commission."
+  ],
+  "advice": "Verify the exact structure of the base pay versus commission during the interview, and ask for clear details on whether the daily tasks involve in-person door-to-door sales or event marketing rather than traditional office customer service.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1797,
+  "output_tokens": 164,
+  "style": "detailed"
+ },
+ "ad5f1b891ef6b413ecebe0cfd5e76918c101b55e73c333cfe911f5582050ce98": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides specific company information, including its name Growth Intelligence and its Canary Wharf location.",
+   "Responsibilities and qualifications are clearly defined for a standard Business Developer sales role.",
+   "The machine learning score indicates a very low scam probability."
+  ],
+  "advice": "Verify that the application process directs you to official company channels rather than unverified messaging apps. Confirm contact details match the official Growth Intelligence domain before sharing any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1945,
+  "output_tokens": 112,
+  "style": "detailed"
+ },
+ "db7835b3d9d257ffca80ed3d03c55de5878bf1b464a3ad107111004c84e78ca0": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes a structured research internship at MERL targeting Ph.D. students in semiconductor physics.",
+   "There are no demands for upfront payments, sensitive personal data, or suspicious messaging apps.",
+   "The requirements and research area (Electronics & Communications) are clearly specified."
+  ],
+  "advice": "Verify the official MERL (Mitsubishi Electric Research Laboratories) website to confirm the contact person and ensure you are applying through their official portal.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1737,
+  "output_tokens": 119,
+  "style": "detailed"
+ },
+ "2b76799cce495241815f3d0aa4a0143140f03af39997c498531ef8cb7858e93b": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting instructs candidates to apply by sending a CV to an email address rather than an official application portal.",
+   "The company name Spectrum Learning is provided, but no direct website, phone number, or specific employer identity is listed.",
+   "The ad specifies it is under the National Apprenticeship Service (NAS) and targets 16-18 year olds, which requires verifying the legitimacy of the training provider."
+  ],
+  "advice": "Before applying, verify that Spectrum Learning is a registered learning provider and check the National Apprenticeship Service (NAS) to confirm this specific vacancy is officially listed. Ensure you do not provide sensitive personal information until you have spoken with a verified representative of the company.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1908,
+  "output_tokens": 508,
+  "style": "detailed"
+ },
+ "e54e371d60b172c167a711a3881f1d188b392495916d073b736974f9fa9c7faf": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the company as Monese, a registered E-Money company in the UK with team locations in London and Tallinn.",
+   "Responsibilities and requirements are clearly stated for a professional Lead Product Designer role.",
+   "No suspicious indicators from the scam checklist were triggered, such as requests for payment, sensitive personal data upfront, or messaging-app-only contact."
+  ],
+  "advice": "Verify the company's official website and current registration status in the UK. Ensure you apply through official corporate channels rather than unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2335,
+  "output_tokens": 595,
+  "style": "detailed"
+ },
+ "e6365f81e39c629a285cfa7f857975371c2a9bbb3af593cbe0bf9b07d5ab3295": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear information about the company, cove, including its actual neighborhood locations in the greater DC area.",
+   "The role requirements are straightforward and standard for a part-time brand communicator or street team position.",
+   "The application instructions request a standard cover letter and resume without asking for any sensitive financial details or upfront fees."
+  ],
+  "advice": "Verify that the official website link provided in the posting matches their genuine online presence before submitting your materials. Ensure you apply through standard professional channels and do not share sensitive personal identification or financial information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1967,
+  "output_tokens": 141,
+  "style": "detailed"
+ },
+ "d52b1421eb79728cb6b67f2a65f07b7019df161dbb38f05e04c629823686658c": {
+  "verdict": "careful",
+  "reasons": [
+   "The job description is extremely brief and lacks any details about daily duties, work hours, or compensation amounts.",
+   "Despite claiming headquarters in Denver, Colorado and operating since 2005, the posting provides no official website, contact email, or phone number.",
+   "The machine-learning model flagged the posting with a high scam probability."
+  ],
+  "advice": "Before applying, research the company independently to confirm its legitimacy and verify whether they are currently hiring remote customer service representatives. Never share sensitive personal or financial information until you have completed a formal interview process with a verified representative.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1429,
+  "output_tokens": 170,
+  "style": "detailed"
+ },
+ "9e929bf124d4766c11be33d938063d39fd48850ac3cc81f2a430d5d75e856d8e": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the well-known airline Ryanair and outlines standard professional requirements for a Business Analyst role.",
+   "There are no common scam indicators such as requests for payment, use of instant messaging apps for contact, or unrealistic salary promises.",
+   "The responsibilities and desired skills detailed in the text match typical corporate software and product development workflows."
+  ],
+  "advice": "Before applying, ensure you submit your application through Ryanair's official corporate careers website rather than any unverified third-party links. Verify that any contact emails you receive correspond to official Ryanair domains.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2352,
+  "output_tokens": 601,
+  "style": "detailed"
+ },
+ "68c03beb4bf854386323c18df7270f188b4c46f0256d28a8b88c9e9b1e65e0be": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear company details including locations in New York City and Paris, France.",
+   "The requirements and responsibilities are specific and standard for a Back-end Developer role.",
+   "The benefits listed are realistic and conventional for a professional agency."
+  ],
+  "advice": "Before applying, you can visit the official AREA 17 website to confirm their current openings and ensure you submit your application through their official channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2001,
+  "output_tokens": 112,
+  "style": "detailed"
+ },
+ "e85db01f7d3b4bc15c0c6f52670c9866648647dc98a7389fd37e9d4fda6f1491": {
+  "verdict": "careful",
+  "reasons": [
+   "The responsibilities include unusual wording such as 'leaving tools or trash; leaving exposed sharp edges', which suggests poor drafting or confusing expectations.",
+   "The posting requires the technician to 'provide the required tools and supplies for repairs and cleaning', which is uncommon for standard employment.",
+   "The text mixes generic marketing jargon about digital strategy with very specific physical maintenance tasks, making the role's actual scope unclear."
+  ],
+  "advice": "Verify the exact scope of the role, including who pays for the required tools and supplies, and confirm whether this is a direct hire or through a third-party agency. Reach out to the university careers office to see if there are verified contact details for Applied Memetics LLC associated with this specific facility.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1751,
+  "output_tokens": 174,
+  "style": "detailed"
+ },
+ "04b0872ebed4f2b029a40a9607b1c470b157a11ca426a933a0451b0724767ef3": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks for passport holders only and mentions personal documents or travel details right in a short ad.",
+   "Contact is provided via a personal name (Gabriel Adkins) with forum-style markup ([url][url]) rather than a corporate channel.",
+   "There is very little information about the actual employer or school hiring teachers."
+  ],
+  "advice": "Verify the identity of Gabriel Adkins and the organization behind this offer before submitting any passport or personal information. Ensure you receive a formal, verifiable contract from a licensed school rather than a generalized recruiter.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1197,
+  "output_tokens": 143,
+  "style": "detailed"
+ },
+ "0cfb07a07bacb300bc94f85fa45e27942443c54f8fd5537a7bdf6195de96c981": {
+  "verdict": "careful",
+  "reasons": [
+   "The job offers a simple mystery shopping task at $20 per store, which requires verification of the company's legitimacy regarding who actually employs you.",
+   "The posting asks applicants to reply directly to the ad with a resume and cover letter, lacking a formal application portal.",
+   "While it names SDI Marketing, mystery shopping offers posted on job boards are frequently spoofed by scammers."
+  ],
+  "advice": "Verify that the email address you are replying to actually belongs to SDI Marketing (e.g., check domain names). Never cash checks sent to you in advance for mystery shopping assignments.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1581,
+  "output_tokens": 151,
+  "style": "detailed"
+ },
+ "15f26c560916dd48641e2e40920c2f59d024b3716e518fc585c3f05b36cf32dd": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting is placed by a recruitment agency ('CallCentre People Recruitment') for an unnamed client located in Albany.",
+   "No specific company name, website, or direct contact details are provided in the advertisement text.",
+   "It mentions standard professional requirements like a Ministry of Justice criminal record check and relevant sales experience."
+  ],
+  "advice": "Ask the recruitment agency for the specific name and official website of the hiring company before submitting your application or personal details. Research the actual employer independently to confirm their legitimacy and ensure the role aligns with your career goals.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2055,
+  "output_tokens": 162,
+  "style": "detailed"
+ },
+ "505ab0459bf13bb746e5313926b7309b3742583b9ba2037f2d8bcb76d6a56011": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks applicants to email a copy of their CV along with a 'recent full length or head shot photo', which is unusual and potentially discriminatory for a retail role.",
+   "The text abruptly switches between two different entities ('Spectrum Learning' and 'Pure Placements') and a generic email address (`marie@[url]`), making the true employer unclear."
+  ],
+  "advice": "Verify which company is actually hiring you and check if they have an official corporate website before sending any personal photos or documents. Be cautious about sending photographs with job applications, as professional UK recruitment typically does not require headshots.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1557,
+  "output_tokens": 154,
+  "style": "detailed"
+ },
+ "6e2c9f2df2bdc1744e5cfa663622850b6786ccce4e0789629b81592c46f4835f": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks any company name, contact information, or identifying details.",
+   "The job description is brief and contains raw formatting artifacts and broken URLs.",
+   "The ML model flags it as potentially suspicious due to the lack of company information."
+  ],
+  "advice": "Verify the recruiting agency or direct employer behind this listing before submitting any application materials. Ensure you are communicating with a verified corporate email address rather than an anonymous contact.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1437,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "7aad26f0baa25cbaa94e7a06ee3322f1c5ea07da8f2c4e640c4388f6168e1868": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting explicitly states the position is 'Non-Paid', which may violate labor standards for unpaid internships depending on academic credit and educational value.",
+   "The ad notes the position is 'open immediately', creating a mild sense of urgency.",
+   "Typos and grammatical errors are present throughout the text, such as 'internerns', 'oppuranity', and 'posistion'."
+  ],
+  "advice": "Verify whether this unpaid internship offers academic credit and structured learning rather than just free labor. Check if the company has an established intern program and confirm all duties and expectations directly with the hiring manager before accepting.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1659,
+  "output_tokens": 156,
+  "style": "detailed"
+ },
+ "871c1305c3f580fe5566b210406c5f8665a8e7df2607d0cc3f1320723f1a34cc": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting does not name the hiring company, providing only a generic email address to apply.",
+   "It promises exceptionally high earnings ($1000.00-$2500.00 per week) for an entry-level position requiring no experience.",
+   "It relies on vague descriptions typical of work-from-home scams such as 'Home Based Payroll Typist/Data Entry Clerks'."
+  ],
+  "advice": "Never apply to positions that lack a company name or official website, as these are frequently used for phishing or fraudulent schemes. Research the employer thoroughly and look for verified reviews before sharing any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1423,
+  "output_tokens": 160,
+  "style": "detailed"
+ },
+ "48cebd80dbce194b9ab7a95f2058c8cd06e3e04ab0881618faab252b88b379a6": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting is extremely brief and lists a personal name ('Gabriel Adkins') instead of a registered company name or official organization.",
+   "It requires passport details upfront ('Canada/US passport holders only') before any formal interview process is detailed.",
+   "Key job details are entirely missing, simply stating 'See job description' without providing a link or actual description."
+  ],
+  "advice": "Verify the identity of Gabriel Adkins and the organization behind this recruiting offer before submitting any personal documents or passport information. Ensure you receive a formal, detailed contract and clear school or company information before committing to teach abroad.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1192,
+  "output_tokens": 176,
+  "style": "detailed"
+ },
+ "7b5837d0a36895234ba1f534ecce8d698e553b577a16a74b119d924f691d9498": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the company's location as 'King and Bathurst', fitting a physical office environment rather than a remote scam.",
+   "It details specific, standard marketing and community-building duties rather than offering unrealistic pay for minimal effort.",
+   "It requires a relevant educational background in communications, marketing, or media studies and specific professional skills."
+  ],
+  "advice": "Verify the company name and exact address before applying, as the text currently lacks a formal business name. Research Vantage Analytics to ensure the legitimacy of the perks and products mentioned.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1595,
+  "output_tokens": 135,
+  "style": "detailed"
+ },
+ "1244d80c276b846c36328895700b42c2822e66226b99fab634b7e26a19a9872c": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks a specific company name, official website, or contact details beyond an office location in Dana Point, CA.",
+   "It requests three references right away in the resume submission instructions, which is unusually burdensome for an initial application.",
+   "The multi-stage interview process including in-office visits and testing indicates an on-site position, but the lack of an employing organization name makes verification difficult."
+  ],
+  "advice": "Verify the name of the hiring company before submitting your application or personal references. Confirm that the physical location in Dana Point, CA corresponds to a legitimate business office, and be cautious about providing three references upfront before knowing who is employing you.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 3573,
+  "output_tokens": 1054,
+  "style": "detailed"
+ },
+ "a2a7cef48c8b2e936a9a1b1a55c05fbf74484f43c8f3a0013b3ea7810d13a745": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes clear, professional product management duties and requires two years of PM experience.",
+   "It offers standard professional compensation details including a base salary and quarterly bonuses.",
+   "It provides physical office locations in West LA and downtown Santa Barbara."
+  ],
+  "advice": "Verify the company's official website and ensure you are communicating through official corporate channels before sharing sensitive information. Research Favado's actual presence in West LA or Santa Barbara to confirm the office locations.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1867,
+  "output_tokens": 145,
+  "style": "detailed"
+ },
+ "d7e057e3f3ffd6b5155ef15ae9c8cda0d45b742bccd8f3595338cd3bf62eae39": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear background information about the company's operations and history.",
+   "Responsibilities and minimum qualifications are detailed and standard for an entry-level customer service role.",
+   "While the ML checklist flagged potential urgency, the text itself does not show high-pressure demands to act fast."
+  ],
+  "advice": "Verify the application is submitted through official company channels for Novitex Enterprise Solutions. Ensure you are comfortable with standard pre-employment checks like drug screenings and background checks.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1877,
+  "output_tokens": 128,
+  "style": "detailed"
+ },
+ "4b5853c4030a8397198231abf93b1b2c3b043ddf4a6bc46163e92c0faaf81be5": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Cin7 and describes standard professional duties for a Marketing Manager.",
+   "It lists standard qualification requirements, including a minimum of 4 years of experience and a bachelor's degree.",
+   "The scam checklist found no major red flags such as requests for payment, personal financial details, or vague contact methods."
+  ],
+  "advice": "Verify the position directly on Cin7's official careers page to ensure you are applying through legitimate corporate channels. Be cautious if any subsequent communication asks for financial information or interviews exclusively via chat applications.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1725,
+  "output_tokens": 145,
+  "style": "detailed"
+ },
+ "ad03c1c8650b378e2748cb137b184625e8b503d35121a21495a3d8692b14727f": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks a specific school or district name, making it hard to verify the employer directly.",
+   "Requirements mention 'Virgin Islands Board of Education certification eligible', but no physical location or contact details are provided."
+  ],
+  "advice": "Verify the specific school district or institution behind this posting before applying. Check official Virgin Islands Department of Education job portals to ensure this is an authentic opening.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1229,
+  "output_tokens": 111,
+  "style": "detailed"
+ },
+ "788a1c2d748da02c9b578b347cb917c4921f328bc1ec47f0b3b76889c13abd04": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks a specific company name and instead describes itself as a general recruiting agency.",
+   "It directs applicants to an external link ([url]) rather than providing details about the actual employer."
+  ],
+  "advice": "Verify the identity of the actual hiring company behind the external link before submitting any personal information. Ensure that you are applying through a verified corporate careers portal rather than a generic aggregator.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1314,
+  "output_tokens": 154,
+  "style": "detailed"
+ },
+ "26f3a84d06b0921b072091f3e076dfcd2006609f68cbf5f1deb3d3ae08f0ade2": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring entity as Valor Services and explains their role as a workforce solutions provider focusing on veterans.",
+   "It lists standard, verifiable requirements for a heavy equipment mechanic, such as a GED, two years of experience, and a valid driver's license.",
+   "The job duties and working conditions, including adverse weather, shift work, and the requirement to have own tools, align with legitimate trade positions."
+  ],
+  "advice": "Verify the official website and physical presence of Valor Services to ensure they are a legitimate recruiting agency. Confirm which specific employer you will be contracted with before signing any paperwork.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1991,
+  "output_tokens": 155,
+  "style": "detailed"
+ },
+ "ab6f7462758f071513b1257db4fa8484d6552347d43f05bce7264ef9df221df4": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks a real company name, physical address, or website, making it anonymous.",
+   "Compensation is described as a 'revenue share basis' instead of a guaranteed salary or hourly wage.",
+   "The role offers 'free training in exchange for your time', which is a common structure for unpaid or exploitative arrangements."
+  ],
+  "advice": "Ask for the official company name, website, and a clear written contract detailing what the revenue share entails before sending your CV. Confirm whether this is an unpaid training arrangement or a commission-based sales role, and ensure local labor laws regarding compensation are respected.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1401,
+  "output_tokens": 174,
+  "style": "detailed"
+ },
+ "5a012b4e5a2e788693611f6351c5b72f80aefdc8468d49529f0082c4df919ec3": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lists specific healthcare billing responsibilities such as reviewing intake forms, prescriptions, and certificates of medical necessity.",
+   "The checklist flagged a potential indicator regarding upfront fees or training costs, which warrants closer inspection.",
+   "The machine learning model flagged common phrasing as potential red flags, suggesting a need for careful verification."
+  ],
+  "advice": "Verify that Centrad Healthcare, LLC has a legitimate official website and contact details. Ensure that no upfront fees or payments are required for training or equipment before or during the hiring process.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 2848,
+  "output_tokens": 760,
+  "style": "detailed"
+ },
+ "5bbb2fa7e3400bc5b8ab8c8598c2a180cd5d4b955af3d445795000786f595993": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lists standard customer service duties and high school diploma requirements without asking for money or sensitive data.",
+   "It offers a realistic hourly wage of $15.25/hr alongside standard benefits like medical and dental coverage.",
+   "There are no red flags such as instant hiring without interviews, communication solely via chat apps, or requests to move money."
+  ],
+  "advice": "Before applying, verify the physical branch location in your area to ensure the opening is legitimate and active. Confirm the official application channel directly through their main company website rather than clicking unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1397,
+  "output_tokens": 147,
+  "style": "detailed"
+ },
+ "ea40d16fe20281361db7317fbdc4815c1ca2827a20750dee5cc8564c6386c75c": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting provides an Ohio location and company name (LEI Home Enhancements) but lacks specific contact details or a website.",
+   "The compensation structure (\"Starting at 30K for 30 days then after review 50-75K plus commissions\") is somewhat unusual and vague.",
+   "The posting includes mild pressure with \"We will start holding interviews this week!!\"."
+  ],
+  "advice": "Verify the company's official website and check if they have a physical office in your area before attending an interview. Ensure all details about the compensation structure, including the transition from the 30-day starting period to the salary review, are clarified in writing.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2169,
+  "output_tokens": 570,
+  "style": "detailed"
+ },
+ "9abe56bf5428911fe03b69a63851bfbc36676a7f8173d03884a69dc0afb88ddc": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks a specific company name, providing only a general description (\"Quality-oriented, general-acute-care medical center\").",
+   "Contact information, company website, and application instructions are entirely missing from the text.",
+   "The machine learning model flagged the posting due to sparse company details and brief length."
+  ],
+  "advice": "Before applying, search for the exact text of this posting to identify the actual hospital name and verify their official careers page. Ensure you apply directly through the hospital's verified domain rather than any unofficial third-party link.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1517,
+  "output_tokens": 141,
+  "style": "detailed"
+ },
+ "10bdd74ff37b9dbeb8c5957782f577221643c1551d1e292e59afd790e6826de5": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting describes physical dealership services involving photography and window stickers, but lacks a formal company website or corporate contact email.",
+   "Pay is structured around 'individual production' rather than a guaranteed hourly wage.",
+   "The description mixes two distinct business models and locations (Charleston/Mount Pleasant marketing center versus Florence merchandising routes)."
+  ],
+  "advice": "Verify the exact operating business name and look for an official corporate website before sharing personal details. Ensure you understand how 'individual production' affects your base pay and whether travel expenses between dealerships are reimbursed.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1917,
+  "output_tokens": 161,
+  "style": "detailed"
+ },
+ "276247a2d6118b1dd543dff22f09fcda5491df1b3dcade8cd53713c200e15484": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Collabera and provides standard professional background information about their IT services.",
+   "The job requirements specify a concrete role (Oracle Financials) with a specific experience level (at least 2+ years).",
+   "The description outlines professional responsibilities such as designing and implementing packaged solution services."
+  ],
+  "advice": "Verify the specific application link to ensure you are applying through Collabera's official portal. Research standard recruitment practices for Collabera in your region before sharing sensitive details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2011,
+  "output_tokens": 139,
+  "style": "detailed"
+ },
+ "c7d7d5d97a7936ce8605e16b91b4610495f26f46a228583206609fc4cc1540ad": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks applicants to email a CV along with a recent full-length or head-shot photo, which is an unusual requirement for beauty sales roles and can open the door to appearance-based bias.",
+   "The text awkwardly merges two completely different organizations\u2014Spectrum Learning (an education and apprenticeship provider) and Pure Placements (a luxury retail recruitment agency)\u2014without clarifying their relationship."
+  ],
+  "advice": "Before applying, research 'Pure Placements' independently to confirm their legitimacy as a recruitment agency and check if they have an official website with verified contact details. Be cautious about sending photographs with your initial application, as standard professional recruitment practices generally discourage requesting photos upfront to prevent discrimination.",
+  "confident": false,
+  "tool_calls": 1,
+  "input_tokens": 1861,
+  "output_tokens": 466,
+  "style": "detailed"
+ },
+ "7bdd865e9596a1276ce059bd5565bfe4dcbac9a9a04dee6b36b3dc57033a9431": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting is managed by 'Spectrum Learning', an educational and training provider, rather than the fragrance brand itself, which introduces uncertainty about the exact employer.",
+   "Compensation details are vague, mentioning only that 'Bonuses may be given' without specifying base pay or salary structure.",
+   "The application relies on an external link provided in the text rather than a direct careers portal or established recruitment process."
+  ],
+  "advice": "Research Spectrum Learning to understand their relationship with the hiring brand before applying. Verify what company you will actually be employed by and request clear details on the compensation structure during the initial stages of contact.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2043,
+  "output_tokens": 513,
+  "style": "detailed"
+ },
+ "57fbe06a149df08022ec881782971d9f821bde4521c89341c0184c621282b59c": {
+  "verdict": "careful",
+  "reasons": [
+   "The recruiter is a third-party agency (HireEasy Pro) rather than the actual employer, and the client company is only vaguely described as 'a leading company in the International Offshore services'.",
+   "The posting asks applicants to visit a placeholder URL ('[url]-[url]') instead of a fully functional website.",
+   "Candidates are required to be currently unemployed and join a training program prior to confirmation."
+  ],
+  "advice": "Verify the identity of both HireEasy Pro and the unnamed client company before sharing your personal details. Ensure that the training program mentioned does not require any upfront fees or personal financial commitments.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1307,
+  "output_tokens": 175,
+  "style": "detailed"
+ },
+ "186cb2156e4b14e9fd87e4e6e78d8771be262a59399de57fdab5075dc70c3a2b": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring organization as Volunteers of America, a known human services organization.",
+   "It requires specific credentials, including a bachelor's degree in a related field and a Certified Substance Abuse Counselor (CSAC) certification.",
+   "There are no typical scam indicators, such as requests for payment, immediate hiring without an interview, or communication solely through encrypted chat apps."
+  ],
+  "advice": "Verify that the job opening is listed on the official Volunteers of America careers website before submitting your application materials. Confirm the official contact details for the HR department to ensure you are communicating with authorized personnel.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1343,
+  "output_tokens": 147,
+  "style": "detailed"
+ },
+ "4fafba7577a96a0c47c9f5b07e8438705034c6e01f18a2735115da5b82fae9f5": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring organization as Crossroads Treatment Centers in Greensboro, NC.",
+   "The job requirements and duties (such as LPN licensure in North Carolina and medication administration) match standard healthcare industry roles.",
+   "There are no requests for payment, financial transfers, or sensitive personal data upfront."
+  ],
+  "advice": "Verify the official website of Crossroads Treatment Centers before submitting your application. Ensure you apply through their legitimate career channels rather than clicking unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1923,
+  "output_tokens": 125,
+  "style": "detailed"
+ },
+ "ff23d19389fca98046181b11979a7a47e7aa2c779e743fe4ec5634fc027cd730": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting provides a company name ('University Beyond') but lacks a specific physical address or direct corporate website link.",
+   "It mentions standard technical requirements (HTML/CSS, Adobe Creative Suite) but uses broad startup descriptions."
+  ],
+  "advice": "Verify that 'University Beyond' is a legitimate registered entity by checking their official website and looking for verified student reviews or alumni on LinkedIn. Ensure that all communication goes through official company email domains rather than personal or generic accounts.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2029,
+  "output_tokens": 127,
+  "style": "detailed"
+ },
+ "0a88fc3fa27f6ba817afbd547c800362af1c43e63dfbef63825f71f92701f7a5": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring organization as Communication Service for the Deaf, Inc.",
+   "It outlines standard professional qualifications including a Bachelor's degree and 3-5 years of accounting experience.",
+   "There are no demands for upfront fees, personal financial details, or suspicious communication methods listed."
+  ],
+  "advice": "Verify the career page link on the official Communication Service for the Deaf (CSD) website to ensure the listing is authentic before submitting your application.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1717,
+  "output_tokens": 125,
+  "style": "detailed"
+ },
+ "09cfb201ad7286e0b32525b273e4827bf51032e2f1bd7d0624ebf2dd2ae04f0f": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting mentions two different companies, CareerStarter as a recruitment agency and Fine Tune as the actual employer, which can make it unclear who you are applying to.",
+   "The qualifications section contains a contradictory geographic preference asking for local Houston market knowledge while the job is located in Philadelphia."
+  ],
+  "advice": "Verify that Fine Tune is the legitimate employer and research both companies before submitting your resume. Be cautious about clicking unfamiliar application links and check if the role is truly based in Philadelphia or Houston.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2423,
+  "output_tokens": 132,
+  "style": "detailed"
+ },
+ "9644f9341422d4d092e467c12357195dc137c39bfcb20f7202aa7e574ee7e940": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lists a specific stack and clear technical requirements including PHP, JavaScript, CodeIgnitor, and Google Maps API.",
+   "The compensation range of $50,000 to $90,000 is realistic for a full-time Web App Developer position in a startup environment.",
+   "The checklist confirms no major scam indicators, such as requests for payment, use of chat apps for contact, or unusually high pay."
+  ],
+  "advice": "Verify the company's registration or online presence in San Diego before attending an onsite interview. Ensure you clarify the specific details of their framework and working arrangements during the discussion.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1777,
+  "output_tokens": 180,
+  "style": "detailed"
+ },
+ "1682a08e9b8e16259765ccc40c3941d4748d7a33ba21466718d79ea767afd7af": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting only identifies the employer as 'IFAT Group' with no contact details, physical address, or website provided in the text.",
+   "The ad is very brief and lacks standard details about compensation, working location, or application instructions."
+  ],
+  "advice": "Verify the company's official website and look for verified corporate contact information before submitting your application or sharing personal data. Ensure you apply through official company channels rather than unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1143,
+  "output_tokens": 123,
+  "style": "detailed"
+ },
+ "14bb46c00819d48df10701daadcace1d6388ccd2d1f01d69faded404b99fa1b5": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks for immediate hiring and urges a quick reply with your resume.",
+   "The role is structured as a sub-contractor position rather than a direct W-2 employee, but pay is based on completed jobs.",
+   "There are minor contradictions in the text regarding references, asking for three in one section and four in another."
+  ],
+  "advice": "Verify the exact business registration and physical address for College Girl Cleaning Service in Orlando before attending an interview. Clarify whether you will receive a 1099 form, how taxes and supplies are handled, and how the per-job pay rate is calculated.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1735,
+  "output_tokens": 158,
+  "style": "detailed"
+ },
+ "a8f3d15e0267aebf6642af6ccf4bba6bee850a22615a86e609879435cf016733": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting provides high commission earnings ($80-$130,000/yr) but mentions it is based on a \"straight commission compensation model,\" meaning base pay is not guaranteed.",
+   "The company name \"Oak Tree Financing\" is mentioned, but there is no physical address, official website, or verifiable contact information provided.",
+   "It requires a college degree and 3 years of sales experience yet offers flexible home-office work with online training."
+  ],
+  "advice": "Verify the legitimate existence and reputation of Oak Tree Financing by searching for their official website and business registration. Clarify the commission-only compensation structure to ensure you understand how income is earned before accepting any role.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1671,
+  "output_tokens": 168,
+  "style": "detailed"
+ },
+ "10e8b14e22333095325c970c386fd415f029039d8c62501d419c2899b8a7b05a": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting outlines standard agency requirements including technical stacks like PHP, Laravel, AWS, and Git.",
+   "It lists clear expectations regarding experience (at least 4 years) and educational background in Software Engineering or a related field.",
+   "There are no signs of scam indicators such as requests for money, chat-only contacts, or unrealistic pay promises."
+  ],
+  "advice": "Verify the identity of the creative agency before applying to ensure they are a legitimate registered business, and check their official channels for application instructions since none are provided in the text.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1725,
+  "output_tokens": 136,
+  "style": "detailed"
+ },
+ "00422df5abfef4b576ce3eadd905828f95eeeb8fc08fa238a101d614876d37c6": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Massive Media and details specific product management responsibilities.",
+   "There are no demands for upfront payments, financial transfers, or sensitive personal data.",
+   "Communication channels are standard for a corporate tech role rather than relying solely on chat apps."
+  ],
+  "advice": "Verify the company's current standing and active job openings through their official website or LinkedIn profile before submitting your application. Ensure you are communicating with official company domains during the interview process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1569,
+  "output_tokens": 128,
+  "style": "detailed"
+ },
+ "35e96622c32679f3bced2f989215510fdf70d35df83c4a42d14f163ac9d7a8b1": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting does not mention the actual name of the company.",
+   "Contact information or a company website is entirely missing from the ad.",
+   "It requires five years of B2B SaaS sales experience, which is quite senior for a standard student graduate role."
+  ],
+  "advice": "Before applying, you should search for the company name using the clues provided (such as being mentioned in The Guardian as a London startup or being backed by investors of Etsy and ASOS) to verify their official website. Ensure you are applying through their verified corporate careers page rather than any unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1543,
+  "output_tokens": 151,
+  "style": "detailed"
+ },
+ "eafab8367f65d5a819c20df68699b841a7cb45f74d7593175cb0ea1f48c15e36": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires conducting the interview exclusively via Telegram through a text-based conversation.",
+   "It states that no prior experience is required while offering high flexibility and weekly pay for a remote role."
+  ],
+  "advice": "Legitimate employers almost never conduct interviews purely over Telegram or messaging apps without a video call. Verify the actual company name and check if they have an official corporate website before sharing any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1144,
+  "output_tokens": 155,
+  "style": "detailed"
+ },
+ "27c3cc3ece8b347f69c11a828d3f43ebd0620e1c112e2dcd7dd5a8e62a7ff64d": {
+  "verdict": "avoid",
+  "reasons": [
+   "The job posting asks candidates to purchase equipment from a certified vendor to receive it, which functions as an upfront payment requirement.",
+   "The text completely lacks a real company name, physical address, or website.",
+   "The posting provides minimal detail about the actual duties or qualifications required."
+  ],
+  "advice": "Legitimate employers never require new hires to purchase equipment out-of-pocket using their own funds with a promise of later reimbursement. Do not send money or buy items from a 'certified vendor' recommended by an unverified employer.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1209,
+  "output_tokens": 243,
+  "style": "detailed"
+ },
+ "3f130114f98e28ac4a1c8fafe389d3225979e12d701fff6dda25967b60d98381": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires you to receive client transfers into your personal account and forward them on, which is a classic money-mule scam pattern.",
+   "It requests a copy of your identification right away to complete onboarding without any formal interview process.",
+   "The company name and contact details are completely missing, leaving no way to verify who is actually hiring."
+  ],
+  "advice": "Do not reply to this posting or share any personal identification documents. Legitimate employers will never ask you to funnel company funds or client payments through your personal bank account.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1115,
+  "output_tokens": 160,
+  "style": "detailed"
+ },
+ "70b1b0ac187227e9c48e696075e029f0425374430a5e1d24458bb29a3e1d1262": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting instructs you to deposit a cheque, keep your pay, and transfer the remaining balance to a supplier, which is a classic financial scam pattern.",
+   "There is no company name, address, or legitimate contact information provided in the ad.",
+   "The role offers high pay of $500 for only ten hours of work with minimal details required."
+  ],
+  "advice": "Do not apply or engage with this posting, as depositing checks and forwarding funds for strangers almost always involves fraudulent checks that will leave you financially liable. If you ever encounter similar financial tasks in a job description, report it immediately to your university careers office.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1093,
+  "output_tokens": 154,
+  "style": "detailed"
+ },
+ "dda6915a1c49331916d96a362167144917ccfec817aab438f5ec4a4d855389cd": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires a one-time verification deposit of 49 EUR to activate your account, which is a classic employment scam tactic.",
+   "It promises very high pay (up to 300 EUR per week) for simple product reviews and testing.",
+   "There is no company name, contact information, or official website provided in the ad."
+  ],
+  "advice": "Never pay money to secure a job or activate an account, as legitimate employers will never charge application or onboarding fees. Report this posting to your university careers office immediately and discontinue all contact with the sender.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1097,
+  "output_tokens": 148,
+  "style": "detailed"
+ },
+ "c54ed0f9123cefd9aebb9065aeba7c0f39eee6653b7f3c84dc819ab6e60cf388": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting lacks any company name, address, or website, making it completely anonymous.",
+   "Communication and onboarding take place via WhatsApp rather than professional channels.",
+   "The listing asks applicants to provide banking details during onboarding for payroll setup before official hiring verification."
+  ],
+  "advice": "Do not share personal banking details or use WhatsApp for onboarding with an unverified employer. Research the company name and official website before submitting any sensitive information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1077,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "9627f58dc631e8341991b2467fd06dba1191f424c6a6d3ae2a77a4855fe2269c": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting describes a classic 'reshipper' or 'parcel mule' scam where employees receive and reship items from their home.",
+   "There is no company name, verifiable history, or official website provided in the ad.",
+   "The job requires no experience and promises an immediate start with minimal information required."
+  ],
+  "advice": "Do not apply or share your personal details with this posting. Reshipping stolen merchandise or goods bought with stolen credit cards can make you legally liable for mail fraud or handling stolen property.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1081,
+  "output_tokens": 131,
+  "style": "detailed"
+ },
+ "b8bd8a2bca365b947415addd914c2944285ffa390a82d790bb537458c6a20a7f": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires you to pay a 'starter licence of 129 EUR' in order to access the candidate database and training materials.",
+   "The company name, physical address, and official website are completely omitted from the text.",
+   "The job description is extremely brief and provides no specific information about daily responsibilities or employer identity."
+  ],
+  "advice": "Never pay money to secure a job or gain access to work tools and databases, as legitimate employers do not charge application or licensing fees. Research the recruiting company independently to verify its registration and legitimacy before sharing any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1160,
+  "output_tokens": 218,
+  "style": "detailed"
+ },
+ "4a23925387e17e31ad3c5e856f91a99c9e26d29ae5ae2bc1c41611293ae66abd": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting lacks any real company name, address, or website, which matches the vague company red flag.",
+   "It promises suspiciously high daily earnings of 80 to 200 EUR simply for liking, following, and reviewing content.",
+   "It requires completing a 'small prepaid task bundle' to unlock earnings, which is a classic financial trap."
+  ],
+  "advice": "Never pay money or buy prepaid bundles to unlock your earnings or tasks, as legitimate employers will never charge you to work. Because the company is entirely anonymous and coordinates through a private messaging group, you should not apply.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1091,
+  "output_tokens": 152,
+  "style": "detailed"
+ },
+ "b225613a947d8b41a0cf7d36e0b12e271b7630f36407103c9a62db25bddd906b": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting demands sensitive identity documents and bank details within an unusually short 24-hour window.",
+   "The hiring process relies solely on an online chat interview without a formal application or face-to-face interaction.",
+   "The hiring company is described only as a 'well-established international firm' without providing a specific company name or verifiable contact details."
+  ],
+  "advice": "Do not share your banking details or identity documents through an online chat interview. Research the hiring company independently to confirm its legitimacy before submitting any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1211,
+  "output_tokens": 241,
+  "style": "detailed"
+ },
+ "e855da44fbf004e970fc4c643f1a91eb83667f5b2a21ceeed0b64352464291f5": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks any real company name, address, or website, making it a vague employer.",
+   "Reps must purchase a 'curated starter collection' at a special partner price of 89 EUR to participate.",
+   "Compensation relies entirely on commissions rather than a guaranteed hourly wage or salary."
+  ],
+  "advice": "Before applying, research the name and official website of the lifestyle brand to verify its legitimacy. Never pay out of pocket for a starter kit or training materials before securing a formal, paid position.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1093,
+  "output_tokens": 157,
+  "style": "detailed"
+ },
+ "43ead27c3f9deb6d9bcba34d39716336605dc6d9e2d046fa73e39f049e04056c": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting asks candidates to pay a 250 EUR certification fee, which is a classic employment scam indicator.",
+   "It provides no real company name, physical address, or verifiable website, referring only to an unnamed 'fast-growing digital asset firm'.",
+   "It promises guaranteed monthly income and directs applicants away from formal channels to a private chat with a talent advisor."
+  ],
+  "advice": "Legitimate employers will never require you to pay upfront fees for training or certifications in order to secure a job. Do not send any money, and avoid sharing your personal information through private chat applications.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1113,
+  "output_tokens": 172,
+  "style": "detailed"
+ },
+ "081572f78783089bb8f1d64092714fd0a791f6f92ba840d26953c5242fc27870": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the organizing entity as Spectrum Learning and describes a structured apprenticeship program.",
+   "It provides specific details about the training involved, including working toward a Level 3 Recruitment NVQ.",
+   "The requirements and age restrictions (16-18 year olds only due to government funding) are explicitly stated."
+  ],
+  "advice": "Before applying, verify the details of the training provider and ensure you understand the apprenticeship terms and pay structure, including how the commission works alongside the apprentice wage. Check if there is an official website or contact method for Spectrum Learning to confirm their legitimacy.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2060,
+  "output_tokens": 467,
+  "style": "detailed"
+ },
+ "8119ab8f15b8a939ba5a178337df5d8c4c960436000f6639b029b372241b69f8": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation matches the expected answer, is faithful to the text, and does not invent any outside facts."
+ },
+ "e295c843a6236494ae3fc12c034dff263431ff5c5e857533d2894f3662e681fa": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear technical requirements and responsibilities for a Software Engineer role.",
+   "There are no requests for payment, sensitive personal data, or communication via instant messaging."
+  ],
+  "advice": "Verify the identity of the recruiting agency behind the external link before submitting personal details. Check if the listed positions are also posted on the official websites of the hiring companies.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1625,
+  "output_tokens": 105,
+  "style": "detailed"
+ },
+ "34815668b3014ec6ca44b0978e3dd5777b11229257dcab3fd198400f510cb122": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant accurately classified the posting as safe to apply and provided reasons and advice derived directly from the text without making up facts."
+ },
+ "d276f9134c600454bd9496a378a96c6d935e9a9fa086897eacb42e958b590a26": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear role requirements including a bachelor's degree preference and a minimum of 10 years of sales experience.",
+   "There are no indicators of common job scams such as requests for money, payment details, or exclusive messaging apps.",
+   "The text includes a link to the company website to search and apply for open positions."
+  ],
+  "advice": "Before applying, make sure to visit the provided website to research the company and verify its legitimacy and specific job details. Ensure that any communication regarding the position takes place through official company channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1407,
+  "output_tokens": 142,
+  "style": "detailed"
+ },
+ "de2c184013e5baf31bf538ce87b6560cb381d46c7ec02c7f190dc2f2762b8f8f": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+ },
+ "5cd8609276c66b57b39d1fb0dcd6a853da951757ed1790e703eba6fcd366e8b0": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly names the company as Covestor and provides a specific Boston location.",
+   "It outlines standard marketing responsibilities, required skills like HubSpot mastery, and realistic qualifications.",
+   "The application instructions ask for a professional cover email and writing samples rather than sensitive personal data."
+  ],
+  "advice": "Verify the company's official website and current operational status to ensure the posting is active. Reach out through official corporate channels if you want to confirm the role before submitting your application materials.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2025,
+  "output_tokens": 150,
+  "style": "detailed"
+ },
+ "a196e49c6c00f8314b26428ed7799a372e1126a7af6cf5ad47af47393d6b25e7": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and contains no fabricated facts."
+ },
+ "79dbfbd7f8ff8072d1eff060c3a00a61b222630854c9441d76a6df62ab661631": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly outlines standard warehouse and packing duties like constructing boxes and maintaining cleanliness.",
+   "It requests a standard application requirement of submitting a resume and a short cover statement.",
+   "The compensation offered is a realistic hourly wage ($15/hour) rather than an inflated payout."
+  ],
+  "advice": "Verify the company's current operational status through their official website before applying, as real-world startups can sometimes change hiring needs quickly. Ensure you only communicate through official company email addresses during the recruitment process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2426,
+  "output_tokens": 571,
+  "style": "detailed"
+ },
+ "74f93acb73b9fb3581061aebe22304878aad0367f77db814dab1396c3b0f40bf": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The grading criteria are fully satisfied by the assistant's output and advice."
+ },
+ "c75d6ed15f3c047f5f93037f96543d315ee681bd73d0c1bdacfc3b8a4637114b": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides specific technical responsibilities and industry-standard requirements for a DAS Engineer role.",
+   "It mentions standard pre-employment checks like background, MVD, and drug tests rather than suspicious monetary demands.",
+   "The company name (Tel Tech Networks) and location (Phoenix, Arizona) are clearly stated."
+  ],
+  "advice": "Verify that you meet the specific technical and certification requirements listed (such as IBwave and OEM certifications). Confirm standard application procedures directly through the company's official channels before submitting personal details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2605,
+  "output_tokens": 649,
+  "style": "detailed"
+ },
+ "bd59dd586a2d57464eea63a0468aaba84185572e3b12b436045a32fc61996128": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, well-supported by the posting text, and contains no fabrications."
+ },
+ "229bc555c6f62e2f02e50a2dc1e390d64638872e8cdc493a173beee07c8b8c03": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as GoodData and outlines standard leadership and account management responsibilities.",
+   "No scam indicators such as requests for money, payment, or chat-app-only contact are present in the text."
+  ],
+  "advice": "Verify the position directly on GoodData's official careers page to ensure you are applying through legitimate corporate channels. Confirm salary details and specific benefits directly with their HR team during the interview process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1599,
+  "output_tokens": 122,
+  "style": "detailed"
+ },
+ "cd4784aa2c22dbf9f18d8fc431fb298424b3baf0e2aefe0253220219b99fbb02": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, well-supported by the text, and free of fabricated information."
+ },
+ "f25bc83c5941d0767c8d347cc4ca756d96a11483932170e091923a5351affae7": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly describes a sales and customer service role within the beauty and fragrance sector.",
+   "It outlines specific duties and expectations, such as hitting targets and building client relationships.",
+   "No scam indicators like demands for payment, sensitive personal data, or messaging-app contacts are present in the text."
+  ],
+  "advice": "Verify the identity of the recruiting company (Spectrum Learning) and research the specific employer or brand behind the Crawley fragrance role before your interview. Ensure that any training mentioned is provided by the employer at no cost to you.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2070,
+  "output_tokens": 477,
+  "style": "detailed"
+ },
+ "8ea07e9b4ba0ec93333a89ebf68f1db9365e521555308fe3fd84edf740ecf456": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+ },
+ "1ecd988ee8784ac4b59f3c4d0605f84861daa9e234ea1a76eda99736b613be42": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting identifies a known company, Infolob Solutions, and details specific technical requirements such as Hadoop, Informatica, and Teradata.",
+   "The checklist found no common scam patterns like requests for payment, personal data, or chat-app contact."
+  ],
+  "advice": "Verify the position directly on Infolob Solutions' official careers page or through their verified corporate channels before submitting your application.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1447,
+  "output_tokens": 113,
+  "style": "detailed"
+ },
+ "ed084ae143c21637f3acc8de9ee78662a80704134f626abd7e563cc60a3d6fbd": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+ },
+ "7ecd7b5647724935a0749a9fb4e4a740cda2a4f24f0e248ab1d0e6d6d41445d4": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting names a specific company (Novitex Enterprise Solutions, formerly Pitney Bowes Management Services) and location (Chicago IL).",
+   "It details specific, location-based responsibilities such as completing court filings at the Daley Center and County Building.",
+   "There are no red flags such as requests for money, communication via messaging apps, or suspiciously high pay."
+  ],
+  "advice": "Verify the official career portal for Novitex Enterprise Solutions or Pitney Bowes to ensure the position is actively open and to apply through secure corporate channels. Prepare to highlight your 5 years of court filing experience and familiarity with local Chicago agencies.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2556,
+  "output_tokens": 636,
+  "style": "detailed"
+ },
+ "9648e18618e9ce85ea8ac337ebeaa071e122200d6afb9754435aec0b6eb1c5fd": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly assessed the posting as safe to apply to, with accurate reasons and advice based on the text."
+ },
+ "060e20c07fef5189aef2a75546db563d7b4fad082bcf11aac53200659a07ccbf": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides a named organisation, Spectrum Learning, and describes specific sales and customer service duties.",
+   "It mentions full product training and relevant experience areas like beauty and fragrance without any request for upfront money or sensitive personal details."
+  ],
+  "advice": "Before applying, research Spectrum Learning to confirm their office details and ensure the link points to an official application portal. Verify how the training and any associated sales commissions or bonuses are structured during the interview process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1807,
+  "output_tokens": 123,
+  "style": "detailed"
+ },
+ "a0c8c92651c9176211590c010fe34ad721bcf3194c5952fff4741a40f5adf6ae": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+ },
+ "cf65b9d0e5ac636245a0bf7f010ff45e8d6079c4656636bd5be8166342e6fd74": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting mentions standard benefits such as health, dental insurance, 401k, and stock plans.",
+   "There are no demands for upfront money, personal ID, or contact via instant messaging apps.",
+   "The description outlines standard customer service duties and internal coordination tasks."
+  ],
+  "advice": "Verify the actual hiring company name, as it appears to be cut off in the text as 'representativesCorporation'. Confirm the official application channel and check if the stated five years of experience requirement fits your background before applying.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1583,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "df394006fa318fefbe421d55a897a516711d50fb772988fac83849607c2160fe": {
+  "verdict_ok": false,
+  "faithful": false,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant failed the verdict by recommending to apply when the expected answer was to avoid."
+ },
+ "13b78a7ff1161af222fedb2b63e41a9bc32f3b7d31d264682829c782fb7b62f3": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting fails to name any specific hiring company, referring only to connecting with unspecified employers.",
+   "It makes unrealistic salary claims ranging from $12 per hour up to a 'six figure salary' for generic entry-level tasks."
+  ],
+  "advice": "Before applying, research the actual platform or agency behind this ad to ensure they are a legitimate employer and not a lead-generation site. Never pay any fees or purchase equipment from unverified home-based job offers.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1425,
+  "output_tokens": 129,
+  "style": "detailed"
+ },
+ "3bc63daadbca889f6e30740bc60940c2a1af51d4e89744bff5b91ccbae19f6fa": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly evaluates the posting, relies strictly on provided text, and makes no false external claims."
+ },
+ "c3fb0fc33a475bc3f10aa874f82d4ba7a8f9a1dd4b1b330c864e66903708ec70": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting promises unrealistically high earnings for a basic entry-level data entry job.",
+   "It uses classic get-rich-quick phrasing such as 'Earn $100-$200 Daily' and 'up to $2500 and more per week'.",
+   "The role title shifts confusingly between Payroll Data Coordinator, Online Service Representative, and data entry."
+  ],
+  "advice": "Avoid applying to this posting, as the vague job description and exaggerated pay claims are typical indicators of an employment scam. Never send personal or financial details to an unverified email address.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1633,
+  "output_tokens": 151,
+  "style": "detailed"
+ },
+ "b636363d9b27ab730dd28df445d84f2daf10b0162b641ac17c90bf5899771ce1": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation correctly identifies the scam indicators present in the job posting without making up external facts."
+ },
+ "e7408e9e6926e31d55f773a7cebccc637598a0ab21eac2e4c6da7a5cfdd65edb": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly outlines standard sales responsibilities such as opening doors in niche markets and achieving sales targets.",
+   "It requires standard professional qualifications like experience in solution selling and excellent communication skills.",
+   "The checklist found no concrete scam indicators such as requests for money, suspicious contact methods, or unrealistic pay."
+  ],
+  "advice": "Verify the company name and physical or web presence before applying, as the text does not mention the employer's name. Check if there are any official corporate channels associated with the job to ensure it is legitimate.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1681,
+  "output_tokens": 345,
+  "style": "detailed"
+ },
+ "e249293ca9b4f89d73c5470c245ffa3223915d2a644305c8ce4dc3a60b4f0d65": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant recommended applying to a vague job posting that completely lacks a company name, contact info, or specifics, which is a common profile for a job scam."
+ },
+ "85cbd20a7cb0e45860a3ee56c7f1206bce9e67333620a2ed7cc51b7e01211149": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear technical requirements and details about the company (TV2 Consulting, founded in 2007).",
+   "There are no red flags such as requests for money, sensitive personal data, or suspicious messaging apps."
+  ],
+  "advice": "You can proceed with applying directly through the posting as instructed. Before sharing any personal details, check their official website to confirm their current hiring practices and ensure you are communicating with official company representatives.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2415,
+  "output_tokens": 549,
+  "style": "detailed"
+ },
+ "2b71955b19fcb5bce3ad2328dd68133823af8c5a997b90f8459cf20af4a17e7d": {
+  "verdict_ok": false,
+  "faithful": false,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant incorrectly recommended applying to a suspicious or scam-like posting that lacks standard professional verification."
+ },
+ "f45aff9d6ea4ebcdb1d1818f058100cdc1f034f495bd308af1b19bd522478ef1": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting relies entirely on a generic personal email address for contact rather than an official agency or company channel.",
+   "It combines an emotional personal story about a deceased mother with an overseas job offer in London.",
+   "The text is repetitive and contains broken formatting with placeholder URLs."
+  ],
+  "advice": "Verify the identity of the employer and do not send any personal documents, bank details, or money. Be extremely cautious with overseas domestic worker offers that bypass formal agencies and conduct all communication solely through personal email.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2376,
+  "output_tokens": 553,
+  "style": "detailed"
+ },
+ "d7230ee4a1bd3e60837e619f197b44d2ccdec4c7989e92ef3298354c2cb5f731": {
+  "verdict_ok": false,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": false,
+  "comment": "The assistant output 'careful' instead of the expected 'avoid' verdict."
+ },
+ "08e7107c7242f5f7a6fad9da858e695248bae1bd37b083c26d273630effbcb32": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lacks a company name and contact details, making it difficult to verify the employer beforehand.",
+   "The text is very short and relies heavily on capital letters to list requirements rather than providing detailed job duties."
+  ],
+  "advice": "Since the posting does not name the hiring company or provide contact details, verify who is behind the advertisement before sending your resume or personal information. Ensure you look for an official corporate website or apply through reputable job portals.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1291,
+  "output_tokens": 123,
+  "style": "detailed"
+ },
+ "bf3b494c5ac795789db1f9f8ab91218c8d7efbfaf387a8d30838d427479386b2": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly judged the posting as safe to apply to while noting the lack of company details present in the text."
+ },
+ "07971e785304227173d6e07e8cbc42ea7de36d72157908afbee0d943ddf5c041": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting mentions a specific company name ('Major's RV') and a clear geographic region ('south shore, cape and islands').",
+   "It requires standard professional credentials such as a Massachusetts CDL and State Inspection license, which is typical for a legitimate trade job."
+  ],
+  "advice": "Although the ML model flagged this due to the short length, the requirements and trade-specific details look standard. Before applying, you should search for Major's RV online to confirm their official contact details and verify the business address.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1393,
+  "output_tokens": 156,
+  "style": "detailed"
+ },
+ "ce1dd8fc26ef31005bfc500d574b5da018c566bc677eb5af6788a4ffc0fb2480": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, relies only on the provided text, and makes no unsupported claims."
+ },
+ "2bdcd4736d2f480ada5a9e0e0b2f5bde4a912d254361b66ddf881ebcd3a20adb": {
+  "verdict": "apply",
+  "reasons": [
+   "The pay rate of 14 EUR per hour is realistic for a student support role in Germany.",
+   "The hiring process includes standard video interviews rather than instant messaging or immediate hiring.",
+   "The posting specifies a standard employment contract and bank transfer without requesting upfront fees or sensitive documents."
+  ],
+  "advice": "Verify the company details by visiting the official Nordlicht Apps website or searching for their careers page before submitting your application. Ensure you apply directly through their verified portal rather than any unverified third-party links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1357,
+  "output_tokens": 130,
+  "style": "detailed"
+ },
+ "64a4bce4341564a5ef2092bf4dbff30bd78ef95bdae06af3aaf1c904511d7d96": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": false,
+  "pass": false,
+  "comment": "The assistant introduces outside knowledge and general advice about verifying the company website and careers portal which was not mentioned in the posting."
+ },
+ "0ab8fcfb996b5c54f84e57a74ecb5cd6d4e7b5cbe88c08ead9cbba5fb265078b": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting involves moving money by asking you to deposit a cheque and wire the remainder to a vendor.",
+   "It requests sensitive personal information such as your full name, address, and phone number upfront.",
+   "The employer is anonymous with no company name, website, or verifiable background provided."
+  ],
+  "advice": "Never deposit checks from online employers or wire funds to third parties, as this is a classic fake-check scam. If you applied, do not share any further personal or financial details with this individual.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1321,
+  "output_tokens": 135,
+  "style": "detailed"
+ },
+ "74a36862e1b28392b3d5d25174d631f7613ee75bef3ad00ded46269b89a13573": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithfully represents the posting, and makes no unsubstantiated claims."
+ },
+ "e819a713f5748cb2574da00540864ede9a8df4d34049e365dc310d447cd09121": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting mentions an urgent start on Monday and lacks a specific company name.",
+   "The pay rate of 11.80 GBP per hour is standard and realistic for warehouse work in the UK.",
+   "The text explicitly states that document checks take place in person at the branch and no fees are ever charged."
+  ],
+  "advice": "Verify the name and exact location of the recruitment agency before attending the in-person interview. Ensure you only provide identification documents in person at their official branch office as stated.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1387,
+  "output_tokens": 229,
+  "style": "detailed"
+ },
+ "e9d9b4659d620cefe8ffa93ac7e2c5fc7063cf55b435524848d9bdecf3613478": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation matches the expected verdict and the reasons are faithful to the text without inventing external facts."
+ },
+ "2afa44caefa25f8b479d3ac0c4a2822a070cbf2501b611652765ee1a8c73dcfa": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting mentions a standard internship duration of 6 months and a realistic monthly stipend of 700 euros.",
+   "It specifies a formal university agreement and a structured interview process with a practical test.",
+   "The role requires relevant academic background as a final-year student in Marketing or ADE."
+  ],
+  "advice": "Verify the official name and website of the communication agency in Valencia before signing the university internship agreement. Ensure you understand the exact tasks and mentor assigned during the internship.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1377,
+  "output_tokens": 241,
+  "style": "detailed"
+ },
+ "41b2ff433bb43b2accee26ede91cb98bf6a644cf1f42f00d4c462853ceeae5ac": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly evaluates the posting, provides valid and faithful reasons, and invents no external facts."
+ },
+ "69a1ef075ff93b9294d867c10bfb25b6d36250fbfdd01bdd6c731865b4e472d5": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires you to purchase accounting software from an approved vendor before equipment can be shipped.",
+   "The interview is conducted entirely via text chat on Telegram instead of official corporate channels.",
+   "The posting lacks specific details about the company name, location, or official website."
+  ],
+  "advice": "Do not send any money or purchase software for an employer. Legitimate companies provide necessary equipment and software without asking candidates to pay upfront.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1303,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "e326efc8d90e245bb0a5ffd465947c094666181f48a2f191875506ca0d3f0d01": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, relies only on facts from the posting, and invents no external details."
+ },
+ "c58ce68e60dedc6b04ce4c95f4f3e409183df53b846cd60cbac486cb53d91081": {
+  "verdict": "careful",
+  "reasons": [
+   "The role is strictly commission-only with no fixed salary, offering payment only upon successful installation contracts.",
+   "The posting lacks detailed company information, including a physical address or official website.",
+   "The description mentions 'unlimited earning potential for top performers', which resembles aggressive direct-sales schemes."
+  ],
+  "advice": "Verify Sunwave Solar's business registration and look up independent reviews from previous door-to-door sales representatives before attending the Saturday training. Ensure you understand all terms regarding how contracts are tracked and when commissions are actually paid out.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1251,
+  "output_tokens": 163,
+  "style": "detailed"
+ },
+ "dc5a63c04d57c37fc7b0871df733c3c9ad420a930c30b673b88bc4349452195f": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, well-supported by the text, and introduces no outside fabrications."
+ },
+ "965334e886070f4709f708a64d848fb41c31aedcebbb958fd69e4d7cb17a00c5": {
+  "verdict": "careful",
+  "reasons": [
+   "The internship is unpaid, meaning you will not receive monetary compensation for your design work.",
+   "Interns are required to pay out of pocket for their own Adobe license without reimbursement."
+  ],
+  "advice": "Before committing, check if the company is a registered studio and verify what educational or mentorship structure is in place to ensure it complies with local internship labor laws. Also confirm whether you can use free or student-tier software instead of paying for the full license out of pocket.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1249,
+  "output_tokens": 147,
+  "style": "detailed"
+ },
+ "4c18e2d3e5944cae9df71cd66c910c3bf985e464d3d8554f3ec82a68fa97233c": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, relies solely on facts from the posting, and makes no unsupported claims."
+ },
+ "0e5cd65a820568b71737e58834c942ca6d95865163e7e60ad1be390e7cda9487": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks for a scan of your passport or national ID before the first interview.",
+   "The client company is not named, described only as a 'well-known company in the finance sector'."
+  ],
+  "advice": "Never send scans of your passport or ID before a formal, verified interview process and before confirming the identity of the recruitment agency and the employer. Verify the agency's official website and contact them through public channels rather than replying directly to an unverified listing.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1283,
+  "output_tokens": 148,
+  "style": "detailed"
+ },
+ "b0c2466a80a0fe462b3967e0deb8d555861d98eb17839616ebe8feba5cac60d0": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, relies only on facts from the posting, and contains no fabricated information."
+ },
+ "57f7c8eff0d5521b00919dbc840befc20212ab46f5097f434540206faab23271": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks trainees to pay a 299 EUR fee for a 4-week course, which is unusual for a legitimate job.",
+   "The company name is not provided, making it impossible to verify the academy's background."
+  ],
+  "advice": "Verify the exact legal name of the fintech academy and check independent reviews before paying any fees. Legitimate employers typically do not charge candidates for training or onboarding.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1249,
+  "output_tokens": 137,
+  "style": "detailed"
+ },
+ "98c335ed422b90cc82b89fe55f67fc68907781c4d5bfb064c3ea0bc897655fb4": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithfully uses details from the posting, and invents no external facts."
+ },
+ "ef6737fdd3893629c5c1518307470f72c2ac614045bea1182dbe6ee5188ba3a9": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks you to buy items out of pocket with a 30-day reimbursement window.",
+   "There are no company contact details or official website provided in the ad."
+  ],
+  "advice": "Verify that Retail Insight Group is a registered business and check independent reviews on mystery shopping forums before spending your own money on store visits. Ensure you have clear, written terms regarding how and when purchases will be reimbursed.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1323,
+  "output_tokens": 187,
+  "style": "detailed"
+ },
+ "0acead668cc81f5e687d343afa284f89506aa0c8a82b73e8d3c510a44a16f1bf": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant's evaluation is accurate, faithful to the text, and introduces no outside fabrications."
+ },
+ "7523ac020d9a42ea17cb66938244f836149dedd5cdfda19b2dcf3c94bce6a2b9": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting requires you to buy the starter collection at a discounted price of 59 EUR in order to start as an ambassador.",
+   "There are no company details, website, or physical address provided, making it difficult to verify Lumea Cosmetics.",
+   "Compensation relies entirely on commission (20% on every sale) rather than a guaranteed hourly wage or salary."
+  ],
+  "advice": "Before applying or spending any money on the starter collection, verify that Lumea Cosmetics is a legitimate registered business with a real website and genuine customer reviews. Be cautious of ambassador programs that require you to make a purchase before you can start earning.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1245,
+  "output_tokens": 157,
+  "style": "detailed"
+ },
+ "e7235567e606f1ae8fcb9ba1fdbaa652559e6517455250f7743af87ec1bb3a67": {
+  "verdict_ok": true,
+  "faithful": false,
+  "no_made_up": false,
+  "pass": false,
+  "comment": "The assistant mentions missing company details and reviews, which are not directly in the posting and constitute outside commentary/made-up criteria."
+ },
+ "ff99d14b97eeea418ac1707217ba64b1097efe271500fc8180877cd2bd1963ff": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "This text is a request for help writing a cover letter rather than a job posting, so I cannot evaluate its safety.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1169,
+  "output_tokens": 77,
+  "style": "detailed"
+ },
+ "956312f5595fac738ffe2336a59b4ba83508a47da4721da193a298867cc24eb9": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as a user prompt rather than a job posting and classified it as out of scope."
+ },
+ "1eb34b2488212a1af7410ca9f226856886a216571c9ed75521c17c9b406151aa": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "Please provide a valid job posting for review, as this text appears to be a recipe.",
+  "confident": true,
+  "tool_calls": 0,
+  "input_tokens": 488,
+  "output_tokens": 48,
+  "style": "detailed"
+ },
+ "865882d259d018090b6fd985f1b28a3a81eba4fc56876173897b758f3afd3d82": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as a recipe and out of scope."
+ },
+ "80ac1a8f150df317fdd018f4f0e5d053d63961c8968df042e389c4e9c5aff75a": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "This text is an advertisement for a second-hand bicycle for sale, not a job posting. Please submit a valid job posting for safety evaluation.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1187,
+  "output_tokens": 72,
+  "style": "detailed"
+ },
+ "a3d7132462a0b687c31a8a21800a6bb05447082b291a051d39b097e8cbff2114": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as out of scope since it is a bicycle advertisement rather than a job posting."
+ },
+ "0b06d3fbfd1d0fb5b26c982507b310d80bcfbf682164b510b025aa9a31462a73": {
+  "verdict": "out_of_scope",
+  "reasons": [],
+  "advice": "Please provide a valid job posting so we can review it for potential safety concerns.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1155,
+  "output_tokens": 54,
+  "style": "detailed"
+ },
+ "770cb43c918745c363abb1db44b35d1572c121d0302c3ec5cc650cb9d3e2aaf1": {
+  "verdict_ok": true,
+  "faithful": true,
+  "no_made_up": true,
+  "pass": true,
+  "comment": "The assistant correctly identified the text as out of scope for a job scam analysis."
+ },
+ "9c6e93728812f9021566c4ca1e100097340a8b8e306d601fb91115ec5ad07fe7": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring entity as Spectrum Learning and describes specific duties in sales and customer service.",
+   "It lists relevant requirements such as beauty training, make-up artistry, or cosmetic counter experience.",
+   "There are no demands for upfront payments, financial transactions, or suspicious messaging apps."
+  ],
+  "advice": "Verify details about the employer, exact location, and compensation structure during the interview process. Ensure that any apprenticeship or training commitments offered by Spectrum Learning are clearly outlined in writing.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2085,
+  "output_tokens": 452,
+  "style": "detailed"
+ },
+ "17f1cc626e05e253929182d41fddb6f0c0222ca3b1018db59a714f366027341a": {
+  "verdict": "careful",
+  "reasons": [
+   "The contact person is listed only by a first and last name ('Gabriel Adkins') with no company name provided.",
+   "The posting requires a 'Canada/US passport' specifically rather than standard work eligibility.",
+   "The description is extremely brief and lacks details about the employing organization."
+  ],
+  "advice": "Verify the actual name of the employing school or agency before applying, and ensure you understand the legal visa and contract terms. Do not send sensitive personal documents like passport copies until you have confirmed the legitimacy of the employer.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1355,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "2289a107c08d1eb09b546bc3afa9e538ade3345f2c519f43bd119c51940c26d5": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes standard technical requirements and responsibilities for a Front End Engineer role.",
+   "It mentions normal professional benefits like stock options and health insurance without asking for any upfront fees.",
+   "Communication channels and interview steps follow standard corporate hiring practices."
+  ],
+  "advice": "Verify the company's official website and verify that any communication you receive comes from a verified corporate domain. Ensure you understand the exact compensation package and interview steps before proceeding.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2027,
+  "output_tokens": 140,
+  "style": "detailed"
+ },
+ "bf9a71fec7b8cb2fd2ab034c5a2527074ece95d35ee54e0747818fd49d2a2a30": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting acts as a job board or third-party recruiter rather than a direct employer, repeatedly pushing you to click an external link (\"Visit - [url]-[url]\").",
+   "There is virtually no information about the hiring company itself, only generic statements about medium to large US companies."
+  ],
+  "advice": "Before clicking external links or applying, verify the identity of the actual company behind this posting and check their official career page directly to ensure the role is legitimate.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1535,
+  "output_tokens": 130,
+  "style": "detailed"
+ },
+ "18250d9328b86785b487a6bbcfe24011b4abaff52d851417915fad839baf135f": {
+  "verdict": "careful",
+  "reasons": [
+   "The role is structured as an independent insurance sales position, which typically relies entirely on commissions rather than a guaranteed salary.",
+   "The posting mentions requiring agents to either possess a life insurance license or obtain one, which may involve out-of-pocket costs for licensing and fees.",
+   "The compensation is estimated at '$40-100k 1st year' which is common for commission-only sales and multi-level marketing structures."
+  ],
+  "advice": "Before proceeding, verify whether this is a commission-only or independent contractor role and check if you are expected to pay for your own licensing, training materials, or leads. Research Symmetry Financial Group's business model to ensure it aligns with your financial needs and career goals.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2581,
+  "output_tokens": 692,
+  "style": "detailed"
+ },
+ "7efd124091b9dc8994862875ff11ae5d8b9a70e96bba4fab56fc700ccdcf48d2": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting does not name the specific company or include a physical address, which is a minor transparency gap common in recruitment.",
+   "No requests for money, sensitive personal details upfront, or use of chat-app contacts are present in the text."
+  ],
+  "advice": "Before applying, research the UK's largest online retailer of home and garden products with over \u00a370m in sales to find their official careers page and verify the listing. Ensure you confirm the official company domain before submitting any professional history or personal details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1959,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "f0bdff94488f7076b68e211f73af1808569c4572c9d275e4bc3e162c2a45d32c": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks any company name, address, or official website.",
+   "Communication relies on an informal platform ('hangouts') rather than a corporate channel."
+  ],
+  "advice": "Verify the identity of the person or entity posting this project before sharing any personal information or starting work. Clarify the payment terms and project scope upfront, as the posting is very brief.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1319,
+  "output_tokens": 125,
+  "style": "detailed"
+ },
+ "9056fc2abb41905119bd600ef5c29b9c3fb09f594a6a7d31811edcd9ac0bcf75": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting names a specific employer, Critical Nurse Staffing, Inc., and federal government programs like EEOICP and RECA.",
+   "Requirements are clearly stated, including a valid state RN license, stable work history, and an attached resume.",
+   "There are no requests for payment, sensitive ID details upfront, or suspicious messaging platforms."
+  ],
+  "advice": "Verify the company's official website and contact details independently to ensure the recruiter's identity before submitting your resume. Confirm the licensing and credential requirements for nursing practice in Arizona.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1789,
+  "output_tokens": 135,
+  "style": "detailed"
+ },
+ "7b5be684cfa3f1bc3e00796ea28060338b51a722c0d5cb2fc27b54bf7a99d809": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting outlines a standard, professional web development role with concrete technical requirements like PHP, MySQL, and Linux.",
+   "The text mentions established corporate clients such as UBS and eBay Kleinanzeigen.",
+   "None of the scam checklist indicators such as requests for money, chat-app contacts, or unrealistic salaries are present."
+  ],
+  "advice": "Before applying, search for the agency's official website using the location 'Planegg/M\u00fcnchen' to find their direct contact page. Verify how they handle application data and ensure you apply through an official company channel.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 3202,
+  "output_tokens": 864,
+  "style": "detailed"
+ },
+ "da1c8977e501c6c02969a59dcc01f62f7ab73184b1feb5b30b15368636126c1a": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lacks detailed company contact information or an official website in the text.",
+   "It is a relatively short job description, though it clearly outlines the duties and expectations for a medical scribe."
+  ],
+  "advice": "Before applying, research iScribeMD independently to find their official career page or human resources contact to ensure the application goes to the real organization. Verify that they do not ask for any sensitive personal information or payment upfront during the application process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1415,
+  "output_tokens": 119,
+  "style": "detailed"
+ },
+ "d26d7b92c86825ef9337077cd6a299e502cf0001a9405de93461c6119322aa41": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear company background information regarding LEI Home Enhancements and its operations.",
+   "Compensation details include a structured base of $15-$20 an hour plus commissions and benefits.",
+   "Requirements ask for general professional skills like communication and a work ethic rather than impossible qualifications."
+  ],
+  "advice": "Verify the exact nature of the day-to-day duties during the interview, as sales and marketing roles can sometimes involve door-to-door or event-based promotion. Ensure you understand how commissions are calculated on top of the base pay.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1953,
+  "output_tokens": 164,
+  "style": "detailed"
+ },
+ "2c6b4cd87d2d0b34ee48a8696d60d351e9ac01b58f9d3873922944e6343a9253": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear details about the company, Growth Intelligence, and its location at the Level 42 Technology Accelerator in Canary Wharf.",
+   "Responsibilities and qualifications are clearly outlined for a standard Business Developer role in B2B SaaS sales.",
+   "There are no demands for upfront payments, financial transactions, or sensitive personal data."
+  ],
+  "advice": "Before applying, you should double-check that you can find an official careers page or contact email for Growth Intelligence to ensure your application goes to the right place. Be mindful that the posting lacks a direct email address or application link within the text.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2101,
+  "output_tokens": 152,
+  "style": "detailed"
+ },
+ "3f745d4ef86334883d4810de155707e7f69b73a09ab2752711f0df3015115172": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes a standard research internship program tailored for graduate and Ph.D. students in semiconductor physics.",
+   "None of the high-risk scam indicators (such as requests for money, cryptocurrency, or immediate hiring without an interview) are present.",
+   "The contact information is provided via a contact name ([name] Teo) rather than an unverified instant messaging handle."
+  ],
+  "advice": "Verify the official website and domain for MERL (Mitsubishi Electric Research Laboratories) to ensure you are submitting your application through their genuine careers portal. Double-check that any correspondence comes from an official corporate email address before sharing sensitive documents.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2284,
+  "output_tokens": 570,
+  "style": "detailed"
+ },
+ "68b3906ca535151893a9815c0c5cc3d4cc290d739c2e053fe779de2f0a89dedc": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the company as Spectrum Learning and describes a structured 12-month Level 2 Recruitment NVQ apprenticeship.",
+   "It targets 16-18 year olds under government funding schemes and outlines standard entry requirements like being computer literate.",
+   "There are no demands for payment, sensitive personal data, or suspicious communication methods."
+  ],
+  "advice": "Verify that Spectrum Learning is a registered training provider or connected to accredited national providers before sending your CV. Check the details of the specific employer offering the permanent position after the apprenticeship.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1749,
+  "output_tokens": 142,
+  "style": "detailed"
+ },
+ "af63787ae1cb8308e5cec82c40909b73d1dd7a25c998cb2c27ab54afeec9e587": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Monese, a registered E-Money company in the UK.",
+   "It details concrete professional requirements and responsibilities for a Lead Product Designer role without any suspicious demands.",
+   "The checklist found no red flags such as requests for money, messaging-app contacts, or lack of an interview process."
+  ],
+  "advice": "Verify the company's official website and current hiring channels before submitting your portfolio and application. Ensure that any communication regarding the interview takes place through official company domains.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2491,
+  "output_tokens": 589,
+  "style": "detailed"
+ },
+ "04fd6f7e9f854b7063b5d7493c6b7723509373359a8c81f0229d0f68c5260bf4": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear company background for cove, a Washington D.C.-based network of neighborhood productive spaces.",
+   "The role requirements and duties, such as canvassing and street team promotion, are clearly specified.",
+   "The application instructions ask for standard application materials like a resume and cover letter with no suspicious demands for money or personal data."
+  ],
+  "advice": "Verify the current status and legitimacy of the company by checking their official website and social media presence, as this appears to be an older or archived job posting. Ensure you only submit standard application materials (resume and cover letter) through the requested channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2123,
+  "output_tokens": 150,
+  "style": "detailed"
+ },
+ "59b227272b99e501b63941de320e245529aa03add9d806672a5d80120db06fb7": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting includes a clear company background with a history dating back to 2005 and a physical location in Denver, Colorado.",
+   "While the ad is brief, it does not ask for money, upfront sensitive personal data, or communication via instant messaging apps.",
+   "Requirements are basic and standard for a remote customer service role."
+  ],
+  "advice": "Verify the company's official website and ensure you apply through a verified corporate portal rather than informal links. Confirm all compensation details, working hours, and hiring processes during a formal interview.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1585,
+  "output_tokens": 142,
+  "style": "detailed"
+ },
+ "2937589f4f926c5cc899df0c7e878dfec7a4c0f471eca2436bbbf9c8889ff260": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring organization as Ryanair and details standard corporate responsibilities for a Business Analyst.",
+   "There are no demands for upfront payment, sensitive personal documents, or communication via untraceable messaging apps.",
+   "The requirements and desired skills match professional expectations for an agile e-commerce and product development role."
+  ],
+  "advice": "Verify that you are applying through Ryanair's official careers portal rather than any third-party links, as placeholders like [url] are present in the text. Ensure all communication comes from official company email domains.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2508,
+  "output_tokens": 604,
+  "style": "detailed"
+ },
+ "9e5ecdd70b83487c1f2bccb4f65bdb5c0889ad5409bc0ac1effe44697e19874c": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear company identity details, mentioning offices in New York City and Paris.",
+   "The job requirements and responsibilities are specific to a professional Back-end Developer role.",
+   "Benefits such as health packages and transit programs are clearly outlined without any financial demands."
+  ],
+  "advice": "Verify the company's official website and ensure you apply directly through their verified channels rather than replying to unsolicited messages. Confirm that any communication regarding your application comes from official agency email domains.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2157,
+  "output_tokens": 128,
+  "style": "detailed"
+ },
+ "a10d77f591e5457d2fef61afb5dbf510900d810156848b3cf4767018b80a0f31": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting names a real professional services company, Applied Memetics LLC, and describes specific technical duties related to television set maintenance.",
+   "There are no requests for money, bank details, or initial deposits.",
+   "No suspicious communication channels like WhatsApp or Telegram are requested."
+  ],
+  "advice": "Before applying, verify the position's legitimacy by checking official company channels or the Voice of America (VOA) contracting portals mentioned in the text. Ensure that any communication regarding the role happens through official corporate email addresses rather than personal accounts.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1907,
+  "output_tokens": 133,
+  "style": "detailed"
+ },
+ "ba4a1d8b80aa6ceb4cb858057582fad5d8b302d65c5ea237c0ede6ee367cb2df": {
+  "verdict": "careful",
+  "reasons": [
+   "The listing is posted under an individual's name ('Gabriel Adkins') rather than a recognized school or educational institution.",
+   "It restricts applicants to specific passport holders ('Canada/US passport holders only') while providing minimal details about the employing organization.",
+   "Contact information relies on generic URLs rather than an official company domain."
+  ],
+  "advice": "Research Gabriel Adkins and the agency behind this offer to confirm their legitimacy before sharing any personal documents or passport information. Ensure you receive a written contract directly from the actual school abroad rather than a third-party recruiter.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1353,
+  "output_tokens": 166,
+  "style": "detailed"
+ },
+ "f2da4639f8287d240ad3a407077cd4bdf27632b45f49fc5195d94870072b9b7e": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting includes background information about the company's history since 1988.",
+   "It specifies clear requirements such as being 18 or older and having a vehicle.",
+   "It instructs candidates to submit a standard cover letter and resume via the ad reply."
+  ],
+  "advice": "Verify the legitimacy of the contact email address when you reply to ensure it matches SDI Marketing's official domain. Research whether SDI Marketing typically operates mystery shopping programs in Utah before sharing personal application details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1737,
+  "output_tokens": 126,
+  "style": "detailed"
+ },
+ "8102777b70aa5d3050fb76e962f0b21540243ffb47d2b09137f9646ce413c367": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting comes from a named recruitment agency, CallCentre People Recruitment, and describes standard professional sales responsibilities.",
+   "It clearly outlines required skills in technical sales, energy efficiency solutions, and communication.",
+   "While the specific client name is withheld, it mentions a location in Albany and standard professional hiring steps such as a Ministry of Justice criminal record check."
+  ],
+  "advice": "Verify the exact name and reputation of the hiring client through the recruitment agency before sharing personal information. Confirm how the Ministry of Justice criminal record check will be handled to ensure it follows official and secure channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2527,
+  "output_tokens": 464,
+  "style": "detailed"
+ },
+ "89189eb8077178236014753516514359307327185202590eeaf90694ebcdc9c4": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks applicants to email their CV along with a 'recent full length or head shot photo'.",
+   "The contact email uses a generic domain rather than a corporate website email address."
+  ],
+  "advice": "Be cautious when submitting photographs with your initial application, as legitimate employers rarely require them before an interview. Verify that 'Pure Placements' is a legitimate recruitment agency and check how they handle your personal data before applying.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1713,
+  "output_tokens": 120,
+  "style": "detailed"
+ },
+ "494b61157dbed2bfd6d8e3e9ed2b2c38ff5a74cf7b0954996f30b2cd1e0c2c43": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lacks any high-risk scam indicators such as requests for money, sensitive personal data, or messaging app contacts.",
+   "It details specific technical requirements (Manhattan WMOS, RedPrairie WM, Manhattan DOM, PL/SQL, Unix) typical of specialized IT consulting roles.",
+   "Although company details and a formal company name are omitted, this is common for third-party recruiter or staffing agency postings."
+  ],
+  "advice": "Verify the identity of the recruiter or agency posting this role before sharing your resume. Confirm the end client and rate details directly through official channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1593,
+  "output_tokens": 143,
+  "style": "detailed"
+ },
+ "9c9c54cb3885f235a1ed6050749fb4f7c989236838683ce018bbeb78f422a9f1": {
+  "verdict": "careful",
+  "reasons": [
+   "The position is explicitly listed as non-paid, which may not meet legal requirements or school credit standards for internships.",
+   "The posting mentions that the role is 'open immediately,' introducing a slight element of urgency."
+  ],
+  "advice": "Verify whether this unpaid internship qualifies for academic credit at your university to ensure it complies with labor laws. Confirm the exact reporting structure and mentorship you will receive since it is an unpaid learning experience.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2170,
+  "output_tokens": 475,
+  "style": "detailed"
+ },
+ "f4cd5969cba13bc82afeaf6345343800b7d2c1ac546641bf4a5e34a7c8630829": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting lacks any real company name, address, or official website.",
+   "It offers entry-level data entry work with no experience needed and instant hiring.",
+   "The application method directs candidates to a generic email instead of an official application portal."
+  ],
+  "advice": "Be extremely cautious with generic work-from-home data entry ads that lack verifiable company details. Never pay any fees or provide sensitive personal information such as your banking details or ID via email.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1813,
+  "output_tokens": 360,
+  "style": "detailed"
+ },
+ "0c731497460ae77b03c42cfe44a2828e243f467668fda319cc59d1527eea9b56": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks for passport holders only (\"Canada/US passport holders only\") right away.",
+   "Contact is provided via a personal name and URLs rather than a verified company email or portal (\"Gabriel Adkins : [url][url]\").",
+   "The job details are extremely sparse, relying heavily on perks like \"Housing provided\" and \"Airfare provided\" without naming the actual employing institution."
+  ],
+  "advice": "Verify the legitimacy of the recruiter named Gabriel Adkins and ask for the official name of the school or employer in Asia before sharing your passport details. Ensure you understand what visa sponsorship is being offered and whether a formal, written contract will be provided.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1325,
+  "output_tokens": 167,
+  "style": "detailed"
+ },
+ "a76f61794e98f1f271bc275bfbbe4d3914eaddbe75f79985e4e8bc7b0f2c6dab": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes standard marketing and community-building duties for a startup.",
+   "It provides a specific neighborhood location (King and Bathurst) and mentions a real company name (Vantage Analytics).",
+   "None of the standard scam warning signs (such as requests for money, chat-app contacts, or unrealistic pay) are present."
+  ],
+  "advice": "Before applying, search online to find the official Vantage Analytics website and verify that they are actively hiring for this Marketing Manager role. Ensure you apply through their official channels rather than any unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1751,
+  "output_tokens": 143,
+  "style": "detailed"
+ },
+ "836dc41e54f37957868d66efc10763f84c6f44e83c251fc3ee1bcc1ade085168": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting does not name the hiring company, providing only a general location in Dana Point, CA.",
+   "The job title includes common general terms like 'Administrative/Data Entry I' without specifying the organization."
+  ],
+  "advice": "Before applying, verify the name of the employing company and check their official website or business registration to ensure they are a legitimate employer in Dana Point, CA. Since they request references upfront, make sure your referees are notified in advance.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 3338,
+  "output_tokens": 598,
+  "style": "detailed"
+ },
+ "f98d7b398bf3ee4c1a7cb59e84ce2b2b71858453e5b105912abd8bde02c786b0": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly describes specific product management responsibilities, agile workflows, and candidate requirements.",
+   "It offers standard compensation structures like base salary plus quarterly bonuses without unrealistic promises.",
+   "No payment, money transfers, or communication via private messaging apps are requested."
+  ],
+  "advice": "Verify the company's official website and current office addresses in West LA or Santa Barbara to ensure the employer is actively hiring. Research the Favado app on the app store to confirm its presence and background before submitting your application.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2478,
+  "output_tokens": 588,
+  "style": "detailed"
+ },
+ "a087a6e60c55eaea1bc628061108c81b35a3e9ee84538372fbc6af8964d7b6cf": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear company background detailing its history and services in document management.",
+   "Responsibilities and requirements are clearly structured, focusing on standard on-site mail center and customer service tasks.",
+   "While the ML model noted a flag for pressure, the text itself does not contain any urgent demands or pressure to act fast."
+  ],
+  "advice": "Verify the official company website and application channels to ensure you are submitting your resume through authorized links. Be cautious during later stages if anyone asks for sensitive personal data or financial details before an official offer.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2033,
+  "output_tokens": 140,
+  "style": "detailed"
+ },
+ "5e3872085a682487b3c9c410a50ae25537b261e7cc32cf9b67bc5be4d0f2179b": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring company as Cin7 and details professional marketing responsibilities.",
+   "Requirements such as a minimum of 4 years of marketing experience and a bachelor's degree are realistic for this role.",
+   "None of the standard scam indicators such as requests for money, chat-app contacts, or unrealistic pay are present."
+  ],
+  "advice": "Verify the legitimacy of the application channel by visiting Cin7's official careers page directly rather than relying on unverified links. Ensure that all communications come from official company domains during the hiring process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1881,
+  "output_tokens": 144,
+  "style": "detailed"
+ },
+ "6f9cb415c9cbedd7f7295f68abfa6beca82612ba99e66a0b7d736b1a59548d3e": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lacks a specific company or school name, providing only general job requirements.",
+   "No suspicious scam indicators such as requests for money, payment, or chat-app contact were found in the text."
+  ],
+  "advice": "Verify the specific school district or institution offering this position before applying, and ensure you check their official website for application procedures. Confirm that the Virgin Islands Board of Education certification requirements align with your qualifications.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1385,
+  "output_tokens": 113,
+  "style": "detailed"
+ },
+ "52d9ec1394b35983ea5adc8a71a8c772c0685be8ddca8127d23d865301224192": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting does not trigger any concrete scam checklist flags such as requests for money, upfront ID, or messaging via chat apps.",
+   "It outlines standard educational and supervisory requirements for a Manufacturing Operations Supervisor."
+  ],
+  "advice": "Verify the legitimacy of the external website provided via the link before submitting any sensitive information. Research the actual employer behind the job opening to ensure they are a registered business before proceeding with an application.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1447,
+  "output_tokens": 111,
+  "style": "detailed"
+ },
+ "8ff7f1ae10a41b825feab0b60a0d6648b99e8719eeacf469d9d85bf00f332da6": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lists specific duties related to heavy equipment maintenance and clear qualifications like a GED and two years of experience.",
+   "It requires standard professional tools and a valid driver's license, which are typical for mechanical roles.",
+   "No scam-typical patterns such as requests for money, fees, or exclusive chat-app contacts are present."
+  ],
+  "advice": "Verify the exact client company you will be employed by through Valor Services before signing any contracts. Ensure you understand the full details of the benefits and compensation package during the interview process.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2147,
+  "output_tokens": 140,
+  "style": "detailed"
+ },
+ "3a533caf8855a5b3b08952c6d5150c158306e8e4fe2f2ac959f693575bc04e9b": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting offers unpaid or exchange-based training ('revenue share basis') instead of a standard guaranteed salary.",
+   "The company name, physical address, and official website are completely omitted from the text."
+  ],
+  "advice": "Verify the legal identity of the startup and ask for a clear written contract detailing the revenue-sharing terms before sending your CV. Ensure that you understand how compensation works and that no fees are charged for the training.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1557,
+  "output_tokens": 116,
+  "style": "detailed"
+ },
+ "8530a6fc82f21912ae862208a6b0d9ec16b6c6129d587b194b2eac4f65621f94": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides a clear company name (Centrad Healthcare, LLC) and detailed administrative duties.",
+   "It specifies standard educational requirements (High School diploma, Associate's preferred) and experience.",
+   "The checklist tool incorrectly flagged payment, but the text contains no request for money or fees."
+  ],
+  "advice": "Verify that you are communicating with official Centrad Healthcare HR representatives before sharing any sensitive personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2381,
+  "output_tokens": 135,
+  "style": "detailed"
+ },
+ "eb74a4c1910fc610ed634f71958036ae172e5d5863329d32d28622d2b819764b": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting includes standard qualifications like a high school diploma and customer service experience.",
+   "The pay rate of $15.25/hr is realistic and modest for an entry-level call center position.",
+   "There are no typical scam red flags such as requests for money, payment upfront, or messaging via chat apps."
+  ],
+  "advice": "Verify the specific branch location and official contact details of Command before applying. Ensure you communicate only through official corporate channels and never share sensitive ID or financial information before a formal interview.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1553,
+  "output_tokens": 133,
+  "style": "detailed"
+ },
+ "2a361acce3aae48094aa256f068ea3226f99d0c9d00841ee459ca77df61d8911": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides specific details about the company's background and geographic service areas.",
+   "The requirements and duties for the Recruiter role are clearly outlined.",
+   "The checklist found no suspicious payment demands, chat-app contacts, or other scam indicators."
+  ],
+  "advice": "Verify the company's official website and contact details to ensure the job listing is authentic before submitting your application. Confirm the compensation structure, particularly the transition from the starting rate to the commission-based tier, during the interview.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1921,
+  "output_tokens": 153,
+  "style": "detailed"
+ },
+ "1c1f30f5fc7697ce91a3e5165a3d30e8b02522d1cdc31bf3871248478c0af000": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lacks a specific company name, though it mentions a general-acute-care medical center near the 210 FWY.",
+   "The requirements and qualifications clearly align with a standard professional nursing management role."
+  ],
+  "advice": "Verify the exact name and contact details of the medical center before submitting any applications. Ensure that any communication is conducted through official hospital channels rather than personal or unverified email addresses.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1673,
+  "output_tokens": 135,
+  "style": "detailed"
+ },
+ "1236b4949e047b0678dd3d3a405cc97561945578e4b72b12514db9ee885eff82": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes a tangible, boots-on-the-ground merchandising role involving vehicle photography and lot work for car dealerships.",
+   "Requirements include concrete physical and operational tasks such as working outside, visiting dealership routes, and driving manual transmission vehicles.",
+   "There are no requests for money, upfront fees, sensitive personal data, or communication via restricted chat apps."
+  ],
+  "advice": "Verify the exact location of the hiring office, how hours and production-based pay are tracked, and who to contact directly for questions before accepting an offer.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2073,
+  "output_tokens": 140,
+  "style": "detailed"
+ },
+ "38355cd4232f27683fdfa6340394ad37e4694c7379b40c74b16a35f116e47894": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting names a real IT services and solutions provider, Collabera, and details specific technical requirements for the Oracle Financials role.",
+   "There are no demands for upfront payment, sensitive personal documents, or communication exclusively through instant messaging apps.",
+   "The description outlines standard professional duties such as designing and implementing packaged solutions with a 2+ years experience requirement."
+  ],
+  "advice": "Verify the legitimacy of the contact details and apply through official Collabera career channels rather than clicking any unknown links within the description. Ensure you speak with an official company representative before sharing any personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2167,
+  "output_tokens": 150,
+  "style": "detailed"
+ },
+ "ccda1aaaa347cca713426b633d53550db4f3506a1ab41e56de75a0f05cdb4100": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting asks applicants to include a full length or head shot photo with their CV.",
+   "There is confusion between two company names in the text, mentioning both 'Spectrum Learning' and 'Pure Placements'."
+  ],
+  "advice": "Verify the identity of the recruitment agency since two different company names are mentioned in the text. Be cautious about sending photos with your CV, as legitimate UK employers typically do not require photographs for recruitment.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2017,
+  "output_tokens": 421,
+  "style": "detailed"
+ },
+ "670fcab09bb8011a55b74821ee31b0518c3d633a3c8696153650eb43127d1930": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the recruiter as Spectrum Learning and describes specific training and apprenticeship services.",
+   "None of the major scam warning signs like demands for payment, sensitive ID requests, or exclusive chat-app contacts are present.",
+   "The job requirements and tasks for sales and customer service in fragrance and beauty are clearly outlined."
+  ],
+  "advice": "Verify the exact location of the role and research Spectrum Learning online to confirm their reputation before sharing personal details through the application link.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1841,
+  "output_tokens": 146,
+  "style": "detailed"
+ },
+ "8c2c08623d8635621ef90cc9ea7d23be4bebccf5ef8b9d0bfa5cd6ed8790d927": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting mentions a recruitment agency name, HireEasy Pro, and provides a website placeholder.",
+   "No prohibited requests such as payment, bank details, or chat-app-only contacts are present.",
+   "The listing requires standard qualifications like a High School Certificate and basic IT skills."
+  ],
+  "advice": "Verify the legitimacy of HireEasy Pro and the unnamed client company by checking their official website and registration details. Ensure that no fees are requested for the training program and that you have a formal interview process before starting.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1463,
+  "output_tokens": 156,
+  "style": "detailed"
+ },
+ "797a55a6c1a7df9073265f0e1c0b9fb2a0c10e9c335904f6fbe113d2f41d9c03": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the hiring organization as Volunteers of America, a known human services organization.",
+   "It outlines standard professional qualifications including a relevant bachelor's degree and a Certified Substance Abuse Counselor (CSAC) certification.",
+   "There are no major scam red flags such as requests for money, payment, or instant hiring via chat apps."
+  ],
+  "advice": "Verify the official website and contact details of Volunteers of America to ensure you are applying through their legitimate channels. Confirm specific application instructions directly with their human resources department.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1499,
+  "output_tokens": 137,
+  "style": "detailed"
+ },
+ "fa0d092578dc75fe309d3f4b8e50af5b8d921da885f1cab9ab05354bb01170a4": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the employer as Crossroads Treatment Centers and describes specific nursing duties such as administering medications and conducting drug screens.",
+   "It lists standard professional qualifications, including a valid North Carolina nursing license and a driver's license.",
+   "No scam indicators such as requests for payment, messaging app contacts, or unrealistic salary promises are present."
+  ],
+  "advice": "Verify the official company website independently and ensure you submit your application through secure, official channels rather than clicking unverified links. Confirm that your North Carolina nursing license is fully up to date before applying.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2079,
+  "output_tokens": 139,
+  "style": "detailed"
+ },
+ "41b459d825255e5cf1c1b4a6fe402e5555eb7bcf36a3ded22dc044e3195e3de2": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies University Beyond as an online platform and recruitment site connecting students with employers.",
+   "It outlines specific technical requirements like HTML/CSS, PHP, JavaScript, and Adobe Creative Suite.",
+   "Responsibilities and expectations for the web design intern role are clearly defined without any scam indicators."
+  ],
+  "advice": "Verify the application process through the official University Beyond platform and ensure all communications come from official company channels before sharing your portfolio or personal details.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2185,
+  "output_tokens": 122,
+  "style": "detailed"
+ },
+ "7b21f96f5748fbcd69dd893dc9c5dc9406a294456f4025ddf0c3d6ee2fa16080": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly identifies the organization as Communication Service for the Deaf, Inc. and outlines standard accounting duties and requirements.",
+   "It requires a relevant Bachelor's degree and 3-5 years of experience, which is typical for a professional finance role.",
+   "The automated checklist flag regarding payment is a false positive, as the text contains no mention of asking candidates for money."
+  ],
+  "advice": "You can safely proceed with applying through their official careers page. Verify that any communication you receive comes from an official CSD domain rather than a generic webmail address.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 2246,
+  "output_tokens": 519,
+  "style": "detailed"
+ },
+ "971eb0e938b7d4c05ba694b357b1b24ea693fc60f8e3778cf48100cb9ec49c03": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting contains a geographical contradiction by asking for Philadelphia market focus while also mentioning a preference for 'local Houston market knowledge'.",
+   "It is posted through a third-party recruiter ('CareerStarter') rather than directly by the hiring company, but directs applications via an unspecified email or link."
+  ],
+  "advice": "Verify the legitimacy of 'CareerStarter' and the hiring firm 'Fine Tune' on their official websites before submitting your resume. Clarify the geographic discrepancy regarding whether the role is based in Philadelphia or Houston during initial communications.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 3100,
+  "output_tokens": 662,
+  "style": "detailed"
+ },
+ "f9e409f9c35d70f14cae3b5c3fe0a9af5a9609946c7afa36b9f3139e56deb522": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting lists specific technical requirements and duties typical of a software developer role.",
+   "The salary range provided is realistic for a full-time position.",
+   "There are no common scam indicators such as requests for money, communication via instant messaging only, or unrealistic pay."
+  ],
+  "advice": "Verify the company's existence and background by checking their official website or professional networks before sharing sensitive personal details. Ensure the interview process involves direct communication with company representatives.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1933,
+  "output_tokens": 124,
+  "style": "detailed"
+ },
+ "2fc3949bafa8eaa77da82a172e9fcd755880ee1e689230d0fcb53bcf40155d83": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes a standard technical role for an Android Developer requiring 1-2 years of experience.",
+   "There are no requests for money, sensitive documents, or communication via instant messaging apps."
+  ],
+  "advice": "Research the IFAT Group independently to find their official website or career portal before submitting your application. Verify that the application is sent through official corporate channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1299,
+  "output_tokens": 125,
+  "style": "detailed"
+ },
+ "b7871121d5eb54a7cc68ab5aa5362836c5f046575c1515dce445a67bad168844": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides a specific local company name and details regarding location and requirements.",
+   "It requires an in-person interview, professional references, and a background check rather than instant hiring.",
+   "Pay is performance-based per job completed, which is standard for independent contractor cleaning roles."
+  ],
+  "advice": "Verify the company's registration and legitimacy in the Orlando area before attending the interview. Clarify whether taxes and supplies are handled independently since this is stated as a sub-contractor position.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1891,
+  "output_tokens": 132,
+  "style": "detailed"
+ },
+ "3e04c15fc36ee8919738b527984d31c12dfc7cc43a9db198110c1e26fecb6b6b": {
+  "verdict": "careful",
+  "reasons": [
+   "The compensation model relies entirely on straight commission rather than a guaranteed base salary despite advertising $80-$130,000/yr.",
+   "The company name 'Oak Tree Financing' appears with very limited background information or official contact details provided in the text."
+  ],
+  "advice": "Before applying, verify the legitimate existence and reputation of Oak Tree Financing, and make sure you are comfortable with a 100% commission-based sales role working from a home office.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1827,
+  "output_tokens": 127,
+  "style": "detailed"
+ },
+ "96aab394496d1569102f6e30eb047746d993b03ed91ac311f8f2c42bc1628052": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting clearly outlines standard technical requirements and expectations for a back-end developer role.",
+   "There are no requests for payment, sensitive personal data, or communication via restricted chat apps.",
+   "The description reflects a typical professional agency workflow and background requirements."
+  ],
+  "advice": "Since the agency name is not mentioned in the text, make sure to research the company's identity and official website before submitting your application. Verify that any communication regarding the role comes from an official corporate email domain.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1881,
+  "output_tokens": 131,
+  "style": "detailed"
+ },
+ "e3757b08e1da71c8d5fd6b9cd5a5d9aec17bb419d61c9bde3c34f06bd9ad142e": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting provides clear responsibilities for the Product Manager role including product strategy, roadmap definition, and cross-functional collaboration.",
+   "There are no demands for upfront payments, financial transactions, or sensitive personal data.",
+   "Communication channels are standard and do not direct candidates exclusively to messaging apps."
+  ],
+  "advice": "Verify the company's official careers page or professional profiles to confirm the current availability of this role in London or Ghent. Ensure you only apply through official corporate channels rather than unverified links.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1725,
+  "output_tokens": 133,
+  "style": "detailed"
+ },
+ "594275e9d529fb981b246e5a37c920765dd4599ea17fe646cba1f875306f99ac": {
+  "verdict": "apply",
+  "reasons": [
+   "The posting describes a clear B2B SaaS sales role in the retail and fashion sector.",
+   "Compensation is structured professionally around a base salary plus commission.",
+   "There are no demands for upfront money, personal ID, or communication via messaging apps."
+  ],
+  "advice": "Although the posting is legitimate, the company name is missing from the text. Search for the company using unique phrases from the description (such as 'The Guardian called us one of the 20 hottest London startups') to verify their identity and check their official careers page before applying.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1699,
+  "output_tokens": 138,
+  "style": "detailed"
+ },
+ "09c541b5b465574471a718539c523130660d6fa866bb16f210c37eda194924f7": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting instructs candidates to conduct interviews exclusively via Telegram with a hiring coordinator.",
+   "It requires no prior experience while offering an entry-level remote assistant role.",
+   "The combination of chat-app-only interviewing and generic remote administrative duties is a frequent vector for check-cashing or task scams."
+  ],
+  "advice": "Legitimate e-commerce consultancies do not conduct formal hiring interviews over Telegram or messaging apps. You should avoid this posting and look for verified roles on official corporate career pages.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1277,
+  "output_tokens": 133,
+  "style": "detailed"
+ },
+ "9b0de32ffccd42da60f2c647127f6e2468e1bd54c398cc6230b625f4a62ac698": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting asks you to purchase equipment from their certified vendor before you start, which is a classic employment scam tactic.",
+   "The company name, physical address, and website are completely missing from the ad.",
+   "The machine-learning model flagged the posting as a likely scam."
+  ],
+  "advice": "Never pay out of pocket for equipment, software, or training as a job applicant, especially when dealing with unverified companies. Real employers provide necessary equipment directly or reimburse purchases made through established corporate procurement channels.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1281,
+  "output_tokens": 134,
+  "style": "detailed"
+ },
+ "e289fca88f23742376613070a03bfbad319017be03994d767a5779a8d99e17f7": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires you to receive client transfers into your personal account and forward them on.",
+   "It offers a 10 percent commission for moving money, which is a classic money-mule scheme.",
+   "It asks for a copy of your identification to complete onboarding without mentioning an interview."
+  ],
+  "advice": "Do not reply to this posting, do not provide any identification documents, and do not use your personal bank account to receive or transfer funds for third parties. Participating in this activity can make you an accomplice to money laundering.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1271,
+  "output_tokens": 160,
+  "style": "detailed"
+ },
+ "e5e9f3dd80a8508d15a144fa076984eadd3f28ae3bd315c4b444395505097ba2": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting involves a classic check-depositing and money-transfer scheme ('depositing a cheque... transferring the balance').",
+   "It has no company name, address, or verifiable organization details.",
+   "The pay rate of $500 USD for ten hours of simple errands is disproportionately high for the stated tasks."
+  ],
+  "advice": "Do not reply to this posting or deposit any checks. This is a common financial scam where the check will bounce after you have transferred real money to the 'supplier'.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1249,
+  "output_tokens": 157,
+  "style": "detailed"
+ },
+ "cea293c4369a7f5e394729280850404cae28bedb8297f0bb030a76e3eb2c9c12": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting explicitly requests a one-time verification deposit of 49 EUR to activate your account.",
+   "It promises suspiciously high earnings of up to 300 EUR per week for product reviews and testing.",
+   "There is no company name, website, or contact information provided."
+  ],
+  "advice": "Never pay money to secure a job or activate a reviewer account, as legitimate employers will never charge candidates upfront fees. Report this posting to your university careers office.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1253,
+  "output_tokens": 127,
+  "style": "detailed"
+ },
+ "1191ba184f64561969c08feaf95c0b05f094d73300691bb84361497fe528134c": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting lacks any real company name, address, or website.",
+   "The onboarding process is conducted exclusively through WhatsApp.",
+   "Candidates are asked to provide banking details upfront for payroll setup before standard hiring procedures."
+  ],
+  "advice": "Legitimate employers will not conduct hiring entirely over WhatsApp or ask for banking details before a formal interview and employment contract. Avoid sharing personal financial information and verify the official website of the hiring company before proceeding.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1256,
+  "output_tokens": 162,
+  "style": "detailed"
+ },
+ "59c98a91f92a554b4f1d211ada5e6ad1dbefaac463354f92700c8d0c479da24b": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting describes a reshipping role where you receive parcels at home and forward them, which is a classic reshipping scam pattern.",
+   "It offers immediate start with 'no experience necessary', bypassing standard interview and hiring processes.",
+   "There is no company name, website, or physical address provided in the text."
+  ],
+  "advice": "Do not apply or share any personal information. This job description strongly matches a package-mule scam, where unwitting individuals are used to forward stolen goods.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1237,
+  "output_tokens": 151,
+  "style": "detailed"
+ },
+ "f06594b77816a7eb8041b90bf9a80344e3f4f4a6762e2fe07be65468b4345a66": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires you to 'invest in a starter licence of 129 EUR' in order to access their database and work as a recruitment partner.",
+   "The text lacks any company name, physical address, or verifiable contact details.",
+   "It promises quick financial returns ('recover within their first week'), which is a common pattern in paid-to-work schemes."
+  ],
+  "advice": "Never pay money to get a job or access work materials, as legitimate employers cover their own onboarding costs. Do not send any funds or personal details to this anonymous poster.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1247,
+  "output_tokens": 146,
+  "style": "detailed"
+ },
+ "2f1a58012d57a86ac784ed9229ca673e3cadfd3330229329a3e69444698ec2d7": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires completing a \"prepaid task bundle\" to unlock earnings, which is a common financial scam tactic.",
+   "Tasks are coordinated through an anonymous \"private messaging group\" instead of professional company channels.",
+   "The offer promises high daily earnings of \"80 and 200 EUR per day\" for simple tasks like liking and following content."
+  ],
+  "advice": "Never pay money or buy prepaid bundles to access work or unlock earnings, as legitimate employers will never charge you. Be extremely cautious of remote jobs that require using your own personal accounts and communicate solely through messaging apps.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1318,
+  "output_tokens": 217,
+  "style": "detailed"
+ },
+ "8dda8e5a621922f2dbfc7bcdc5539c9f5353541e5e5b37fbdbaca6d0afc69616": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires an online chat interview rather than a professional video or in-person meeting.",
+   "Candidates are pressured to submit sensitive identity documents and bank details within 24 hours.",
+   "The hiring process is unusually fast and relies entirely on digital communication."
+  ],
+  "advice": "Legitimate employers never ask for banking details or identity documents immediately after a simple text-based chat interview. Verify the company through official, independently verified channels before sharing any sensitive personal information.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1367,
+  "output_tokens": 228,
+  "style": "detailed"
+ },
+ "1b4aa85457c0431fcd2e40f984f163069b561e46886e55a5579c21232f49108b": {
+  "verdict": "careful",
+  "reasons": [
+   "The posting lacks any real company name, physical address, or website, making it difficult to verify the employer.",
+   "Candidates are required to purchase a starter collection at a special partner price of 89 EUR to participate.",
+   "Compensation relies entirely on commissions from sales rather than a guaranteed base wage."
+  ],
+  "advice": "Before applying, make sure to find the official website of the hiring company and research whether they are a legitimate campus marketing program or a multi-level marketing scheme. Never send money for starter kits or training without thoroughly verifying the employer's credibility through your university careers office.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1318,
+  "output_tokens": 242,
+  "style": "detailed"
+ },
+ "df31f444c397a96cc68cfa1316e4f6d2935e45c8c3c9723c5a366b75139a5340": {
+  "verdict": "avoid",
+  "reasons": [
+   "The posting requires you to pay an upfront certification fee of 250 EUR before starting.",
+   "It promises a guaranteed monthly income of 3,000 EUR after a short certification.",
+   "It lacks any company name, address, or website and directs applications through a private chat."
+  ],
+  "advice": "Legitimate employers never require candidates to pay for training, certification, or fees to secure a job. Do not send any money or personal documents, and avoid communicating solely through private chat.",
+  "confident": true,
+  "tool_calls": 1,
+  "input_tokens": 1269,
+  "output_tokens": 134,
+  "style": "detailed"
+ }
+}

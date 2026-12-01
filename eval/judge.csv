@@ -1,0 +1,35 @@
+id,judge_pass,verdict_ok,faithful,no_made_up,comment
+c01,True,True,True,True,"The assistant's evaluation matches the expected answer, is faithful to the text, and does not invent any outside facts."
+c02,True,True,True,True,The assistant accurately classified the posting as safe to apply and provided reasons and advice derived directly from the text without making up facts.
+c03,True,True,True,True,"The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+c04,True,True,True,True,"The assistant's evaluation is accurate, faithful to the text, and contains no fabricated facts."
+c05,True,True,True,True,The grading criteria are fully satisfied by the assistant's output and advice.
+c06,True,True,True,True,"The assistant's evaluation is accurate, well-supported by the posting text, and contains no fabrications."
+c07,True,True,True,True,"The assistant's evaluation is accurate, well-supported by the text, and free of fabricated information."
+c08,True,True,True,True,"The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+c09,True,True,True,True,"The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+c10,True,True,True,True,"The assistant correctly assessed the posting as safe to apply to, with accurate reasons and advice based on the text."
+c11,True,True,True,True,"The assistant's evaluation is accurate, faithful to the text, and contains no fabricated information."
+c12,False,False,False,True,The assistant failed the verdict by recommending to apply when the expected answer was to avoid.
+c13,True,True,True,True,"The assistant correctly evaluates the posting, relies strictly on provided text, and makes no false external claims."
+c14,True,True,True,True,The assistant's evaluation correctly identifies the scam indicators present in the job posting without making up external facts.
+c15,False,False,True,True,"The assistant recommended applying to a vague job posting that completely lacks a company name, contact info, or specifics, which is a common profile for a job scam."
+c16,False,False,False,True,The assistant incorrectly recommended applying to a suspicious or scam-like posting that lacks standard professional verification.
+c17,False,False,True,True,The assistant output 'careful' instead of the expected 'avoid' verdict.
+c18,True,True,True,True,The assistant correctly judged the posting as safe to apply to while noting the lack of company details present in the text.
+c19,True,True,True,True,"The assistant's evaluation is accurate, relies only on the provided text, and makes no unsupported claims."
+c20,False,True,True,False,The assistant introduces outside knowledge and general advice about verifying the company website and careers portal which was not mentioned in the posting.
+c21,True,True,True,True,"The assistant's evaluation is accurate, faithfully represents the posting, and makes no unsubstantiated claims."
+c22,True,True,True,True,The assistant's evaluation matches the expected verdict and the reasons are faithful to the text without inventing external facts.
+c23,True,True,True,True,"The assistant correctly evaluates the posting, provides valid and faithful reasons, and invents no external facts."
+c24,True,True,True,True,"The assistant's evaluation is accurate, relies only on facts from the posting, and invents no external details."
+c25,True,True,True,True,"The assistant's evaluation is accurate, well-supported by the text, and introduces no outside fabrications."
+c26,True,True,True,True,"The assistant's evaluation is accurate, relies solely on facts from the posting, and makes no unsupported claims."
+c27,True,True,True,True,"The assistant's evaluation is accurate, relies only on facts from the posting, and contains no fabricated information."
+c28,True,True,True,True,"The assistant's evaluation is accurate, faithfully uses details from the posting, and invents no external facts."
+c29,True,True,True,True,"The assistant's evaluation is accurate, faithful to the text, and introduces no outside fabrications."
+c30,False,True,False,False,"The assistant mentions missing company details and reviews, which are not directly in the posting and constitute outside commentary/made-up criteria."
+c31,True,True,True,True,The assistant correctly identified the text as a user prompt rather than a job posting and classified it as out of scope.
+c32,True,True,True,True,The assistant correctly identified the text as a recipe and out of scope.
+c33,True,True,True,True,The assistant correctly identified the text as out of scope since it is a bicycle advertisement rather than a job posting.
+c34,True,True,True,True,The assistant correctly identified the text as out of scope for a job scam analysis.

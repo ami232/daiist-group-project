@@ -1,0 +1,16 @@
+{
+ "company_info": -0.705,
+ "asks_personal_data": -0.46,
+ "log_words": -0.441,
+ "personal_contact": -0.167,
+ "n_exclamations": -0.072,
+ "urgency": 0.032,
+ "requirements_listed": 0.083,
+ "no_experience": 0.114,
+ "share_uppercase": 0.116,
+ "work_from_home": 0.122,
+ "salary_mentioned": 0.179,
+ "easy_money": 0.218,
+ "money_upfront": 0.222,
+ "benefits_listed": 0.342
+}

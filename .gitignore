@@ -11,3 +11,9 @@ logs/
 # Never commit your API keys
 .env
 
+
+# The dataset (50 MB): train.py downloads it
+data/fake_job_postings.csv
+
+# Private team notes, not pushed
+TEAM_GUIDE.md

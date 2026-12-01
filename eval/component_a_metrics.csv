@@ -1,0 +1,5 @@
+model,precision,recall,f1,pr_auc,roc_auc,threshold,flagged_share,band_low,band_high,share_in_band
+keyword_rule (baseline),0.186,0.092,0.124,0.061,0.536,0.5,0.024,,,
+features_lr,0.087,0.815,0.157,0.23,0.77,0.39,0.453,0.15,0.99,0.885
+tfidf_lr,0.415,0.954,0.578,0.929,0.99,0.3,0.111,0.12,0.59,0.225
+combined_lr,0.354,0.971,0.519,0.905,0.987,0.25,0.133,0.11,0.69,0.212
