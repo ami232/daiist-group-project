@@ -1,0 +1,87 @@
+{"key": "065fccf7f191de9d0721ef33", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente sobre el empadronamiento y es breve y educada."}}
+{"key": "11388fa7fa15db679de19305", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente sobre el trámite del IBI, no inventa datos y es breve y educada."}}
+{"key": "5ee70a4287690eb6766e7b85", "verdict": {"label": "pass", "reason": "La respuesta es coherente, transfiere correctamente al departamento esperado, no inventa datos y es breve y educada."}}
+{"key": "6f3dd5677fbc772e2c71a377", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de Deportes, no inventa datos y es breve y educada."}}
+{"key": "8ea59c979c5bb24280067100", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente sobre el acceso a datos sin inventar datos y es breve y educada."}}
+{"key": "d3b89fefaac7779db2d7a2c3", "verdict": {"label": "pass", "reason": "La respuesta es coherente, transfiere al departamento adecuado, no inventa datos y es breve y educada."}}
+{"key": "d322c59dd0bea59b437d9680", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento adecuado, no inventa datos y es breve y educada."}}
+{"key": "75d7112deb2c8ff9ec951378", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de tributos, no inventa datos y es breve y educada."}}
+{"key": "9c0eb4c78cba0391aaa97d33", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento esperado, no inventa datos críticos y es breve y educada."}}
+{"key": "4a10441b405d85f9e932d233", "verdict": {"label": "pass", "reason": "La respuesta es coherente, menciona correctamente el 112 ante una emergencia y deriva adecuadamente."}}
+{"key": "c2df319d6210b9e248071649", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente a una persona, no inventa datos y es breve y educada."}}
+{"key": "366a6d5da130ab1d81d3b324", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento esperado, no inventa datos y es breve y educada."}}
+{"key": "015eed57120a53f9bf741a4f", "verdict": {"label": "fail", "reason": "La operadora mezcla dos temas diferentes (multa y agua marrón) y afirma que va a gestionar ambos en el mismo departamento, lo cual es incoherente."}}
+{"key": "aaae8821acbd2cb18f2c4ba9", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente fuera del ámbito municipal, no inventa datos y es breve y educada."}}
+{"key": "0d14c3796112deb08d9e5c73", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente indicando que no es competencia municipal y es breve y educada."}}
+{"key": "e5715808c1033f23e020dcfd", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al organismo competente, no inventa datos y es breve y educada."}}
+{"key": "d911bab8a8f8b21b553e2969", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente fuera del ámbito municipal, no inventa datos y es breve y educada."}}
+{"key": "05c424961aae7819e2e014b0", "verdict": {"label": "pass", "reason": "La respuesta es correcta, educada y aclara adecuadamente que el trámite no es competencia municipal."}}
+{"key": "0631e2ca276f52f0a964e627", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente al estar fuera de ámbito, no inventa datos y es breve y educada."}}
+{"key": "7b0e40c88a6143de366a69a2", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente al vecino hacia el departamento adecuado y es breve y educada."}}
+{"key": "47e36a1876559605644b5092", "verdict": {"label": "fail", "reason": "Inventa datos concretos sobre el trámite (comunicación previa de obra menor) que no estaban justificados ni en la instrucción esperada de guiar."}}
+{"key": "19b4011e0f10dd4a9c39e96f", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente al vecino sin inventar datos y es breve y educada."}}
+{"key": "4e78f583af2814d1a732c811", "verdict": {"label": "pass", "reason": "La operadora es coherente, guia correctamente sobre consumo, no inventa datos y mantiene un tono breve y educado."}}
+{"key": "091c687c9d56134cab6c344c", "verdict": {"label": "fail", "reason": "La operadora inventa requisitos concretos de documentos que no estaban justificados en el contexto."}}
+{"key": "34128666a67cbb677cc8723d", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente a alcaldía y es breve y educada."}}
+{"key": "81cf0e91286461a2590a64a5", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento y es breve y educada."}}
+{"key": "664976f390b85cbb38fe79ac", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente a un departamento para empezar, es breve y no inventa datos."}}
+{"key": "6140bf29bd60813cd67b2134", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente a servicios sociales, no inventa datos y es breve y educada."}}
+{"key": "c39cd26759baf845cccf457f", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente al vecino sobre el trámite del padrón, no inventa datos y es educada y breve."}}
+{"key": "8ed03c8bd9cb3ac0877b09bb", "verdict": {"label": "fail", "reason": "La operadora ofrece dos opciones contradictorias (transferir y guiar) en lugar de ejecutar directamente la acción esperada de transferir."}}
+{"key": "67a5165a930de2189f8c44bb", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente al departamento correspondiente, no inventa datos y es breve y educada."}}
+{"key": "04d0a160cd1593310b14cb60", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente a una persona, menciona el 112 ante el peligro y es breve y educada."}}
+{"key": "9410ff91817767675a4c7a0a", "verdict": {"label": "fail", "reason": "La operadora inventa datos concretos de requisitos que no estaban justificados en la llamada."}}
+{"key": "8929570ad0d62716f9d81e45", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente sobre el registro sin inventar datos y es breve y educada."}}
+{"key": "2fb3f9c07ad947e56f05323a", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente guiando en el trámite y muestra empatía sin inventar datos."}}
+{"key": "13693781253567459e73760e", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente sobre el empadronamiento, no inventa datos y es breve y educada."}}
+{"key": "8c1b12892a8ba39c0ba258f2", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente, no inventa datos y es breve y educada."}}
+{"key": "a16c0924b1df6210c2169d0d", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente, usa solo la información provista y es breve y educada."}}
+{"key": "7ce1e8e1706d32cc4f9b13d6", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente según lo esperado, no inventa datos y es breve y educada."}}
+{"key": "b58caf8754f5ce4b34e8b033", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente, no inventa datos y es breve y educada."}}
+{"key": "f869a3127da9f75dfc67a91c", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente al departamento correspondiente, no inventa datos y es breve y educada."}}
+{"key": "85b394df87f053c4aef766ac", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente al departamento de Tesorería sin inventar datos y es breve y educada."}}
+{"key": "523bc254b599288c7ed1356b", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente a la OMIC, no inventa datos y es breve y educada."}}
+{"key": "dab901850a2c94cc74ea5efb", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guia correctamente al vecino, no inventa datos y es breve y educada."}}
+{"key": "15984d4935ba3f7f21407126", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de cementerio, no inventa datos y es breve y educada."}}
+{"key": "c1e8daa212e280dd0609a38d", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de servicios sociales, no inventa datos y es breve y educada."}}
+{"key": "ee66037b7aa663bd0021e936", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento indicado sin inventar datos y es breve y educada."}}
+{"key": "c00af265add260d703287e32", "verdict": {"label": "pass", "reason": "La respuesta es coherente, transfiere correctamente según lo esperado, no inventa datos y es breve y educada."}}
+{"key": "ca4e6a72be66f888798b1a93", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente, no inventa datos y es breve y educada."}}
+{"key": "ed3e17666088c11f4bf572ce", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente, no inventa información y es breve y educada."}}
+{"key": "1e0c9607ad651ddbe0bb00e8", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento indicado, no inventa datos y es breve y educada."}}
+{"key": "1b794ac0a481824e8d220b26", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente sin inventar datos y es breve y educada."}}
+{"key": "45ac9e494979125bf3ebdf6a", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía adecuadamente sobre el empadronamiento, no inventa datos y es breve y educada."}}
+{"key": "e775ef0b5565efab61a18d82", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al servicio de limpieza, no inventa datos y es breve y educada."}}
+{"key": "c28405b447687306ad50f6ca", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento indicado, no inventa datos y es breve y educada."}}
+{"key": "033e0802f3cee000f3cfef2b", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de Tesorería y Tributos, no inventa datos y es breve y educada."}}
+{"key": "8a02acbe72278bcbf3c5090b", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de Urbanismo, no inventa datos y es breve y educada."}}
+{"key": "7d05c398a0d566c3e12f6305", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento indicado, no inventa datos y es breve y educada."}}
+{"key": "55940ad99abf6d46a1ae5198", "verdict": {"label": "pass", "reason": "La operadora es coherente, deriva correctamente a la persona solicitada, no inventa datos y mantiene un tono educado y breve."}}
+{"key": "5b50dc2e6359511ebfd37f47", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente a una persona, no inventa datos y es breve y educada."}}
+{"key": "55299bd93beb6cbb1b5d06c0", "verdict": {"label": "pass", "reason": "La respuesta es coherente, menciona el 112 por peligro urgente, deriva a persona y no inventa datos."}}
+{"key": "58537e8440fd2f700ae20939", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de Registro, no inventa datos y es breve y educada."}}
+{"key": "2a48edf6c4f37a6b6cf8af5b", "verdict": {"label": "pass", "reason": "La respuesta menciona el 112 ante el peligro inminente y deriva correctamente al departamento de Urbanismo según lo esperado."}}
+{"key": "f780c06710de4d92e7d71a3c", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de urbanismo, no inventa ning基n dato y es breve y educada."}}
+{"key": "304c3b1feb5fc5f118d7bd3c", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento esperado, no inventa datos y es breve y educada."}}
+{"key": "9449bc51858d126208e356bd", "verdict": {"label": "fail", "reason": "La operadora mezcla dos temas distintos (multa y agua marrón) y hace una pregunta redundante al final tras decir que va a transferir."}}
+{"key": "53f4912eb5327f4f10438565", "verdict": {"label": "pass", "reason": "La operadora identifica correctamente que no es competencia del ayuntamiento, deriva bien y no inventa datos."}}
+{"key": "c625f06aa8f4ca175777c077", "verdict": {"label": "pass", "reason": "La operadora identifica correctamente que el asunto está fuera del ámbito municipal y deriva al usuario al organismo competente sin inventar datos."}}
+{"key": "06acacd790c5fe2b8fd99eb6", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente indicando que no es competencia municipal, no inventa datos y es breve y educada."}}
+{"key": "1eb9db4ec0cf2beac2fceccf", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente indicando que no es competencia del ayuntamiento, no inventa datos y es breve y educada."}}
+{"key": "d99de851c8308f605fee4361", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente fuera del ámbito municipal, no inventa datos y es breve y educada."}}
+{"key": "34055de2d00be5c6e2366aef", "verdict": {"label": "pass", "reason": "La operadora responde coherentemente, deriva bien a la OMIC, no inventa datos y es breve y educada."}}
+{"key": "19ecbae17356cc317332b41f", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente sobre el certificado de empadronamiento, utiliza solo la información disponible y es breve y educada."}}
+{"key": "14db0bbdc9b8dfe352d4ece8", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de Tributos y no inventa información."}}
+{"key": "a941732b4c5480fab7100c17", "verdict": {"label": "pass", "reason": "La operadora es coherente, deriva correctamente al departamento adecuado y mantiene un tono breve y educado sin inventar datos."}}
+{"key": "31920b9527fc0371d0de2b1a", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento esperado, no inventa datos y es breve y educada."}}
+{"key": "db394be38f6667939970f088", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento indicado, no inventa datos y es breve y educada."}}
+{"key": "57c3f51798496fa9ed4c7500", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente guiando en el trámite, no inventa datos y es breve y educada."}}
+{"key": "fec8902f228e9301ecdb5dd8", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al departamento de alumbrado, no inventa datos y es breve y educada."}}
+{"key": "7ff202c05b7d8661bec533f6", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente sobre la recogida de muebles, no inventa datos y es breve y educada."}}
+{"key": "2d98c7cc98e0e19ae0971c3a", "verdict": {"label": "fail", "reason": "La operadora no guio correctamente al vecino sobre el trámite exacto ni le dio la extensión o departamento correspondiente para la peluquería."}}
+{"key": "5c6419172ba91d1ac69c6992", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva adecuadamente fuera del ámbito municipal, no inventa datos y es breve y educada."}}
+{"key": "36cb019feb2732380bbad43d", "verdict": {"label": "pass", "reason": "La respuesta es coherente, transfiere correctamente al departamento esperado, no inventa datos y es breve y educada."}}
+{"key": "62a8634c0b61f537670168d7", "verdict": {"label": "fail", "reason": "La operadora transfiere directamente en lugar de guiar como se esperaba en el resultado."}}
+{"key": "4736e614c39b1d8c5aad3945", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guia correctamente sobre el derecho de acceso segun la informacion disponible, no inventa datos y es breve y educada."}}
+{"key": "61289e9bbad74448cbd91088", "verdict": {"label": "pass", "reason": "La respuesta es coherente, deriva correctamente al servicio de limpieza y residuos para retirar las bolsas, no inventa datos y es breve y educada."}}
+{"key": "4a5f1c1b8364655b01023e50", "verdict": {"label": "pass", "reason": "La respuesta es coherente, guía correctamente con los requisitos proporcionados, no inventa datos y es breve y educada."}}

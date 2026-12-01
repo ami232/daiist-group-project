@@ -1,91 +1,60 @@
 """
-Your product's logic: the two components and how one feeds the other.
+The product: an AI call router (component A, Gemini agent) audited after the call by an
+ML classifier (component B, scikit-learn). A's output is B's input: B scores A's category.
 
-Everything here is a PLACEHOLDER so the template runs end to end without any
-key: component A is a keyword "classifier" and component B a canned "writer".
-Replace both with your real components (or import them from your own modules)
-but keep what `run()` returns, because app.py, evaluate.py, main.py and
-check.py all read it:
+    run(raw_input) -> {input_summary, features, outputs, versions, review, tokens, cost_eur}
 
-    run(raw_input) -> {
-        "input_summary": str,          # short, no personal data: it is logged
-        "features": {name: number},    # what the drift check watches
-        "outputs": {component: ...},   # each component's output, JSON-serialisable
-        "versions": {component: str},  # model and prompt versions
-        "review": bool,                # does this case go to a person?
-        "tokens": int,                 # tokens spent on this request (0 if none)
-        "cost_eur": float,             # cost of this request in euros
-    }
-
-`raw_input` is what the App tab's input gives you: text, or a file path if you
-switch the input to gr.Image / gr.File with type="filepath". The `input` column
-of eval/cases.csv uses the same convention.
+`raw_input` is the caller's words as transcribed (text). No names, phone or ID numbers.
 """
 
-from pathlib import Path
+import re
 
-VERSIONS = {
-    "component_a": "placeholder-keywords-v0",
-    "component_b": "placeholder-template-v0",
-}
+import auditor
+import router
 
-# Placeholder thresholds. Yours must be justified in REPORT.md.
-REVIEW_BELOW_CONFIDENCE = 0.6
+# Review rule: a call goes to the supervisor when the auditor disagrees with the router, or
+# when the auditor gives the router's category a probability below this threshold.
+# Chosen from eval/threshold_sweep.csv (see REPORT.md, Decision).
+REVIEW_BELOW_P = 0.10
 
-_NEGATIVE = {"broken", "late", "missing", "wrong", "refund", "bad", "problem", "error"}
-_POSITIVE = {"thanks", "great", "perfect", "fine", "good", "works"}
-
-
-def read_input(raw_input: str) -> str:
-    """Text as it is; for a file path, the file's text. Replace for images."""
-    path = Path(str(raw_input))
-    if len(str(raw_input)) < 300 and path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    return str(raw_input)
+_SPANISH = {"de", "la", "que", "el", "en", "y", "a", "los", "se", "del", "las", "un", "por", "con", "no",
+            "una", "su", "para", "es", "al", "lo", "me", "mi", "quiero", "hola", "necesito", "quería", "tengo", "le"}
 
 
 def input_features(text: str) -> dict[str, float]:
-    """Numbers that describe the input, for the drift check (lengths, brightness, language...)."""
-    words = text.split()
-    letters = [c for c in text if c.isalpha()]
+    """What the drift check watches about the input itself."""
+    words = re.findall(r"\w+", text.lower())
     return {
         "n_words": float(len(words)),
-        "share_uppercase": sum(c.isupper() for c in letters) / len(letters) if letters else 0.0,
+        "share_spanish_words": sum(w in _SPANISH for w in words) / len(words) if words else 0.0,
     }
-
-
-def component_a(text: str) -> dict:
-    """PLACEHOLDER first component: label the input and say how sure it is."""
-    words = {w.strip(".,!?;:").lower() for w in text.split()}
-    negative, positive = len(words & _NEGATIVE), len(words & _POSITIVE)
-    if negative == positive:
-        return {"label": "unclear", "confidence": 0.5}
-    label = "complaint" if negative > positive else "no_issue"
-    confidence = 0.5 + 0.5 * abs(negative - positive) / (negative + positive)
-    return {"label": label, "confidence": round(confidence, 3)}
-
-
-def component_b(text: str, a: dict) -> dict:
-    """PLACEHOLDER second component: uses component A's output to write a reply."""
-    replies = {
-        "complaint": "We are sorry about the problem. We will contact you within 48 hours.",
-        "no_issue": "Thank you for your message. No action is needed.",
-        "unclear": "Thank you. A member of the team will review your message.",
-    }
-    return {"reply": replies[a["label"]], "tokens": 0}
 
 
 def run(raw_input: str) -> dict:
-    text = read_input(raw_input)
-    a = component_a(text)
-    b = component_b(text, a)
-    features = input_features(text) | {"confidence": a["confidence"]}
+    text = str(raw_input).strip()
+    a = router.route(text)                       # component A: the router agent
+    b = auditor.audit(text, a["category"])       # component B: audits A's category
+    reasons = []
+    if a.get("error"):
+        reasons.append("el enrutador no respondió")
+    if not b["agrees"]:
+        reasons.append("el auditor elige otra categoría")
+    if b["p_a_category"] < REVIEW_BELOW_P:
+        reasons.append(f"el auditor da a la categoría del enrutador menos de un {REVIEW_BELOW_P:.0%}")
+    review = bool(reasons)
+    features = input_features(text) | {
+        "auditor_confidence": b["confidence"],
+        "p_router_category": b["p_a_category"],
+        "agreement": float(b["agrees"]),
+        "router_self_confidence": float(a.get("self_confidence", 0.0)),
+    }
     return {
         "input_summary": text[:120],
         "features": features,
-        "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS,
-        "review": a["confidence"] < REVIEW_BELOW_CONFIDENCE,
-        "tokens": b["tokens"],
-        "cost_eur": 0.0,
+        "outputs": {"component_a": a, "component_b": b, "review_reasons": reasons},
+        "versions": {"component_a": f"{router.MODEL}/{router.PROMPT_VERSION}", "component_b": b["version"],
+                     "review_rule": f"disagree_or_p<{REVIEW_BELOW_P}"},
+        "review": review,
+        "tokens": int(a.get("tokens", 0)),
+        "cost_eur": float(a.get("cost_eur", 0.0)),
     }

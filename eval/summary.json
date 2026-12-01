@@ -1,0 +1,83 @@
+{
+  "component_a": {
+    "category_accuracy_all": 0.961,
+    "category_macro_f1_all": 0.941,
+    "category_accuracy_normal_hard": 0.974,
+    "action_accuracy_all": 0.765
+  },
+  "component_b": {
+    "held_out": {
+      "n_train": 428,
+      "n_test": 142,
+      "candidates": {
+        "tfidf_logreg": {
+          "accuracy": 0.725,
+          "macro_f1": 0.71
+        },
+        "tfidf_complement_nb": {
+          "accuracy": 0.746,
+          "macro_f1": 0.733
+        },
+        "tfidf_linear_svm_calibrated": {
+          "accuracy": 0.746,
+          "macro_f1": 0.728
+        }
+      },
+      "chosen": "tfidf_complement_nb"
+    },
+    "category_accuracy_on_cases": 0.824,
+    "router_errors_normal_hard": 1,
+    "router_errors_caught (recall)": 1.0,
+    "flagged_that_were_errors (precision)": 0.2
+  },
+  "end_to_end": {
+    "by_kind": {
+      "hard": {
+        "cases": 22,
+        "correct": 0.818,
+        "sent_to_review": 0.227,
+        "baseline_switchboard": 0.136
+      },
+      "normal": {
+        "cases": 16,
+        "correct": 1.0,
+        "sent_to_review": 0.0,
+        "baseline_switchboard": 0.188
+      },
+      "out_of_scope": {
+        "cases": 6,
+        "correct": 1.0,
+        "sent_to_review": 0.167,
+        "baseline_switchboard": 0.0
+      },
+      "review": {
+        "cases": 7,
+        "correct": 0.857,
+        "sent_to_review": 0.571,
+        "baseline_switchboard": 0.0
+      }
+    },
+    "product_correct": 0.902,
+    "baseline_switchboard_correct": 0.118,
+    "share_sent_to_review": 0.196,
+    "router_errors_caught_by_product": 1,
+    "router_errors_caught_by_random_10pct_audit (expected)": 0.1
+  },
+  "judge": {
+    "version": "judge-rubric-v2",
+    "pass_rate": 0.941,
+    "human_labels": 24,
+    "agreement_with_humans": 0.708
+  },
+  "threshold_sweep_file": "eval/threshold_sweep.csv",
+  "cost": {
+    "mean_tokens": 2686.4,
+    "mean_cost_eur": 0.00028,
+    "median_latency_s": 6.35,
+    "p90_latency_s": 17.9,
+    "price_assumption_eur_per_m_tokens": {
+      "input": 0.09,
+      "output": 0.37
+    }
+  }
+}
