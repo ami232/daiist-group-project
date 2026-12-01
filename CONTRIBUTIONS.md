@@ -11,6 +11,7 @@
 | Jaime | jaimelbg | evaluation, aircraft database and vision evaluation |
 | Eli | elihomsi | database, vision evaluation, human grading|
 | Matias | MatiasVigueraa | report writing, report review and corrections|
+| Pablo | ptorresieu2022-prog | application development, report, human grading|
 
 ## Log
 
@@ -25,4 +26,5 @@
 | 2026-12-01 | Deniz | Evaluation: cases, retrieval comparison, LLM judge, cost; drift threshold calibration and false-alarm rate |
 | 2026-12-01 | Matias | Report (written with Deniz): consistency checks against the repo and corrections; human labels for the LLM judge (eval/human_labels.csv) |
 | 2026-12-01 | Jaime | Helped with the evaluations and analysis of the results |
-2026-12-01 | Eli | Helped with evaluation results review, revised answer quality and helped potential inconsistencies in the outputs.
+| 2026-12-01 | Pablo | Helped develop the app, the report and the human grading |
+2026-12-01 | Eli | Helped with evaluation results review, revised answer quality and helped potential inconsistencies in the outputs
