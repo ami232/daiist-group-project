@@ -37,6 +37,10 @@ def serve(raw_input: str, irradiance: float | None = None, hour: float | None = 
 def on_run(raw_input, irradiance=None, hour=None):
     if raw_input is None or not str(raw_input).strip():
         raise gr.Error("Upload a photo of a solar panel first.")
+    # Gradio shows an empty Number box as 0. Irradiance 0 or midnight makes no sense for a
+    # daytime panel photo, so 0 means "not given" and the model uses its defaults.
+    irradiance = irradiance or None
+    hour = hour or None
     record = serve(raw_input, irradiance=irradiance, hour=hour)
     outputs = record["outputs"]
     status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."

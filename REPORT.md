@@ -146,7 +146,7 @@ Almost all the cost and time come from Gemini. It needs about 3.3 s, but the eva
 
 ![Output of main.py drift-demo: quiet on normal inputs, alert on shifted ones](docs/drift_alert.png)
 
-The alert stays quiet on normal cases and fires on the shifted ones. Gemini's agreement barely moves, so its confidence alone would not reveal the shift; the image features do. Two limits: on normal cases `contrast` came close (0.648 vs 0.671), because those 17 photos come only from the test days and show fewer lighting conditions than the reference; and each shift on its own (5 photos) did not fire the alert, so small or early changes go unnoticed until enough photos arrive.
+The alert stays quiet on normal cases and fires on the shifted ones. Gemini's agreement barely moves, so its confidence alone would not reveal the shift; the image features do. Two limits: on normal cases `contrast` came close (0.648 vs 0.671), because those 17 photos come only from the test days and show fewer lighting conditions than the reference; and each shift on its own (5 photos) did not fire the alert, so small or early changes go unnoticed until enough photos arrive. On the live app (24 requests, 1 Dec) the alert is on: the log mixes DeepSolarEye photos with web photos from other cameras, and contrast (PSI 0.99) and blue (0.54) pass the 0.53 threshold. That is the shift it should catch.
 
 **👎 alert.** Fires when more than 40% of the last 20+ rated requests are 👎. The product was wrong in about a third of the evaluation cases, so 40% reacts only to feedback clearly worse than in testing. It is provisional and should be tuned in the pilot, and since many users will not rate answers, we read it together with the other signals.
 
