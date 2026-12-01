@@ -15,7 +15,7 @@ a .json file holding one. Example:
      "s1_units_enrolled": 6, "s1_units_evaluated": 8, "s1_units_approved": 3,
      "s1_grade_average": 11.2}
 
-Anything else (free text, a record with personal data, missing fields) is refused:
+Anything else (free text, a record with personal data, missing or unknown fields) is refused:
 component A returns {"valid": false, "error": ...} and B does not run.
 
 OUTPUT CONTRACT — keep what `run()` returns (app.py, evaluate.py, main.py and check.py
