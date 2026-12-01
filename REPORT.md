@@ -10,11 +10,11 @@ A maintenance planner uses the app to decide which machine readings can stay in 
 
 On our 30 cases the app caught 9 of the 10 readings that needed review, while the baseline caught 3, and it sent 10 more readings to a person. To put a rough value on this, we work per 1,000 machine readings:
 
-Fault rate: 3.4%, the failure share in the AI4I dataset (339 of 10,000), so about 34 faults.
-Extra faults caught: the app's recall is 60 points higher (90% against 30%), so about 20 more faults.
-Cost of a stop: about €900 an hour.
-Planner time: €23 an hour on average.
-Our assumptions: a missed fault causes up to a one hour stop, and each extra review takes 3 minutes.
+- **Fault rate:** 3.4%, the failure share in the [AI4I dataset](https://doi.org/10.24432/C5HS5C) (339 of 10,000), so about 34 faults.
+- **Extra faults caught:** the app's recall is 60 points higher (90% against 30%), so about 20 more faults.
+- **Cost of a stop:** about €900 an hour, the low end of the [$1,000 to $3,000 an hour](https://www.mrpeasy.com/blog/production-downtime) reported for small manufacturers.
+- **Planner time:** €23 an hour, the [average for a planner in Spain](https://www.erieri.com/salary/job/facility-planner/spain).
+- **Our assumptions:** a missed fault causes up to a one hour stop, and each extra review takes 3 minutes.
 
 The extra reviews come to about 333, or 17 planner hours, costing about €380. If every missed fault caused a one hour stop, the 20 extra faults caught would be worth about €18,000, for a net value of roughly €17,600. If only one in ten did, they would be worth about €1,800, for a net value of roughly €1,400. API costs are close to zero on Gemini Flash-Lite. Either way, the extra review time costs far less than the stops it can prevent.
 
@@ -33,6 +33,8 @@ flowchart LR
 The first component is a compact decision tree fitted on AI4I data. It evaluates sensor readings, tool wear, product variant, and derived features such as estimated mechanical power. Its outputs are a score for ranking readings and a flag for readings outside the training ranges. Invalid inputs are rejected before either AI component is used.
 
 The second component is Gemini Flash-Lite. It receives the score, the range flag, maintenance context, and the queue choices allowed by the routing rules. A low-scoring reading can stay in routine monitoring or go to review. A score of at least 0.25 allows only priority review, and a reading outside the training ranges allows only a sensor data check. Gemini returns a queue ID through a function call, and the app renders a fixed description. Missing keys, API errors, and invalid responses produce a labelled manual review fallback. The app displays the outcome as a recommendation for the planner.
+
+We did not reuse code from assignments 1–3.
 
 ## Data
 
