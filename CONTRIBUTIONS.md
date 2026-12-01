@@ -8,7 +8,7 @@
 |---|---|---|
 |Ainhoa |Ainhoa-Olaechea | Business case and decision |
 | Jaime | user28273828292388 | Image dataset, Component A (Gemini vision classifier), review rule, evaluation cases |
-| | | |
+| Marcela | mthieu2022-sys | Integration and deployment (app, Render, keys, check.py) |
 | | | |
 | | | |
 | | | |
@@ -32,4 +32,9 @@
 | 2026-12-01 | Jaime | Connected Component A to pipeline.py and set the image input in app.py |
 | 2026-12-01 | Jaime | Assigned case kinds (normal, hard, review, out_of_scope), added 3 out-of-scope photos and created the drift reference file |
 | 2026-12-01 | Jaime | Wrote the Data, Component A evaluation and review-rule sections of REPORT.md, and reviewed all 152 images for personal data |
+| 2026-12-01 | Marcela | Set up the project locally, tested the full A → B chain in the app (App and Monitoring tabs, 👍/👎 logging) |
+| 2026-12-01 | Marcela | Named the product and the Render service (app.py title and description, render.yaml) |
+| 2026-12-01 | Marcela, Jaime | Deployed the app on Render from the fork (Blueprint with web service + Postgres logs database), Gemini key only in Render's environment variables |
+| 2026-12-01 | Marcela | Ran check.py and found that the Gemini free tier breaks the drift demo (429 quota per minute, timeouts, disconnects) |
+| 2026-12-01 | Marcela | Added a cache and automatic retry around Component A in pipeline.py: each photo goes to Gemini once (cache/component_a.json), retries on 429/5xx/network errors; check.py now passes (drift alert quiet on normal, fires on shifted) |
 | | | |
