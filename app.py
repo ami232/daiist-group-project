@@ -59,6 +59,9 @@ def serve(raw_input: str, style: str | None = None) -> dict:
 
 # --- App tab -----------------------------------------------------------------
 
+PLACEHOLDER_A = "*The scam probability and red flags will appear here.*"
+PLACEHOLDER_B = "*The verdict and what to check will appear here.*"
+
 def on_run(raw_input):
     if raw_input is None or not str(raw_input).strip():
         raise gr.Error("Paste a job ad first.")
@@ -155,20 +158,25 @@ with gr.Blocks(title=TITLE) as demo:
         raw_input = gr.Textbox(label="Job ad", placeholder="Paste the full text of the job or internship ad here. "
                                "Do not include your own personal data.", lines=10)
         gr.Examples(EXAMPLES, raw_input, label="Try an example (written by our team)")
-        run_button = gr.Button("Check this ad", variant="primary", size="lg")
+        with gr.Row():
+            run_button = gr.Button("Check this ad", variant="primary", size="lg", scale=3)
+            clear_button = gr.Button("Clear", size="lg", scale=1, visible=False)
         with gr.Row(equal_height=True):
             with gr.Column(elem_classes="card"):
                 gr.Markdown("### Machine-learning model")
-                out_a = gr.Markdown("*The scam probability and red flags will appear here.*")
+                out_a = gr.Markdown(PLACEHOLDER_A)
             with gr.Column(elem_classes="card"):
                 gr.Markdown("### AI assistant")
-                out_b = gr.Markdown("*The verdict and what to check will appear here.*")
+                out_b = gr.Markdown(PLACEHOLDER_B)
         status = gr.Markdown(elem_id="status")
         with gr.Row(elem_id="feedback"):
             gr.Markdown("**Was this answer useful?**")
             up = gr.Button("Yes", size="sm")
             down = gr.Button("No", size="sm")
-        run_button.click(on_run, raw_input, [out_a, out_b, status, request_id], api_name="run")
+        run_button.click(on_run, raw_input, [out_a, out_b, status, request_id], api_name="run").success(
+            lambda: gr.update(visible=True), None, clear_button, api_name=False)
+        clear_button.click(lambda: ("", PLACEHOLDER_A, PLACEHOLDER_B, "", "", gr.update(visible=False)), None,
+                           [raw_input, out_a, out_b, status, request_id, clear_button], api_name=False)
         up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
         down.click(lambda rid: on_feedback(rid, -1), request_id, None, api_name=False)
 
