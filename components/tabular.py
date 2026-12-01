@@ -171,6 +171,12 @@ def parse_record(raw) -> dict:
     if found := sorted(keys & PERSONAL_KEYS):
         raise InvalidRecord(f"The record contains personal data ({', '.join(found)}). Remove it: the "
                             "product only needs anonymous academic data.")
+    # an unknown field would be silently ignored: a 2nd-year record (year_of_study, s3_...) or a
+    # misspelled optional field (its default would be used instead) must not get a normal plan
+    if unknown := sorted(keys - set(RECORD_FIELDS)):
+        raise InvalidRecord(f"Unknown fields: {', '.join(unknown)}. The product only scores 1st-year "
+                            f"students at the end of the 1st semester, with these fields: "
+                            f"{', '.join(RECORD_FIELDS)}.")
     missing = [k for k, (_, required, _) in RECORD_FIELDS.items() if required and raw.get(k) in (None, "")]
     if missing:
         raise InvalidRecord(f"Missing required fields: {', '.join(missing)}.")
