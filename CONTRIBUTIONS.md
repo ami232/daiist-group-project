@@ -36,7 +36,8 @@
 | 2026-12-01 | Antonio | #12: App tab: student form built from `RECORD_FIELDS`, raw JSON box with `/run` kept as one string, readable outputs with the review banner, 4 example students from the test cohorts, 👍/👎 unlocked after a run; found that `check.py --url` crashes on long JSON inputs |
 | 2026-12-01 | Antonio | #13: short review-banner line when the agent falls back to rules because Gemini failed; the full error stays in Raw outputs and the logs |
 | 2026-12-01 | Antonio | #14: Monitoring tab: four quality signals over time, summary with refusals, intervention mix, tokens and p95 latency, the drift rule in plain words with live vs reference charts, alerts with next steps, `scripts/replay.py`; drift window set to 50 requests |
-| 2026-12-01 | Antonio | This PR: 👎 alert at 30% over 20+ rated requests (binomial check); REPORT Operations section (facts checked against the code) |
+| 2026-12-01 | Antonio | #18: 👎 alert at 30% over 20+ rated requests (binomial check); REPORT Operations section (facts checked against the code) |
+| 2026-12-01 | Antonio | #22: trimmed the Operations section into tables (739 → 307 words without tables), restored the false-alarm rates and added the privacy sentence |
 | 2026-11-30 | Julián | REPORT: component B in Architecture (how the agent works, model choice, the tool and eligibility rules, failures and fallback) |
 | 2026-12-01 | Julián | Agent time limits for the live app (10 s per Gemini call, no retries, 22 s total, then rules + review), after Antonio's request |
 | 2026-12-01 | Julián | `scripts/evaluate_agent.py`: component B on the 30 cases → `eval/agent_eval.csv`, `eval/agent_metrics.json` (28/30 vs 11/30 for the baseline; 16/16 rationales cite only A's factors) |
