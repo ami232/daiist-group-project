@@ -1,0 +1,80 @@
+{
+  "model_version": "dropout-logreg-v1",
+  "test_cohorts": [
+    2016,
+    2017
+  ],
+  "n_test": 638,
+  "dropout_rate": 0.343,
+  "roc_auc": 0.891,
+  "pr_auc": 0.875,
+  "log_loss": 0.352,
+  "threshold": 0.12,
+  "costs_assumed_eur": {
+    "missed_dropout": 3000,
+    "unneeded_intervention": 300
+  },
+  "policies": [
+    {
+      "policy": "model (threshold 0.12)",
+      "flagged_share": 0.542,
+      "recall": 0.886,
+      "precision": 0.561,
+      "tp": 194,
+      "fp": 152,
+      "fn": 25,
+      "tn": 267,
+      "cost_eur": 120600,
+      "cost_per_student_eur": 189.0
+    },
+    {
+      "policy": "today's rule: >= 2 failed units",
+      "flagged_share": 0.27,
+      "recall": 0.689,
+      "precision": 0.878,
+      "tp": 151,
+      "fp": 21,
+      "fn": 68,
+      "tn": 398,
+      "cost_eur": 210300,
+      "cost_per_student_eur": 329.6
+    },
+    {
+      "policy": "rule: >= 1 failed unit",
+      "flagged_share": 0.395,
+      "recall": 0.785,
+      "precision": 0.683,
+      "tp": 172,
+      "fp": 80,
+      "fn": 47,
+      "tn": 339,
+      "cost_eur": 165000,
+      "cost_per_student_eur": 258.6
+    },
+    {
+      "policy": "intervene with everyone",
+      "flagged_share": 1.0,
+      "recall": 1.0,
+      "precision": 0.343,
+      "tp": 219,
+      "fp": 419,
+      "fn": 0,
+      "tn": 0,
+      "cost_eur": 125700,
+      "cost_per_student_eur": 197.0
+    },
+    {
+      "policy": "intervene with nobody",
+      "flagged_share": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 219,
+      "tn": 419,
+      "cost_eur": 657000,
+      "cost_per_student_eur": 1029.8
+    }
+  ],
+  "validation_dropout_rate": 0.33
+}

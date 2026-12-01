@@ -11,3 +11,6 @@ logs/
 # Never commit your API keys
 .env
 
+
+# Agent cache (component B), rebuilt locally
+.cache/
