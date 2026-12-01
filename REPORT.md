@@ -1,6 +1,6 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name): Pending confirmation
+- **Team** Group 9
 - **Section**: BBADBA 5B
 - **App URL** (on Render): Pending deployment
 - **Release reference**: Use the `final` Git tag once published.
