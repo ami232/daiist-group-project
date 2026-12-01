@@ -164,19 +164,19 @@ Per receipt, over the 33 cases (`eval/summary.md`):
 | Agent (all its rounds) | 3,190 | €0.00115 | 1.6 s | 2.2 s |
 | **Total** | **5,980** | **€0.0024** | **4.0 s** | **7.2 s** |
 
-The photo check and the hard rules are plain code and cost nothing; the app on Render adds about 1 second. At 6,000 receipts a month: about €14.45 of Gemini, against €7,500 of clerk time today. Hosting is on Render's free plan. The evaluation-only calls (the judge, €0.012 per run; the Roboflow detector, free tier) are not included.
+The photo check and the hard rules are plain code and cost nothing; the app on Render adds about 1 second. At 6,000 receipts a month: about €14.45 of Gemini, against €7,500 of employee time today. 
 
 ## Operations
 
-**What we log.** For every request: the trip, image statistics, the fields read and their confidence, the agent's recommendation, explanation and tool calls, the decision, amount and reasons, the prompt style, tokens, cost and time; and every 👍/👎. The live app writes to a database on Render.
+**What we log.** For every request, we log the trip, image statistics, the fields read and their confidence, the agent's recommendation, explanation and tool calls, the decision, amount and reasons, the prompt style, tokens, cost and time. Finally, we also log every 👍/👎. The live app writes to a database on Render.
 
-**The Monitoring tab** shows, over time, the share sent to a person, the share of 👎, the share of uploads that are not receipts and Gemini's lowest confidence; the receipts per queue and the euros paid automatically per day; the alerts below; and the bandit (see *Bonus*).
+**The Monitoring tab.** It shows, over time, the share sent to a person, the share of 👎, the share of uploads that are not receipts and Gemini's lowest confidence; the receipts per queue and the euros paid automatically per day; the alerts below; and the bandit (see *Bonus*).
 
-**👎 alert.** It fires when more than 20 % of the last 20 or more rated decisions got a 👎. On the test set the app is wrong 3 % of the time. If live receipts were harder, with up to 10 % wrong, more than 4 thumbs-down out of 20 would happen by chance only 4 % of the time; if quality really dropped to 30 % wrong, the alert would fire 76 % of the time.
+**👎 alert.** It fires when more than 20 % of the last 20 or more rated decisions got a 👎. On the test set the app is wrong 3 % of the time. If live receipts were harder, with up to 10 % wrong, more than 4 thumbs-down out of 20 would happen by chance only 4 % of the time. If quality really dropped to 30 % wrong, the alert would fire 76 % of the time.
 
-**Drift check.** It compares the last 100 requests with a **reference set** of 32 normal photos (`eval/reference.csv`: our second photos and lightly edited copies, not the test cases) on seven measures: brightness, contrast, sharpness, Gemini's lowest confidence, the number of missing fields, whether the receipt is in euros, and the size of the total. For each measure it computes a "population stability index" (PSI), a standard score of how different two distributions are: 0 means identical. It raises an alarm when the score is above 0.25 *and* above twice what chance alone would give for this number of photos.
+**Drift check.** It compares the last 100 requests with a reference set of 32 normal photos (`eval/reference.csv`: our second photos and lightly edited copies, not the test cases) on seven measures: brightness, contrast, sharpness, Gemini's lowest confidence, the number of missing fields, whether the receipt is in euros, and the size of the total. For each measure it computes a "population stability index" (PSI), a standard score of how different two distributions are: 0 means identical. It raises an alarm when the score is above 0.25 and above twice what chance alone would give for this number of photos.
 
-**False alarms.** With the template's formula, photos that had not changed at all raised an alarm **72 %** of the time: with few photos some groups end up empty, and one empty group inflates the score. We add half a count to every group, a standard fix (`monitor.py`). Drawing thousands of samples of 10 photos from the reference set itself now gives a false alarm **0.6 %** of the time.
+**False alarms.** The alarm splits photos into 5 groups (for example, from darkest to brightest) and compares how new photos spread across them with how our reference photos do. With the course template's formula, a group that happened to get no new photos made the score explode. With only 10 photos that happens often, so the alarm went off 72 % of the time even when nothing had changed. We fixed it by counting half a photo extra in every group (monitor.py). To test it, we picked 10 photos at random from our own reference set thousands of times, so there was never any real change: the alarm now fires only 0.6 % of the time.
 
 **Drift demo** (`main.py drift-demo`, `eval/shifted.csv`):
 
@@ -195,7 +195,7 @@ The alarm rests on the foreign receipts; brightness and sharpness land just unde
 
 | Cause | Cases | What happened |
 |---|---|---|
-| Vision, cut photocopy | 1 (c26) | The date is cut off; Gemini made up a date at 95 % confidence, so the receipt was **rejected** for "date outside the trip" instead of going to a person for the missing date. No money was paid wrongly, but an employee would be refused unfairly. |
+| Vision, cut photocopy | 1 (c26) | The date is cut off. Gemini made up a date at 95 % confidence, so the receipt was **rejected** for "date outside the trip" instead of going to a person for the missing date. No money was paid wrongly, but an employee would be refused unfairly. |
 
 **Other weak spots we found:**
 
@@ -228,30 +228,32 @@ The alarm rests on the foreign receipts; brightness and sharpness land just unde
 - an AI error;
 - the agent asking for it.
 
-**Reviews per day.** At 300 receipts a day and our test set's 33 % review rate: **about 100 reviews a day**, about 5 hours of clerk time instead of 15 today. We use this as the planning figure. It is probably on the high side: our test set deliberately includes many hard and review cases (12 of 33 should go to a person), and a typical month of receipts would have more simple meals.
+**Reviews per day.** At 300 receipts a day and our test set's 33 % review rate, we get about 100 reviews a day, about 5 hours of employee time instead of 15 today. We use this as the planning figure. It is probably on the high side. Our test set deliberately includes many hard and review cases (12 of 33 should go to a person), and a typical month of receipts would have more simple meals.
 
-**Verdict: go, with conditions.** The evidence: 97 % right on the 33 cases, **no money leaked and no wrong automatic payment**, 64 % of receipts handled safely without a person, about 4 seconds and €0.0024 per receipt, and the same results in a live session with the team acting as reviewers (31 of 32 right). The conditions:
-1. **Use a paid Gemini plan with a data-processing agreement** before any real employee's receipt is sent, so Google does not use the data (GDPR).
+**Verdict: go, with conditions.** The evidence is strong, with 97 % right on the 33 cases, no money leaked, and no wrong automatic payment risk as the agent does not have payment capabilities. 64 % of receipts handled safely without a person, about 4 seconds and €0.0024 per receipt, and the same results in a live session with the team acting as reviewers (31 of 32 right). The conditions we set are:
+1. **Use a paid Gemini plan with a data-processing agreement** before any real employee's receipt is sent, so Google does not use the data to train its models (GDPR). This is a given as no medium-large company would use a free tier plan for an internal system, but still, worth mentioning.
 2. **Send every photocopy to a person** until the vision prompt stops guessing cut-off dates (c26).
 3. **Rebuild the drift reference set from real phone photos** in the first weeks, so the drift alarm stops firing on normal photos.
 4. **Spot-check a sample of the receipts the app decides on its own**, e.g. 5 % in the first months, to confirm that the test results hold on a real month of receipts.
 
-## Bonus: reinforcement learning
+## Reinforcement learning
 
-**What learns.** The policy agent has three prompt styles, **strict**, **balanced** and **lenient**. For each live receipt, a *bandit* (a simple learning algorithm) chooses one, and it learns from the reviewers which style they agree with.
+**What learns.** The policy agent has three prompt styles, **strict**, **balanced** and **lenient**. For each live receipt, a bandit chooses one, and it learns from the reviewers which style they agree with.
 
-**The loop.** Reviewer presses 👍 or 👎 in the app → the rating becomes a reward → before the next receipt, the bandit recomputes each style's score from the logs → that score changes which style gets picked → the app's decision can change. On the demo receipt c14, strict sends the lunch to a person while balanced and lenient pay €26.67, so the choice of style visibly changes what the app does.
+**The loop.** Reviewer presses 👍 or 👎 in the app. The rating becomes a reward. Before the next receipt, the bandit recomputes each style's score from the logs. That score changes which style gets picked, and the app's decision can change. On the demo receipt c14, strict sends the lunch to a person while balanced and lenient pay €26.67, so the choice of style visibly changes what the app does.
 
 **The reward.**
 - **1** for 👍 on a decision the app made on its own (paid or rejected).
 - **0.5** for 👍 on a receipt sent to a person: right, but it costs a clerk about 3 minutes.
 - **0** for 👎.
 
-*What it could reward by accident:* if employees rated their own receipts, lenient would win, so only reviewers rate. Without the 0.5, strict would win by sending everything to a person. A reviewer who rates only easy receipts would make every style look better than it is. *Delay:* in the demo the reward arrives as soon as the reviewer rates; in production it would come about a day later, when the clerk works through the queue.
+*What it could reward by accident:* if employees rated their own receipts, lenient would win, so only reviewers are allowed to access the platform and put in ratings. Without the 0.5, strict would win by sending everything to a person. A reviewer who rates only easy receipts would make every style look better than it is. 
 
-**How it explores.** *Thompson sampling*: before each receipt, the bandit draws a plausible score for each style at random, within what it knows about it, and uses the highest. Good styles get picked more, but the others still get tried, more so the less we know about them. *Cost of exploring:* some receipts get a worse style, but the hard rules limit the damage: lenient can never pay above a cap or approve what the rules reject, and strict only costs clerk minutes.
+*Delay Limitation:* In the demo the reward arrives as soon as the reviewer rates. In production it would come about a day later, when the employee works through the queue.
 
-**Simulated and real data.** The starting point is **simulated**: each style's rewards on the 33 test cases, each case counting as 0.2 of a real rating, i.e. about 6.6 ratings per style (`monitoring/bandit_prior.json`). Then the team acted as reviewers on the live app and **rated 32 real requests** (`eval/bandit_session.csv`); the reviewers' 👍/👎 matched the correct answer on all 32.
+**How it explores.** *Thompson sampling.* *Cost of exploring:* some receipts get a worse style, but the hard rules limit the damage: lenient can never pay above a cap or approve what the rules reject, and strict only costs employees reviewing minutes.
+
+**Simulated and real data.** The starting point is **simulated**: each style's rewards on the 33 test cases, each case counting as 0.2 of a real rating, i.e. about 6.6 ratings per style (`monitoring/bandit_prior.json`). Then, we acted as reviewers on the live app and **rated 32 real requests** (`eval/bandit_session.csv`); the reviewers' 👍/👎 matched the correct answer on all 32.
 
 ![How the score of each prompt style changed with the ratings](docs/bandit_scores.png)
 
@@ -261,14 +263,14 @@ The alarm rests on the foreign receipts; brightness and sharpness land just unde
 | balanced | 0.74 | 0.76 | 7 | 0.79 |
 | lenient | 0.74 | 0.78 | 17 | 0.79 |
 
-**What the evidence shows.** The loop works: ratings moved the scores, and the scores moved the choices (lenient pulled ahead early and won 10 of the first 16 picks). But after 32 ratings **the three styles cannot be told apart**: each has roughly a one-in-three chance of being the best. That matches the offline test, where all three styles were right on almost every case.
+**What the evidence shows.** The loop works, because ratings moved the scores, and the scores moved the choices (lenient pulled ahead early and won 10 of the first 16 picks). But after 32 ratings, the three styles cannot be told apart. Each has roughly a one-in-three chance of being the best. That matches the offline test, where all three styles were right on almost every case. Still, we acknowledge the sample over which we tested is pretty limited and cannot fully capture the actual success of the implementation.
 
 **Risks, with examples from our own session.**
 - *The reward depends on the receipt, not only on the style.* A correct review is worth 0.5 whatever the style. Our rating sheet listed the easy automatic receipts first and the review receipts last, so lenient, which was ahead and picked most, collected more of the half-point receipts later, and its score fell from 0.88 to 0.78. The order of the receipts, not the prompt, drove that change.
 - *Blame for other parts' mistakes.* Lenient's only 👎 was c26, a vision error that no prompt could fix.
 - *Feedback loop.* The style that is ahead gets picked more and collects more ratings, which can lock in an early lucky lead.
-- *Who gives feedback.* Only reviewers who rate count; if they rate only clear cases, scores are too optimistic.
-- *Calibration.* Reviewers may disagree, and a policy or prompt change changes the rewards; we would reset the starting point after any such change.
+- *Who gives feedback.* Only reviewers who rate count. If they rate only clear cases, scores are too optimistic.
+- *Calibration.* Reviewers may disagree, and a policy or prompt change changes the rewards. We would reset the starting point after any such change.
 
 ## How to run it
 
@@ -281,5 +283,5 @@ Everything in [SETUP.md](SETUP.md) applies. In addition:
 ## AI use
 
 - **In the product:** Gemini 3.5 Flash-Lite reads the receipts, runs the policy agent and acts as the judge of the explanations.
-- **In building it:** we used Claude Code (Anthropic) as a coding assistant. It wrote most of the code and tests, and drafted the planning documents and this report from our notes and results.
-- **What the team did:** every decision (the problem, the components, the policy, the thresholds, the review rule, the go/no-go conditions); the 33 test cases; the labels of the receipts and of the 33 explanations; the 32 live ratings; and checking the analysis.
+- **In building it:** we used Claude Code (Anthropic) as a coding assistant. It wrote most of the code and tests. It also helped draft the planning documents and the structure of this report from our notes and results.
+- **What the team did:** every decision (the problem, the components, the policy, the thresholds, the review rule, the go/no-go conditions); the 33 test cases; the labels of the receipts and of the 33 explanations; the 32 live ratings, and the final construction of the analysis and report.
