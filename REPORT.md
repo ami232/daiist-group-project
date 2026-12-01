@@ -188,13 +188,14 @@ The committed run cost €0.0297 and 76,287 tokens for 30 cases. Only the 16 at-
 
 ## Operations
 
-**Logged Records:** Every request is logged with its id, timestamp, an anonymous input summary (programme, age, day/evening, scholarship, S1 units approved/enrolled, grade), the drift features, both components' outputs, the model and prompt versions, whether it was sent to review, its latency, and its cost in Gemini tokens and euros. Each 👍/👎 is logged as a separate record linked to its request by the request id, so a rating can always be traced back to the result and prompt version it judged.
+**Logged Records:** Every request is logged with its id, timestamp, an anonymous input summary (programme, age, day/evening, scholarship, S1 units approved/enrolled, grade), the drift features, both components' outputs, the model and prompt versions, whether it was sent to review, its latency, and its cost in Gemini tokens and euros. Each 👍/👎 is logged as a separate record linked to its request by the request id, so a rating can always be traced back to the result and prompt version it judged. Records with names, emails or IDs are refused, so logs hold only anonymous academic fields.
 
-**Location of Records:** When online, records are stored in a Postgres database, created by Render. There are two tables, requests (one row per request) and feedback (one row per 👍/👎). On the other hand, local runs are logged to plain text files in the logs/ folder (gitignored).
+| Where the app runs | Where logs go |
+|---|---|
+| Online | Postgres database created by Render, two tables: requests (one row per request) and feedback (one row per 👍/👎) |
+| Locally | Plain text files in the logs/ folder (gitignored) |
 
-
-**Quality Signals:** The Monitoring tab shows four quality signals over time: share sent to review, share 👎, mean dropout
-probability, and share refused.
+**Quality Signals:** The Monitoring tab shows four quality signals over time.
 
 | Signal | What a change reveals |
 |---|---|
@@ -203,24 +204,32 @@ probability, and share refused.
 | Mean dropout probability | The risk level of incoming students, or A's scores shifting |
 | Share of refused inputs | Problems with the form or the data export |
 
+**Drift Features & Check:** For each student, eight features were recorded and compared with the reference set (`eval/reference.csv`) of 200 random students from the 2014–2015 cohorts.
 
-**Drift Features & Check**: For each student, the following **eight** features were recorded: age_at_enrollment, evening, scholarship, s1_units_enrolled, s1_approval_rate, s1_grade_average, admission_grade, dropout_probability. Seven of these features describe who the students are, and one describes how the model sees them. Features were compared with the reference set (`eval/reference.csv`) of 200 random students from the 2014–2015 cohorts. 
+| Feature | What it describes |
+|---|---|
+| age_at_enrollment | Who the student is |
+| evening | Who the student is |
+| scholarship | Who the student is |
+| s1_units_enrolled | Who the student is |
+| s1_approval_rate | Who the student is |
+| s1_grade_average | Who the student is |
+| admission_grade | Who the student is |
+| dropout_probability | How the model sees them |
 
+**Alert Thresholds:** A feature drifts when its PSI exceeds the higher of 0.25 and twice the level expected by chance for that sample size. The alert fires when at least 2 features drift among the last 50 requests (minimum 20).
 
-
-**Alert Thresholds:**
-
-A feature drifts when its PSI exceeds the higher of 0.25 and twice the level expected by chance for that sample size. The alert fires when at least 2 features drift among the last 50 requests (minimum 20).
-
-- PSI_BINS 5: Few bins, because the windows are small.
-- PSI_SMOOTHING 0.5: With small windows, an empty bin made PSI explode. Smoothing alone cut false alarms from 83% to 16% (window 12). The 2-feature rule brought them to 1%.
-- PSI_ALERT 0.25: Usual rule of thumb for a large shift.
-- NOISE_MULTIPLE 2: A multiple of 3 would be even quieter on normal traffic (0–0.5% false alarms instead of 1–8%), but only 3 features would fire on the shifted set instead of 5, leaving less margin before a real shift is missed. We accepted a few more false alarms for that margin.
-- MIN_DRIFTING_FEATURES 2: With 8 features tested at once, one often crosses by chance alone. Two rarely do, while a real shift moves several together.
-- WINDOW 50: About half a day of traffic in the busy week after grades (≈ 88 records/day). 1% false alarms against 0% at 100, but older traffic stops diluting a shift sooner.
-- MIN_WINDOW 20: Below 20 requests, the comparison is too noisy, so the check stays silent.
-- REFUSED_ALERT 0.20: A tutor using the form almost never gets refused, so 1 in 5 means the form or data export is broken.
-- THUMBS_DOWN_ALERT 0.30: Fires when over 30% of the last 50 rated requests are 👎 (minimum 20). It almost never fires by chance when tutors are mostly satisfied, but with 20 ratings it catches a real problem 75% of the time, against 40% for the template's threshold (table below).
+| Constant | Value | Why |
+|---|---|---|
+| PSI_BINS | 5 | Few bins, because the windows are small. |
+| PSI_SMOOTHING | 0.5 | With small windows, an empty bin made PSI explode. Smoothing alone cut false alarms from 83% to 16% (window 12). The 2-feature rule brought them to 1%. |
+| PSI_ALERT | 0.25 | Usual rule of thumb for a large shift. |
+| NOISE_MULTIPLE | 2 | A multiple of 3 would be even quieter on normal traffic (0–0.5% false alarms instead of 1–8%), but only 3 features would fire on the shifted set instead of 5, leaving less margin before a real shift is missed. We accepted a few more false alarms for that margin. |
+| MIN_DRIFTING_FEATURES | 2 | With 8 features tested at once, one often crosses by chance alone. Two rarely do, while a real shift moves several together. |
+| WINDOW | 50 | About half a day of traffic in the busy week after grades (≈ 88 records/day). 1% false alarms against 0% at 100, but older traffic stops diluting a shift sooner. |
+| MIN_WINDOW | 20 | Below 20 requests, the comparison is too noisy, so the check stays silent. |
+| REFUSED_ALERT | 0.20 | A tutor using the form almost never gets refused, so 1 in 5 means the form or data export is broken. |
+| THUMBS_DOWN_ALERT | 0.30 | Fires when over 30% of the last 50 rated requests are 👎 (minimum 20). It almost never fires by chance when tutors are mostly satisfied, but with 20 ratings it catches a real problem 75% of the time, against 40% for the template's threshold (table below). |
 
 | True share of 👎 | Alert at > 25% | **Alert at > 30% (chosen)** | Alert at > 40% (template) |
 |---|---|---|---|
@@ -231,10 +240,7 @@ A feature drifts when its PSI exceeds the higher of 0.25 and twice the level exp
 | 40% | 87.4% | 75.0% | 40.4% |
 | 50% | 97.9% | 94.2% | 74.8% |
 
-
-**Drift Demo Results:**
-
-Shifted set is comprised of 15 mature (23+) evening students from the 2008–2013 cohorts, correctly considered a realistic shift if the university opens evening or adult-learner programmes.
+**Drift Demo Results:** Shifted set is comprised of 15 mature (23+) evening students from the 2008–2013 cohorts, correctly considered a realistic shift if the university opens evening or adult-learner programmes.
 
 | Feature | Normal cases: PSI | Shifted set: PSI | Drifts on shifted? |
 |---|---|---|---|
@@ -249,12 +255,9 @@ Shifted set is comprised of 15 mature (23+) evening students from the 2008–201
 | **Threshold** | 0.707 (12 inputs) | 0.573 (15 inputs) | |
 | **Alert** | **quiet** (0 features exceed) | **fires** (5 features exceed) | |
 
-The bar is higher for the normal cases (0.707) than for the shifted set (0.573) because there are fewer of them (12 vs 15). With fewer inputs, PSI is larger by chance alone. The normal cases stay below their bar, while the shifted set exceeds it on age, evening, approval rate, grade, and dropout risk.
+The bar is higher for the normal cases than for the shifted set because there are fewer of them. With fewer inputs, PSI is larger by chance alone.
 
-
-**False Alarm Table and Limits:** 
-
-False alarms on normal traffic came from 200 random windows of the 2016–2017 cohorts:
+**False Alarm Table and Limits:** False alarms on normal traffic came from 200 random windows of the 2016–2017 cohorts:
 
 | Alert rule | Window 12 | Window 20 | Window 50 | Window 100 | Shifted set fires |
 |---|---|---|---|---|---|
@@ -262,13 +265,12 @@ False alarms on normal traffic came from 200 random windows of the 2016–2017 c
 | Smoothed PSI (+0.5 per bin), noise × 2, any 1 feature | 16% | 35% | 22% | 4% | yes (5 of 9) |
 | **Chosen: smoothed PSI, noise × 2, ≥ 2 features, without `input_valid`** | **1%** | **8%** | **1%** | **0%** | **yes (5 of 8)** |
 
-With the chosen rule, the live app (window of 50) raises a false alarm in 1% of normal windows. The worst case is 8%, in a window of 20, which only happens while the app has just reached the 20-request minimum. The template rule was so noisy that even the drift demo failed. The normal cases raised a false alarm on s1_approval_rate (PSI 1.53).
+The live app uses a window of 50, with 1% false alarms; the worst case, 8% with a window of 20, only happens while the app has just reached the 20-request minimum. The template rule was so noisy that even the drift demo failed. The normal cases raised a false alarm on s1_approval_rate (PSI 1.53).
 
-**Limits:** 
-
-- Blind spot: A shift in one feature alone doesn't fire.
-- Detection depends on volume: A new segment has to be a large share of recent requests before the alert fires. In our replays it fired with as few as 20% shifted students in the window, but not reliably: 15 shifted students after 45 normal ones (30%) never fired it, and with only 5 normal requests first it needed all 15 (75%).
-
+| Limit | Evidence |
+|---|---|
+| Blind spot | A shift in one feature alone doesn't fire. |
+| Detection depends on volume | A new segment has to be a large share of recent requests before the alert fires. In our replays it fired with as few as 20% shifted students in the window, but not reliably: 15 shifted students after 45 normal ones (30%) never fired it, and with only 5 normal requests first it needed all 15 (75%). |
 
 ## Failures
 
