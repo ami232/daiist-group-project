@@ -154,19 +154,38 @@ def quality(logs: pd.DataFrame, freq: str | None = None) -> pd.DataFrame:
     return long.dropna()
 
 
+def _intervention_names() -> dict[str, str]:
+    """Catalogue id -> name (components/interventions.json), for the summary."""
+    try:
+        from components import agent
+        return {i["id"]: i["name"] for i in agent.catalogue()}
+    except Exception:  # noqa: BLE001 - the summary still works with the ids
+        return {}
+
+
 def summary(logs: pd.DataFrame) -> pd.DataFrame:
+    """Headline numbers of all logged requests, plus the mix of interventions proposed."""
     if logs.empty:
-        return pd.DataFrame({"metric": ["requests"], "value": [0]})
+        return pd.DataFrame({"metric": ["requests"], "value": ["0"]})
     rated = logs["feedback"].dropna().astype(float)
+    refused = (logs["f_input_valid"].astype(float) == 0) if "f_input_valid" in logs else pd.Series(False, index=logs.index)
     rows = {
         "requests": len(logs),
-        "sent to review": f"{logs['review'].mean():.0%}",
+        "sent to a person": f"{logs['review'].mean():.0%}",
+        "refused inputs": f"{refused.mean():.0%}",
         "rated 👍/👎": len(rated),
         "share 👎 (of rated)": f"{(rated < 0).mean():.0%}" if len(rated) else "-",
         "median latency (s)": round(float(logs["latency_s"].median()), 2),
+        "p95 latency (s)": round(float(logs["latency_s"].quantile(0.95)), 2),
+        "mean tokens per request": round(float(logs["tokens"].mean())),
         "mean cost per request (€)": round(float(logs["cost_eur"].mean()), 5),
         "total cost (€)": round(float(logs["cost_eur"].sum()), 4),
     }
+    # what B proposed for the valid requests (refused ones are counted above)
+    plans = logs.loc[~refused, "outputs"].map(lambda o: (o or {}).get("component_b", {}).get("intervention"))
+    names = _intervention_names()
+    for intervention, count in plans.dropna().value_counts().items():
+        rows[f"proposed: {names.get(intervention, intervention)}"] = f"{count} ({count / len(plans):.0%})"
     return pd.DataFrame({"metric": list(rows), "value": [str(v) for v in rows.values()]})
 
 
