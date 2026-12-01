@@ -66,6 +66,37 @@ def field(name: str, value):
                      precision=0 if kind is int else None, step=1 if kind is int else 0.1)
 
 
+# One-click examples: real, anonymous records of the 2016-2017 test cohorts
+# (scripts/sample_students.py), none of them in eval/cases.csv. Labels describe the
+# student, not the expected answer.
+EXAMPLES = {
+    "Nursing, scholarship, 7/7 units": {
+        "course": "Nursing", "evening": False, "age_at_enrollment": 19, "displaced": True, "special_needs": False,
+        "scholarship": True, "application_mode": "general_2nd_phase", "application_order": 6,
+        "previous_qualification": "secondary", "previous_qualification_grade": 131.0, "admission_grade": 127.2,
+        "parents_higher_ed": 1, "s1_units_credited": 0, "s1_units_enrolled": 7, "s1_units_evaluated": 7,
+        "s1_units_approved": 7, "s1_grade_average": 13.8, "s1_units_without_evaluation": 0},
+    "Management, 3/5 units, grade 12.3": {
+        "course": "Management", "evening": False, "age_at_enrollment": 19, "displaced": False, "special_needs": False,
+        "scholarship": False, "application_mode": "general_2nd_phase", "application_order": 1,
+        "previous_qualification": "secondary", "previous_qualification_grade": 123.0, "admission_grade": 122.0,
+        "parents_higher_ed": 0, "s1_units_credited": 0, "s1_units_enrolled": 5, "s1_units_evaluated": 7,
+        "s1_units_approved": 3, "s1_grade_average": 12.33, "s1_units_without_evaluation": 0},
+    "Basic Education, 7/7 units, low admission grade": {
+        "course": "Basic Education", "evening": False, "age_at_enrollment": 21, "displaced": True,
+        "special_needs": False, "scholarship": False, "application_mode": "general_3rd_phase",
+        "application_order": 1, "previous_qualification": "secondary", "previous_qualification_grade": 133.1,
+        "admission_grade": 106.0, "parents_higher_ed": 0, "s1_units_credited": 0, "s1_units_enrolled": 7,
+        "s1_units_evaluated": 7, "s1_units_approved": 7, "s1_grade_average": 13.0, "s1_units_without_evaluation": 0},
+    "Mature evening student, 7/10 units": {
+        "course": "Management (evening)", "evening": True, "age_at_enrollment": 37, "displaced": False,
+        "special_needs": False, "scholarship": False, "application_mode": "other", "application_order": 1,
+        "previous_qualification": "secondary", "previous_qualification_grade": 133.1, "admission_grade": 100.0,
+        "parents_higher_ed": 0, "s1_units_credited": 5, "s1_units_enrolled": 10, "s1_units_evaluated": 11,
+        "s1_units_approved": 7, "s1_grade_average": 13.43, "s1_units_without_evaluation": 0},
+}
+
+
 def form_to_json(*values) -> str:
     """The form's values, in RECORD_FIELDS order, as the JSON record pipeline.run() expects."""
     return json.dumps(dict(zip(tabular.RECORD_FIELDS, values)))
@@ -193,6 +224,9 @@ with gr.Blocks(title=TITLE) as demo:
         form = {}
         gr.Markdown("**Student at the end of the 1st semester** (anonymous: no names, emails or IDs)")
         with gr.Row():
+            gr.Markdown("Examples:")
+            example_buttons = {label: gr.Button(label, size="sm") for label in EXAMPLES}
+        with gr.Row():
             form["course"] = field("course", start["course"])
             form["age_at_enrollment"] = field("age_at_enrollment", start["age_at_enrollment"])
         with gr.Row():
@@ -236,6 +270,9 @@ with gr.Blocks(title=TITLE) as demo:
         run_button.click(form_to_json, form_inputs, raw_input, api_name=False).then(
             on_run, raw_input, run_outputs, api_name="run")
         run_json_button.click(on_run, raw_input, run_outputs, api_name=False)
+        for label, button in example_buttons.items():
+            button.click(lambda r=EXAMPLES[label]: [r[name] for name in tabular.RECORD_FIELDS], None, form_inputs,
+                         api_name=False)
         up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
         down.click(lambda rid: on_feedback(rid, -1), request_id, None, api_name=False)
 
