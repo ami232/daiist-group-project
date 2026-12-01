@@ -12,12 +12,13 @@ import os
 import time
 
 import gradio as gr
+import pandas as pd
 
 import env
 import logbook
 import monitor
 import pipeline
-from components import tabular
+from components import agent, tabular
 
 env.load_env()
 LOG_TARGET = logbook.start()
@@ -79,16 +80,77 @@ def serve(raw_input: str) -> dict:
 
 # --- App tab -----------------------------------------------------------------
 
+INTERVENTION_NAMES = {i["id"]: i["name"] for i in agent.catalogue()}
+DECISIONS = {"intervene": "Offer an intervention", "no_action": "No action", "refuse": "Refused"}
+FACTOR_COLUMNS = ["description", "contribution (log-odds)"]
+
+
+def banner(record: dict) -> str:
+    """Sent to a person and why, handled automatically, or refused."""
+    a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
+    if not a.get("valid"):
+        return (f"### ⛔ Not processed: this is not a valid student record\n{a.get('error')}\n\n"
+                "Nothing was scored and the agent did not run. Fix the record and run it again.")
+    if record["review"]:
+        reasons = []
+        if a.get("in_review_band"):
+            reasons.append(f"A's dropout probability ({a['dropout_probability']:.0%}) is in the borderline band "
+                           f"{a['threshold']:.2f}–{tabular.REVIEW_UPPER:.2f}.")
+        if b.get("needs_review"):
+            reasons.append(f"B: {b.get('review_reason') or 'the agent asked for a person to check it.'}")
+        return "### ⚠️ Sent to a person for review\n" + "\n".join(f"- {r}" for r in reasons or ["review requested."])
+    return "### ✅ Handled automatically\nNo review needed: the plan below can go to the tutor as it is."
+
+
+def factors_table(factors: list[dict] | None) -> pd.DataFrame:
+    rows = [(f["description"], f["log_odds"]) for f in factors or []]
+    return pd.DataFrame(rows, columns=FACTOR_COLUMNS)
+
+
+def risk_text(a: dict) -> str:
+    if not a.get("valid"):
+        return "*No score: the input was refused.*"
+    return (f"**Dropout probability: {a['dropout_probability']:.0%}** · risk band **{a['risk_band']}** · "
+            f"threshold {a['threshold']:.0%} ({'at risk' if a['at_risk'] else 'below the threshold'})")
+
+
+def plan_text(b: dict) -> str:
+    if b.get("decision") == "refuse":
+        return "*The agent did not run.*"
+    lines = [
+        f"**Decision:** {DECISIONS.get(b.get('decision'), b.get('decision'))}",
+        f"**Intervention:** {INTERVENTION_NAMES.get(b.get('intervention'), b.get('intervention'))}",
+        f"**Priority:** {b.get('priority', '-')} · **Confidence:** {b.get('confidence', '-')}",
+        f"**Why:** {b.get('rationale', '')}",
+    ]
+    if b.get("brief"):
+        lines.append("**Brief for the tutor:**\n\n> " + b["brief"].replace("\n", "\n> "))
+    return "\n\n".join(lines)
+
+
+def small_print(record: dict) -> str:
+    a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
+    parts = [f"A: {a.get('model_version', record['versions']['component_a'])}",
+             f"B: {b.get('model', '-')} ({b.get('version', record['versions']['component_b'])})",
+             f"{record['tokens']} tokens", f"€{record['cost_eur']:.5f}", f"{record['latency_s']} s",
+             f"cached: {'yes' if b.get('cached') else 'no'}"]
+    return "<small>" + " · ".join(parts) + "</small>"
+
+
 def on_run(raw_input):
     if raw_input is None or not str(raw_input).strip():
         raise gr.Error("Give me an input first.")
     record = serve(raw_input)
     outputs = record["outputs"]
-    status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
+    a, b = outputs["component_a"], outputs["component_b"]
     return (
-        outputs["component_a"],
-        outputs["component_b"],
-        f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
+        banner(record),
+        risk_text(a),
+        factors_table(a.get("risk_factors")),
+        factors_table(a.get("protective_factors")),
+        plan_text(b),
+        small_print(record),
+        outputs,
         record["id"],
     )
 
@@ -151,14 +213,25 @@ with gr.Blocks(title=TITLE) as demo:
             raw_input = gr.Textbox(label="Student record (JSON, anonymous)", lines=6, value=json.dumps(EXAMPLE),
                                    info="Run fills this from the form. You can also paste a record here and run it as is.")
             run_json_button = gr.Button("Run this JSON")
+        out_banner = gr.Markdown()
         with gr.Row():
-            out_a = gr.JSON(label="A. Dropout risk")
-            out_b = gr.JSON(label="B. Recommended action")
-        status = gr.Markdown()
+            with gr.Column():
+                gr.Markdown("#### A. Dropout risk")
+                out_risk = gr.Markdown()
+                out_risk_factors = gr.Dataframe(headers=FACTOR_COLUMNS, label="Risk factors (push the risk up)",
+                                                interactive=False, wrap=True)
+                out_protective = gr.Dataframe(headers=FACTOR_COLUMNS, label="Protective factors (push it down)",
+                                              interactive=False, wrap=True)
+            with gr.Column():
+                gr.Markdown("#### B. Recommended action")
+                out_plan = gr.Markdown()
+        out_small = gr.Markdown()
+        with gr.Accordion("Raw outputs", open=False):
+            out_raw = gr.JSON(label="Outputs of A and B")
         with gr.Row():
             up = gr.Button("👍")
             down = gr.Button("👎")
-        run_outputs = [out_a, out_b, status, request_id]
+        run_outputs = [out_banner, out_risk, out_risk_factors, out_protective, out_plan, out_small, out_raw, request_id]
         # Run: form -> JSON textbox -> on_run. /run (check.py) is the second step and takes ONE string.
         run_button.click(form_to_json, form_inputs, raw_input, api_name=False).then(
             on_run, raw_input, run_outputs, api_name="run")
