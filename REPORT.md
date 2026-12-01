@@ -2,7 +2,7 @@
 
 - **Team** Group 12
 - **Section**: BBADBA 5A
-- **App URL** (on Render):
+- **App URL** (on Render): https://solar-panel-inspector-fpde.onrender.com
 - **Final commit** (tag `final`):
 
 *At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
@@ -145,6 +145,22 @@ Caveats: the test set has 41% damaged panels (29 of 70). Real traffic may have a
 
 *Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
 
+**Keys.** Only `GEMINI_API_KEY` is needed (see `.env.example`). Nothing to download: the photos for the evaluation and the drift check are in `eval/`.
+
+**Online.** The app runs on Render's free plan from `render.yaml`: one web service (`solar-panel-inspector`) and one free Postgres database for the logs. Every push to `main` redeploys it. The Gemini key is set only in the service's Environment page on Render, never in the repo. The online app writes its logs to Postgres (`DATABASE_URL`, set by Render), because the app's disk is wiped on every restart; locally, logs go to `logs/`.
+
+**Limits we designed around.**
+- *Memory (512 MB, small CPU):* no local model fits, so Component A calls the Gemini API.
+- *Sleep after 15 min without visits:* the first request after that takes about a minute. We open the app a few minutes before using it.
+- *Gemini free tier:* only a few requests per minute. Running `check.py` sends about 30 photos in a row, and it failed with 429 (quota), timeouts and dropped connections. We fixed it in `pipeline.py`, around Component A (without changing `component_a.py`):
+  - **Cache:** the same photo always gets the same answer (temperature 0), so each photo is sent to Gemini only once. The result is saved in `cache/component_a.json`, keyed by the photo's content plus the model and prompt version, so a new model or prompt starts a fresh cache. The tokens of the first call are kept, so the logged cost is still the real one.
+  - **Retry:** on 429, 500/503 or a network error, wait 30 s and try again, up to 4 times, instead of failing the request.
+  - The cache for the eval photos is committed, so `check.py` and the drift demo use almost no quota on a fresh clone. A photo uploaded in the app that is not in the cache goes to Gemini as normal.
+
+**First run.** `check.py` takes about 1 minute with the committed cache. Without it, about 2–3 minutes, because of the free-tier waits.
+
 ## AI use
 
 *What you used and how, or "none".*
+
+- Integration and deployment (Marcela): Claude helped with the setup and Render steps and wrote the cache and retry code in `pipeline.py`. We tested it (`check.py` passes) and decided where to put it and why.
