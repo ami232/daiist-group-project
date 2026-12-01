@@ -49,6 +49,19 @@ VERDICT_TEXT = {
 }
 
 
+VERDICT_COLOUR = {"apply": "green", "careful": "orange", "avoid": "red"}
+
+
+def dot(colour: str | None) -> str:
+    """A coloured dot shown before an answer (green = fine, orange = check first, red = scam). Nothing if no colour."""
+    return f'<span class="dot dot-{colour}"></span>' if colour else ""
+
+
+def model_colour(p: float) -> str:
+    """Same bands as the pipeline: below the unsure band green, inside it orange, above it red."""
+    return "green" if p < pipeline.BAND_LOW else "red" if p > pipeline.BAND_HIGH else "orange"
+
+
 def serve(raw_input: str, style: str | None = None) -> dict:
     """Run one request through the pipeline, log it, and return the logged record.
     `style` = B's answer style chosen by the bandit (None = the default "detailed")."""
@@ -71,7 +84,7 @@ def on_run(raw_input):
     record = serve(raw_input, style)
     a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
     verdict = VERDICT_TEXT.get(b["verdict"], b["verdict"])
-    model_text = f"**Scam probability: {a['scam_probability']:.0%}**\n\n"
+    model_text = f"{dot(model_colour(a['scam_probability']))}**Scam probability: {a['scam_probability']:.0%}**\n\n"
     if b["verdict"] == "out_of_scope":  # the model scores any text; for a non-ad the score means nothing
         model_text = "*Not a job ad, so the scam score doesn't apply.*"
     elif a["label"] == "scam" and a["red_flags"]:
@@ -79,7 +92,7 @@ def on_run(raw_input):
     else:  # below the threshold the "flags" are only small pushes, not warning signs: don't alarm the user
         model_text += "No strong red flags found by the model."
     reasons = "\n".join(f"- {r}" for r in b["reasons"])
-    assistant_text = f"{verdict}\n\n{reasons}"
+    assistant_text = f"{dot(VERDICT_COLOUR.get(b['verdict']))}{verdict}\n\n{reasons}"
     if b["advice"] and b["verdict"] == "out_of_scope":
         assistant_text += f"\n\n{b['advice']}"
     elif b["advice"]:
@@ -143,6 +156,10 @@ CSS = """
 .card h3 { color: #1e3a8a; margin-top: 0; }
 #status { padding: 10px 14px; border-radius: 10px; background: #eff6ff; }
 #feedback button { max-width: 120px; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.dot-green { background: #16a34a; }
+.dot-orange { background: #f97316; }
+.dot-red { background: #dc2626; }
 """
 
 # Always light mode (white), even if the visitor's computer is in dark mode.
