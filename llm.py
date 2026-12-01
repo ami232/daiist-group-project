@@ -126,24 +126,30 @@ def generate_json(model: str, system: str, prompt: str, schema: dict, temperatur
     }
 
 
-def embed(texts: list[str], task_type: str) -> tuple[list[list[float]], int, bool]:
+def embed(texts: list[str], task_type: str, batch_size: int = 20) -> tuple[list[list[float]], int, bool]:
     """Embeddings of `texts`. Returns (vectors, estimated tokens, cached).
 
-    The embedding API does not return token counts; we estimate 4 characters per token.
+    Sent in small batches, each cached and retried on its own, so a rate limit (429) part-way through
+    building the index only repeats the batch that failed. The embedding API does not return token
+    counts; we estimate 4 characters per token.
     """
     from google.genai import types
 
-    def call():
-        vectors = []
-        for start in range(0, len(texts), 50):  # batches of 50
+    vectors, tokens, all_cached = [], 0, True
+    batches = [texts[i:i + batch_size] for i in range(0, len(texts), batch_size)]
+    for n, batch in enumerate(batches, 1):
+        def call(batch=batch):
             response = client().models.embed_content(
-                model=EMBED_MODEL,
-                contents=texts[start:start + 50],
+                model=EMBED_MODEL, contents=batch,
                 config=types.EmbedContentConfig(task_type=task_type, output_dimensionality=EMBED_DIM),
             )
-            vectors += [e.values for e in response.embeddings]
-        return {"vectors": vectors}
+            return {"vectors": [e.values for e in response.embeddings]}
 
-    result, cached = _cached("embed", {"model": EMBED_MODEL, "dim": EMBED_DIM, "task": task_type, "texts": texts}, call)
-    tokens = 0 if cached else sum(len(t) for t in texts) // 4
-    return result["vectors"], tokens, cached
+        if len(batches) > 1:
+            print(f"  embedding batch {n}/{len(batches)}", end="\r", flush=True)
+        result, cached = _cached("embed", {"model": EMBED_MODEL, "dim": EMBED_DIM, "task": task_type, "texts": batch}, call)
+        vectors += result["vectors"]
+        if not cached:
+            tokens += sum(len(t) for t in batch) // 4
+            all_cached = False
+    return vectors, tokens, all_cached
