@@ -83,8 +83,12 @@ def _knowledge() -> dict:
 
 
 def _policy_hash() -> str:
-    """Short fingerprint of the policy file, part of the cache key."""
-    return hashlib.sha256(KNOWLEDGE_FILE.read_bytes()).hexdigest()[:8]
+    """Short fingerprint of the policy file, part of the cache key.
+
+    Line endings are normalised: Git on Windows can check the file out with CRLF, and the same
+    policy must give the same key there as on macOS and Linux, or the committed cache would never hit.
+    """
+    return hashlib.sha256(KNOWLEDGE_FILE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 
 # --- Tools the model can call -------------------------------------------------

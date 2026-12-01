@@ -10,7 +10,7 @@
 | Jaime | user28273828292388 | Image dataset, Component A (Gemini vision classifier), review rule, evaluation cases |
 | Marcela | mthieu2022-sys | Integration and deployment (app, Render, keys, check.py) |
 | Maria | mariaroman04 | Component B (agentic LLM), synthetic policy, LLM judge and human labels |
-| | | |
+| Javier | JavierComin | Monitoring: drift check, alert thresholds, quality signal |
 | | | |
 
 ## Log
@@ -46,4 +46,8 @@
 | 2026-12-01 | Maria | Labelled the 38 replies by hand (eval/human_labels.csv: 35 pass, 3 fail) and measured the agreement with the LLM judge: raw agreement 0.92, kappa 0.00 |
 | 2026-12-01 | Maria | Fixed the judge after the free tier's quota stopped it: other model than B, one call per distinct prompt, verdicts saved as they arrive |
 | 2026-12-01 | Maria | Wrote the Architecture, Component B, End to end (LLM judge and our labels), Cost and latency and AI use parts of REPORT.md, with Claude's help |
+| 2026-12-01 | Javier | Ran the drift demo on Windows; with Claude's help traced a Component B cache miss there to the line endings of the policy file (component_b.py) |
+| 2026-12-01 | Javier | Added false-alarm and detection simulations to monitor.py and main.py drift-demo, with Claude's help |
+| 2026-12-01 | Javier | Chose the drift alert (PSI above 0.25 and 3 times the chance PSI, over 100 requests, at least 50) and the 👎 alert (40% of at least 20 rated) from those simulations |
+| 2026-12-01 | Javier | Wrote the Operations part of REPORT.md and condition 5 of the Decision, with Claude's help |
 | | | |

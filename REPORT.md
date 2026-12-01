@@ -142,6 +142,16 @@ This meets the business-case targets (under €0.01, an answer in seconds). At *
 
 *What you log. The quality signal and the drift check you monitor, the reference set, and the alert threshold with its justification. The drift demo: what you shifted, and the result with the alert firing (screenshot or numbers). The rate of false alarms on normal inputs.*
 
+**What we log.** Per request: time, a summary of the input (the photo's file name, never the photo), three image features (brightness, contrast, sharpness), A's label and confidence, B's reply, versions, whether it went to a person, latency, tokens and euros. The 👍/👎 go in a second table. On Render both are in the free Postgres database.
+
+**Monitoring tab.** Over time: the share of requests sent to a person and the share of 👎. The drift check compares the three image features of the last 100 requests with a reference set of 35 photos (different files from the cases and the test photos).
+
+**Alert rule.** Drift: a feature's PSI above 0.25 (the usual "large shift" line) and above 3 times the PSI that chance gives with our sample sizes, over the last 100 requests and never with fewer than 50. We need the second condition because 35 reference photos make PSI noisy: with 2 times, 30% of normal windows of 100 photos alerted; with 3 times, 8% of windows of 50 and 4.5% of 100, under one false alarm a month at 60 photos a day, which we accept (condition 4 sends every photo to a person until checked). With 4 times, windows with half the photos shifted are detected only 38% of the time. Quality: more than 40% 👎 among at least 20 rated requests, 1.6 times the 25% of wrong automatic answers in the test; it fires by chance in under 5% of windows.
+
+**Drift demo.** The 15 normal cases stay quiet (PSI up to 0.43, threshold 1.14). The 12 shifted photos (darker, blurrier) alert on all three features (PSI 2.3 to 7.4, threshold 1.34).
+
+**Limits.** With half of a window of 100 photos shifted the alert fires 99% of the time, with 40% 34%, with 30% 10%: a smaller drift goes unnoticed. Photos that are not panels do not change these features; the share sent to a person would show them. Our reference is small and we have no real traffic yet.
+
 ## Failures
 
 *Failed end-to-end cases grouped by cause (which component, or the hand-off between them), with counts, and what you would fix first.*
@@ -170,7 +180,7 @@ Conditions:
 2. **Safety net in the automatic reply.** The reply to Clean or Dusty tells the customer to request a technician visit if production does not recover after cleaning, so a missed damage is delayed, not lost.
 3. **Spot-check for the first month.** A technician reviews a random 10% of automatic photos. Stop (no-go) if the missed damage rate is above 10% after at least 50 checked photos, widen automation only if it stays below 5%.
 4. **Drift alert.** When the Monitoring tab's drift alert fires (for example, darker or blurred photos), every photo goes to a technician until the inputs are checked.
-5. **Quality signal.**  falta update cuando person 5 acabe 
+5. **Quality signal.** The Monitoring tab alerts when more than 40% of at least 20 rated requests are 👎, and plots the share of photos sent to a person. If it fires, a technician checks the rated photos and every photo goes to a person (as in condition 4) until the cause is found.
 6. **Component B.**  fatla update cuando person 3 acabe
 
 Caveats: the test set has 41% damaged panels (29 of 70). Real traffic may have a different mix, which changes the number of missed damages per day, so the spot-check in condition 3 is how we measure it on real photos.
@@ -204,3 +214,4 @@ Caveats: the test set has 41% damaged panels (29 of 70). Real traffic may have a
 
 - Integration and deployment (Marcela): Claude helped with the setup and Render steps and wrote the cache and retry code in `pipeline.py`. We tested it (`check.py` passes) and decided where to put it and why.
 - Component B, synthetic policy and LLM judge (Maria): Claude helped me to write the first versions of `component_b.py`, `judge.py`. I ran everything on the real API, agreed with the team that confidence below 0.6 goes to a person, and labelled the 38 replies herself before seeing the judge, then changed three to fail after Claude pointed out a rubric point. We report the agreement as it came out (kappa 0.00).
+- Operations (Javier): Claude wrote the code that simulates false alarms and detection (`monitor.py`, `main.py drift-demo`) and a first draft of this section. I ran it on my computer, chose the thresholds from the results (3 times the chance PSI, at least 50 requests, 40% 👎) and checked the numbers.

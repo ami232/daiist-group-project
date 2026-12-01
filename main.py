@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import component_a
 import env
 import logbook
 import monitor
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
 REFERENCE_INPUTS = ROOT / "eval" / "reference.csv"
 SHIFTED_INPUTS = ROOT / "eval" / "shifted.csv"
+TEST_PHOTOS = ROOT / "eval" / "component_a_test" / "labels.csv"
 
 
 def read_inputs(path: Path, kind: str | None = None) -> list[str]:
@@ -48,6 +50,19 @@ def features_of(inputs: list[str]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def normal_pool() -> pd.DataFrame:
+    """Features of normal photos that are neither in the reference set nor shifted: the test photos of
+    Component A and the photos of cases.csv (not the out-of-scope ones). Computed straight from the
+    files, with no API calls, to estimate false alarms and detection."""
+    paths = []
+    if TEST_PHOTOS.is_file():
+        paths += [ROOT / r["file"] for r in csv.DictReader(TEST_PHOTOS.open(newline="", encoding="utf-8"))]
+    if CASES.is_file():
+        paths += [ROOT / r["input"].strip() for r in csv.DictReader(CASES.open(newline="", encoding="utf-8"))
+                  if (r.get("kind") or "").strip().lower() != "out_of_scope" and (r.get("input") or "").strip()]
+    return pd.DataFrame([component_a.image_features(str(p)) for p in paths if p.is_file()])
+
+
 def reference() -> None:
     inputs = read_inputs(REFERENCE_INPUTS)
     if len(inputs) < 30:
@@ -68,16 +83,27 @@ def drift_demo() -> None:
     if not normal or not shifted:
         raise SystemExit("Need `normal` cases in eval/cases.csv and inputs in eval/shifted.csv.")
 
-    results = {}
+    results, frames = {}, {}
     for name, inputs in (("normal", normal), ("shifted", shifted)):
         print(f"\n{name}: {len(inputs)} inputs")
-        report = monitor.drift(ref, features_of(inputs))
+        frames[name] = features_of(inputs)
+        report = monitor.drift(ref, frames[name])
         print(report.to_string(index=False))
         results[name] = bool(report["alert"].any())
 
     print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > {monitor.NOISE_MULTIPLE} x the PSI expected by chance")
     print(f"normal inputs : {'ALERT (false alarm)' if results['normal'] else 'quiet'}")
     print(f"shifted inputs: {'ALERT' if results['shifted'] else 'quiet (missed)'}")
+
+    # How the rule behaves on many windows, not only on these two: the evidence for the thresholds in monitor.py.
+    pool = normal_pool()
+    if len(pool) >= 30:
+        sizes = sorted({monitor.MIN_WINDOW, (monitor.MIN_WINDOW + monitor.WINDOW) // 2, monitor.WINDOW})
+        print(f"\nFalse alarms: windows of n normal photos (drawn from {len(pool)} photos not in the reference), 1000 windows each")
+        print("  " + "   ".join(f"n={n}: {monitor.false_alarm_rate(ref, pool, n):.1%}" for n in sizes))
+        print(f"Detection: windows of {monitor.WINDOW} photos where this share of them is shifted")
+        shares = (0.1, 0.2, 0.3, 0.4, 0.5, 1.0)
+        print("  " + "   ".join(f"{s:.0%}: {monitor.detection_rate(ref, pool, frames['shifted'], monitor.WINDOW, s):.0%}" for s in shares))
     if results["normal"] or not results["shifted"]:
         raise SystemExit("The alert must stay quiet on normal inputs and fire on shifted ones.")
     print("OK: quiet on normal inputs, fires on shifted ones.")
