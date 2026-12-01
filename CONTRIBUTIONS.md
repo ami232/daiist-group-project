@@ -32,7 +32,7 @@
 | 24 Nov | Alejandra | Evaluation: components, and Cost and latency |
 | 24 Nov | Diana | Architecture, Operations and How to run it; drift alert screenshot |
 | 25 Nov | Lucía | End to end section (draft written with AI help, see AI use); fact-checked and corrected report numbers |
-| 27 Nov–1 Dec | Louis | Presentation slides and live demo |
 | 25 Nov | Lucía | AI use section; trimmed the report to ~3,000 words (with AI help, see AI use) |
+| 27 Nov–1 Dec | Louis | Presentation slides and live demo |
 
 AI assistance (Claude) was used for the code and for checking the report's numbers; see "AI use" in REPORT.md.
