@@ -5,8 +5,8 @@
 | Sergio | sergiogarsa | All the code of the prototype: the three components, pipeline, evaluation, monitoring; first draft of REPORT |
 | Eloy | eloysz | Branch with the prototype; review cases withhold the estimated grade and the swap |
 | Mariano | mdelpreeieu | Fork and collaborators; deploy on Render; agent guardrail for dietary claims and two-layer judge; logging fix; submission |
-| Paul | Pkh2023 | |
-| Miguel | gordon16 | |
+| Paul | Pkh2023 | Review of the agent's outputs against our labels |
+| Miguel | gordon16 | Live test of the app with real snacks |
 | Aitana | Aiitanadh | Product idea; coordination; merge into main; label review; verification run; REPORT and contributions |
 
 ## Log
