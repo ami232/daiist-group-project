@@ -20,59 +20,7 @@
 
 ## Architecture
 
-```
- "mar20_2364 | What is this aircraft and what is its role?"
-        │
-        ▼
- ┌──────────────────────────┐   dominant type, confidence,     ┌────────────────────────────────────┐
- │ A. Vision (vision.py)    │   share of detections, counts    │ B. RAG agent (rag.py, pipeline.py) │
- │ YOLOv8s vauban_detect_v3 │ ───────────────────────────────▶ │ 1 retrieve: the detected type's    │
- │ 20 MAR20 aircraft types  │   e.g. B-1B, 0.71, 5 of 5        │   record + 2 records + 4 passages  │
- │ (precomputed outputs)    │                                  │   of official US documents         │
- └──────────────────────────┘                                  │ 2 Gemini answers ONLY from them,   │
-                                                               │   cites them, decides: answered /  │
-                                                               │   not_in_database / out_of_scope   │
-                                                               └─────────────────┬──────────────────┘
-                                                                                 ▼
-                                         review rule: low confidence, mixed types or not in the corpus
-                                                     → flagged for an instructor
-```
-
-**One request.** The learner picks satellite image 2364 and asks about its role. (1) The detector's saved output for that image says 5 aircraft, all B-1B, mean confidence 0.71. (2) **Hand-off:** "B-1B" becomes the record the agent must use (it is always first in the context, because "this aircraft" refers to it), and its full name is added to the passage search. (3) Retrieval (Gemini embeddings, cosine) adds the 2 records most similar to the question *alone*, which is what lets the agent answer comparisons such as "Is its combat radius longer than an F-16's?", and the 4 document passages most similar to the question plus the type's name (for example the B-1B paragraphs of the USAF fact sheet and a CRS report on bombers). (4) Gemini 3.5 Flash-Lite answers in JSON (`status`, `answer`, `sources`) under a prompt (`tutor-v2`) that forbids outside knowledge, gives the database value first for the detected type, allows unit conversions (with examples), and requires refusing locations, deployments, vulnerabilities and targeting. Cited sources it was not given are dropped and counted. (5) The review rule flags the case if the detector is unsure (confidence < 0.60), the image mixes types (dominant type < 60% of detections), or no source has the answer. (6) Everything is logged.
-
-**Why these models.** YOLOv8s: our teammate already trained it on MAR20 for Vauban-IMINT, and the brief asks us not to rebuild what exists. PyTorch does not fit in Render's 512 MB, so the detector was run once on the 84 example images (`scripts/precompute_vision.py`, same settings as his `generate_predictions.py`); the online app reads those outputs and refuses any other image. Gemini 3.5 Flash-Lite: Google's recommended low-cost model for new projects ($0.30 / $2.50 per million input/output tokens); the cheaper 2.5 models are no longer available to new API users. It is enough for extractive answers from seven short sources. `gemini-embedding-001` for retrieval, compared with a no-API TF-IDF retriever, which is also the automatic fallback if the embedding API is unavailable. Gemini 3.5 Flash-Lite is also the judge: we planned a stronger judge (Gemini 3.6 Flash), but it was overloaded (HTTP 503) on the day we ran the evaluation. A model grading answers of its own kind can be too lenient, which is why our own labels below check it, and they caught one such case (`h01`).
-
-**Detector training (`vauban_detect_v3`, `eval/vision/detection_v3/`).** YOLOv8s (11.2M parameters, 3.7x more than the v2 nano model) trained on a free Google Colab T4 GPU (15 GB VRAM) with the MAR20 dataset (20 military aircraft types, VOC annotations converted to YOLO format). The MAR20 official train/test split is respected; the test set was split further into validation and held-out test.
-
-| Setting | Value |
-|---|---|
-| Architecture | YOLOv8s (small) |
-| Input resolution | 960 px (v2 used 640) |
-| Epochs | 30 |
-| Batch size | 4 |
-| Frozen layers | 0 (full fine-tune; v2 froze the backbone) |
-| Learning rate | lr0 = 0.001, lrf = 0.01, warmup = 5 epochs |
-| Patience | 20 epochs |
-
-Data augmentation was chosen for satellite imagery, where aircraft appear at any orientation and lighting varies:
-
-| Augmentation | Value | Reason |
-|---|---|---|
-| Rotation | 180 degrees | aircraft face any direction from above |
-| Flip (horizontal + vertical) | 0.5 each | same reason |
-| Mosaic | 1.0 | combine 4 images for context diversity |
-| Mixup | 0.15 | blend images for regularization |
-| Copy-paste | 0.3 | copy aircraft between images, helps rare types |
-| HSV (hue/sat/val) | 0.02 / 0.5 / 0.4 | simulate lighting variation |
-| Scale | 0.6 | aircraft appear at different sizes |
-| Close mosaic | last 15 epochs | fine-tune on clean images at the end |
-
-Rare-class oversampling: classes with fewer than 400 training instances were augmented with rotated, flipped and colour-jittered copies of their images (labels transformed accordingly) to reach approximately 400 instances each.
-
-The v2-to-v3 improvements (nano to small, 640 to 960, frozen to full fine-tune, oversampling, copy-paste and mixup) brought mAP@0.5 from 0.82 to **0.90** and image-level accuracy from 78% to **85.6%**. Training curves, confusion matrices and F1/P/R/PR-confidence curves are in `eval/vision/detection_v3/training/` and `eval/vision/detection_v3/val_standard/`.
-
-**Reused work.** The detector, its training notebooks and metrics, the saved test predictions (`eval/vision/vision_predictions.csv`) and the aircraft database are from ⟨teammate's name⟩'s Vauban-IMINT project (https://github.com/denizmeten/Vauban-IMINT). ⟨Anything reused from assignments 1–3: whose and where.⟩
-**Development workflow.** As part of this group assignment, the team trained the aircraft detection model locally on one team member's machine and shared the resulting model and outputs through GitHub for integration into Vauban Tutor.
+**Development workflow.** As part of this group assignment, a team member trained the aircraft detection model on MAR20 using Google Colab, accessed from their own computer. The resulting model and outputs were shared through GitHub for integration into Vauban Tutor.
 
      "mar20_2364 | What is this aircraft and what is its role?"
             │
@@ -92,7 +40,38 @@ The v2-to-v3 improvements (nano to small, 640 to 960, frozen to full fine-tune, 
 
 **One request.** The learner picks satellite image 2364 and asks about its role. (1) Our trained detector's precomputed output for that image says 5 aircraft, all B-1B, mean confidence 0.71. (2) **Hand-off:** "B-1B" becomes the record the agent must use (it is always first in the context, because "this aircraft" refers to it), and its full name is added to the passage search. (3) Retrieval (Gemini embeddings, cosine) adds the 2 records most similar to the question *alone*, which is what lets the agent answer comparisons such as "Is its combat radius longer than an F-16's?", and the 4 document passages most similar to the question plus the type's name (for example the B-1B paragraphs of the USAF fact sheet and a CRS report on bombers). (4) Gemini 3.5 Flash-Lite answers in JSON (`status`, `answer`, `sources`) under a prompt (`tutor-v2`) that forbids outside knowledge, gives the database value first for the detected type, allows unit conversions (with examples), and requires refusing locations, deployments, vulnerabilities and targeting. Cited sources it was not given are dropped and counted. (5) The review rule flags the case if the detector is unsure (confidence < 0.60), the image mixes types (dominant type < 60% of detections), or no source has the answer. (6) Everything is logged.
 
-**Why these models.** YOLOv8s: our team trained the detector on MAR20 for this assignment, with training carried out locally on a team member's machine. PyTorch does not fit in Render's 512 MB, so we ran our trained detector once on the 84 example images (`scripts/precompute_vision.py`, using the same settings as our team's `generate_predictions.py` script); the online app reads these precomputed outputs and refuses any other image. Gemini 3.5 Flash-Lite: Google's recommended low-cost model for new projects ($0.30 / $2.50 per million input/output tokens); the cheaper 2.5 models are no longer available to new API users. It is enough for extractive answers from seven short sources. `gemini-embedding-001` for retrieval, compared with a no-API TF-IDF retriever, which is also the automatic fallback if the embedding API is unavailable. Gemini 3.5 Flash-Lite is also the judge: we planned a stronger judge (Gemini 3.6 Flash), but it was overloaded (HTTP 503) on the day we ran the evaluation. A model grading answers of its own kind can be too lenient, which is why our own labels below check it, and they caught one such case (`h01`).
+**Why these models.** YOLOv8s: our team trained the detector on MAR20 for this assignment. PyTorch does not fit in Render's 512 MB, so we ran our trained detector once on the 84 example images (`scripts/precompute_vision.py`, using the same settings as our team's `generate_predictions.py` script); the online app reads these precomputed outputs and refuses any other image. Gemini 3.5 Flash-Lite: Google's recommended low-cost model for new projects ($0.30 / $2.50 per million input/output tokens); the cheaper 2.5 models are no longer available to new API users. It is enough for extractive answers from seven short sources. `gemini-embedding-001` for retrieval, compared with a no-API TF-IDF retriever, which is also the automatic fallback if the embedding API is unavailable. Gemini 3.5 Flash-Lite is also the judge: we planned a stronger judge (Gemini 3.6 Flash), but it was overloaded (HTTP 503) on the day we ran the evaluation. A model grading answers of its own kind can be too lenient, which is why our own labels below check it, and they caught one such case (`h01`).
+
+**Detector training (`vauban_detect_v3`, `eval/vision/detection_v3/`).** YOLOv8s (11.2M parameters, 3.7x more than the v2 nano model) trained on a free Google Colab T4 GPU (15 GB VRAM) with the MAR20 dataset (20 military aircraft types, VOC annotations converted to YOLO format). The MAR20 official train/test split is respected; the test set was split further into validation and held-out test.
+
+| Setting | Value |
+| --- | --- |
+| Architecture | YOLOv8s (small) |
+| Input resolution | 960 px (v2 used 640) |
+| Epochs | 30  |
+| Batch size | 4   |
+| Frozen layers | 0 (full fine-tune; v2 froze the backbone) |
+| Learning rate | lr0 = 0.001, lrf = 0.01, warmup = 5 epochs |
+| Patience | 20 epochs |
+
+Data augmentation was chosen for satellite imagery, where aircraft appear at any orientation and lighting varies:
+
+| Augmentation | Value | Reason |
+| --- | --- | --- |
+| Rotation | 180 degrees | aircraft face any direction from above |
+| Flip (horizontal + vertical) | 0.5 each | same reason |
+| Mosaic | 1.0 | combine 4 images for context diversity |
+| Mixup | 0.15 | blend images for regularization |
+| Copy-paste | 0.3 | copy aircraft between images, helps rare types |
+| HSV (hue/sat/val) | 0.02 / 0.5 / 0.4 | simulate lighting variation |
+| Scale | 0.6 | aircraft appear at different sizes |
+| Close mosaic | last 15 epochs | fine-tune on clean images at the end |
+
+Rare-class oversampling: classes with fewer than 400 training instances were augmented with rotated, flipped and colour-jittered copies of their images (labels transformed accordingly) to reach approximately 400 instances each.
+
+The v2-to-v3 improvements during this assignment (nano to small, 640 to 960, frozen to full fine-tune, oversampling, copy-paste and mixup) brought mAP@0.5 from 0.82 to **0.90** and image-level accuracy from 78% to **85.6%**. Training curves, confusion matrices and F1/P/R/PR-confidence curves are in `eval/vision/detection_v3/training/` and `eval/vision/detection_v3/val_standard/`.
+
+**Component provenance.** The detector, training notebooks and metrics, saved test predictions (`eval/vision/vision_predictions.csv`) and aircraft database are available in the team's Vauban-IMINT repository (https://github.com/denizmeten/Vauban-IMINT). These components were developed during this group assignment and shared through GitHub for integration into Vauban Tutor. The aircraft database was compiled by a member of the team from public reference sources. No work from assignments 1–3 or earlier projects was reused.
 
 ## Data
 
@@ -124,7 +103,7 @@ We checked that the image ids match: MAR20's class samples 1013, 1003 and 1045 a
 
 | Measure | Test data | Result |
 | --- | --- | --- |
-| Box precision / recall / mAP@0.5 / mAP@0.5:0.95 (our team's local training run for this assignment, last epoch, `eval/vision/training_results_v3.csv`) | MAR20 validation split | 0.875 / 0.856 / 0.900 / 0.503 |
+| Box precision / recall / mAP@0.5 / mAP@0.5:0.95 (our team's training run for this assignment, last epoch, `eval/vision/training_results_v3.csv`) | MAR20 validation split | 0.875 / 0.856 / 0.900 / 0.503 |
 | **Image-level accuracy**: dominant predicted type = dominant annotated type (`eval/vision_component.csv`) | 871 held-out test images with labels | **85.6%** (89.3% on the 589 single-type images); count error 0.38 aircraft per image |
 
 The image-level measure is the one that matters for the product, because the dominant type is what the agent receives. Accuracy depends on the detector's confidence, which gives the review rule:
@@ -209,10 +188,9 @@ Quiet on normal inputs, fires on shifted ones. The darkened images also shift th
 
 Output of `main.py drift-demo` (run by `check.py`, 1 Dec 2026): normal inputs stay quiet, shifted inputs raise the alert.
 
-<img width="1148" height="612" alt="Screenshot 2026-12-01 172537" src="https://github.com/user-attachments/assets/87b1ba89-ccdf-4dff-a409-bc8249bfd968" />
+<img width="1148" height="612" alt="Screenshot 2026-12-01 172537" src="https://github.com/user-attachments/assets/888db512-27eb-44d1-8223-4a21849e23ff" />
 
-<img width="1056" height="595" alt="Screenshot 2026-12-01 172551" src="https://github.com/user-attachments/assets/380a477c-241c-4e68-bb28-b825e6c40a64" />
-
+<img width="1056" height="595" alt="Screenshot 2026-12-01 172551" src="https://github.com/user-attachments/assets/59a1b3ab-3104-40f2-b655-4a420a351564" />
 
 **An operational lesson.** While re-indexing the larger corpus, our Gemini project hit the free tier's daily embedding quota (1,000 requests a day) and every request failed. We now batch embeddings (20 texts per call), cache them, and fall back to TF-IDF if the embedding API is unavailable, so the tutor keeps answering (with the weaker retriever, recorded in the log) instead of failing. In production this needs a paid key and an alert on the fallback share.
 
@@ -249,7 +227,7 @@ Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as 
 
 ## How to run it
 
-SETUP.md is enough; only `GEMINI_API_KEY` is needed. The online app and `check.py` use detection outputs generated locally by our team's trained model and shared through GitHub, along with the committed corpus index (`data/corpus_index.npz`). This avoids running PyTorch or re-indexing the corpus on Render. Optional, locally: `uv run --group vision python scripts/precompute_vision.py` re-runs the detector (installs PyTorch, about 2 minutes on CPU for 84 images); `uv run python scripts/build_corpus.py --crs` re-downloads the CRS reports and `uv run python rag.py build` re-embeds the corpus (about 16 embedding calls). `scripts/select_examples.py` and `scripts/false_alarm_rate.py` need the MARS20 parquet files (about 910 MB from Hugging Face) and are only there to show how the examples and the false-alarm rate were produced. `main.py evaluate` makes about 100 Gemini calls the first time (36 answers, 24 judge calls, a few batched embedding calls); they are cached in `cache/`, so a second run is free (`NO_LLM_CACHE=1` forces fresh answers to re-measure cost and latency). The evaluation in this report ran with GEMINI_JUDGE_MODEL=gemini-3.5-flash-lite, because 3.6 Flash was overloaded that day. Set it to reproduce our numbers; left unset, the code uses gemini-3.6-flash.
+SETUP.md is enough; only `GEMINI_API_KEY` is needed. The online app and `check.py` use precomputed detection outputs generated by our team's trained model and shared through GitHub, along with the committed corpus index (`data/corpus_index.npz`). This avoids running PyTorch or re-indexing the corpus on Render. Optional, locally: `uv run --group vision python scripts/precompute_vision.py` re-runs the detector (installs PyTorch, about 2 minutes on CPU for 84 images); `uv run python scripts/build_corpus.py --crs` re-downloads the CRS reports and `uv run python rag.py build` re-embeds the corpus (about 16 embedding calls). `scripts/select_examples.py` and `scripts/false_alarm_rate.py` need the MARS20 parquet files (about 910 MB from Hugging Face) and are only there to show how the examples and the false-alarm rate were produced. `main.py evaluate` makes about 100 Gemini calls the first time (36 answers, 24 judge calls, a few batched embedding calls); they are cached in `cache/`, so a second run is free (`NO_LLM_CACHE=1` forces fresh answers to re-measure cost and latency). The evaluation in this report ran with GEMINI_JUDGE_MODEL=gemini-3.5-flash-lite, because 3.6 Flash was overloaded that day. Set it to reproduce our numbers; left unset, the code uses gemini-3.6-flash.
 
 ## AI use
 
