@@ -14,6 +14,7 @@ Prints one line per request: the request id, whether it was sent to review, and 
 
 import argparse
 import csv
+import re
 import sys
 import time
 from pathlib import Path
@@ -50,8 +51,11 @@ def replay_url(inputs: list[str], url: str) -> None:
         started = time.perf_counter()
         result = client.predict(raw, api_name="/run")
         latency = time.perf_counter() - started
-        # /run returns the App tab's outputs: [0] is the banner, [7] the request id.
-        banner, request_id = str(result[0]), str(result[7])
+        # /run returns the App tab's outputs without the request-id State: [0] is the banner and
+        # [7] the rating line, "**Rate this result:** request `<first 8 chars of the id>` (...)".
+        banner = str(result[0])
+        match = re.search(r"request `([0-9a-f]+)`", str(result[7]))
+        request_id = match.group(1) if match else "?"
         status = "refused" if "Not processed" in banner else str("Sent to a person" in banner)
         print(f"{request_id[:8]}  review={status:<5}  {latency:>6.2f} s  (round trip)")
 
