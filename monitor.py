@@ -114,18 +114,42 @@ def live_features(logs: pd.DataFrame) -> pd.DataFrame:
     return logs[columns].tail(WINDOW).rename(columns=lambda c: c[2:])
 
 
-def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
-    """Quality signals per period, in long format (time, signal, value) for a line plot."""
+def quality_period(timestamps: pd.Series) -> tuple[str, str]:
+    """(pandas frequency, label) for the quality plot, from how long the logs span.
+
+    Daily from 2 days of logs, hourly from 3 hours. Shorter spans (a demo, a replay of
+    test inputs) get 5-minute, 1-minute, 10-second or 1-second periods, so the plot has
+    more than one point; only requests all within the same second give a single point.
+    """
+    span = timestamps.max() - timestamps.min() if len(timestamps) else pd.Timedelta(0)
+    for minimum, freq, label in ((pd.Timedelta(days=2), "D", "day"), (pd.Timedelta(hours=3), "h", "hour"),
+                                 (pd.Timedelta(minutes=15), "5min", "5 minutes"), (pd.Timedelta(minutes=3), "min", "minute"),
+                                 (pd.Timedelta(seconds=30), "10s", "10 seconds")):
+        if span >= minimum:
+            return freq, label
+    return "s", "second"
+
+
+def quality(logs: pd.DataFrame, freq: str | None = None) -> pd.DataFrame:
+    """Quality signals per period, in long format (time, signal, value) for a line plot.
+
+    - sent to a person: share of requests sent to review
+    - 👎: share of rated requests rated 👎
+    - mean dropout probability: component A's average score of the valid requests
+    - refused inputs: share of requests refused as invalid (input_valid == 0)
+    The period is chosen by `quality_period` unless `freq` is given.
+    """
     if logs.empty:
         return pd.DataFrame(columns=["time", "signal", "value"])
+    freq = freq or quality_period(logs["timestamp"])[0]
     df = logs.set_index("timestamp")
     rated = df["feedback"].dropna().astype(float)
-    signals = pd.DataFrame({
-        "share sent to review": df["review"].astype(float).resample(freq).mean(),
-        "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
-    })
-    if "f_confidence" in df:
-        signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+    signals = pd.DataFrame({"sent to a person (share)": df["review"].astype(float).resample(freq).mean()})
+    signals["👎 (share of rated)"] = (rated < 0).astype(float).resample(freq).mean()
+    if "f_dropout_probability" in df:
+        signals["mean dropout probability"] = df["f_dropout_probability"].astype(float).resample(freq).mean()
+    if "f_input_valid" in df:
+        signals["refused inputs (share)"] = (df["f_input_valid"].astype(float) == 0).astype(float).resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 

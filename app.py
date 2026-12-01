@@ -205,6 +205,10 @@ def on_feedback(request_id, summary_text, value):
 
 # --- Monitoring tab ----------------------------------------------------------
 
+# Gradio draws a line plot's legend just below the plot's box and clips it: let it show.
+MONITOR_CSS = "#quality-plot { overflow: visible !important; margin-bottom: 36px; }"
+
+
 def on_refresh():
     logs = logbook.load()
     reference = monitor.load_reference()
@@ -219,7 +223,9 @@ def on_refresh():
         drift_table = monitor.drift(reference, monitor.live_features(logs))
     else:
         drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
-    return alert_text, monitor.summary(logs), monitor.quality(logs), drift_table
+    period = monitor.quality_period(logs["timestamp"])[1] if not logs.empty else "hour"
+    quality_plot = gr.update(value=monitor.quality(logs), label=f"Quality over time (per {period})")
+    return alert_text, monitor.summary(logs), quality_plot, drift_table
 
 
 with gr.Blocks(title=TITLE) as demo:
@@ -291,7 +297,8 @@ with gr.Blocks(title=TITLE) as demo:
         refresh = gr.Button("Refresh")
         alert_box = gr.Markdown()
         summary_table = gr.Dataframe(label="Summary", interactive=False)
-        quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=300)
+        quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=360,
+                                   y_lim=[0, 1], elem_id="quality-plot")
         drift_table = gr.Dataframe(label=f"Drift: PSI of the last {monitor.WINDOW} requests against the reference set", interactive=False)
         gr.Markdown(f"<small>{LOG_TARGET}</small>")
         outputs = [alert_box, summary_table, quality_plot, drift_table]
@@ -301,4 +308,4 @@ with gr.Blocks(title=TITLE) as demo:
 
 if __name__ == "__main__":
     # Render gives the port in $PORT; locally it is 7860.
-    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)), css=MONITOR_CSS)
