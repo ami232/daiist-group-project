@@ -40,8 +40,6 @@ The biggest uncertainty in this estimate is the share of missed scams that actua
 
 ## Architecture
 
-## Architecture
-
 The product has two components that work one after the other, and the second one uses what the first one found.
 
     Pasted job ad
