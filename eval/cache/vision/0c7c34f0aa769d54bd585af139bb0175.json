@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:24:05+00:00",
+ "live": {
+  "in": 2569,
+  "out": 246,
+  "eur": 0.0012624711,
+  "seconds": 3.386
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Optica2000\",\n  \"city\": \"Málaga\",\n  \"category\": \"personal\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"19:19\",\n  \"total\": 1534.0,\n  \"currency\": \"EUR\",\n  \"vat\": 139.45,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 1.0,\n    \"merchant\": 0.9,\n    \"city\": 0.9,\n    \"category\": 0.9,\n    \"date\": 1.0,\n    \"time\": 1.0,\n    \"total\": 1.0,\n    \"currency\": 0.9,\n    \"vat\": 1.0,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sLnya03xkIwe6mjfNu0jKp7z6PxV6oIVOvOEWuhzDaaAsZr-UEl-VVhH0ILRWAdhGl-s9xxf8lO9TNfofES0NtAf11eXKajYDdYzbeBwFBWyGPFboBCCqrkWO961hvRAIq91ZqYmbF6xp1bouo-Pud1PJEBRyORB_e_ETOAHtSDsBCC0h4YE0IoX0Qb8Wy"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "olEMa5jqLqnr7M8PofHJsAM",
+  "usage_metadata": {
+   "candidates_token_count": 246,
+   "prompt_token_count": 2569,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1100
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2815
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Optica2000",
+   "city": "Málaga",
+   "category": "personal",
+   "date": "2026-11-26",
+   "time": "19:19",
+   "total": 1534.0,
+   "currency": "EUR",
+   "vat": 139.45,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 1.0,
+    "merchant": 0.9,
+    "city": 0.9,
+    "category": 0.9,
+    "date": 1.0,
+    "time": 1.0,
+    "total": 1.0,
+    "currency": 0.9,
+    "vat": 1.0,
+    "diners": 1.0
+   }
+  }
+ }
+}

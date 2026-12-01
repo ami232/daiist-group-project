@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:34:10+00:00",
+ "live": {
+  "in": 1420,
+  "out": 41,
+  "eur": 0.0004814798999999999,
+  "seconds": 0.73
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation correctly identifies the document type as a pre-bill and matches the pending review decision for requesting the proper invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uyc56YzqMFS5fPA5KYnhOKudT8J0k3CDuEOMYIzT7iJVcS7ptslL3nw4kX2JzjywzXI2b2-XdF3VMCqM_VbLT269Lvb80zbgACorqSJ4tXmIRRPCD2G908dPMx_r-6EkesC7caZy-wAL4GEs0nv8Q3OrnwesabtvDA9B2iJst6ST-5PbPkopY2LzdayrUn"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "D0MNa7H0Gb3pnsEPptnFoQ8",
+  "usage_metadata": {
+   "candidates_token_count": 41,
+   "prompt_token_count": 1420,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1420
+    }
+   ],
+   "total_token_count": 1461
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation correctly identifies the document type as a pre-bill and matches the pending review decision for requesting the proper invoice."
+  }
+ }
+}

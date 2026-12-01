@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:34:05+00:00",
+ "live": {
+  "in": 1450,
+  "out": 39,
+  "eur": 0.0004851231,
+  "seconds": 0.613
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"bad\",\n  \"reason\": \"The explanation states that a reviewer needs to verify it, but the final decision is rejected due to a duplicate.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3v87yzC8hSzC74rj59DWM_FJE1_TCADL-txak6gpzMEEXeWYP4CtBDMId5MtLHCUA_Q5jevDq9K_WtYPZn86pN81yZZ0jDKWCH5H4xmZiL4zo0J_kWTJZSXpsRxbn58rSyn3Ub_jyiyPz4ci3NpP5Fm2Tk0R6itdzYggCAwIf46P4o3u88fEtIAqCQYsYIb"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "CkMNa_joIK-pkdUP68nHyAQ",
+  "usage_metadata": {
+   "candidates_token_count": 39,
+   "prompt_token_count": 1450,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1450
+    }
+   ],
+   "total_token_count": 1489
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation states that a reviewer needs to verify it, but the final decision is rejected due to a duplicate."
+  }
+ }
+}

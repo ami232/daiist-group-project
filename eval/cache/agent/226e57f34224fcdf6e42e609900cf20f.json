@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:21:12+00:00",
+ "live": {
+  "in": 1741,
+  "out": 79,
+  "eur": 0.0006557693999999999,
+  "seconds": 0.793
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The document type is a pre_bill rather than an official invoice and the meal includes 4 diners, triggering a review.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vioFw2RRswUNhLw1JHOYWBiCLggtygiyMv_9jv04Hq3K6sp8xf_boSGgidTmvS-z7vKfMwPYchc2P8r1S6g0vMVmBeNvVAwWyLBmkB6Iv9AIlxYrLL_t0IMrJEQOTacHG5Cp5ZK8KB7WqsAby_qZ2urKZUtId0GnD9b_-6vWswekDhWNpmcuE42ugf31OP"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "-FAMa8jhE8vUkdUPld772AI",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1741,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1741
+    }
+   ],
+   "total_token_count": 1820
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The document type is a pre_bill rather than an official invoice and the meal includes 4 diners, triggering a review."
+  }
+ }
+}

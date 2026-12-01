@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:08:01+00:00",
+ "live": {
+  "in": 1717,
+  "out": 48,
+  "eur": 0.0005785953,
+  "seconds": 1.446
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\"\n  ],\n  \"explanation\": \"The personal category is not allowed by company policy.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vsQq1gE-hOeyqtRcwJ7u7NkcadDbhFXWDRQJf1JQezEMzmU-SjVY9vjYegDua6KGG26y04TlGXGg1KPQNFR_G3zNmuzw6eaDwoJhDkoC47JG8T-bAo2wuatUp8QL9mmxcEX7lyu_THpHYcs9iwPHxNZY_4AWWCS6-2pcJ3q0DjtShwO2uEPqC2SyPwjykQ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "AGoMa4v2L8KnkdUPkpHPuQY",
+  "usage_metadata": {
+   "candidates_token_count": 48,
+   "prompt_token_count": 1717,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1717
+    }
+   ],
+   "total_token_count": 1765
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED"
+   ],
+   "explanation": "The personal category is not allowed by company policy."
+  }
+ }
+}

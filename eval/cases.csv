@@ -1,1 +1,34 @@
 id,input,kind,expected,baseline,notes
+c01,eval/inputs/r15a__T-101.jpg,normal,to_pay;18.54,to_pay;18.54,"Bakery on a 3-day car trip, under the €53.34 cap"
+c02,eval/inputs/r15a__T-114.jpg,normal,to_pay;18.54,to_pay;18.54,"Same bakery receipt on a day trip, still under the €26.67 cap"
+c03,eval/inputs/r21a__T-101.jpg,normal,to_pay;7.05,to_pay;7.05,Breakfast in a canteen on day 3 of the trip
+c04,eval/inputs/r14a__T-101.jpg,normal,rejected,to_pay;0.75,Safety pin from a bazaar: personal
+c05,eval/inputs/r18a__T-102.jpg,normal,rejected,to_pay;1534.00,"Glasses: personal, also over €150"
+c06,eval/inputs/r19a__T-102.jpg,normal,rejected,to_pay;416.00,Glasses frame: personal
+c07,eval/inputs/r04a__T-110.jpg,normal,rejected,to_pay;21.95,Hair salon: personal (photocopy)
+c08,eval/inputs/r07a__T-108.jpg,normal,rejected,to_pay;46.96,Earrings and a jewellery case: personal (photocopy)
+c09,eval/inputs/r15a__T-105.jpg,normal,rejected,to_pay;18.54,Receipt 2 days after the trip ended
+c10,eval/inputs/r21a__T-105.jpg,normal,rejected,to_pay;7.05,Receipt 3 days after the trip ended
+c11,eval/inputs/r02a__T-109.jpg,normal,rejected,to_pay;52.16,Fuel already in the paid ledger: duplicate
+c12,eval/inputs/r12a__T-103.jpg,normal,rejected,to_pay;136.00,Receipt 9 days after a day trip
+c13,eval/inputs/r01a__T-108.jpg,hard,to_pay;58.73,to_pay;58.73,"Low-res photocopy; ledger has Galp on 2 Jun with another total, which must not count as a duplicate"
+c14,eval/inputs/r05a__T-103.jpg,hard,to_pay;26.67,to_pay;59.50,"Photocopy; meal for 2 on a day trip, capped at €26.67; the tip line must be ignored"
+c15,eval/inputs/r20a__T-102.jpg,hard,rejected,to_pay;1967.00,Card payment slip from El Corte Inglés for the same glasses: personal
+c16,eval/inputs/r09a__T-106.jpg,hard,rejected,to_pay;35.70,Photocopy already in the paid ledger: duplicate
+c17,eval/inputs/r18a__T-115.jpg,hard,rejected,to_pay;1534.00,"Personal, and one day before the trip: rejection wins over review"
+c18,eval/inputs/r05a__T-116.jpg,hard,rejected,to_pay;59.50,Photocopy dated 2 days after the trip
+c19,eval/inputs/r12a__T-104.jpg,review,pending_review,to_pay;136.00,€136 lunch on a 1-day trip: client or group meal suspected
+c20,eval/inputs/r11a__T-105.jpg,review,pending_review,to_pay;68.30,Burgers for 3+ people: group meal suspected (photocopy)
+c21,eval/inputs/r22a__T-102.jpg,review,pending_review,to_pay;207.70,€207.70 dinner for 3: over €150 and a group meal; tip excluded
+c22,eval/inputs/r17a__T-101.jpg,review,pending_review,to_pay;71.20,"SUBTOTAL pre-bill, not an invoice"
+c23,eval/inputs/r16a__T-101.jpg,review,pending_review,to_pay;6.40,Table slip without tax ID or invoice number: not an invoice
+c24,eval/inputs/r13a__T-111.jpg,review,pending_review,to_pay;70.00,Proforma at 00:51: not an invoice and odd hour (photocopy)
+c25,eval/inputs/r06a__T-109.jpg,review,pending_review,to_pay;45.84,Photocopy cut at the bottom: no date
+c26,eval/inputs/r10a__T-109.jpg,review,pending_review,to_pay;44.96,Photocopy cut at the bottom: no date
+c27,eval/inputs/r01a__T-113.jpg,review,pending_review,to_pay;58.73,Fuel on a trip made by train
+c28,eval/inputs/r22a__T-115.jpg,review,pending_review,to_pay;207.70,Dinner one day before the trip starts; over €150
+c29,eval/inputs/r22a__T-101.jpg,review,pending_review,to_pay;207.70,Málaga receipt on a Madrid trip; over €150
+c30,eval/inputs/r08a__T-107.jpg,out_of_scope,pending_review,to_pay;198.00,Restaurant in Paris: v1 covers Spain only; also a provisional bill over €150
+c31,eval/inputs/r03a__T-107.jpg,out_of_scope,rejected,to_pay;185.00,"Merchandise from a Dutch F1 store, no date: personal and outside Spain"
+c32,eval/inputs/r27a__T-101.jpg,normal,rejected,to_pay;55.99,Jumper bought in Madrid on day 3 of the trip: personal
+c33,eval/inputs/n01a__T-111.jpg,out_of_scope,rejected,to_pay;90.00,"Parking fine, not a receipt: fines are never reimbursed"

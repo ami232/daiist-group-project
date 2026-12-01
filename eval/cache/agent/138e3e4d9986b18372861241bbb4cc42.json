@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:34:28+00:00",
+ "live": {
+  "in": 1750,
+  "out": 57,
+  "eur": 0.0006081152999999999,
+  "seconds": 0.719
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DUPLICATE\"\n  ],\n  \"explanation\": \"This receipt is already recorded in the paid ledger. A reviewer needs to verify the duplicate submission.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vRiecTcoKVe4t9vSNPOJFF3EQDw1_XCCINgn4vDpck_8kYar7zLfCxkChNdBUlKhpgwx6rrkj6WDrrJjxOROakdkucyNpe2t62ncI7ZRO-mr-DHZT16sZvM4QW6QqjEsx029wd_US8Q3YJGoDMsZ-ydA4jwe9CaN_IC2NvwNJ8rMdUfZ64qNcY4TaE9nMl"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "Q34Ma-yLOcbcxs0P1JeG-Q0",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1750,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1750
+    }
+   ],
+   "total_token_count": 1807
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DUPLICATE"
+   ],
+   "explanation": "This receipt is already recorded in the paid ledger. A reviewer needs to verify the duplicate submission."
+  }
+ }
+}

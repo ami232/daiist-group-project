@@ -1,0 +1,6 @@
+image,receipt_id,total,currency,note
+eval/inputs/foreign/f01.jpg,f01,71.58,USD,Heart of Portugal; subtotal 65.90 + tax 5.68
+eval/inputs/foreign/f02.jpg,f02,146.73,USD,E. Baldi; sub-total 134.00 + tax 12.73
+eval/inputs/foreign/f03.jpg,f03,10000,IDR,Super Indo; printed 10,000 (9,990 rounded up by 10); cash 50,000 and change 40,000 also printed
+eval/inputs/foreign/f04.jpg,f04,9.60,MYR,Restoran Wan Sheng; total inclusive of GST
+eval/inputs/foreign/f05.jpg,f05,52.47,USD,Primo Family Restaurant; paid by card; amount due 0.00 also printed

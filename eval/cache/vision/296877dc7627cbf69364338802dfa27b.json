@@ -1,0 +1,69 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T17:23:36+00:00",
+ "live": {
+  "in": 2573,
+  "out": 238,
+  "eur": 0.0012453410999999999,
+  "seconds": 2.821
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"F1 Store\",\n  \"city\": \"s-Hertogenbosch\",\n  \"category\": \"personal\",\n  \"date\": null,\n  \"time\": null,\n  \"total\": 185.00,\n  \"currency\": \"EUR\",\n  \"vat\": 32.11,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.99,\n    \"merchant\": 0.95,\n    \"city\": 0.9,\n    \"category\": 0.9,\n    \"date\": 0.9,\n    \"time\": 0.9,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.95,\n    \"diners\": 0.99\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3u9_h_FHBqsk_YV-0-ELdT3wazk4ldnC28vrrqz_-Qqg24IiLdeTTr4tgZzEu9cWfvIsiXeVDo30_ynoOIHzl8GjRzglDzuy8WP-63d_xjF2gls_o_0m5uALr8sRh05VsxNy8P4bELG2fB0A_fX5HENLE4N3sgWJgkWUkupvHbFLNcxChzTei2aWXt14q1G"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "ll8Ma8H4D7WjvdIPzcGS8A4",
+  "usage_metadata": {
+   "candidates_token_count": 238,
+   "prompt_token_count": 2573,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1104
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2811
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "F1 Store",
+   "city": "s-Hertogenbosch",
+   "category": "personal",
+   "total": 185.0,
+   "currency": "EUR",
+   "vat": 32.11,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.99,
+    "merchant": 0.95,
+    "city": 0.9,
+    "category": 0.9,
+    "date": 0.9,
+    "time": 0.9,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.95,
+    "diners": 0.99
+   }
+  }
+ }
+}

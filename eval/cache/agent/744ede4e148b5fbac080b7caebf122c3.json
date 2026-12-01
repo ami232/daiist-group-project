@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:14:07+00:00",
+ "live": {
+  "in": 1733,
+  "out": 70,
+  "eur": 0.0006330819,
+  "seconds": 0.689
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The meal has 4 diners, which triggers the client meal suspicion rule and requires review. Checked receipt details against trip dates and city.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vaIJHaKTQep1SQLsJFOzTwfyWmwKsITtjkPMJGfqFCw13f0WGlwbNjYnYSMTQt1YztSEPF8ggFVnQuHRcFpRcb8tNFdvzgnTqBAEVttjr4FqMFbKiG-hfMNnI8swlzKE3mpGMWCpqf_cI7xYlo4_W7Z844BcUYBn7dCjmOXh842se6LHSckVloWbN_CkEu"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "bmsMa9fjNZGf3boPk4a4uQI",
+  "usage_metadata": {
+   "candidates_token_count": 70,
+   "prompt_token_count": 1733,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1733
+    }
+   ],
+   "total_token_count": 1803
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The meal has 4 diners, which triggers the client meal suspicion rule and requires review. Checked receipt details against trip dates and city."
+  }
+ }
+}

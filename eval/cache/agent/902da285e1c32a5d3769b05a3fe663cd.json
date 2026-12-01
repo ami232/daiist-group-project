@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:13+00:00",
+ "live": {
+  "in": 1716,
+  "out": 69,
+  "eur": 0.0006261578999999999,
+  "seconds": 0.804
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\",\n    \"DATE_OUTSIDE_TRIP\"\n  ],\n  \"explanation\": \"The personal category is not allowed by company policy, and the expense date is outside the trip dates.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vIkja0RaNa_GkWM9exRNBVbJVnOzTi2v0OtBbl7a8L-SEdWm_jWtZPWw_bxpBsEonvssLkPZF6X-JczUebKYiO9IPQyRlCvPDiZGEike6BIkuapXjU1W9_qBC3vV64IcQcegO7mZxTZEKjh-qK84pjm3YI9ID9Z6gaFfoJ0qWY1qKddIxcg2ttHLV9yejq"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "SGoMa8mvFoTj7M8P56-nqQM",
+  "usage_metadata": {
+   "candidates_token_count": 69,
+   "prompt_token_count": 1716,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1716
+    }
+   ],
+   "total_token_count": 1785
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED",
+    "DATE_OUTSIDE_TRIP"
+   ],
+   "explanation": "The personal category is not allowed by company policy, and the expense date is outside the trip dates."
+  }
+ }
+}

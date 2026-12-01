@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:33:20+00:00",
+ "live": {
+  "in": 1503,
+  "out": 52,
+  "eur": 0.0005292207,
+  "seconds": 1.024
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"bad\",\n  \"reason\": \"The explanation claims the receipt is a duplicate and checks fuel policy, but it fails to state the final decision of rejection and contradicts the rejection by not mentioning why it was rejected.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tXKK0RhlOjQ1QOgAeE-FTFIhAcZivwe1IPotREfd2eGk9EJtoaXU1k9UFpbRjo1L--zS8fXdWFfiShbxOBBwvYdZiCVFp5xBWYr17hxSBVTGRYqJh5S2EBDaXuDyoH5kJb7CnTymWh57NKmok88a-qdMdpRIUAeCVbYN2dNrgj-q9iNA5kSpSNeXRTIElJ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "3EINa-eDNNuH28oP46WK-QE",
+  "usage_metadata": {
+   "candidates_token_count": 52,
+   "prompt_token_count": 1503,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1503
+    }
+   ],
+   "total_token_count": 1555
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation claims the receipt is a duplicate and checks fuel policy, but it fails to state the final decision of rejection and contradicts the rejection by not mentioning why it was rejected."
+  }
+ }
+}

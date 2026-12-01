@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:36:03+00:00",
+ "live": {
+  "in": 1587,
+  "out": 61,
+  "eur": 0.000572679,
+  "seconds": 0.958
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"MISSING_FIELD\"\n  ],\n  \"explanation\": \"The receipt date is missing, so it cannot be verified against the trip dates. Sending to review for verification.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3soVa6sn4-d5F3nW6oPBKnbB9gg3cahVI--vrSuyWPo5WHuH_dnqHRvN5s1NI-y8XYzVPbOZrA6gY1FkiLJbUsvuJjfHxqvqyj7PtogoZ-jNR4Gr0o1sTlm7oqIi-4tdtDBU9JJKEvO-YnwZj7kP2vWe-XZ1Z-CIHOQGOp7SHe4MQGYImR-OLTdmmI_qGmm"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "on4Ma4uYN9DMvdIP0NSQ2As",
+  "usage_metadata": {
+   "candidates_token_count": 61,
+   "prompt_token_count": 1587,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1587
+    }
+   ],
+   "total_token_count": 1648
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "MISSING_FIELD"
+   ],
+   "explanation": "The receipt date is missing, so it cannot be verified against the trip dates. Sending to review for verification."
+  }
+ }
+}

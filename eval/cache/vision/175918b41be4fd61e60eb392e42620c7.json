@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T17:24:14+00:00",
+ "live": {
+  "in": 2533,
+  "out": 252,
+  "eur": 0.0012662997,
+  "seconds": 2.181
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Óptica\",\n  \"city\": \"Málaga\",\n  \"category\": \"personal\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"19:19\",\n  \"total\": 1967.0,\n  \"currency\": \"EUR\",\n  \"vat\": 178.82,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.95,\n    \"merchant\": 0.95,\n    \"city\": 0.95,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.95,\n    \"vat\": 0.95,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3upO3JVUj0LtoydrlmA-mheFvYgonrIsRtqpS4KND2Rjo9dZ-9Swud4xDofeULdacAqm9lIGDED5DSl-IEje96EvHlUaQXdIT7FtVZJfBAx_yAg4W7pcW4_98PCfgb3BEjdEVa2OjFI9u-fbmVFwyhpT5n8Y0NWHQB0y8Z6fXqPmm94N8P7irjg5UrFF1l8"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "vF8Ma4mUH5umnsEPsuPM6QE",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2785
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Óptica",
+   "city": "Málaga",
+   "category": "personal",
+   "date": "2026-11-26",
+   "time": "19:19",
+   "total": 1967.0,
+   "currency": "EUR",
+   "vat": 178.82,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.95,
+    "merchant": 0.95,
+    "city": 0.95,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.95,
+    "vat": 0.95,
+    "diners": 1.0
+   }
+  }
+ }
+}

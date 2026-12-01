@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:06:58+00:00",
+ "live": {
+  "in": 1070,
+  "out": 27,
+  "eur": 0.0003539343,
+  "seconds": 0.47
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"label\": \"bad\", \"reason\": \"The explanation states that the receipt requires review, whereas the final decision is rejected.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3uDxbsG_V5No1dzmWx5sD34cGT6gpZhfwZmwx3AKZ4y5Y7haBocPYMAwk6TxxFCAhlB_FPVhoWLbwy0DlSGCx6wUKXkyBhkr9eiPgyNytaNFHmkCuZ9o0-EP8jOd8KMxkwtsm17j_gF6zTzui4rTNE2orrV3DdzrNKBIzjl5DgimXmHZ51yvP1qMCdLRypL"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "rzwNa4CTC5umnsEP8_XLuQ8",
+  "usage_metadata": {
+   "candidates_token_count": 27,
+   "prompt_token_count": 1070,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1070
+    }
+   ],
+   "total_token_count": 1097
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation states that the receipt requires review, whereas the final decision is rejected."
+  }
+ }
+}

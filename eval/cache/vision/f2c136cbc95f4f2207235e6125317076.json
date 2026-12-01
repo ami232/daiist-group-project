@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:17:33+00:00",
+ "live": {
+  "in": 2533,
+  "out": 241,
+  "eur": 0.0012412428,
+  "seconds": 1.728
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"MIGAMIA\",\n  \"city\": \"MADRID\",\n  \"category\": \"meals\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"19:10\",\n  \"total\": 18.54,\n  \"currency\": \"EUR\",\n  \"vat\": 1.69,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 1.0,\n    \"merchant\": 1.0,\n    \"city\": 1.0,\n    \"category\": 0.9,\n    \"date\": 1.0,\n    \"time\": 1.0,\n    \"total\": 1.0,\n    \"currency\": 1.0,\n    \"vat\": 0.9,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3u9gG6wYeA_U2craZAVymocNu7ZMTgMD60GEhPUfwwh24vKY19TrWHe0fT08WuFOllBK8nbO1oNWQeIsJPd0BUhXt9GitCuV3J02rQNjEH6KqjAtbBkF2DOJZNEV4wJDeKwWQgK6Sa8I5q8kNvDvGI795bCB9WoK6LUuoBlwLNGPKCWyPZPpW_g00S0edNC"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "HFAMa4_UBsL6xs0PmL-0sA4",
+  "usage_metadata": {
+   "candidates_token_count": 241,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    }
+   ],
+   "total_token_count": 2774
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "MIGAMIA",
+   "city": "MADRID",
+   "category": "meals",
+   "date": "2026-11-26",
+   "time": "19:10",
+   "total": 18.54,
+   "currency": "EUR",
+   "vat": 1.69,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 1.0,
+    "merchant": 1.0,
+    "city": 1.0,
+    "category": 0.9,
+    "date": 1.0,
+    "time": 1.0,
+    "total": 1.0,
+    "currency": 1.0,
+    "vat": 0.9,
+    "diners": 1.0
+   }
+  }
+ }
+}

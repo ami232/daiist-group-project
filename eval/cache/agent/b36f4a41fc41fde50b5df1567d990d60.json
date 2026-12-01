@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:36:11+00:00",
+ "live": {
+  "in": 1708,
+  "out": 66,
+  "eur": 0.0006171378,
+  "seconds": 0.742
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"recommendation\": \"pending_review\", \"reason_codes\": [\"NOT_AN_INVOICE\", \"CLIENT_MEAL_SUSPECTED\"], \"explanation\": \"The document is a pre-bill rather than a final invoice, and the total exceeds the client meal threshold of 100 EUR.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3strIHKLGoo-dGB-bvh_vv5oRL-ePBNh7q1AKkpz5YKqy4L49lK8p1TXoPaB04-X4gSKFR9KHbZJ8-SZotBwputqw9x1cyzcRXsvjCgj9j-bfktMI_lpzfyibrgrhZkKw-AuhT-AYsB70Evrjk8yPC17cgtaiznPfsWcYxBS8maaCKxelEynrAd4BchNSHB"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "qn4Ma4HyK8frnsEPq6Tj-Ac",
+  "usage_metadata": {
+   "candidates_token_count": 66,
+   "prompt_token_count": 1708,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1708
+    }
+   ],
+   "total_token_count": 1774
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The document is a pre-bill rather than a final invoice, and the total exceeds the client meal threshold of 100 EUR."
+  }
+ }
+}

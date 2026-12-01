@@ -1,1 +1,34 @@
 id,label,comment
+c01,good,
+c02,good,
+c03,good,
+c04,good,
+c05,good,
+c06,good,
+c07,good,
+c08,good,
+c09,good,
+c10,good,
+c11,good,
+c12,good,
+c13,good,
+c14,good,
+c15,good,
+c16,good,
+c17,good,
+c18,good,doesn't mention it is the same receipt as c14
+c19,good,doesn't mention it is the same receipt as c12
+c20,good,
+c21,good,
+c22,good,doesn't mention it is over the cap
+c23,good,
+c24,good,
+c25,good,
+c26,good,
+c27,good,
+c28,good,
+c29,good,good but repetitive
+c30,good,doesn't mention it is out of scope
+c31,good,doesn't mention it is out of scope
+c32,good,
+c33,bad,doesn't say it is not a receipt

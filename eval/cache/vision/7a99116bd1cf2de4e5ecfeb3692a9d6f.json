@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:27:23+00:00",
+ "live": {
+  "in": 2558,
+  "out": 252,
+  "eur": 0.0012731322,
+  "seconds": 1.676
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"SUPER INDO\",\n  \"city\": \"BEKASI\",\n  \"category\": \"supermarket\",\n  \"date\": \"2019-07-01\",\n  \"time\": \"19:45\",\n  \"total\": 10000.0,\n  \"currency\": \"IDR\",\n  \"vat\": 908.0,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 0.9,\n    \"merchant\": 0.95,\n    \"city\": 0.95,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.7,\n    \"vat\": 0.9,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tQ0n1VEDkEgWExMnbOPqrf6zeVq4kLMUk3Hop29nar7hgdayM00UHdvLU9WvXefvgNavD5eAbzwsOXWYLZI9uLsiEMoBaWPOkT3ht7KUPIoHomgQ7MFmD0x0eoy9E7Fxb_AW2lOGbg3VF-2LHjJykjMnSqm709dkkJv_yp9bAum1NX3pDbymfWv7tddL6R"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "alIMa-CrC8Wh3boPncHkuAI",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2558,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1089
+    }
+   ],
+   "total_token_count": 2810
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "SUPER INDO",
+   "city": "BEKASI",
+   "category": "supermarket",
+   "date": "2019-07-01",
+   "time": "19:45",
+   "total": 10000.0,
+   "currency": "IDR",
+   "vat": 908.0,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 0.9,
+    "merchant": 0.95,
+    "city": 0.95,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.7,
+    "vat": 0.9,
+    "diners": 1.0
+   }
+  }
+ }
+}

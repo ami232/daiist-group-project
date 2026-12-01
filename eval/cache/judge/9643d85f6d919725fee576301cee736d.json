@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-29T19:40:48+00:00",
+ "live": {
+  "in": 973,
+  "out": 41,
+  "eur": 0.00035931479999999996,
+  "seconds": 0.639
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation agrees with the rejection, reflects the policy rule against personal expenses, and uses only facts present in the data.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tOsTA_zOEHOaky9HOD6m3Ahzojat-w9Q7_5Tqx8aTvfAVGlPFF2vXYAoiSvdoA8oe7JGj80QCK1LZE9sh0knT3BieqrhgpKJi7QyRvgfapssXUWPJOcgZE3yG0ZoDh9rnak6U_V8VUjK1vNV1loODqEj5oYPijQLLWVZKx5Wtzl5L0tpkLx6H-kbnJVCXc"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "v38Ma-jqJq7bxs0P3fu7iQE",
+  "usage_metadata": {
+   "candidates_token_count": 41,
+   "prompt_token_count": 973,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 973
+    }
+   ],
+   "total_token_count": 1014
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation agrees with the rejection, reflects the policy rule against personal expenses, and uses only facts present in the data."
+  }
+ }
+}

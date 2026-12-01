@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:22:14+00:00",
+ "live": {
+  "in": 1702,
+  "out": 67,
+  "eur": 0.0006177759,
+  "seconds": 0.655
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"The document type is a pre_bill rather than a final invoice. Sent for review so the proper invoice can be requested.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uUsKNnvhT-_rnPrqbg232KymUa4gZXsLt1eMgPDv0uWm3E5VqTwdwZyF-dS8z8Xs001KbLN_s0OohJ1uWiQecKLAAQi0Yq9nZ5iRjkvQ86pOG35qYs4QOQQzRzvpX_nbzI0lUB_U0wSNdfK0qYTwnQXJFy2zEEm7J5ROQdwM_Zq-I-hf2o37V_Tx4SJRwf"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "NlEMa9bOAra_vdIPvqvh-Qo",
+  "usage_metadata": {
+   "candidates_token_count": 67,
+   "prompt_token_count": 1702,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1702
+    }
+   ],
+   "total_token_count": 1769
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "The document type is a pre_bill rather than a final invoice. Sent for review so the proper invoice can be requested."
+  }
+ }
+}

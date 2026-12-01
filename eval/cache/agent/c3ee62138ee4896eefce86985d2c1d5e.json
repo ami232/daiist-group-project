@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:26:01+00:00",
+ "live": {
+  "in": 1706,
+  "out": 59,
+  "eur": 0.0006006459,
+  "seconds": 1.675
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked the receipt details against the trip and policy limits. All fields match and the amount is within the allowed cap.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vHwTebZawZMBpw8izHSSQ2isD9pwKZwn4ki79I5rnftJ0mfiYY3OX4L7wrowNw0Uu4zsC8YnPWyjgNMshGBOXLGXTatELePmeLytz0R0WKdDT8f13dJmsjfOYes9lk64Vg6I_02Nwup2-JO52_6AoW0D9LFVkiudJhKKTUYTHBtur5SNBAhp0QkF4ZGflj"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "GFIMa9PrK7z-vdIPsJWquA8",
+  "usage_metadata": {
+   "candidates_token_count": 59,
+   "prompt_token_count": 1706,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1706
+    }
+   ],
+   "total_token_count": 1765
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked the receipt details against the trip and policy limits. All fields match and the amount is within the allowed cap."
+  }
+ }
+}

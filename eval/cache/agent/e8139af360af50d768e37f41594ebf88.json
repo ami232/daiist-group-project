@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:36:13+00:00",
+ "live": {
+  "in": 1341,
+  "out": 80,
+  "eur": 0.0005487273,
+  "seconds": 0.624
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_12634312257469674729",
+        "args": {
+         "trip_id": "T-111"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3s9Y82fzxqlw2OYFfDIQ2NX86JZ_dIgnc4gIjSSDzsKe9Tq5Qc5Tk968LZopFWUj0hbj4kkojOCxE4Pub7ai0S3dWPnVP9__Xo6n3A5xN6eKho0i3Huz6j_zQigw3ccihfQ-1JY5CK1skPDfI_srJh0IHG7QgznhO4UjByTHIL89xcVwh8jj_AIDiSD7OhF"
+      },
+      {
+       "function_call": {
+        "id": "call_12634312257469676578",
+        "args": {
+         "category": "parking_tolls"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_12634312257469674331",
+        "args": {
+         "merchant": "Ayuntamiento de Madrid",
+         "date": "2026-10-19",
+         "total": 90
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "rX4Ma-eSDMWp28oP9ujxwQE",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1341,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1341
+    }
+   ],
+   "total_token_count": 1421
+  }
+ }
+}

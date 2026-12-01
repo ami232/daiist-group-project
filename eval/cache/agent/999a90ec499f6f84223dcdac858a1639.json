@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:09+00:00",
+ "live": {
+  "in": 1338,
+  "out": 77,
+  "eur": 0.0005410736999999999,
+  "seconds": 0.643
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_1352429322185526609",
+        "args": {
+         "trip_id": "T-104"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3vnbubguJSl3zQiDzDOaettcaL-YfH4ROVm7ZOId5jCZej7U6sn4mlcV57Pr8Od3UFvuCJWF4kHk3yaYuvRRo_sM9Zta43hTzEjnvU40lnvAUOdq8sp3k0Etf9nCI4gm2cnnjSxPRiQtz2Iva3bmcrKFhk78mLhYD2zBH-CHnbcAmtzxILWccZNqm8daZrq"
+      },
+      {
+       "function_call": {
+        "id": "call_1352429322185526380",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_1352429322185526151",
+        "args": {
+         "total": 138,
+         "merchant": "International Sushi Madrid",
+         "date": "2024-11-20"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "XVIMa7XtGZ77vdIPlbiHIA",
+  "usage_metadata": {
+   "candidates_token_count": 77,
+   "prompt_token_count": 1338,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1338
+    }
+   ],
+   "total_token_count": 1415
+  }
+ }
+}

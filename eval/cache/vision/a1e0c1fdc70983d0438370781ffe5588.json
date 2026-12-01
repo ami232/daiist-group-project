@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T17:24:05+00:00",
+ "live": {
+  "in": 2533,
+  "out": 240,
+  "eur": 0.0012389649,
+  "seconds": 2.268
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"pre_bill\",\n  \"merchant\": \"EL CLAVAO\",\n  \"city\": \"Madrid\",\n  \"category\": \"meals\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"23:23\",\n  \"total\": 71.2,\n  \"currency\": \"EUR\",\n  \"vat\": null,\n  \"diners\": 2,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 0.95,\n    \"merchant\": 1.0,\n    \"city\": 1.0,\n    \"category\": 1.0,\n    \"date\": 1.0,\n    \"time\": 1.0,\n    \"total\": 1.0,\n    \"currency\": 1.0,\n    \"vat\": 1.0,\n    \"diners\": 0.85\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tO9uSd7lVAKf48CCVZaMLwY-nzGv3ObMOxFxRzGx-1y0RXLSuBBVak6BXitF4Qgs7W2Xo5nLh8PhzILgxQKQGxGQK5jfmPlq5U0kMQxN63XYk6je6soOBLHji7R47LCNVDEbsPKVmp9f550SEWErY7u1uJtKOE4K-K7CX466_v2W-FL_Jj3wbRNO0vdmXn"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "s18Ma-PpOc2qkdUPn527-Qk",
+  "usage_metadata": {
+   "candidates_token_count": 240,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2773
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "pre_bill",
+   "merchant": "EL CLAVAO",
+   "city": "Madrid",
+   "category": "meals",
+   "date": "2026-11-26",
+   "time": "23:23",
+   "total": 71.2,
+   "currency": "EUR",
+   "diners": 2,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 0.95,
+    "merchant": 1.0,
+    "city": 1.0,
+    "category": 1.0,
+    "date": 1.0,
+    "time": 1.0,
+    "total": 1.0,
+    "currency": 1.0,
+    "vat": 1.0,
+    "diners": 0.85
+   }
+  }
+ }
+}

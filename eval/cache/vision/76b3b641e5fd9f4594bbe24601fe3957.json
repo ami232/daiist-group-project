@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T17:23:34+00:00",
+ "live": {
+  "in": 2573,
+  "out": 242,
+  "eur": 0.0012544526999999999,
+  "seconds": 3.704
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Galp\",\n  \"city\": \"Boadilla del Monte\",\n  \"category\": \"fuel\",\n  \"date\": \"2026-05-31\",\n  \"time\": \"15:59\",\n  \"total\": 58.73,\n  \"currency\": \"EUR\",\n  \"vat\": 5.34,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 1.0,\n    \"merchant\": 1.0,\n    \"city\": 0.9,\n    \"category\": 1.0,\n    \"date\": 1.0,\n    \"time\": 1.0,\n    \"total\": 1.0,\n    \"currency\": 1.0,\n    \"vat\": 1.0,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tRmvyfuMQYbfE7NNjYcuhPOxI6vPmvkYrUV9uJgqFumW-z7dxl2EBI33JvLAqZQIcU__RgaIQtEEF2rtYu9RTR1SrHn5Hrz_xzg3_bb2d0JuOkHCP0eGSMc1y1IOQ50uok1nb-KH2LZTrp_wQdcEr3jWVV5kUY47teL-rOeh4bStZH-t97ClTQNHuwWKV5"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "kl8Ma-XVN72Axs0P7_bxqAE",
+  "usage_metadata": {
+   "candidates_token_count": 242,
+   "prompt_token_count": 2573,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1104
+    }
+   ],
+   "total_token_count": 2815
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Galp",
+   "city": "Boadilla del Monte",
+   "category": "fuel",
+   "date": "2026-05-31",
+   "time": "15:59",
+   "total": 58.73,
+   "currency": "EUR",
+   "vat": 5.34,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 1.0,
+    "merchant": 1.0,
+    "city": 0.9,
+    "category": 1.0,
+    "date": 1.0,
+    "time": 1.0,
+    "total": 1.0,
+    "currency": 1.0,
+    "vat": 1.0,
+    "diners": 1.0
+   }
+  }
+ }
+}

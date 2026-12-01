@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:02+00:00",
+ "live": {
+  "in": 1708,
+  "out": 63,
+  "eur": 0.0006103041,
+  "seconds": 0.946
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"The receipt matches the trip dates, city, and category within allowed limits. Diners count and total do not trigger any review thresholds.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vaHiHXtqR6iysuiMLiR95av9B6uwVyHra91h0cD5q5L53Gpcsl7Q5P4Z6Dc8hOf-KGgACPtChh6LJFmtyX2ag0XI2LdyQt9ws3Y-gS-C8-wU6Vu7EJKa6YggqmIJZzxW7s9CdAQiKQuyVLD2XICL_rNploa69WyVcFfmmjas-N3ocUXt1_2i3fTjgo3MCl"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "VlIMa5PEBOv-vdIP4raT6Qo",
+  "usage_metadata": {
+   "candidates_token_count": 63,
+   "prompt_token_count": 1708,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1708
+    }
+   ],
+   "total_token_count": 1771
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "The receipt matches the trip dates, city, and category within allowed limits. Diners count and total do not trigger any review thresholds."
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:16:02+00:00",
+ "live": {
+  "in": 1565,
+  "out": 55,
+  "eur": 0.000552999,
+  "seconds": 0.705
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"CATEGORY_NOT_ALLOWED\"\n  ],\n  \"explanation\": \"Personal expenses are not allowed by the company policy. Therefore, this receipt is rejected.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sPu3QDadEw_oVF5FpBShgm6lgognQZfvSXKzNokFbpIK1ytD5Cx_gfbx7dpuEReIDXBiWcFgMFeqm-yqrKOkFWhBgqIROgrT3Ak8Xe4HtqoQw1mqawgpBY83IYvx2Rge2ynhPlg78yxDzjfSUrQXxKz6BMJvacSIPh_BWikjdgf3CAhK7FTotPgOef1Q-N"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "4msMa4mYBuiT3boPnpiMuQM",
+  "usage_metadata": {
+   "candidates_token_count": 55,
+   "prompt_token_count": 1565,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1565
+    }
+   ],
+   "total_token_count": 1620
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "CATEGORY_NOT_ALLOWED"
+   ],
+   "explanation": "Personal expenses are not allowed by the company policy. Therefore, this receipt is rejected."
+  }
+ }
+}

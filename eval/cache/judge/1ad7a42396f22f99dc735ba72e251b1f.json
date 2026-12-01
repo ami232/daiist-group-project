@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-29T19:40:46+00:00",
+ "live": {
+  "in": 969,
+  "out": 42,
+  "eur": 0.0003604995,
+  "seconds": 0.839
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation correctly aligns with the to_pay decision, mentions valid checks from the facts, and contains no hallucinations or contradictions.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3smRVEmE_EMT_acLPLeTPltOGRwoAmqQTv6IrJrYhNhVpKZvfY4Oss9LaHJsRmOAZLXTxi_wbvoOLLBd1Ym66neknFc_Xv_0cV21K0dvkbNVulTRZkeXQoCcCx2M-Qyj4pB-EZe6v4yF8TxsQao4Mcmtb-novX3UTUWMktFZ83sq_26dZEfFTkCyxCCg7Y_"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "vX8Ma72bG4qdkdUP14_KiAw",
+  "usage_metadata": {
+   "candidates_token_count": 42,
+   "prompt_token_count": 969,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 969
+    }
+   ],
+   "total_token_count": 1011
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation correctly aligns with the to_pay decision, mentions valid checks from the facts, and contains no hallucinations or contradictions."
+  }
+ }
+}

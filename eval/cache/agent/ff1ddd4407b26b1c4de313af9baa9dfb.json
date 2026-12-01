@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:17:08+00:00",
+ "live": {
+  "in": 1736,
+  "out": 60,
+  "eur": 0.0006111228,
+  "seconds": 0.665
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\"\n  ],\n  \"explanation\": \"The receipt date is outside the trip dates. Checked trip ID T-105.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vrUVmcvOdXlEykROGyPkBaOcWjU8KzH4WNGTrkN5O6wW9cZQDCgTMA_Q1UMJFxtPrZnbL39mtzkBYI6ZTdqchqJm2n6rrl_cyRXXRTmHHmqdzy-aOADcRebea3S7RvyRVOAE1OjPQ-EqnnY5FalYAvPIDGZC9cjGxiag8zXSdOdpV_nk_uQ9lGJWOp63Kk"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "JGwMa66cD830xs0PlODy0AU",
+  "usage_metadata": {
+   "candidates_token_count": 60,
+   "prompt_token_count": 1736,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1736
+    }
+   ],
+   "total_token_count": 1796
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP"
+   ],
+   "explanation": "The receipt date is outside the trip dates. Checked trip ID T-105."
+  }
+ }
+}

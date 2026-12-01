@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:26:10+00:00",
+ "live": {
+  "in": 2533,
+  "out": 252,
+  "eur": 0.0012662997,
+  "seconds": 1.899
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"HOME ASIA\",\n  \"city\": \"San Sebastián de los Reyes\",\n  \"category\": \"supermarket\",\n  \"date\": \"2026-11-26\",\n  \"time\": \"16:16\",\n  \"total\": 0.75,\n  \"currency\": \"EUR\",\n  \"vat\": 0.13,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.95,\n    \"merchant\": 0.95,\n    \"city\": 0.9,\n    \"category\": 0.9,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.95,\n    \"vat\": 0.85,\n    \"diners\": 0.99\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sjreUWqdNBlBTVegpyyUAdiSLDTyx9zx__Y_gkM5psF9GK-1GSEbcRdjTLtRyeqjmzSWLzIPLRmCGBnRZ58yUwzF-wFwu_re5k36reY7KKuVWl4N1-l9-t7SqNMHZ4c1TTiOqWemCXSnmZTVuUN04bRNwmcIQdoTrdDa24HaVJ9GR0DCqKS_vBqTGXjVVm"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "IFIMa_-CNNmd3boP043XuQ8",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    }
+   ],
+   "total_token_count": 2785
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "HOME ASIA",
+   "city": "San Sebastián de los Reyes",
+   "category": "supermarket",
+   "date": "2026-11-26",
+   "time": "16:16",
+   "total": 0.75,
+   "currency": "EUR",
+   "vat": 0.13,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.95,
+    "merchant": 0.95,
+    "city": 0.9,
+    "category": 0.9,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.95,
+    "vat": 0.85,
+    "diners": 0.99
+   }
+  }
+ }
+}

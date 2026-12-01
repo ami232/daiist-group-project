@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:17:35+00:00",
+ "live": {
+  "in": 1704,
+  "out": 61,
+  "eur": 0.0006046551,
+  "seconds": 0.821
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked meal receipt for Madrid matching the trip destination and dates. Amount is within the overnight cap and no policy rules were violated.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tGh1K4sLCcxjnxGluooe_tswJJYyt-MNBPvxr3UrZ5MXMMWb643IuDZ_xlOvvffF0ZOVOFdR-FcWopPbsJRGXrBMOqShVQ1_DlR28NP8Zg5VX1KxyHbc0EH9RqPETCM5ZsXoJ0TfFy3v5MZtNyLNbKJ0Lz4NcBTWktTeNPXNMWV1Dp3PbGaWKr_R1fgkhK"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "HlAMa-f1IpuqkdUPs9nzwQU",
+  "usage_metadata": {
+   "candidates_token_count": 61,
+   "prompt_token_count": 1704,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1704
+    }
+   ],
+   "total_token_count": 1765
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked meal receipt for Madrid matching the trip destination and dates. Amount is within the overnight cap and no policy rules were violated."
+  }
+ }
+}

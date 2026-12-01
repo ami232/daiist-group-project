@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:06:51+00:00",
+ "live": {
+  "in": 1012,
+  "out": 34,
+  "eur": 0.00035402819999999995,
+  "seconds": 0.556
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"bad\",\n  \"reason\": \"The explanation incorrectly suggests that the receipt requires review instead of stating that it was rejected.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uRVM4KPuI0fNXgO-01Py90_kqRyvYgRZW3bYkgJjQlFhaYJk5WW828pbEiKk2a6Y1j6zYJ-RJ50kDFVlLMRCCNtn0TG3ZdlVxqRqdC4XShGl5qzBb77t7Rf0hFilUi77aG459-p6WcYyBOSmHTMOK7DKP-CKI2WBS4V0ZtataHtBuxNwPo17Z8pYmBD5BN"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "qDwNa6_hHdyFxN8P7sbBsQE",
+  "usage_metadata": {
+   "candidates_token_count": 34,
+   "prompt_token_count": 1012,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1012
+    }
+   ],
+   "total_token_count": 1046
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation incorrectly suggests that the receipt requires review instead of stating that it was rejected."
+  }
+ }
+}

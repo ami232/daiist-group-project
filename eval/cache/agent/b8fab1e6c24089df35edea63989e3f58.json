@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:16:09+00:00",
+ "live": {
+  "in": 1738,
+  "out": 56,
+  "eur": 0.0006025577999999999,
+  "seconds": 0.692
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"The receipt matches the trip details, is within the allowed cap, and city and date are correct.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vy1dwa426XrbsR6ZnoKehrA7TTHKgeBPbIcIko0wQgCLguwbPb30UKiMmICljoc4QxkuYPPhWvCZYgx0oBBVlMF_yf7ylyT2co5qZolLpSwHjQ4cgvo3aT5kolNWQK6fX-QTmEnKPSQZI3PO5o18B27xLI8mSl2x7OnpfWiT1XBkM4RiQj5mvXLQLusqed"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "6GsMa_eRLJqnkdUPzezVuQE",
+  "usage_metadata": {
+   "candidates_token_count": 56,
+   "prompt_token_count": 1738,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1738
+    }
+   ],
+   "total_token_count": 1794
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "The receipt matches the trip details, is within the allowed cap, and city and date are correct."
+  }
+ }
+}

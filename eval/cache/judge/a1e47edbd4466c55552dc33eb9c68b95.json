@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:34:11+00:00",
+ "live": {
+  "in": 1422,
+  "out": 45,
+  "eur": 0.0004911380999999999,
+  "seconds": 1.083
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation agrees with the pending review decision, cites the correct reason code for a pre-bill, and uses only facts from the input.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tx-KZjzxSCdh1IvssJ0EhyKr8_mTFOnneAriXtmFcfpUY3ouFHnEehsRGDMnOyDsROkevMhpcTNbtCMiKlM7aOYwDTRW-ZaYr3Cd-_ZjdznS-rd8yklrNKgpvczG8O100QzkI0UTAKLGsBP90CkvDnRLT4IlZ2kV6GmhLvX20grn-KZrA9B6vqIxi2Ll7U"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "EEMNa7CQBZ6D3boPsrWcsQI",
+  "usage_metadata": {
+   "candidates_token_count": 45,
+   "prompt_token_count": 1422,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1422
+    }
+   ],
+   "total_token_count": 1467
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation agrees with the pending review decision, cites the correct reason code for a pre-bill, and uses only facts from the input."
+  }
+ }
+}

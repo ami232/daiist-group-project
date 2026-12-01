@@ -1,0 +1,70 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:21:17+00:00",
+ "live": {
+  "in": 2535,
+  "out": 252,
+  "eur": 0.0012668463,
+  "seconds": 1.603
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"pre_bill\",\n  \"merchant\": \"Spa de Langostas\",\n  \"city\": null,\n  \"category\": \"meals\",\n  \"date\": \"2026-10-25\",\n  \"time\": \"00:51\",\n  \"total\": 70.00,\n  \"currency\": \"EUR\",\n  \"vat\": 6.36,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.99,\n    \"merchant\": 0.95,\n    \"city\": 0.0,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.99,\n    \"vat\": 0.95,\n    \"diners\": 0.95\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vh6fdGWdsPTzPW7gvuGuRHiv-k9yuE77MMewYm0YOP5ban0ZRurOZ74WbwMlQ3PPw3NI5E5LV9vKdX53U77gULm78ngYWdCoisUyEPDYL0ZG2OuwM3ZFFqxjhZqwXCTEe6d0Dgj0h_Y4D4RHhZ61eYVuiFWv5ZJIFW4xQDaZxCTykjQwJ4qF2Z_YPA-mjb"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "_FAMa-GcC5jm28oP1oTY2Q0",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2535,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1066
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2787
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "pre_bill",
+   "merchant": "Spa de Langostas",
+   "category": "meals",
+   "date": "2026-10-25",
+   "time": "00:51",
+   "total": 70.0,
+   "currency": "EUR",
+   "vat": 6.36,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.99,
+    "merchant": 0.95,
+    "city": 0.0,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.99,
+    "vat": 0.95,
+    "diners": 0.95
+   }
+  }
+ }
+}

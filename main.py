@@ -21,6 +21,7 @@ import env
 import logbook
 import monitor
 import pipeline
+from receipts import llm
 
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval" / "cases.csv"
@@ -44,7 +45,7 @@ def features_of(inputs: list[str]) -> pd.DataFrame:
     rows = []
     for i, raw in enumerate(inputs, 1):
         print(f"  {i}/{len(inputs)}", end="\r", flush=True)
-        rows.append(pipeline.run(raw)["features"])
+        rows.append(pipeline.run(raw, variant=pipeline.EVAL_VARIANT)["features"])  # fixed variant (REQ-12.5)
     return pd.DataFrame(rows)
 
 
@@ -60,6 +61,17 @@ def reference() -> None:
     print("Commit it: the app and the drift demo read it.")
 
 
+def one_per_photo(inputs: list[str]) -> list[str]:
+    """Keep the first input of each photo: `r15a__T-101.jpg` and `r15a__T-114.jpg` are one photo."""
+    seen, kept = set(), []
+    for raw in inputs:
+        photo = Path(raw).stem.rsplit("__", 1)[0]
+        if photo not in seen:
+            seen.add(photo)
+            kept.append(raw)
+    return kept
+
+
 def drift_demo() -> None:
     ref = monitor.load_reference()
     if ref is None:
@@ -67,6 +79,9 @@ def drift_demo() -> None:
     normal, shifted = read_inputs(CASES, kind="normal"), read_inputs(SHIFTED_INPUTS)
     if not normal or not shifted:
         raise SystemExit("Need `normal` cases in eval/cases.csv and inputs in eval/shifted.csv.")
+    # Task 6.3: several cases reuse one photo with another trip (r15a three times). Drift is
+    # about the images, so each photo counts once; repeats would pile into one PSI bin.
+    normal = one_per_photo(normal)
 
     results = {}
     for name, inputs in (("normal", normal), ("shifted", shifted)):
@@ -75,7 +90,10 @@ def drift_demo() -> None:
         print(report.to_string(index=False))
         results[name] = bool(report["alert"].any())
 
-    print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > {monitor.NOISE_MULTIPLE} x the PSI expected by chance")
+    print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > {monitor.NOISE_MULTIPLE} x the PSI expected by chance"
+          f" ({monitor.PSI_BINS} bins, {monitor.PSI_SMOOTHING} count added to each)")
+    rate = monitor.false_alarm_rate(ref, len(normal))
+    print(f"False-alarm rate on {len(normal)} inputs with no drift (resampled from the reference): {rate:.1%}")
     print(f"normal inputs : {'ALERT (false alarm)' if results['normal'] else 'quiet'}")
     print(f"shifted inputs: {'ALERT' if results['shifted'] else 'quiet (missed)'}")
     if results["normal"] or not results["shifted"]:
@@ -122,5 +140,6 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["reference", "evaluate", "drift-demo", "export-logs"])
     args = parser.parse_args()
     env.load_env()
+    llm.PATIENT = True  # offline batch: wait out Gemini's free-tier quota instead of failing
     {"reference": reference, "evaluate": lambda: run_entrypoint("evaluate"), "drift-demo": drift_demo,
      "export-logs": export_logs}[args.command]()

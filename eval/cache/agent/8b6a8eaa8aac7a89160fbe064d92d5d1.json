@@ -1,0 +1,51 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:28:05+00:00",
+ "live": {
+  "in": 1707,
+  "out": 102,
+  "eur": 0.0006988688999999999,
+  "seconds": 1.047
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_EUR\",\n    \"DATE_OUTSIDE_TRIP\",\n    \"CITY_MISMATCH\",\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The currency is not EUR, the date is outside the trip dates, and the city does not match the trip destination. Additionally, the meal has 4 diners.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sClirVoOyI0Vl0n-CRBeQFQjJeXyxzvIdw1XjJLYCxWapTEUtEtAiywLq8f_UEZZvsBMbb2w7mvtqNxfjwPAX1YXqnw_sBrD4sH49jF_pnoX7Uyyi8sJ29sYEFpzWW6UZMp6kUbF5wL9KeIbk7dgEqLBDdehwI5Gul2XVQ8lxVGhQHDuFAMCSB5A1tdiHE"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "lFIMa6XvH5iTxN8PwYiYwQQ",
+  "usage_metadata": {
+   "candidates_token_count": 102,
+   "prompt_token_count": 1707,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1707
+    }
+   ],
+   "total_token_count": 1809
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_EUR",
+    "DATE_OUTSIDE_TRIP",
+    "CITY_MISMATCH",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The currency is not EUR, the date is outside the trip dates, and the city does not match the trip destination. Additionally, the meal has 4 diners."
+  }
+ }
+}

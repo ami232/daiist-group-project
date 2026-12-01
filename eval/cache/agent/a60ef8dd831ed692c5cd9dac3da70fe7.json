@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:18:11+00:00",
+ "live": {
+  "in": 1743,
+  "out": 83,
+  "eur": 0.0006654276,
+  "seconds": 0.821
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The receipt is a pre-bill document type and has 3 diners with a total over 100 EUR. It requires manual review.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uU7HvF6aI2kTLegmjqGjc43frv8YuJGNDRWABTScjMZ33WrD5QOSo-rGl92-Wl8GwnXrNV0pSIrxNEDOb6lb83zDa5TOU8Skf2iFi79AkdJHG5gz9yL8UgjtZxm20nHX4IN_om0mAy0huDRSPFQIttBPbYKossvu7eV_u6gSdby8wcU3Ih8KrkoKLftk6d"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "YmwMa-KYIMLZxs0PsNHL8A4",
+  "usage_metadata": {
+   "candidates_token_count": 83,
+   "prompt_token_count": 1743,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1743
+    }
+   ],
+   "total_token_count": 1826
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The receipt is a pre-bill document type and has 3 diners with a total over 100 EUR. It requires manual review."
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:06:58+00:00",
+ "live": {
+  "in": 1061,
+  "out": 32,
+  "eur": 0.0003628641,
+  "seconds": 0.564
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation correctly identifies the transport mismatch and agrees with the pending review decision.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sj93u4K1TCSD78uZe7WSc5H7LBJ2pYTBy0pBM0OJl9SKjSpLlabLYPO9P5I-GhQXTH9JEwH6NOS2gMQ6h-kxyDn-RZ_3w1b52psZ15xqeoe9i4dTz1AZ_gRcnjCc7I0TC3TJ06tHPU5cvKCgvahVlVECfY0dWY4RKgOVbwsSQnAqG_mUb8eESbZW95ol-U"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "rzwNa53yKKujnsEP-N-n0QY",
+  "usage_metadata": {
+   "candidates_token_count": 32,
+   "prompt_token_count": 1061,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1061
+    }
+   ],
+   "total_token_count": 1093
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation correctly identifies the transport mismatch and agrees with the pending review decision."
+  }
+ }
+}

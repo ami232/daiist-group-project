@@ -1,0 +1,70 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T17:24:20+00:00",
+ "live": {
+  "in": 2533,
+  "out": 236,
+  "eur": 0.0012298532999999998,
+  "seconds": 2.051
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": null,\n  \"city\": \"Madrid\",\n  \"category\": \"personal\",\n  \"date\": \"2026-02-15\",\n  \"time\": \"18:11\",\n  \"total\": 48.0,\n  \"currency\": \"EUR\",\n  \"vat\": 0.0,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 1.0,\n    \"merchant\": 0.0,\n    \"city\": 0.95,\n    \"category\": 0.95,\n    \"date\": 1.0,\n    \"time\": 1.0,\n    \"total\": 1.0,\n    \"currency\": 1.0,\n    \"vat\": 0.9,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uFir59yFt9eidcHAeTDxzl_nafebs-6GWqYB1B65X0qI3jyAMfbh1FhFMezPAT-7oPDXMW2vNPQhawOkKZWxkXauKH_tB9s037YuoXkEngdGAyioAcvWNXMqjR4wejZUoy8ETOBnZ6NF5LaRGRnFKLiu_XOJYTm-UWSsC5eH-lLt7XgCEn7XIbwNjroB_4"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "wl8Ma93XNLHMvdIPlaCPWA",
+  "usage_metadata": {
+   "candidates_token_count": 236,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    }
+   ],
+   "total_token_count": 2769
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "city": "Madrid",
+   "category": "personal",
+   "date": "2026-02-15",
+   "time": "18:11",
+   "total": 48.0,
+   "currency": "EUR",
+   "vat": 0.0,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 1.0,
+    "merchant": 0.0,
+    "city": 0.95,
+    "category": 0.95,
+    "date": 1.0,
+    "time": 1.0,
+    "total": 1.0,
+    "currency": 1.0,
+    "vat": 0.9,
+    "diners": 1.0
+   }
+  }
+ }
+}

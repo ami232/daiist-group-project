@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:33:13+00:00",
+ "live": {
+  "in": 1413,
+  "out": 34,
+  "eur": 0.00046362149999999995,
+  "seconds": 0.93
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"good\",\n  \"reason\": \"The explanation correctly identifies the category policy as disallowed, matching the rejection decision and facts.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vA6xoYgwid-oWwc2MBcCmGNBH7Ycy5fka2tUsV_PpZkCZc5JPezmxhwxnyBpPJDhvICMdZFKelXKUosklHZhujppqwLHoFRuhnU0Rub4KRuMqV6gDZ69OyuMcjOf5Wtr0Zasj51IF41SnM4q5K42YbZf3EwmZW22o1hgsYjLmtmJLcoQRR-BF1s0jp57Bp"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "1UINa47TKJ2LkdUP55ePqQI",
+  "usage_metadata": {
+   "candidates_token_count": 34,
+   "prompt_token_count": 1413,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1413
+    }
+   ],
+   "total_token_count": 1447
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "good",
+   "reason": "The explanation correctly identifies the category policy as disallowed, matching the rejection decision and facts."
+  }
+ }
+}

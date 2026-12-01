@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:15:02+00:00",
+ "live": {
+  "in": 1696,
+  "out": 76,
+  "eur": 0.0006366372,
+  "seconds": 0.8
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"ODD_HOUR\"\n  ],\n  \"explanation\": \"The document type is a pre_bill and the time is during odd hours (00:51), requiring manual review.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sPdhvOHXWV06_sDUy4DeakuAbMx0TStA1aZmEZLPegfZffCNFKRB9ra6h1J8IZUJWj8sY0Zk0jEsUCgw-QVvKoNHmG7CP8vPZbUaHK2-aCWAYDQX9nEWferGNnMzw0_vA98XGHvT9XxePkyVL07ZkJSWORPIMe2EZmDmEOkGlxz7u5BumCU4OpXIDHVe4G"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "pmsMa_XyAcSwvdIPo9DCmQs",
+  "usage_metadata": {
+   "candidates_token_count": 76,
+   "prompt_token_count": 1696,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1696
+    }
+   ],
+   "total_token_count": 1772
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "ODD_HOUR"
+   ],
+   "explanation": "The document type is a pre_bill and the time is during odd hours (00:51), requiring manual review."
+  }
+ }
+}

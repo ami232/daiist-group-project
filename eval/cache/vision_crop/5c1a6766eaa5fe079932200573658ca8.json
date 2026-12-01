@@ -1,0 +1,51 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision_crop",
+ "created": "2026-11-29T17:33:35+00:00",
+ "live": {
+  "in": 1361,
+  "out": 23,
+  "eur": 0.00042435300000000003,
+  "seconds": 0.956
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"total\": 0.75, \"currency\": \"EUR\", \"confidence\": 1.0}",
+       "thought_signature": "EpYBCpMBAVjVB3tTv2tr0m3tLcXrIQuYYneCAX52mCWRAp-wbrNbyFGA31a3F58SuCCyUgN7nDLa8E5a0GbfZQLbbvPoVBrtqnhsKvc3knmHssZTiwFy9pFttSyxpszWth8bh1K1_7F6QiFUdrp70SYOjnEkUJ3uQJeUHUx_z9n1Oz1vcrgI34b2VdsGiq5qRcTlCsaFjGiz"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "7mEMa_umH93dxs0PwsLh2AU",
+  "usage_metadata": {
+   "candidates_token_count": 23,
+   "prompt_token_count": 1361,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1078
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 283
+    }
+   ],
+   "total_token_count": 1384
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "total": 0.75,
+   "currency": "EUR",
+   "confidence": 1.0
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:26:11+00:00",
+ "live": {
+  "in": 1724,
+  "out": 57,
+  "eur": 0.0006010095,
+  "seconds": 0.674
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"recommendation\": \"to_pay\", \"reason_codes\": [\"OK\"], \"explanation\": \"Checked the supermarket receipt against the Madrid trip policy and verified it is within the trip dates. San Sebastián de los Reyes is in the Madrid metropolitan area, making the location plausible.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3uyEmlyZJx7h8eSUxY46qeofxMdfQCVSAyzVsmzD1wCcvmGuNbtNoy-YSC6_aHVLfUbBILlb6Wlyc6fSfy2-ZXmmz_Re7sqx0y81D2we9YXDAE0Sx9XSM-LuIEsrLVjdIHaOR_ZcK-g2z0dQjX_Szow_YWi4DWoH7tR059ogAESINsdsmiLti47TVvKCG4p"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "I1IMa9fjEPKnkdUP8a2biAM",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1724,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1724
+    }
+   ],
+   "total_token_count": 1781
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked the supermarket receipt against the Madrid trip policy and verified it is within the trip dates. San Sebastián de los Reyes is in the Madrid metropolitan area, making the location plausible."
+  }
+ }
+}

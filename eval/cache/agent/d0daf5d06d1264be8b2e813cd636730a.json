@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:19:10+00:00",
+ "live": {
+  "in": 1345,
+  "out": 81,
+  "eur": 0.0005520983999999999,
+  "seconds": 0.793
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_16575723660751904573",
+        "args": {
+         "trip_id": "T-103"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3sf2JcZ07iuill7b3bFQL8Tt2nRkD152IdtoKtiE2n9zCz-CGbsaKMPn4h07E2L0PLXum2dCykyzjCGAy9GW8d88XUhn95uEItuGF2PfvlAOJo4Q0P_WKgjGEBt7XGHp1_xWyANaZqYPvhfA1Tw_yhhj2qYD65yCoHI31APEEP69v6LGD4AZcIPS72CZ6rK"
+      },
+      {
+       "function_call": {
+        "id": "call_16575723660751901894",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_16575723660751903311",
+        "args": {
+         "total": 58,
+         "date": "2026-11-06",
+         "merchant": "CRISTINA HERRAIZ"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "flAMa4AG1oKR1Q_ItI6xAg",
+  "usage_metadata": {
+   "candidates_token_count": 81,
+   "prompt_token_count": 1345,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1345
+    }
+   ],
+   "total_token_count": 1426
+  }
+ }
+}

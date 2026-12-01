@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:20:06+00:00",
+ "live": {
+  "in": 1684,
+  "out": 82,
+  "eur": 0.000647025,
+  "seconds": 0.937
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CATEGORY_OUT_OF_SCOPE\",\n    \"NOT_A_RECEIPT\",\n    \"MISSING_FIELD\"\n  ],\n  \"explanation\": \"The receipt data is completely missing and categorized as unknown. Sent for review due to lack of valid receipt details.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uU_L76CUyoyzbbjJPaM-cx2dIn0kTAJwwgg_mx4-OjeV_9al-dn8j_Z5qanfXCWxFfKelytaHZaG6L-zDmZ8B7OwxCZce8uuqebsebpFaSczUE9aHPrsxK2Qxegw8bmxjvQkJnJ0ivTXY61Q-HtGPVi2gxpe20TeKWBz1zGMSv2lgArSvl-9kJfqxpusLQ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "1WwMa_TtF7ur28oPodDDqQU",
+  "usage_metadata": {
+   "candidates_token_count": 82,
+   "prompt_token_count": 1684,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1684
+    }
+   ],
+   "total_token_count": 1766
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CATEGORY_OUT_OF_SCOPE",
+    "NOT_A_RECEIPT",
+    "MISSING_FIELD"
+   ],
+   "explanation": "The receipt data is completely missing and categorized as unknown. Sent for review due to lack of valid receipt details."
+  }
+ }
+}

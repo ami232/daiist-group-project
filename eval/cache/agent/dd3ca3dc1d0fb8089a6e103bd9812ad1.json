@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:14:10+00:00",
+ "live": {
+  "in": 1698,
+  "out": 77,
+  "eur": 0.0006394616999999999,
+  "seconds": 0.618
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"Checked the receipt details and policy rules for trip T-101 in Madrid. The document type is a pre_bill, which requires review to obtain a proper invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3swPV88hwVK73zcGgDXsB7bDs0kj8dYVHT8UpxxPl9zSFYCBXYqJc9U3XqFJE2bTaQ_8KGRPdujZUT1x3XshA03swdCI2XklaBBS1VeYQvNRlCQQoIJ0Bz8Puyn5lZ5pwW0dbg6kI-jtX2UZYCquS4uF-SakZLbRkJByPpTYYBO4__tKrq8nHIoetiWnqI2"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "cWsMa8-pNqCXvdIP5MCwgA4",
+  "usage_metadata": {
+   "candidates_token_count": 77,
+   "prompt_token_count": 1698,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1698
+    }
+   ],
+   "total_token_count": 1775
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "Checked the receipt details and policy rules for trip T-101 in Madrid. The document type is a pre_bill, which requires review to obtain a proper invoice."
+  }
+ }
+}

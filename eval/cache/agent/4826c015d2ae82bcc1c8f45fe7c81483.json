@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:27:25+00:00",
+ "live": {
+  "in": 1724,
+  "out": 81,
+  "eur": 0.0006556791,
+  "seconds": 0.972
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_EUR\",\n    \"DATE_OUTSIDE_TRIP\",\n    \"CITY_MISMATCH\"\n  ],\n  \"explanation\": \"The receipt is in IDR currency, dated outside the trip dates, and from a city not matching the trip destination.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sBiO-sSqDfXL-WarZzidYDJwKVg1swgeCWEh33z2Xw7qnhpv3H75g_P5pVDy3BWSnGjAv1Q1BNFu4YW-ygaNWWEqMndNVRMaDzHtVHrKflMM7ITVDC5Ykdm1BueZquZkuJYj5suf7x4_qlC08eJg3Fz_BNS-kQMuxYV_Znq-M65Sv2FDz_IXedw9_SjI0J"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "bFIMa6PDJIL0kdUPvp2aoAM",
+  "usage_metadata": {
+   "candidates_token_count": 81,
+   "prompt_token_count": 1724,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1724
+    }
+   ],
+   "total_token_count": 1805
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_EUR",
+    "DATE_OUTSIDE_TRIP",
+    "CITY_MISMATCH"
+   ],
+   "explanation": "The receipt is in IDR currency, dated outside the trip dates, and from a city not matching the trip destination."
+  }
+ }
+}

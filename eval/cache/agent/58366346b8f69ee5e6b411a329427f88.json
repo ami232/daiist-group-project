@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:25:01+00:00",
+ "live": {
+  "in": 1702,
+  "out": 85,
+  "eur": 0.0006587781,
+  "seconds": 1.464
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\"\n  ],\n  \"explanation\": \"The receipt date is November 26, 2026, which is outside the trip dates (November 23 to 24, 2026). Therefore, it requires review.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vzd8DjG83BbwD97s4Z0WSP3ySxwLozzw35wxitpwopOCIqgGfvC5edlrj5HHiYDKrpDz6l-K-ckQ5XMIvaXUPHLaHEoZichmoeaIjaSqMoegQM409AagDxaDe48mjdsAAXYq9i8JI_qRdLafvpdGTyjttu8-mrcNqHKD_kStHpoNBuXZryLcS7PCD1qLPZ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "3FEMa-XHL4fBvdIP3IC-6AM",
+  "usage_metadata": {
+   "candidates_token_count": 85,
+   "prompt_token_count": 1702,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1702
+    }
+   ],
+   "total_token_count": 1787
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP"
+   ],
+   "explanation": "The receipt date is November 26, 2026, which is outside the trip dates (November 23 to 24, 2026). Therefore, it requires review."
+  }
+ }
+}

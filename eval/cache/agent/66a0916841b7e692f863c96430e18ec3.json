@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:13:07+00:00",
+ "live": {
+  "in": 1761,
+  "out": 57,
+  "eur": 0.0006111215999999999,
+  "seconds": 0.647
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip details, fuel policy, and duplicates. The fuel receipt matches the destination and company car requirements.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vR6EhRGJddfQJkTAr1R7ePShlmPuSv7tviOdAm90sboQn-Ccr9YLeRZOCK3nSV4EpCwfkdVWj2c9f61n1iILWP2b-lmLYx5RGGdubEXUaLMRcb_kdGTO0UZ8tfc_GDh0wbiRnk8H9EOJ5XDA0r5JBl0iytwXzckgPdrt0_bPQ54XzNiyV2swNMFYEFvV31"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "M2sMa7yhDJeEkdUP2L_w2A8",
+  "usage_metadata": {
+   "candidates_token_count": 57,
+   "prompt_token_count": 1761,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1761
+    }
+   ],
+   "total_token_count": 1818
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip details, fuel policy, and duplicates. The fuel receipt matches the destination and company car requirements."
+  }
+ }
+}

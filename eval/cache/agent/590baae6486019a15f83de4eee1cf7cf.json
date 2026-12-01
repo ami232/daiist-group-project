@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:05+00:00",
+ "live": {
+  "in": 1742,
+  "out": 80,
+  "eur": 0.0006583206,
+  "seconds": 0.807
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\",\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The receipt date is outside the trip dates, and the meal has 4 diners with a total over 100 EUR.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3t8MnkQO23Wi7YVQTsIJxp5e5dCqz0iSvK-IlwRdwSeWdSHMG9vlRLUkbCioSPaV4lY1UWgPSqoIosHryVX2BWsXyeUeZq9Erj1nLRiR7aYBv4inPVzZM2nuSRaf9ioazDtQEV5PyTUF3ThYXrnkBkuQkwT-4WFR7pXcJlHy22G9V8tHqG9mto5RXZRyadt"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "QGoMa62kGvD5nsEPo-aAwAI",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1742,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1742
+    }
+   ],
+   "total_token_count": 1822
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The receipt date is outside the trip dates, and the meal has 4 diners with a total over 100 EUR."
+  }
+ }
+}

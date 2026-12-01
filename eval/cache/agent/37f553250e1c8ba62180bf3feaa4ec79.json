@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:17:10+00:00",
+ "live": {
+  "in": 1806,
+  "out": 62,
+  "eur": 0.0006348096,
+  "seconds": 0.763
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"DUPLICATE\"\n  ],\n  \"explanation\": \"Checked the receipt details against the ledger and found it is an exact duplicate of a previously submitted receipt. Therefore, it is rejected.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tdnSoX07DjeisuHoX5c1T0hilPyXKIvdaF81zf0un-hozNs5rI0UcABzFHXseLeOHKk-yl9MMxwmF6QzySmLgy_nwa0iSVrFJr4W0hvU52x5-8nDGY7xAxKFGqdAJRRTbmKXkkQbyqdywg-I6eqT0jC3wgMw9-6ND4WVZK6wqMWjl8oR_GZ-JYUbbl6MKK"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "JWwMa9jUK-aivdIPw7-UwQ8",
+  "usage_metadata": {
+   "candidates_token_count": 62,
+   "prompt_token_count": 1806,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1806
+    }
+   ],
+   "total_token_count": 1868
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "DUPLICATE"
+   ],
+   "explanation": "Checked the receipt details against the ledger and found it is an exact duplicate of a previously submitted receipt. Therefore, it is rejected."
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:26:19+00:00",
+ "live": {
+  "in": 1700,
+  "out": 70,
+  "eur": 0.0006240629999999999,
+  "seconds": 0.888
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"Checked the meal receipt which exceeds €100 and flagged it as a potential client or group meal. Sent to review for verification.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tlqifviBNA0zwSKy-CXfcSeMMHgeQo2vzNl0GYcwcXcIynkhT_nmyAeCQ_6Occ5yF5APe9GR1hPfv3pMs1_eAq65SFXRJBYi47KxTIQ1rA4Vwe5er2cotuUTxZ0OPF5LruM5XFwyOSnQNyRv5z11d1vpaeoqah6RHfcj85iyHia1p0L2Gh-_YkAxUaREaa"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "KlIMa6G3J5LQvdIPkrCVkQ0",
+  "usage_metadata": {
+   "candidates_token_count": 70,
+   "prompt_token_count": 1700,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1700
+    }
+   ],
+   "total_token_count": 1770
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "Checked the meal receipt which exceeds €100 and flagged it as a potential client or group meal. Sent to review for verification."
+  }
+ }
+}

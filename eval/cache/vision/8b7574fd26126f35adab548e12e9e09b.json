@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:27:12+00:00",
+ "live": {
+  "in": 2558,
+  "out": 252,
+  "eur": 0.0012731322,
+  "seconds": 2.24
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"pre_bill\",\n  \"merchant\": \"Heart of Portugal Restaurant\",\n  \"city\": \"Mineola\",\n  \"category\": \"meals\",\n  \"date\": \"2017-09-10\",\n  \"time\": \"15:28\",\n  \"total\": 71.58,\n  \"currency\": \"USD\",\n  \"vat\": 5.68,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.9,\n    \"merchant\": 0.99,\n    \"city\": 0.99,\n    \"category\": 0.99,\n    \"date\": 0.99,\n    \"time\": 0.99,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.99,\n    \"diners\": 0.6\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vmejLHkVVmmOaD0w-j78pC70G3eqVwz17e-5fty47Rrw4iiwGuvOUMEvBX2ylslGVNBr2Li6NDquPzairi9up1c5LMK4QF8S8Tta9T8mhoR_a91CdHH7sKvMRWCrU2kvljfjrpEro9BhIiQrzDp7pYRkTS38zqQUy7ajL5td9HUEvEl2nFwpnmL1OhjYcG"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "XlIMa5u8OYWG28oPj8iz2AE",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2558,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1089
+    }
+   ],
+   "total_token_count": 2810
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "pre_bill",
+   "merchant": "Heart of Portugal Restaurant",
+   "city": "Mineola",
+   "category": "meals",
+   "date": "2017-09-10",
+   "time": "15:28",
+   "total": 71.58,
+   "currency": "USD",
+   "vat": 5.68,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.9,
+    "merchant": 0.99,
+    "city": 0.99,
+    "category": 0.99,
+    "date": 0.99,
+    "time": 0.99,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.99,
+    "diners": 0.6
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:36:05+00:00",
+ "live": {
+  "in": 1769,
+  "out": 59,
+  "eur": 0.0006178638,
+  "seconds": 0.731
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"recommendation\": \"pending_review\", \"reason_codes\": [\"DATE_OUTSIDE_TRIP\"], \"explanation\": \"The receipt date is in 2020, which is outside the trip dates in October 2026. Therefore, it requires review.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3sjmD6k1vTSvG5sThP1w38Ldsio5iaKOpWNPZi9zTlKGrQQD9dd6dDlTsJrJqP1u4ZPd8s20ylkfkLF-HlHE6UAB5MCAZ3Nt_I9u1zh-nUWtxUcFWBoxEQjpKM4WoOTRxQrKl2FUCq2_2bMGCrS30BQsqSlan1QUjuk9ZA4oWhGNezuM6AYQKKkaqrONbn4"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "pH4Ma6r-IbCWvdIP2OGxAQ",
+  "usage_metadata": {
+   "candidates_token_count": 59,
+   "prompt_token_count": 1769,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1769
+    }
+   ],
+   "total_token_count": 1828
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP"
+   ],
+   "explanation": "The receipt date is in 2020, which is outside the trip dates in October 2026. Therefore, it requires review."
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:15:09+00:00",
+ "live": {
+  "in": 1698,
+  "out": 112,
+  "eur": 0.0007191882,
+  "seconds": 1.101
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"CLIENT_MEAL_SUSPECTED\",\n    \"DATE_OUTSIDE_TRIP\",\n    \"OVER_AUTO_LIMIT\"\n  ],\n  \"explanation\": \"The document is a pre-bill and the meal has 3 diners with a total over 100 EUR. Furthermore, the receipt date is one day before the trip start date.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tB6nRRqjti7wzG6JC1smWm6TBbHvo-fQsumXTmRt1dBf3MoJDQYnJI_JSz7o2T2Id_aUSzhLKHU7KBrRtn8nbBRt2Hn3h1jI7t1u79w9rU7z0wp7_bLXCfdGjh5ss6Da3M0JsxtaPTlAteAjbCWuBbM7LAOcwqlH7s6m-6IrXAmZnph8HXEp5rEHXJk0bp"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "rGsMa9vUDp2Q3boP35afyQI",
+  "usage_metadata": {
+   "candidates_token_count": 112,
+   "prompt_token_count": 1698,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1698
+    }
+   ],
+   "total_token_count": 1810
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "CLIENT_MEAL_SUSPECTED",
+    "DATE_OUTSIDE_TRIP",
+    "OVER_AUTO_LIMIT"
+   ],
+   "explanation": "The document is a pre-bill and the meal has 3 diners with a total over 100 EUR. Furthermore, the receipt date is one day before the trip start date."
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:20:16+00:00",
+ "live": {
+  "in": 2549,
+  "out": 234,
+  "eur": 0.0012296703,
+  "seconds": 3.494
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Galp\",\n  \"city\": \"Boadilla del Monte\",\n  \"category\": \"fuel\",\n  \"date\": null,\n  \"time\": null,\n  \"total\": 45.84,\n  \"currency\": \"EUR\",\n  \"vat\": 7.96,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.95,\n    \"merchant\": 0.99,\n    \"city\": 0.85,\n    \"category\": 0.99,\n    \"date\": 0.0,\n    \"time\": 0.0,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.9,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uU0YicGB0H_BCfQMO0uFqNuLHxJoHFmBkfsFLB7ifT3AyPgzdl1VfWtTgMLazdwNImt7K6N8XdDM0Zsd5qtfVrIHtbJl0sDlONmkTo3J6gNsoaEuJP2uGFotJizppcZgPrPX1oV3hoGaKzAQI6KJUppdoTOW-udW8e-A8g3IJLINwczHwOxw7w-AcwBus2"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "vFAMa9jpOf2e28oPnObmqAE",
+  "usage_metadata": {
+   "candidates_token_count": 234,
+   "prompt_token_count": 2549,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1080
+    }
+   ],
+   "total_token_count": 2783
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Galp",
+   "city": "Boadilla del Monte",
+   "category": "fuel",
+   "total": 45.84,
+   "currency": "EUR",
+   "vat": 7.96,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.95,
+    "merchant": 0.99,
+    "city": 0.85,
+    "category": 0.99,
+    "date": 0.0,
+    "time": 0.0,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.9,
+    "diners": 1.0
+   }
+  }
+ }
+}

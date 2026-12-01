@@ -1,0 +1,70 @@
+{
+ "model": "receipt-rlnml/1",
+ "image": {
+  "width": 259,
+  "height": 521
+ },
+ "predictions": [
+  {
+   "x": 38.5,
+   "y": 270.0,
+   "width": 53.0,
+   "height": 18.0,
+   "confidence": 0.8568587899208069,
+   "class": "Date",
+   "class_id": 1,
+   "detection_id": "a6a34e4e-6ec8-45ac-bda2-8e92c6c3abc5"
+  },
+  {
+   "x": 192.0,
+   "y": 423.5,
+   "width": 78.0,
+   "height": 31.0,
+   "confidence": 0.8565014600753784,
+   "class": "TotalPrice",
+   "class_id": 8,
+   "detection_id": "ba7a1f6c-a5c2-4eba-ad49-d2ea7a579a7f"
+  },
+  {
+   "x": 64.5,
+   "y": 244.0,
+   "width": 103.0,
+   "height": 28.0,
+   "confidence": 0.564572811126709,
+   "class": "Date",
+   "class_id": 1,
+   "detection_id": "cdf6aaab-ff61-4b0c-ae59-ff711b868f66"
+  },
+  {
+   "x": 112.5,
+   "y": 157.5,
+   "width": 181.0,
+   "height": 27.0,
+   "confidence": 0.49097949266433716,
+   "class": "Title",
+   "class_id": 7,
+   "detection_id": "868b6df7-2de6-4dc7-8482-fb5e2b5b9536"
+  },
+  {
+   "x": 228.0,
+   "y": 291.5,
+   "width": 36.0,
+   "height": 17.0,
+   "confidence": 0.46614283323287964,
+   "class": "Title",
+   "class_id": 7,
+   "detection_id": "cf809198-4488-47ee-b7e7-2612adccce3d"
+  },
+  {
+   "x": 109.5,
+   "y": 425.0,
+   "width": 195.0,
+   "height": 34.0,
+   "confidence": 0.41717350482940674,
+   "class": "TotalPrice",
+   "class_id": 8,
+   "detection_id": "b54d827b-7390-45e4-a57b-0537961c5d1e"
+  }
+ ],
+ "seconds": 0.741
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:18:01+00:00",
+ "live": {
+  "in": 1739,
+  "out": 52,
+  "eur": 0.0005937194999999999,
+  "seconds": 1.116
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip dates, city match, and diner count; everything aligns with policy.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3t6ArdOo-3LukSltobp4uGVstc5yQ1a41V5DCuYiUV_V1zROCd8sFmTN4UEi2Lj6mPcmurLzrID0XKt4T_dCyntbdjmyKilnU36iv21ggF2faJNo0uxQbhKg9QhLCw4Q4EiD3bh30ICP47f0tBAJ8iVSDahwxOoB2Ae_BgHle81Fbd0GHhvNdH7IVsqk4EY"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "WGwMa_bLKYGJxN8P66On2AU",
+  "usage_metadata": {
+   "candidates_token_count": 52,
+   "prompt_token_count": 1739,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1739
+    }
+   ],
+   "total_token_count": 1791
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip dates, city match, and diner count; everything aligns with policy."
+  }
+ }
+}

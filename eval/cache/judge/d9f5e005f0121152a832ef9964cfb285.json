@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:35:05+00:00",
+ "live": {
+  "in": 1417,
+  "out": 33,
+  "eur": 0.0004624368,
+  "seconds": 0.948
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"bad\",\n  \"reason\": \"The explanation mentions reasons not supported by the reason codes, violating rule 2.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sF6Oewyz8j5UwzfPAeg4lkZ1oQmsZqgIgwD5JUDPJnXDl9BoEDCmTkP4K4tJ6iTt59h0ZxWHRqeLuLhke6IR0TBSvHyZqE1WDZm24WRdcL7VKP-y6Ql6kH1bRN4mHVDCe680A9xcgyZ-MABdiRWgizL5zLyYdDDELsN_O2AbnjOjqZN7Fpc_e2ACeXoMBH"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "RkMNa97vA6yM28oP_PP2kQs",
+  "usage_metadata": {
+   "candidates_token_count": 33,
+   "prompt_token_count": 1417,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1417
+    }
+   ],
+   "total_token_count": 1450
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation mentions reasons not supported by the reason codes, violating rule 2."
+  }
+ }
+}

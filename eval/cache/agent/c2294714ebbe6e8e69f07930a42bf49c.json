@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:11:07+00:00",
+ "live": {
+  "in": 1744,
+  "out": 87,
+  "eur": 0.0006748125,
+  "seconds": 0.896
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"The document type is a pre_bill rather than an official invoice, and the total of 198 EUR exceeds 100 EUR for a meal.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sKTylMfGMgpmTI5MkghpmD15DrOYNlyNBrXNYdlJPh3jFRCHxIz9aTKH6ylOWbOsN3TXONNQM9dMV1RomFEIpzCb_Z2rUHzJjwxnlRtILnIwpUeIYvQTW9OWh_ZCudpU-7aEa7Fuxsdt9ua10UjZlR00LX9bK0SKZR9iz5QRnJiJtvz3pYpj-FP6b4UXpp"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "umoMa-rbIdeV3boPgJ6z4AI",
+  "usage_metadata": {
+   "candidates_token_count": 87,
+   "prompt_token_count": 1744,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1744
+    }
+   ],
+   "total_token_count": 1831
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "The document type is a pre_bill rather than an official invoice, and the total of 198 EUR exceeds 100 EUR for a meal."
+  }
+ }
+}

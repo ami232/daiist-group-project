@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:20:04+00:00",
+ "live": {
+  "in": 1344,
+  "out": 78,
+  "eur": 0.0005449914,
+  "seconds": 0.785
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_13153275984724272147",
+        "args": {
+         "trip_id": "T-109"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tP0Sa-mjCkUKmf3EHwMbjDjtqjgFqzLcLJQmbjlioEZcD3M9rl0MciSHZZfG9f0f9rNap2mAcEIq0vGMKxtzm1kMRUCiJnjDqKOAiXQ0w2OS60fDqfFwUZZB5pDZCfl5Vag35BZAQ-lZHIz2dHH8EZqrIf9hVDTZduuuY-GLiX0rChzytzvwgKiaq8wwUn"
+      },
+      {
+       "function_call": {
+        "id": "call_13153275984724272166",
+        "args": {
+         "category": "fuel"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_13153275984724272185",
+        "args": {
+         "date": "2026-10-09",
+         "merchant": "Galp",
+         "total": 52.16
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "tFAMa6maEcuskdUP7PSSsQw",
+  "usage_metadata": {
+   "candidates_token_count": 78,
+   "prompt_token_count": 1344,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1344
+    }
+   ],
+   "total_token_count": 1422
+  }
+ }
+}

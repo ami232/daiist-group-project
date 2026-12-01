@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:37:02+00:00",
+ "live": {
+  "in": 1705,
+  "out": 73,
+  "eur": 0.0006322632,
+  "seconds": 1.571
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"DATE_OUTSIDE_TRIP\",\n    \"TRANSPORT_MISMATCH\"\n  ],\n  \"explanation\": \"The receipt date is outside the trip dates, and parking/tolls require a company car while this trip uses a train.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3u-Jb7bQB8i9OkmJbnQBwn1oYP5xj5EIk0GVXvJTu0s4PPlsmG1qYhRmpyKKveOiG0GzBNYT1rCAntf86pXpYGF2t-x-TFGFrZYBM73EOAI04R9NYfVztAxweAcX78NZWZCc3gEqpvRbx94i6UmciusHBf5P4BoOj_aIDdJdZX2u2AvEp84HGriFynvhlbw"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "3X4Ma_S6INDMvdIP0NSQ2As",
+  "usage_metadata": {
+   "candidates_token_count": 73,
+   "prompt_token_count": 1705,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1705
+    }
+   ],
+   "total_token_count": 1778
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "DATE_OUTSIDE_TRIP",
+    "TRANSPORT_MISMATCH"
+   ],
+   "explanation": "The receipt date is outside the trip dates, and parking/tolls require a company car while this trip uses a train."
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:22:11+00:00",
+ "live": {
+  "in": 1704,
+  "out": 77,
+  "eur": 0.0006411015,
+  "seconds": 0.794
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"Checked the receipt details against trip T-101 and the meals policy. The document type is a pre_bill, so it requires human review for a valid invoice.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sPZjxn-Yjh1K1BvJHE24RXPbKRTCvsVEMPBe6Y9iSg24et73srvfBN6GLymC1yQSlgJEX-DeucDIlLw4gAtJqyYRDQamLzI4uKKncLlyztprgg5BQItDi2lO8LZ-NmxHPlvWCI_2YQz9lf_Ae-gWypD_pNX8dvto7MHumE_lMX7U7MshPovb4nlK9EYUcN"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "MlEMa4jtIIWDxN8P8ZPRiA8",
+  "usage_metadata": {
+   "candidates_token_count": 77,
+   "prompt_token_count": 1704,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1704
+    }
+   ],
+   "total_token_count": 1781
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "Checked the receipt details against trip T-101 and the meals policy. The document type is a pre_bill, so it requires human review for a valid invoice."
+  }
+ }
+}

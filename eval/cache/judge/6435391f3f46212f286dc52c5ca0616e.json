@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:34:04+00:00",
+ "live": {
+  "in": 1418,
+  "out": 42,
+  "eur": 0.00048321119999999995,
+  "seconds": 0.948
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"bad\",\n  \"reason\": \"The explanation claims everything is within policy limits, failing to mention the OVER_CAP reason code and that the amount was capped.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vd4VxD3Xvt0Nsu0xbd3JwZdg_QKEemIDu1isXY0O1e2-SoGuKnudDBfZgSZ-MBwrweIMp-JuoFK1e2T9frM1lfIsF42VuhIHIID7FRQIB6fNex5vwTwXQeAbeBuG9tDRpiTVeoNXJpU9PeUHonaXAXxBL7y8R59c5yTtjfEoW618Wf7tusxgk2vte8d-6R"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "CEMNa6PXMfmT3boP9-meuAI",
+  "usage_metadata": {
+   "candidates_token_count": 42,
+   "prompt_token_count": 1418,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1418
+    }
+   ],
+   "total_token_count": 1460
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation claims everything is within policy limits, failing to mention the OVER_CAP reason code and that the amount was capped."
+  }
+ }
+}

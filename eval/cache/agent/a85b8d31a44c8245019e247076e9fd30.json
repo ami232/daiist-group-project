@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:12:42+00:00",
+ "live": {
+  "in": 1740,
+  "out": 71,
+  "eur": 0.0006372728999999999,
+  "seconds": 0.894
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CLIENT_MEAL_SUSPECTED\"\n  ],\n  \"explanation\": \"Checked the meal receipt for 4 diners, which triggers the client meal review rule. Flagged for review due to the number of diners.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sDrb1nTPj0NDAuUQ3Ukqw98WAt5ECVj2m5RjfJFet0vHhGxOsaNR9qRppuTPatHrRYrgL0__eXjRxHoM0buyC28CRHwVTh6SlzRrNHLH9OQweeTLUVp7XN5otHywhUpAxsIQ0olWliY16lWQIMsCok7D0EL5830CIgeSzDVugxWCJjTJ-qotY3aViFZ6vm"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "-U4Ma-LSGtHp7M8P7uTHGA",
+  "usage_metadata": {
+   "candidates_token_count": 71,
+   "prompt_token_count": 1740,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1740
+    }
+   ],
+   "total_token_count": 1811
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CLIENT_MEAL_SUSPECTED"
+   ],
+   "explanation": "Checked the meal receipt for 4 diners, which triggers the client meal review rule. Flagged for review due to the number of diners."
+  }
+ }
+}

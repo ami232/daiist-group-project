@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T19:34:26+00:00",
+ "live": {
+  "in": 1344,
+  "out": 79,
+  "eur": 0.0005472693,
+  "seconds": 0.632
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_783500348101966812",
+        "args": {
+         "trip_id": "T-102"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3vgqrKM3NbhrQmpG-T53nMmxWPSN-OwroM09d3SN_Yl9r9YUAEit5GRwF9b-39le-jboLzMEPw5sEVIwyw1-JqCiLHDYbUvpmaFZZQOvQdyeGAMjES-Jge4QyKaLTiKexXTJnLzDQrFdRtKDK_VWOs8Rtzvc90Yl2oDTfIherq_eR5FqhQhXiAxDxqxfVZu"
+      },
+      {
+       "function_call": {
+        "id": "call_783500348101964937",
+        "args": {
+         "category": "personal"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_783500348101967158",
+        "args": {
+         "date": "2026-11-26",
+         "total": 1967,
+         "merchant": "Óptica"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "QX4Ma5mzNd6S3boPzYG72AI",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1344,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1344
+    }
+   ],
+   "total_token_count": 1423
+  }
+ }
+}

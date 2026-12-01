@@ -1,0 +1,72 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T18:52:59+00:00",
+ "live": {
+  "in": 2533,
+  "out": 252,
+  "eur": 0.0012662997,
+  "seconds": 1.599
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"pre_bill\",\n  \"merchant\": \"Crepes & Waffles\",\n  \"city\": \"Madrid\",\n  \"category\": \"meals\",\n  \"date\": \"2026-11-28\",\n  \"time\": \"22:55\",\n  \"total\": 8.3,\n  \"currency\": \"EUR\",\n  \"vat\": 0.75,\n  \"diners\": 2,\n  \"confidence\": {\n    \"is_receipt\": 1.0,\n    \"document_type\": 0.95,\n    \"merchant\": 0.95,\n    \"city\": 0.95,\n    \"category\": 0.95,\n    \"date\": 0.95,\n    \"time\": 0.95,\n    \"total\": 0.95,\n    \"currency\": 0.95,\n    \"vat\": 0.95,\n    \"diners\": 0.95\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uSGNzDPefoZ2zKsRSqFKMOxlTj1-x4_OM3CqIkEEb181bFrT8Y9hDOoZ3GFtESC3PS_wCMdF4sSxCove0-g343Mw2MVdWDaT7Q95vzUeRGIVh4bWrjfOf3HBqIICNSVLMjatySM7c7RvB6If3KUebvHj0R_engYTp9oOaugdA9i6cCVQXvm5b6fpoZ0KFx"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "iXQMa8fLH4f9nsEPj4WaqQM",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2533,
+   "prompt_tokens_details": [
+    {
+     "modality": "IMAGE",
+     "token_count": 1064
+    },
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    }
+   ],
+   "total_token_count": 2785
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "pre_bill",
+   "merchant": "Crepes & Waffles",
+   "city": "Madrid",
+   "category": "meals",
+   "date": "2026-11-28",
+   "time": "22:55",
+   "total": 8.3,
+   "currency": "EUR",
+   "vat": 0.75,
+   "diners": 2,
+   "confidence": {
+    "is_receipt": 1.0,
+    "document_type": 0.95,
+    "merchant": 0.95,
+    "city": 0.95,
+    "category": 0.95,
+    "date": 0.95,
+    "time": 0.95,
+    "total": 0.95,
+    "currency": 0.95,
+    "vat": 0.95,
+    "diners": 0.95
+   }
+  }
+ }
+}

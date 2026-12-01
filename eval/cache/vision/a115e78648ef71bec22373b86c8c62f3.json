@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:27:09+00:00",
+ "live": {
+  "in": 2549,
+  "out": 252,
+  "eur": 0.0012706725000000002,
+  "seconds": 1.766
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"International Sushi Madrid\",\n  \"city\": \"Madrid\",\n  \"category\": \"meals\",\n  \"date\": \"2024-11-20\",\n  \"time\": \"21:37\",\n  \"total\": 138.00,\n  \"currency\": \"EUR\",\n  \"vat\": 12.55,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.95,\n    \"document_type\": 0.85,\n    \"merchant\": 0.70,\n    \"city\": 0.60,\n    \"category\": 0.95,\n    \"date\": 0.40,\n    \"time\": 0.40,\n    \"total\": 0.90,\n    \"currency\": 0.95,\n    \"vat\": 0.50,\n    \"diners\": 0.50\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vfFCJGp78rSqhGOBfUF0DAXDvPcUc0EmdVUKw_RW_wrMi3XKFmU__5sLd13ERjfz6chWTi3eZkpS0veqWrr32toz0oLubGka3V47TC3n6O93VJG9tU7CWx_QdLagp8xuBl7sD37KFdq-1CLELUHd38tyudq-PNues4uvSX1NE52ANxU5CO2R0wBCzpUSLm"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "W1IMa6zDJ9fjnsEPvunGGA",
+  "usage_metadata": {
+   "candidates_token_count": 252,
+   "prompt_token_count": 2549,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1080
+    }
+   ],
+   "total_token_count": 2801
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "International Sushi Madrid",
+   "city": "Madrid",
+   "category": "meals",
+   "date": "2024-11-20",
+   "time": "21:37",
+   "total": 138.0,
+   "currency": "EUR",
+   "vat": 12.55,
+   "confidence": {
+    "is_receipt": 0.95,
+    "document_type": 0.85,
+    "merchant": 0.7,
+    "city": 0.6,
+    "category": 0.95,
+    "date": 0.4,
+    "time": 0.4,
+    "total": 0.9,
+    "currency": 0.95,
+    "vat": 0.5,
+    "diners": 0.5
+   }
+  }
+ }
+}

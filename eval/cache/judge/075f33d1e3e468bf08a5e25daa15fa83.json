@@ -1,0 +1,46 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "judge",
+ "created": "2026-11-30T09:06:53+00:00",
+ "live": {
+  "in": 992,
+  "out": 48,
+  "eur": 0.0003804528,
+  "seconds": 0.639
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"label\": \"bad\",\n  \"reason\": \"The explanation introduces a fact not supported by policy or receipt facts, namely that receipts over 100 EUR with 4 diners trigger a review.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sycXg1wQTTeoNRAFXaZJnK6hrsTlcLrD35oRpia1D96ksVNmbQCGRJ39nQamK4Y-6Ey_QSdl3JKeckPETz4eSHqZ9jIgYJpzOuRxSjH2ssK1b62qkRQv8h2B-yz5zWFeaYv3OTBPgj2La6kxi9KPJ8g-4PIgY0yi8UDoLvvYud3brpMy3W3BwGojhnRwIL"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "qjwNa9mcIdDBvdIP2LaDgAM",
+  "usage_metadata": {
+   "candidates_token_count": 48,
+   "prompt_token_count": 992,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 992
+    }
+   ],
+   "total_token_count": 1040
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "label": "bad",
+   "reason": "The explanation introduces a fact not supported by policy or receipt facts, namely that receipts over 100 EUR with 4 diners trigger a review."
+  }
+ }
+}

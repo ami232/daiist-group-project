@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:08+00:00",
+ "live": {
+  "in": 1740,
+  "out": 51,
+  "eur": 0.0005917148999999999,
+  "seconds": 0.678
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"recommendation\": \"pending_review\", \"reason_codes\": [\"OVER_CAP\"], \"explanation\": \"The meal total of 59.50 EUR exceeds the day trip cap of 26.67 EUR for meals.\"}",
+       "thought_signature": "EpYBCpMBAVjVB3sa6do0FzJin87ddsb4InyusAQ7pFhxmOdOp0CQCnN2JPP3JfsiVb0AtoFSBBSZN1TH5x7R_S4u0laeFWxurYRltziZFToC7yg8uAI4hhTzG8PNRpH1WK3fk8jeVz-xZfakFm0yV0YI5qxUvHTtXbJ3pox8qeShICvhvpmTx1vWvxLEiPeEA9_GB0Ez6ynS"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "RGoMa8wi39zGzQ-1-ZOBDw",
+  "usage_metadata": {
+   "candidates_token_count": 51,
+   "prompt_token_count": 1740,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1740
+    }
+   ],
+   "total_token_count": 1791
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "OVER_CAP"
+   ],
+   "explanation": "The meal total of 59.50 EUR exceeds the day trip cap of 26.67 EUR for meals."
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:20:05+00:00",
+ "live": {
+  "in": 1773,
+  "out": 60,
+  "eur": 0.0006212348999999999,
+  "seconds": 0.891
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"DUPLICATE\"\n  ],\n  \"explanation\": \"Checked trip details, fuel policy, and duplicates. The receipt is an exact duplicate of one already in the paid ledger.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3vYXR5GFQ8mhF65Zax1w1rxdLAPmuXmwh5AncxFGsdTAQc0DAY5fs0YXlef-4hNY98z2V7FfvoGDHYR22e68pggwNr43V_KMTWv9xTqOD4RBZD5PJqKFG3YtAolDorNJ2dTKLSvckVipjJ9krC-a3ecllA6I1aJCf4JkA469QDi6eP92Il_Mw3PwsZqUpqW"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "tFAMa-HYPJuV3boPkuTbwAo",
+  "usage_metadata": {
+   "candidates_token_count": 60,
+   "prompt_token_count": 1773,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1773
+    }
+   ],
+   "total_token_count": 1833
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "DUPLICATE"
+   ],
+   "explanation": "Checked trip details, fuel policy, and duplicates. The receipt is an exact duplicate of one already in the paid ledger."
+  }
+ }
+}

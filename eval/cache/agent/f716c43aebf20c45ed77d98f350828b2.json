@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:10:10+00:00",
+ "live": {
+  "in": 1377,
+  "out": 80,
+  "eur": 0.0005585661,
+  "seconds": 0.625
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_9522772927168989061",
+        "args": {
+         "trip_id": "T-111"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tqTGFF4O1-0yNqF0ZPssB_rv-bQ4pkdske8msfdk0VHvdOWuMKE9lcFx_XW7nOg4bvdVKnVGxN1yQ349ablYbIf2W48MoLueeccAMX88LPbmwK4IlOVmVe8O-Yp5qtUhmAw_eFU-40vXM-XgWqgfFCpKbrkeuPK7kjATP9qZcRGpc1OdUNtT6dmsjNgm56"
+      },
+      {
+       "function_call": {
+        "id": "call_9522772927168990660",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_9522772927168988163",
+        "args": {
+         "merchant": "Spa de Langostas",
+         "date": "2026-10-25",
+         "total": 70
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "gmoMa8OuA4yU3boP7tirkAY",
+  "usage_metadata": {
+   "candidates_token_count": 80,
+   "prompt_token_count": 1377,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1377
+    }
+   ],
+   "total_token_count": 1457
+  }
+ }
+}

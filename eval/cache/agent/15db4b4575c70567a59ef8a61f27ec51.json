@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:26:11+00:00",
+ "live": {
+  "in": 1346,
+  "out": 79,
+  "eur": 0.0005478159,
+  "seconds": 0.849
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_7286019513597519943",
+        "args": {
+         "trip_id": "T-101"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3vh9ly6-rCa-nYfDQa6gGXrMA3E0K2mufmoi553o3vaLnY7kZ2qKGEQWShLpUEBaknkUB61ST82Sn_ZTlev91PYy3QuExOOpRYaQ9aR5cIy2mu7cB-Nk87IkMvLyfRMOV7NYjmSM3lGw2Ma_MbZGLwa_2rjoWZijnp5UIy8TsBNeRYQ91wNXa6GzS7h7h3S"
+      },
+      {
+       "function_call": {
+        "id": "call_7286019513597520312",
+        "args": {
+         "category": "supermarket"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_7286019513597520681",
+        "args": {
+         "total": 0.75,
+         "merchant": "HOME ASIA",
+         "date": "2026-11-26"
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "IlIMa6TPGsaGxs0P5rvdkAI",
+  "usage_metadata": {
+   "candidates_token_count": 79,
+   "prompt_token_count": 1346,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1346
+    }
+   ],
+   "total_token_count": 1425
+  }
+ }
+}

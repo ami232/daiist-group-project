@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:20:01+00:00",
+ "live": {
+  "in": 1765,
+  "out": 60,
+  "eur": 0.0006190484999999999,
+  "seconds": 1.226
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip destination, transport, and policy rules for fuel. The city matches the trip destination and all conditions are met.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uKrJUQAHeevihZ7K3frszPWAbux_zFN4xSYsZ4NSgwyjwS69pOzpkqBvnj_RKsZ7o7l1H-Di0HixEpSdksMUgCQHyNL8Ah3-9slPRFpFxix93DcEAVVb70q_a4_Dsjt9dXf9R1NEOiXSXmeugPdNMwsyosa7xjS45tt2DKCqxLkwqtrrGgdtDaPnNXjCAR"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "sFAMa5K0ONjBvdIPp7_h-QE",
+  "usage_metadata": {
+   "candidates_token_count": 60,
+   "prompt_token_count": 1765,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1765
+    }
+   ],
+   "total_token_count": 1825
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip destination, transport, and policy rules for fuel. The city matches the trip destination and all conditions are met."
+  }
+ }
+}

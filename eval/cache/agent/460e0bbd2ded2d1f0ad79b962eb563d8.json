@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:03+00:00",
+ "live": {
+  "in": 1807,
+  "out": 59,
+  "eur": 0.0006282492,
+  "seconds": 0.64
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"rejected\",\n  \"reason_codes\": [\n    \"DUPLICATE\"\n  ],\n  \"explanation\": \"This receipt is a duplicate of an existing entry in the paid ledger. Checked the merchant, date, and total.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3uy23f2QQFeoIhYDQoqU69ifMsxorzyB6YK0aNjkDtkXe5OD8TyUgPsqOQl0bTEEs_y-ZuviNChHOMrnb-ouazw5QzEk3DJF9CNamO5gU7bIwtspR512vkNlz-auFEKF3_yNQ0ZCJP0e6CS4cookvY7B5wKyPzWzvo6C1Q8UbfRebtHUINGfEhR7jjIjxEC"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "P2oMa_28A8Pbxs0PtOKJoQs",
+  "usage_metadata": {
+   "candidates_token_count": 59,
+   "prompt_token_count": 1807,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1807
+    }
+   ],
+   "total_token_count": 1866
+  },
+  "parsed": {
+   "recommendation": "rejected",
+   "reason_codes": [
+    "DUPLICATE"
+   ],
+   "explanation": "This receipt is a duplicate of an existing entry in the paid ledger. Checked the merchant, date, and total."
+  }
+ }
+}

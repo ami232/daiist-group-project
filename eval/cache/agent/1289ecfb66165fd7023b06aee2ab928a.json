@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:11:36+00:00",
+ "live": {
+  "in": 1708,
+  "out": 60,
+  "eur": 0.0006034704,
+  "seconds": 0.943
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"to_pay\",\n  \"reason_codes\": [\n    \"OK\"\n  ],\n  \"explanation\": \"Checked trip dates, city match, and meal limits. Everything is within policy limits for a 2-person meal.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3sAJ-8p5EGAotUfMHuy9LzFQ8s0WbfpJGZtBCGFfr5VZzYOccfLn9UMFVWaKMPtcSjpBNx6pAWOu7iOD64j-b5ZwnzikrpUwUJWNWPYbRnfpAIOh3Zvrglj984j7udThfLQ2pwUPeTFYx4-4Q5b_Dawo7cwH-7zlgYM3XOZ80My8m5xaj2RsprouY0IP9xJ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "t04Ma52KGuC0kdUP2rSkkAM",
+  "usage_metadata": {
+   "candidates_token_count": 60,
+   "prompt_token_count": 1708,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1708
+    }
+   ],
+   "total_token_count": 1768
+  },
+  "parsed": {
+   "recommendation": "to_pay",
+   "reason_codes": [
+    "OK"
+   ],
+   "explanation": "Checked trip dates, city match, and meal limits. Everything is within policy limits for a 2-person meal."
+  }
+ }
+}

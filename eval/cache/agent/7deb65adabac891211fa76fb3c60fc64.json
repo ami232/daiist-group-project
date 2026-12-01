@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:11:05+00:00",
+ "live": {
+  "in": 1745,
+  "out": 98,
+  "eur": 0.0007001427,
+  "seconds": 0.796
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"CITY_MISMATCH\",\n    \"CLIENT_MEAL_SUSPECTED\",\n    \"NOT_AN_INVOICE\"\n  ],\n  \"explanation\": \"The document is a pre_bill, the city Malaga does not match the trip destination Madrid, and it is a group meal with 3 diners over 100 EUR.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3t53yxBN1qyReMed6VYVOiu341lpia177tNoGoQdOeAazl5h9o1ILXnmoryARFRQxwc_zX45fyV5vpEVUmY8UJ8Bq171hTHGFSVBStyDzQcdJ8YM6kgU6bqh7LxGhkQBi5RVzfW6zYNuRJYrPLCcilAbXS-86GfLtU6vnDKEUTRv8leG2RyxNSWWtD6RRpi"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "uWoMa7a0BqCFkdUPoZ6VgAU",
+  "usage_metadata": {
+   "candidates_token_count": 98,
+   "prompt_token_count": 1745,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1745
+    }
+   ],
+   "total_token_count": 1843
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "CITY_MISMATCH",
+    "CLIENT_MEAL_SUSPECTED",
+    "NOT_AN_INVOICE"
+   ],
+   "explanation": "The document is a pre_bill, the city Malaga does not match the trip destination Madrid, and it is a group meal with 3 diners over 100 EUR."
+  }
+ }
+}

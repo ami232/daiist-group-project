@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "vision",
+ "created": "2026-11-29T16:20:04+00:00",
+ "live": {
+  "in": 2573,
+  "out": 250,
+  "eur": 0.0012726758999999997,
+  "seconds": 2.242
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_receipt\": true,\n  \"document_type\": \"invoice\",\n  \"merchant\": \"Galp\",\n  \"city\": \"Boadilla\",\n  \"category\": \"fuel\",\n  \"date\": \"2026-10-09\",\n  \"time\": \"18:01\",\n  \"total\": 52.16,\n  \"currency\": \"EUR\",\n  \"vat\": 9.05,\n  \"diners\": null,\n  \"confidence\": {\n    \"is_receipt\": 0.99,\n    \"document_type\": 0.99,\n    \"merchant\": 0.99,\n    \"city\": 0.85,\n    \"category\": 0.99,\n    \"date\": 0.99,\n    \"time\": 0.99,\n    \"total\": 0.99,\n    \"currency\": 0.99,\n    \"vat\": 0.95,\n    \"diners\": 1.0\n  }\n}",
+       "thought_signature": "EpYBCpMBAVjVB3u_NHh4-V5oIk60MbFNi0hpHGGPlKyFrQAbr0mkiE06j8zScIf8mIF7l_ebGOC2hRQSI7wJsH0VSyLdiPmhsVni_JUeEXkZ2O3JzSoxsrH5zjvfdE5u5z-MXyB1Gun8g02u0kAS9tkv-M89XKekEBZ7zsBbMFLbZgNJKbVHO9fz1U-uqT6TJ7G2tgoEG3KI"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "sVAMa7KeO9Dvxs0Pntn-6A4",
+  "usage_metadata": {
+   "candidates_token_count": 250,
+   "prompt_token_count": 2573,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1469
+    },
+    {
+     "modality": "IMAGE",
+     "token_count": 1104
+    }
+   ],
+   "total_token_count": 2823
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_receipt": true,
+   "document_type": "invoice",
+   "merchant": "Galp",
+   "city": "Boadilla",
+   "category": "fuel",
+   "date": "2026-10-09",
+   "time": "18:01",
+   "total": 52.16,
+   "currency": "EUR",
+   "vat": 9.05,
+   "confidence": {
+    "is_receipt": 0.99,
+    "document_type": 0.99,
+    "merchant": 0.99,
+    "city": 0.85,
+    "category": 0.99,
+    "date": 0.99,
+    "time": 0.99,
+    "total": 0.99,
+    "currency": 0.99,
+    "vat": 0.95,
+    "diners": 1.0
+   }
+  }
+ }
+}

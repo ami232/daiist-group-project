@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T16:22:01+00:00",
+ "live": {
+  "in": 1710,
+  "out": 81,
+  "eur": 0.0006518529,
+  "seconds": 1.251
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"recommendation\": \"pending_review\",\n  \"reason_codes\": [\n    \"NOT_AN_INVOICE\",\n    \"ODD_HOUR\"\n  ],\n  \"explanation\": \"The document type is a pre-bill rather than a final invoice, and the time falls within the odd hours review window. A manual review is required.\"\n}",
+       "thought_signature": "EpYBCpMBAVjVB3tcVVNABgmoxiIYIaobqYENmcEjRQPBLaHUAVK4LDYxX1PyynulejGQGQKeeS0GluSbEMDfTP-1LTpukWu4Gm4yllkUaj8jwm0peVqYud9EwOQ4glIPIBTwFO7vzPTl4I49sfPsmgs3SON4_zUyC90eLJm67PqLhbJrPxCsHqpBPKIt9hIwoZsXB28yBDby"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "KFEMa7-QMInnnsEPuejn8AE",
+  "usage_metadata": {
+   "candidates_token_count": 81,
+   "prompt_token_count": 1710,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1710
+    }
+   ],
+   "total_token_count": 1791
+  },
+  "parsed": {
+   "recommendation": "pending_review",
+   "reason_codes": [
+    "NOT_AN_INVOICE",
+    "ODD_HOUR"
+   ],
+   "explanation": "The document type is a pre-bill rather than a final invoice, and the time falls within the odd hours review window. A manual review is required."
+  }
+ }
+}

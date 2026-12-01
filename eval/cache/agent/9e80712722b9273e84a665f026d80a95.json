@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "component": "agent",
+ "created": "2026-11-29T18:09:13+00:00",
+ "live": {
+  "in": 1375,
+  "out": 78,
+  "eur": 0.0005534637,
+  "seconds": 0.63
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_10411922691404948143",
+        "args": {
+         "trip_id": "T-116"
+        },
+        "name": "get_trip"
+       },
+       "thought_signature": "EpYBCpMBAVjVB3tnb8NsGnxSQ0ZkL4ZVJv6qRgG5wDW11KUDuVmTx93fXNE6iO1813Teo-MDrP6G8Vn0V1VbN1QwGHrBfeW4w714VHhRanTCIAp6TVNoYUxShv2jPeHYYlRqMTh4wX7OK9V170Do_EcldhRY0OO4vlCVtuxwj7wZCm58ds-MrBdOQVp6DqA80suTXZD-Y8lS"
+      },
+      {
+       "function_call": {
+        "id": "call_10411922691404948784",
+        "args": {
+         "category": "meals"
+        },
+        "name": "get_policy"
+       }
+      },
+      {
+       "function_call": {
+        "id": "call_10411922691404949425",
+        "args": {
+         "date": "2026-11-05",
+         "merchant": "Florentine",
+         "total": 59.5
+        },
+        "name": "check_duplicate"
+       }
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "SWoMa63hCa-YvdIPl97eYQ",
+  "usage_metadata": {
+   "candidates_token_count": 78,
+   "prompt_token_count": 1375,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 1375
+    }
+   ],
+   "total_token_count": 1453
+  }
+ }
+}
