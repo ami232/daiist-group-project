@@ -3,7 +3,7 @@
 - **Team** (Blackboard group name): Group 8
 - **Section**: BBADBA 5B
 - **App URL** (on Render): https://solar-triage.onrender.com
-- **Final commit** (tag `final`):
+- **Final commit** (tag `final`): the commit tagged `final` on main
 
 ## Business case
 
