@@ -1,14 +1,24 @@
 # Group Assignment Report
 
 - **Team** (Blackboard group name): Group 9
-- - **Section**: BBADBA 5B
+- **Section**: BBADBA 5B
 - **App URL** (on Render): https://maintenance-triage-h3sh.onrender.com/
 
 ## Business case
 
-A maintenance planner uses the app to decide which machine readings can stay in routine monitoring and which need a closer look. The project's comparison rule sends valid readings to review at 200 minutes of tool wear or above and rejects invalid records. The evaluation counts missed reviews, false alarms, and the number of cases sent to a person.
+A maintenance planner uses the app to decide which machine readings can stay in routine monitoring and which need a closer look. Today the plant uses a fixed rule that sends a reading to review when tool wear reaches 200 minutes, and rejects invalid records. We measure success by review recall, meaning how many readings that need review are actually caught, read together with false alarms and the number of readings sent to a person.
 
-The recorded run produced six fewer missed reviews and ten more reviews than the baseline on the 30-case set. To estimate value for a plant, multiply the reduction in missed reviews by the expected cost of leaving a case unchecked, then subtract the extra review time at the planner's hourly rate and any API charges. The expected cost of a missed review must account for the chance that it would lead to a breakdown. The case set was designed to exercise the app and does not establish real production volumes or fault rates.
+On our 30 cases the app caught 9 of the 10 readings that needed review, while the baseline caught 3, and it sent 10 more readings to a person. To put a rough value on this, we work per 1,000 machine readings:
+
+Fault rate: 3.4%, the failure share in the AI4I dataset (339 of 10,000), so about 34 faults.
+Extra faults caught: the app's recall is 60 points higher (90% against 30%), so about 20 more faults.
+Cost of a stop: about €900 an hour.
+Planner time: €23 an hour on average.
+Our assumptions: a missed fault causes up to a one hour stop, and each extra review takes 3 minutes.
+
+The extra reviews come to about 333, or 17 planner hours, costing about €380. If every missed fault caused a one hour stop, the 20 extra faults caught would be worth about €18,000, for a net value of roughly €17,600. If only one in ten did, they would be worth about €1,800, for a net value of roughly €1,400. API costs are close to zero on Gemini Flash-Lite. Either way, the extra review time costs far less than the stops it can prevent.
+
+These figures are rough. Our cases were built to test difficult readings, so the measured recall may not hold on real traffic, and the AI4I fault rate is high for a real machine. The value depends most on the real fault rate and how often a missed fault stops the line, which is why we propose measuring both in a pilot.
 
 ## Architecture
 
