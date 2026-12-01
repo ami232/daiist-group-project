@@ -9,9 +9,9 @@
 
 ## Business case
 
-**Who uses it.** The finance team of a mid-to-large Spanish company that reimburses business-trip expenses. Today employees send receipt photos over WhatsApp, and a clerk checks each one against the trip and the policy by hand.
+**Who uses it.** The finance team of a mid-to-large Spanish company that reimburses business-trip expenses. Today employees send receipt photos over WhatsApp, and a dedicated employee checks each one against the trip and the policy by hand.
 
-**The decision it supports.** For each receipt: pay it (and how much), reject it, or send it to a person. ExpenseFlow puts every receipt in one of three queues: **to pay**, **pending review** or **rejected**.
+**The decision it supports.** For each receipt, put it into a queue: pay it (and how much), reject it, or flag for review.
 
 **The numbers we assume.**
 
@@ -20,15 +20,15 @@
 | Trips per month | 1,000 | Team assumption |
 | Receipts per trip | about 6 | Team assumption |
 | Receipts per month | about 6,000, or 300 per working day | Derived |
-| Time to check one receipt by hand | about 3 minutes | Team assumption |
-| Cost of a finance clerk | about €25/hour, so €1.25 per receipt | Team assumption |
-| Cost of checking today | about €7,500/month (about 2 full-time clerks) | Derived |
+| Time to check one receipt by hand | ~ 3 minutes | Team assumption (High variance) |
+| Cost of a finance employee | about €25/hour, so €1.25 per receipt | Team assumption |
+| Cost of checking today | about €7,500/month (about 2 full-time employees) | Derived |
 
-**Baseline.** "Approve everything at face value": every receipt is paid in full as printed. This is what an overloaded clerk effectively does.
+**Baseline.** "Approve everything at face value". Every receipt is paid in full as sent, which is what an overloaded employee basically does.
 
-**How we measure success.** *Safe automation* (the share of receipts the app decides on its own **and gets right**), *money leaked* (paid although the policy forbids it), *wrong automatic payments*, and cost and time per receipt.
+**How we measure success.** *Safe automation* (the share of receipts the app decides on its own and gets right), *money leaked* (paid although the policy forbids it), *wrong automatic payments*, and cost and time per receipt.
 
-**Rough value.** On our test set, 64 % of receipts are decided automatically and correctly. That would free 64 % × €7,500 ≈ **€4,800 of clerk time per month**, plus the money the baseline leaks, for about **€15 per month** of Gemini calls. The main uncertainty is how many receipts still need a person (see *Decision*).
+**Rough value.** On our test set, 64 % of receipts are decided automatically and correctly. That would free 64 % × €7,500, which is €4,800 of employee time per month, plus the money the baseline leaks, for about €15 per month of Gemini calls. The main uncertainty is how many receipts still need a person.
 
 ## Architecture
 
@@ -43,17 +43,17 @@ flowchart LR
     F -- reviewer's 👍/👎 --> G
 ```
 
-**The two components and how they connect.** The **vision component** turns the photo into structured fields (merchant, city, date, time, total, currency, category, number of diners, whether it is a real invoice), each with a confidence value. Those fields are the input of the **policy agent**, which checks them against the trip and the policy and recommends a decision.
+**The two components and how they connect.** The vision component turns the photo into structured fields (merchant, city, date, time, total, currency, category, number of diners, whether it is a real invoice), each with a confidence value. Those fields are the input of the policy agent, which checks them against the trip and the policy and recommends a decision.
 
-**One request, start to finish.** A clerk uploads the photocopy of a €59.50 lunch for two (receipt `r05a`) and picks trip T-103, a day trip to Madrid.
+**One request, start to finish.** An employee uploads the photocopy of a €59.50 lunch for two (receipt `r05a`) and picks trip T-103, a day trip to Madrid.
 1. *Photo check* (plain code, no AI): is the photo bright, sharp and large enough to trust? It passes.
 2. *Vision* (Gemini): reads "Madrid, meals, 5 Nov, €59.50, 2 diners, invoice".
 3. *Policy agent* (Gemini): calls three tools, which look up the trip, the meal rules and the list of receipts already paid. It finds that the receipt matches the trip and is not a duplicate, and recommends paying.
 4. *Hard rules* (plain code): a meal on a day trip is paid up to €26.67, so the app pays **€26.67** and shows the reason "over the cap; only the cap is paid".
 
-**Why this split.** The AI judges what is fuzzy (is this a group meal? is this a real invoice?), and plain code enforces what is fixed (caps, dates, duplicates). **The AI can never pay more than the cap, and can never reject on its own**: if it wants to reject, the receipt goes to a person. This keeps the cost of any AI mistake small.
+**Why this split.** The AI judges what is fuzzy (is this a group meal? is this a real invoice?), and plain code enforces what is fixed (caps, dates, duplicates). The AI can neverapprove for payment more than the cap: if it wants to approve a higher value, the receipt goes to a person. This keeps the cost of any AI mistake small. The AI never pays on its own, it sends to a 'to pay' queue.
 
-**Models and why.** Both AI steps use **Gemini 3.5 Flash-Lite** (Google): it reads photos, can call our tools, is cheap (about €0.001 per call) and fast, and has a free tier. The ready-made Roboflow receipt detector (`receipt-rlnml`) only draws boxes, without reading them, and was trained on foreign receipts. The professor accepted Gemini on condition that we compare the two (see *Evaluation*).
+**Models and why.** Both AI steps use Gemini 3.5 Flash-Lite (Google): it reads photos, can call our tools, is cheap (about €0.001 per call) and fast, and has a free tier. We also tested with a Roboflow receipt detector, `receipt-rlnml`, but it only draws boxes without reading them and was trained on foreign receipts. We therefore discard it after testing it (see *Evaluation*).
 
 **Reused work.** None: everything was built from scratch for this assignment.
 
@@ -62,24 +62,24 @@ flowchart LR
 | Data | Size | Source and licence | Used for |
 |---|---|---|---|
 | Receipt photos (`eval/inputs/`) | 31 receipts in 49 photos (13 are old low-resolution photocopies), plus 2 photos of a parking fine | The team's own receipts | Vision evaluation, test cases, reference set |
-| Our labels (`eval/vision_labels.csv`) | 51 photos × 13 fields | Typed by the team | Vision evaluation |
+| Our labels (`eval/vision_labels.csv`) | 51 photos × 13 fields | Typed by Javier Arce | Vision evaluation |
 | Trip register (`data/trips.csv`) | 16 trips | Invented by the team around the receipts | Agent and rules |
 | Expense policy (`data/policy.csv`) | 9 categories | Written by the team (see below) | Agent and rules |
 | Paid-receipts list (`data/paid_receipts.csv`) | 6 receipts | Invented by the team | Duplicate check |
 | Foreign receipts (`eval/inputs/foreign/`) | 5 photos (names covered) | *Receipt Dataset* by savan, Roboflow Universe, version 1 (2024), <https://universe.roboflow.com/savan-x6w9q/receipt-rlnml>, **CC BY 4.0** | Detector comparison, drift demo |
 | Altered photos (`eval/make_shifted.py`, `eval/make_variants.py`) | 10 for the drift demo, 30 lightly edited copies | Made by our scripts from our photos | Drift demo, reference set |
 
-**The policy.** Meals are paid up to the Spanish tax-free meal allowances: €53.34 per receipt on a trip with an overnight stay, €26.67 on a day trip. Fuel, parking and tolls on a trip not made by company car go to a person. Anything over €150 always goes to a person. Personal purchases are never paid. Hotels, trains and flights are booked centrally, so a receipt for them is rejected.
+**The policy.** Meals are paid up to the daily meal amounts that Spanish income tax (IRPF) does not count as salary: €53.34 per receipt on a trip with an overnight stay, €26.67 on a day trip. Fuel, parking and tolls on a trip not made by company car go to a person. Anything over €150 always goes to a person. Personal purchases are never paid. Hotels, trains and flights are booked centrally, so a receipt for them is rejected.
 
-**Tips are not reimbursed.** In Spain a tip is small and optional, unlike in the UK or the US, where it is expected and large, so the policy pays the total before the tip. Receipt c14 shows it: the tip line on that lunch is ignored.
+**Tips are not reimbursed.** In Spain a tip is small and optional, unlike in the UK or the US, where it is expected and large, so the policy pays the total before the tip. Receipt c14 shows both a total with tip and without tip. The tip line on that lunch is ignored.
 
-**Personal data.** We covered names, personal tax IDs and card digits on every photo; none carries location (GPS) or camera data. Employees appear only as made-up IDs, which the app never shows. The logs keep the image size, trip, fields read and decision, **never the photo**. One caveat: on Gemini's **free plan**, Google's terms let it use what we send to improve its products. Fine for our test receipts, not for real employees' ones: condition 1 of our decision.
+**Personal data.** We covered names, personal tax IDs and card digits on every photo; none carries location (GPS) or camera data. Employees appear only as made-up IDs, which the app never shows. The logs keep the image size, trip, fields read and decision, but never the photo.
 
 ## Evaluation
 
 ### Components
 
-**Photo check.** Its limits were set just below the worst photo in our reference set (brightness 60, contrast 20, sharpness 150, short side 200 pixels). No real photo fails it; 8 of the 10 deliberately dark or blurred photos do. The two that pass are a sideways and a tilted photo, which Gemini still reads correctly.
+**Photo check.** Its limits were set just below the worst photo in our reference set (brightness 60, contrast 20, sharpness 150, short side 200 pixels). We took this decision because with this photo Gemini still extracted all data well. We don't want to push boundaries lower down because it is easier to ask the employee for another photo of the ticket that risking unnecessary errors. No real photo fails it, but 8 of the 10 deliberately dark or blurred photos do, which was our check. The two that pass are a sideways and a tilted photo, which Gemini still reads correctly.
 
 **Vision (Gemini), on the 51 labelled photos** (49 receipt photos + the fine; `eval/vision_results.csv`):
 
@@ -96,9 +96,11 @@ flowchart LR
 | Time | 92 % |
 | Merchant name | 93 % of characters right |
 
-Every error in a field that affects the decision is on a **photocopy**; on phone photos, total and date are 100 % right. The dangerous one is r10a, whose date is cut off: Gemini **made up a date and said it was 95 % sure**, so its confidence does not reveal these errors. A receipt goes to a person when a key field is read with less than 90 % confidence (`eval/vision_calibration.csv`). Catching both wrong photocopy dates would need a 96 % bar, which sends 33 of 43 receipts to a person, so we kept 90 % and list photocopies as the known risk.
+Every error in a field that affects the decision is on a photocopy, which are edge cases for us. On phone photos, total and date are 100 % right. The only dangerous error we identified is r10a, whose date is cut off. Gemini made up a date and said it was 95 % sure, so its confidence does not reveal these errors. A receipt goes to a person when a key field is read with less than 90 % confidence (`eval/vision_calibration.csv`). Catching both wrong photocopy dates would need a 96 % bar, which sends 33 of 43 receipts to a person, so we kept 90 % and document photocopies as the known risk.
 
 **Vision comparison**, on the 49 photos of Spanish receipts (`eval/vision_comparison.csv`):
+
+We tried Tesseract as a recommendation from the professor. He mentioned it had been a standard for a long time and could provide good results. 
 
 | Method | Total read right |
 |---|---|
@@ -107,7 +109,7 @@ Every error in a field that affects the decision is on a **photocopy**; on phone
 | Detector + Gemini on the box | 61 % |
 | **Gemini on the whole photo** | **100 %** |
 
-Finding the box fails first: no total on 37 % of our photos, so the two methods built on it can never pass 63 %. Reading it fails second: Tesseract loses another fifth (empty or garbled digits, e.g. "7112_0" for 71,20), Gemini almost nothing. On 5 foreign receipts like those it was trained on, the detector always finds the box. Gemini on the whole photo costs more (€0.00125 against €0.00027) but is the only option that works on Spanish receipts, which confirms our choice.
+Finding the box fails first. No total on 37 % of our photos, so the two methods built on it can never pass 63 %. Reading it fails second. Tesseract loses another fifth (empty or garbled digits, e.g. "7112_0" for 71,20) while we start seeing evidente that Gemini fails almost nothing. On 5 foreign receipts like those it was trained on, the detector always finds the box. Gemini on the whole photo costs more (€0.00125 against €0.00027) but is the only option that works on Spanish receipts, which confirms our choice.
 
 **Policy agent**, given the *correct* (hand-labelled) fields, so vision errors don't count (`eval/agent_results.csv`):
 
@@ -117,7 +119,9 @@ Finding the box fails first: no total on 37 % of our photos, so the two methods 
 | balanced | 100 % | 36 % |
 | lenient | 100 % | 36 % |
 
-No style ever paid money it should not. Strict's one mistake is c14: it sent the lunch above to a person only for being over the cap, although the policy says to pay the cap. On the 6 receipts that must be rejected (wrong dates, a duplicate, the fine), the agent asked for a review instead, and the hard rules rejected them, as designed.
+No style ever paid money it should not. Strict's one mistake is case c14. It sent the lunch above to a person only for being over the cap, although the policy says to pay the cap. On the 6 receipts that must be rejected (wrong dates, a duplicate, the fine), the agent asked for a review instead, and the hard rules rejected them, as designed.
+
+We acknowledge the results have to be taken with a grain of salt, because the sample size is quite limited. However, getting quality tickets to build our test sample has proven to be more difficult than expected.
 
 ### End to end
 
@@ -137,9 +141,18 @@ No style ever paid money it should not. Strict's one mistake is c14: it sent the
 | Safe automation | **64 %** | 12 % |
 | Sent to a person | 33 % | 0 % |
 
-ExpenseFlow is right on every normal, hard and out-of-scope case, and on 10 of the 11 review cases. Three receipts for glasses account for €5,035 of the baseline's €6,193 leaked; without them it is €1,158.
+ExpenseFlow is right on every normal, hard and out-of-scope case, and on 10 of the 11 review cases. Three receipts for glasses account for €5,035 of the baseline's €6,193 leaked. This value may seem slightly inflated, but it reflects a reality of businesses, especially in Spain in the context of the classic 'Picaresca Española'. Without them it is €1,158.
 
-**The explanations.** Gemini, acting as a "judge" with a written checklist (`prompts/judge_v2.txt`), labelled each of the agent's 33 explanations good or bad; we labelled them ourselves first (`eval/human_labels.csv`). They agree on **79 %** (26 of 33), but since we marked 32 of 33 good, agreeing by chance is easy, and the corrected agreement is weak (Cohen's κ 0.18, `eval/judge_results.csv`). The judge's fair points: three explanations say "requires review" under a rejection, and c14's says "within policy limits" when the cap cut it; its other three disagreements are noise. **Conclusion:** the explanations are mostly sound; the judge is good enough to flag explanations for a person, not to monitor them alone.
+**The explanations:** For every receipt, the agent writes a short note telling the reviewer why it decided what it did. We wanted to know whether these notes are any good, and whether Gemini could check them for us. First, we read all 33 notes ourselves and marked each one good or bad (eval/human_labels.csv). Then we gave Gemini a checklist of what makes a good note (prompts/judge_v2.txt) and asked it to do the same. Gemini agreed with us on 26 of the 33 notes (79 %). That sounds good, but it isn't. We marked 32 of the 33 notes as good, so a checker that called every note good without reading any would have agreed with us even more often. Once you correct for lucky agreement, the match is weak (a score called Cohen's κ, 0.18 out of 1, in eval/judge_results.csv).
+
+Gemini disagreed with us on 7 notes. On 4 of them, Gemini was right and we had missed the problem:
+
+- Three notes say the receipt "requires review", but the receipt was actually rejected.
+- c14's note says everything is "within policy limits", but the amount had been cut down to the cap.
+
+On the other 3, Gemini was simply wrong. 
+
+**Conclusion:** the agent's notes are mostly fine. Gemini is useful for pointing out notes a person should double-check, but not good enough to check them on its own.
 
 ### Cost and latency
 
@@ -151,7 +164,7 @@ Per receipt, over the 33 cases (`eval/summary.md`):
 | Agent (all its rounds) | 3,190 | €0.00115 | 1.6 s | 2.2 s |
 | **Total** | **5,980** | **€0.0024** | **4.0 s** | **7.2 s** |
 
-The photo check and the hard rules are plain code and cost nothing; the app on Render adds about 1 second. **At 6,000 receipts a month: about €14.45 of Gemini**, against €7,500 of clerk time today. Hosting is on Render's free plan. The evaluation-only calls (the judge, €0.012 per run; the Roboflow detector, free tier) are not included.
+The photo check and the hard rules are plain code and cost nothing; the app on Render adds about 1 second. At 6,000 receipts a month: about €14.45 of Gemini, against €7,500 of clerk time today. Hosting is on Render's free plan. The evaluation-only calls (the judge, €0.012 per run; the Roboflow detector, free tier) are not included.
 
 ## Operations
 
