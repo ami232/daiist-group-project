@@ -31,3 +31,9 @@
 | 2026-12-01 | Juanpi | evaluate.py: end-to-end correctness (exact match on the decision/intervention, review and refusals), product vs baseline, real-outcome metrics and Gemini-failure flag; results in eval/results.csv and eval/product_vs_baseline.csv |
 | 2026-12-01 | Juanpi | eval/human_labels.csv: 24 labels written by me (16 briefs from cases.csv, 8 extra briefs generated with a script, in eval/extra_briefs.csv) |
 | 2026-12-01 | Juanpi | judge.py: LLM judge (Gemini) for rationale and brief, agreement with my labels (accuracy 0.88, Cohen's kappa 0.00: the judge is too lenient) in eval/judge_results.csv |
+| 2026-12-01 | Antonio | #10: removed leftover merge-conflict markers from the CONTRIBUTIONS.md log, keeping every row in date order |
+| 2026-12-01 | Antonio | #11: drift alert rule in `monitor.py`: smoothed PSI (+0.5 per bin), alert only when ≥ 2 features exceed, `input_valid` out of PSI with its own refused-input alert (> 20%); false alarms on normal windows from 83% to 1% (window 12) and 71% to 8% (window 20); `drift-demo` passes |
+| 2026-12-01 | Antonio | #12: App tab: student form built from `RECORD_FIELDS`, raw JSON box with `/run` kept as one string, readable outputs with the review banner, 4 example students from the test cohorts, 👍/👎 unlocked after a run; found that `check.py --url` crashes on long JSON inputs |
+| 2026-12-01 | Antonio | #13: short review-banner line when the agent falls back to rules because Gemini failed; the full error stays in Raw outputs and the logs |
+| 2026-12-01 | Antonio | #14: Monitoring tab: four quality signals over time, summary with refusals, intervention mix, tokens and p95 latency, the drift rule in plain words with live vs reference charts, alerts with next steps, `scripts/replay.py`; drift window set to 50 requests |
+| 2026-12-01 | Antonio | This PR: 👎 alert at 30% over 20+ rated requests (binomial check); REPORT Operations section (facts checked against the code) |

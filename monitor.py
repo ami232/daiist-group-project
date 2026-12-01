@@ -21,7 +21,7 @@ NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_
 MIN_DRIFTING_FEATURES = 2  # ...and only when at least this many features do so in the same window
 WINDOW = 50            # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+THUMBS_DOWN_ALERT = 0.30  # alert when > 30% of the last WINDOW rated requests are 👎 (needs MIN_WINDOW rated)
 DRIFT_EXCLUDE = {"input_valid"}  # not tested with PSI: refused inputs have their own alert below
 REFUSED_ALERT = 0.20   # alert when more than this share of the window's requests were refused
 
@@ -235,8 +235,10 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     - Drift: see `drift()` (at least MIN_DRIFTING_FEATURES features above their threshold).
     - Refused inputs: more than REFUSED_ALERT of the last requests were refused
       (input_valid == 0), e.g. free text or records with personal data.
-    - 👎: more than THUMBS_DOWN_ALERT of the rated requests.
-    All of them wait until there are MIN_WINDOW requests (or ratings).
+    - 👎: more than THUMBS_DOWN_ALERT of the last WINDOW *rated* requests (ratings are
+      fewer than requests, so they get their own window rather than the ratings that
+      happen to fall among the last WINDOW requests).
+    All of them wait until there are MIN_WINDOW requests (or, for 👎, MIN_WINDOW ratings).
     """
     def message(text: str, step: str) -> str:
         return f"{text}  \n  ➜ *What to do:* {NEXT_STEPS[step]}"
@@ -255,8 +257,8 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
         if refused > REFUSED_ALERT:
             fired.append(message(f"**Refused inputs:** {refused:.0%} of the last {len(window)} requests were "
                                  f"refused as invalid (> {REFUSED_ALERT:.0%}).", "refused"))
-    rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
+    rated = logs["feedback"].dropna().astype(float).tail(WINDOW) if not logs.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
-        fired.append(message(f"**👎 ratings:** {(rated < 0).mean():.0%} of the last {len(rated)} rated requests "
-                             f"are 👎 (> {THUMBS_DOWN_ALERT:.0%}).", "thumbs_down"))
+        fired.append(message(f"**👎 ratings:** {(rated < 0).sum()} of the last {len(rated)} rated requests "
+                             f"({(rated < 0).mean():.0%}) are 👎 (> {THUMBS_DOWN_ALERT:.0%}).", "thumbs_down"))
     return fired
