@@ -27,6 +27,8 @@
 | 2026-11-28 | Sergio | First draft of REPORT.md |
 | 2026-11-28 | Eloy | Created `branch/antojo` and pushed Sergio's prototype to the fork |
 | 2026-11-30 | Eloy | Review cases: the app withholds the estimated grade and the swap; updated evaluation results and REPORT |
+| 2026-11-30 | Eloy | Updated `app.py` and `pipeline.py` so that a scan sent to human review withholds the model’s estimated grade and skips the recommendation. Tested both paths with the yogurt and cashew photos. |
+| 2026-11-30 | Eloy | Ran the drift demo and confirmed that the alert stayed quiet on normal inputs and fired on shifted inputs. Ran `check.py` locally and passed all five checks. Also tested a new salmon label and compared the extracted nutrients with the values printed per 100 g. |
 | 2026-11-30 | Mariano | Added the team as collaborators; opened the merge pull request; deploy on Render |
 | 2026-11-30 | Aitana | Kept the Render service name and merged the prototype into `main` |
 | 2026-11-30 | Aitana | REPORT header and AI use |
