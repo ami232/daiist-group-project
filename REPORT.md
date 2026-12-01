@@ -176,7 +176,7 @@ The gain is small, 1–2%, because the cut-off only matters for the 1% of connec
 
 **Simulated and real.** The replay is simulated: outcomes and schedules are real, but the cost of each action is assumed, and its results give the learners a starting point worth at most 20 cases per cut-off. The real part is 32 outcomes counted in the live app on 30 November, eight per learner, each reweighted because our demo list has far more misses (31%) than real traffic (7–10%). The reviewer corrected the agent in 12 of the 32. They moved every learner (Denver overnight now favours 50%), but 32 clicks show that the loop works, not which cut-off is best.
 
-**Risks.** A few clicks can swing the beliefs. Only reviewed and revealed cases teach the learners, so who gives feedback matters, and a feedback loop appears if they favour what reviewers approve. 
+**Risks.** *Feedback loops:* an override costs €5 in the reward, so a learner could drift towards what reviewers approve, although the outcome carries most of the reward. *Who gives feedback and who doesn't:* only reviewed cases in the 30–50% band whose outcome is revealed teach the learners; passengers and automatically handled cases never do. So the learners never try rebook cut-offs below 30%: 71–81% of those passengers would have made their flight, with no one checking. *Calibration:* the cut-offs are compared with the raw risk. Chicago is calibrated, but in the 30–50% band Denver over-predicts by 8–11 points, and a calibrator fitted on 2025 did not fix it. One learner per hub partly makes up for this, but if the model is retrained or recalibrated, the learners must be reset.
 
 ## How to run it
 
