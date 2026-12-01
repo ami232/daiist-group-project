@@ -157,9 +157,10 @@ Quiet on normal inputs, fires on shifted ones. The darkened images also shift th
 
 Output of `main.py drift-demo` (run by `check.py`, 1 Dec 2026): normal inputs stay quiet, shifted inputs raise the alert.
 
-
+<img width="1148" height="612" alt="Screenshot 2026-12-01 172537" src="https://github.com/user-attachments/assets/87b1ba89-ccdf-4dff-a409-bc8249bfd968" />
 
-
+<img width="1056" height="595" alt="Screenshot 2026-12-01 172551" src="https://github.com/user-attachments/assets/380a477c-241c-4e68-bb28-b825e6c40a64" />
+
 
 **An operational lesson.** While re-indexing the larger corpus, our Gemini project hit the free tier's daily embedding quota (1,000 requests a day) and every request failed. We now batch embeddings (20 texts per call), cache them, and fall back to TF-IDF if the embedding API is unavailable, so the tutor keeps answering (with the weaker retriever, recorded in the log) instead of failing. In production this needs a paid key and an alert on the fallback share.
 
