@@ -2,8 +2,7 @@
 
 - **Team** Group 9
 - **Section**: BBADBA 5B
-- **App URL** (on Render): Pending deployment
-- **Release reference**: Use the `final` Git tag once published.
+- **App URL** (on Render): (https://maintenance-triage-h3sh.onrender.com/)
 
 ## Business case
 
