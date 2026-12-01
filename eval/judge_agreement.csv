@@ -15,6 +15,7 @@ c13,correct,correct,The tutor correctly identified the aircraft as an E-8 and pr
 c14,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its crew size as 3.,
 c15,correct,correct,The tutor correctly identified the aircraft as the KC-135 and accurately stated its maximum speed as 933 km/h.,
 c16,correct,correct,The tutor correctly identified the aircraft as the C-17 and stated that it is built in the USA.,
+h01,correct,incorrect,The tutor correctly identified the E-3 and provided its speed in mph as supported by the official fact sheet.,gave crusing speed instead fo top speed
 h02,correct,correct,The tutor correctly identified the aircraft as the Su-24 and accurately compared its combat radius of 560 km with the F-16's 550 km.,
 h03,correct,correct,The tutor correctly identified the aircraft as the Tu-160 and accurately provided both its NATO reporting name (Blackjack) and maximum speed (2220 km/h).,
 h04,correct,correct,The tutor correctly identified the aircraft as a C-5 and accurately compared its payload to that of the C-17 using both database figures and supporting documents.,
