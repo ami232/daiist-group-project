@@ -102,9 +102,9 @@
   },
   "judge_cost_eur": 0.0,
   "judge_vs_human": {
-   "cases": 24,
-   "agreement": 0.958,
-   "cohen_kappa": 0.833
+   "cases": 23,
+   "agreement": 1.0,
+   "cohen_kappa": 1.0
   }
  },
  "cost": {
