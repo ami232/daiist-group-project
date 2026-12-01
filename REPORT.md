@@ -48,7 +48,7 @@
 |---|---|
 | Architecture | YOLOv8s (small) |
 | Input resolution | 960 px (v2 used 640) |
-| Epochs | 80 |
+| Epochs | 30 |
 | Batch size | 4 |
 | Frozen layers | 0 (full fine-tune; v2 froze the backbone) |
 | Learning rate | lr0 = 0.001, lrf = 0.01, warmup = 5 epochs |
