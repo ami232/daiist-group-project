@@ -267,7 +267,7 @@ When an adviser clicks thumbs up or thumbs down, thumbs up gives a score of 1 an
 | 1. The loop closes | Advisor clicks thumbs up / down → logged → posterior recomputed from the logs (right after each click, at most every 30 s otherwise) → the next request's style changes; the Monitoring tab shows each style's "chance of being picked now" |
 | 2. Reward justified | Thumbs up = 1, thumbs down = 0; no click = no reward; refusals and template statements get none. Arrives when the advisor clicks (seconds to minutes) |
 | 3. Exploration | Thompson sampling: explores in proportion to uncertainty, no ε to tune, suits very few clicks |
-| 4. Real vs simulated | Warm-up: 60 simulated requests at half weight (`monitoring/bandit_prior.json`); real part: 15 statements rated on the Render app (11 up, 4 down), each checked against the 6 rules with Claude's help before rating |
+| 4. Real vs simulated | Warm-up: 60 simulated requests at half weight (`monitoring/bandit_prior.json`); real part: 15 statements rated on the Render app (11 up, 4 down), each checked against the 6 rules |
 | 5. Risks | Feedback loops, who clicks and who doesn't, calibration (below) |
 
 We warmed the bandit with 60 simulated requests. The simulation assumed approval rates of 60% for standard, 70% for concise and 50% for regulatory. We also collected real feedback from 15 statements in the app. Concise then overtook regulatory and increased from a 30% to a 54% chance of being selected. This was useful evidence that the system could learn from real feedback.
