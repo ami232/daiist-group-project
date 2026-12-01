@@ -29,3 +29,5 @@
 | 2026-11-30 | Tomás | REPORT: wrote Business case, Architecture (request walk-through, choice of model, reuse and the removal of gender/nationality/marital status), Data and Components (A) |
 | 2026-11-30 | Juanpi | eval/cases.csv: 30 cases (12 normal, 7 hard, 6 review with the sampling script, 5 out_of_scope written by hand) and my own expected labels |
 | 2026-12-01 | Juanpi | evaluate.py: end-to-end correctness (exact match on the decision/intervention, review and refusals), product vs baseline, real-outcome metrics and Gemini-failure flag; results in eval/results.csv and eval/product_vs_baseline.csv |
+| 2026-12-01 | Juanpi | eval/human_labels.csv: 24 labels written by me (16 briefs from cases.csv, 8 extra briefs generated with a script, in eval/extra_briefs.csv) |
+| 2026-12-01 | Juanpi | judge.py: LLM judge (Gemini) for rationale and brief, agreement with my labels (accuracy 0.88, Cohen's kappa 0.00: the judge is too lenient) in eval/judge_results.csv |

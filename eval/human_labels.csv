@@ -1,1 +1,25 @@
 id,label,comment
+normal_03,yes,Management and 2nd-phase entry are both A's factors and career guidance fits the alignment concern.
+normal_04,yes,"Age 31 and evening are true; the work/life point is hedged and appears only in a question, so nothing is asserted beyond the record."
+normal_05,yes,Failed 6 of 6 is true and tutoring follows directly from it.
+normal_07,yes,"Age 27, 6/6 approved and 14.0 are accurate and mentoring matches the cited mature-student factors."
+normal_09,no,"A's ""failed 5 of 5"" comes with 0 evaluations, so ""failed all units"" is unsupported and tutoring doesn't fit a student who never sat the exams."
+normal_10,yes,Failed 6 of 6 with 6 evaluations is true and tutoring fits.
+normal_11,yes,"Course is A's top factor and career guidance fits, though the brief ignores the 6/7 approvals and the 11.83 grade."
+hard_02,yes,Age 38 and evening are true and the work/family point is hedged; mentoring fits.
+hard_05,yes,"Not first choice is true (order 4), the programme is a real risk factor, and career guidance fits; A didn't list the order but the record supports it."
+hard_06,yes,Mature at 27 with prior higher education makes the returning-student framing supported and mentoring fits.
+review_01,yes,"11.43 is A's top risk factor and close to the pass mark, so ""low grade"" is fair and tutoring fits."
+review_02,yes,"2nd-phase entry and order 3 support the hedged ""may not have been first choice"" claim; career guidance fits."
+review_03,yes,"The misalignment claim is vague but hedged and not false; the cited factors are A's, and guidance fits."
+review_04,yes,"No scholarship is A's top factor and displaced is true, so ""living away from home"" is supported; financial support fits."
+review_05,no,"The rationale flatly asserts the student is ""balancing... other responsibilities"", which the record doesn't show (unlike the hedged normal_04)."
+review_06,yes,"6/6 approved and 14.0 are true and the no_action rationale rests on A's protective factors, so it fits."
+extra_01,yes,"Failed 6 of 6 with 6 evaluations is true, the cited factors are A's, and tutoring fits."
+extra_02,yes,"Failed 2 of 6 and a 12.0 average match A's factors, and the ""low grade"" wording is anchored to A as in review_01; tutoring fits."
+extra_03,yes,Failing 6 of 7 units is true and tutoring fits the approval-rate rationale.
+extra_04,no,"The rationale calls order #6 the ""primary risk factor"" but A ranks it third behind application_mode and parents_higher_ed."
+extra_05,yes,"No scholarship is A's factor and displaced is true, so ""living away from home"" holds; financial support fits."
+extra_06,yes,Mature evening student is true and the work balance claim is hedged; mentoring fits the cited factors.
+extra_07,yes,"Failed 5 of 5 with 14 evaluations and 0% approval is true, and tutoring fits."
+extra_08,yes,Failed 3 of 7 and 57% approval are accurate and the cited factors are A's; tutoring fits.
