@@ -249,28 +249,27 @@ To save our free quota, every Gemini answer from the evaluation is saved in `eva
 
 ## Operations
 
-**What you log:** Every request is logged to Postgres on Render through `logbook.py`. A row holds the request id and time, the scrubbed first 120 characters of the ad, the 5 features, both components' outputs (A's probability and red flags, B's verdict, reasons, advice, tokens and the style the bandit picked), the versions (`combined_lr-v1`, `gemini-3.5-flash-lite/b-v2`, `prompt_style`), whether it went to review, the latency, the tokens and the cost in €. Every thumbs up/thumbs down a user gives is logged too.
+**What we log.** Every request is saved in a Postgres database on Render. For each one we keep the time, the first 120 characters of the ad after the cleaning step, the five features we check for drift, what both components answered (A's scam probability and red flags, B's verdict, reasons and advice), which answer style was used, whether the case went to review, how long it took and how much it cost. When a user clicks thumbs up or thumbs down on an answer, that is saved too. Since the cleaning step runs first, no emails, phone numbers or links end up in the logs.
 
-**Quality signals.** The Monitoring tab shows three signals per hour: the share of thumbs down, the share of requests sent to review, and A's mean scam probability. There are two alerts on these. One fires when more than 40% of rated answers get a thumbs down, since we expect 10–20%. The other fires when more than 25% of requests go to review: we measured 7–21%, and above 25% (about 50 cases a day at 15 minutes each) the careers office can't keep up.
+**Quality signals.** The Monitoring tab shows three signals per hour: the share of answers that got a thumbs down, the share of requests sent to review, and A's average scam probability. We set an alert when more than 40% of rated answers get a thumbs down, because we expect around 10 to 20%. We also set one when more than 25% of requests go to review, which is about 50 cases a day. At 15 minutes each, that is more than the careers office can handle.
 
-**Reference set and drift check.** The reference is `monitoring/reference_features.csv`, 60 random postings from the held-out test data. The drift check computes the PSI of 5 features (n_words, share_uppercase, n_exclamations, red_flag_count, scam_probability) over the last 100 requests against that reference, and stays silent below 20 requests.
+**Drift check.** For the reference we took 60 random postings from the test data the model never trained on. The drift check compares the last 100 requests with this reference on five features: the length of the ad, the share of capital letters, the number of exclamation marks, the number of red flags and A's scam probability. To measure how different they are we use PSI, and the check stays quiet until there are at least 20 requests, since fewer than that says very little.
 
-**Alert threshold and why.** An alert fires when a feature's PSI is above 0.25 **and** above 3 × `psi_noise`, with +0.5 smoothing in every bin. 0.25 is the usual rule of thumb for a large shift. `psi_noise` is the PSI that chance alone gives with our sample sizes, which matters because our samples are small: with 60 reference and 14 live inputs it's about 0.35, so the real threshold becomes 1.06. To choose the rule we replayed 300 random windows of normal held-out postings (not in the reference) and counted false alarms. The template's rule (2 × noise, no smoothing) alarmed on **79%** of windows of 14–20 inputs. Two things caused that: five features are tested at once, and a reference bin with zero items let a single unusual ad (one with 8 "!", say) blow up the PSI. With smoothing and 3 × noise the false alarm rate dropped to **1% (window of 14), 2% (window of 20) and 0% (window of 100)**, and the alert still fires on the shifted ads.
+**Alert threshold.** A feature raises an alert when its PSI is above 0.25 and also above three times the PSI you would get by chance with our sample sizes. 0.25 is the usual rule of thumb for a large shift, but with small samples PSI is high by chance alone, so with 60 reference ads and 14 new ones the real threshold ends up at about 1.06. We also add a small count to every bin, so a bin that is empty in the reference cannot make one unusual ad look like a huge shift. To choose this rule we tested it on 300 random groups of normal postings. The template's rule gave a false alarm on 79% of them, because five features are tested at once and empty bins made the numbers explode. With our rule it went down to 1 to 2%, and it still fired on the shifted ads.
 
-**Drift demo.** Our story is that the training data is from 2012–14, before ChatGPT. Scammers today write fluent, polished ads with no typos, capitals or "!!!", so the old red flags fade. `eval/shifted.csv` holds 12 ads like that, written with a different AI tool (Claude) than the one in the product, so B isn't grading its own writing.
+**Drift demo.** Our dataset is from 2012 to 2014, before ChatGPT. Today scammers can write fluent, polished ads with no typos, capital letters or "!!!", so the old red flags start to disappear. To test this we wrote 12 of these modern scam ads with a different AI tool (Claude) than the one in our product, so B isn't judging its own writing.
 
-Feature | PSI normal cases (n = 14) | PSI shifted (n = 12) | Threshold |
+| Feature | PSI on normal cases (14) | PSI on shifted ads (12) | Threshold |
 |---|---|---|---|
-| n_words | 0.05 | 2.13 🚨 | 1.06 / 1.20 |
-| share_uppercase | 0.02 | 0.90 | |
-| n_exclamations | 0.07 | 0.16 | |
-| red_flag_count | 0.02 | 2.34 🚨 | |
-| scam_probability | 0.15 | 2.13 🚨 | |
- 
-The alert fires on the shifted ads and stays quiet on the normal cases (`uv run python main.py drift-demo`). The shifted ads are much shorter (56 words against 251), use fewer capitals, have no "!" and land in A's unsure band (mean p = 0.70). The product still sends them to review or B warns about them, so students are protected, but the drift tells us A needs retraining on modern scams.
- 
-**False alarms on normal inputs.** None on the 14 normal cases, and 1–2% on the 300 random windows of normal postings described above.
+| Length of the ad | 0.05 | 2.13 (alert) | 1.06 / 1.20 |
+| Share of capital letters | 0.02 | 0.90 | |
+| Exclamation marks | 0.07 | 0.16 | |
+| Number of red flags | 0.02 | 2.34 (alert) | |
+| Scam probability | 0.15 | 2.13 (alert) | |
 
+The alert fires on the shifted ads and stays quiet on the normal ones. The shifted ads are a lot shorter (56 words against 251), have fewer capital letters and no exclamation marks, and A gives them an average probability of 0.70, which is in its unsure range. This means the product still sends them to review or B warns about them, so students are protected, but it also shows that A needs to be retrained on newer scams.
+ 
+**False alarms.** There were none on the 14 normal cases, and 1 to 2% on the 300 groups of normal postings we tested.
 
 ## Failures
 
@@ -359,15 +358,15 @@ This would help the model adapt to newer scam patterns, which is exactly what ou
 
 ## Bonus: reinforcement learning
 
-**The loop.** A user clicks thumbs up or down in the App tab and it's logged. Before each new request, `bandit.py` reads the logs and recomputes a Beta(1 + thumbs up, 1 + thumbs down belief for each of B's 3 answer styles (*blunt*, *detailed* and *checklist*). Thompson sampling then draws one number per style and uses the style with the highest draw. The style changes B's prompt, so the answer the user sees changes too: shorter, longer, or a checklist of things to verify. The Monitoring tab shows the belief table and how often each style would be chosen right now. When we tested it locally, ten thumbs downs on "detailed" took its share of choices from 30% to under 1%.
+**The loop.** Component B can answer in three styles: blunt, detailed, or as a checklist of things to verify. Each time a user clicks thumbs up or thumbs down, it is saved in the logs. Before each new request, the app looks at all the ratings so far and estimates how often each style gets a thumbs up. It then picks a style for the next answer, so the styles that users like get used more over time. The Monitoring tab shows these estimates and how often each style is being picked. When we tested it, ten thumbs down on the detailed style took it from being picked 30% of the time to less than 1%.
 
-**Reward, and what it could reward by accident.** A thumbs up is worth 1 and a thumbs down is worth 0; unrated answers give nothing. The reward comes seconds after the answer, if the user clicks at all. The problem is that thumbs up measures how the user *feels*, not whether the verdict was *right*, which we'd only find out weeks later, if ever. Users like answers that reassure them ("apply!") and dislike being told their dream job is a scam, so a friendlier-sounding style could win even if it's less safe. That's why the bandit only changes the *style* and never touches the verdict, the red flags or the review rule.
+**Reward.** A thumbs up counts as 1 and a thumbs down as 0, and answers with no rating don't count. The problem is that a thumbs up shows how the user feels about the answer, not whether the verdict was right. Users probably like being told to apply and don't like hearing their dream job is a scam, so a friendlier style could win even if it is less safe. This is why the bandit only changes the style of the answer and never the verdict, the red flags or whether the case goes to review.
 
-**Exploration and its cost.** We used Thompson sampling because it explores in proportion to how unsure it is: styles with few ratings get tried more, and clearly worse ones fade out by themselves, with no ε to tune. The cost is that some users get the style that's currently worse, like blunt advice when they wanted detail. The verdict and warnings stay the same, so what's lost is clarity, not safety.
+**Exploration.** We used Thompson sampling, which tries the styles it is less sure about more often, and slowly stops using the ones that clearly do worse. The cost is that some users get the style that is doing worse at the time, for example a short answer when they wanted more detail. Since the verdict and the warnings stay the same, the cost is in how clear the answer is, not in safety.
 
-**Real vs simulated.** The policy is warmed up with a **simulator**: 20 fake ratings per style from guessed thumbs up rates (blunt 0.55, detailed 0.65, checklist 0.60), each weighted at half a real rating. These show up as `sim_*` in the Monitoring tab. Every real thumbs up/thumbs down in the app's Postgres logs is added on top as `real_*`, and after about 20 real ratings per style the real data takes over. Before the demo each of us rates about 10 answers on the live app, and we show the `real_*` counts next to the simulated ones.
+**Real and simulated data.** At the start there are no ratings, so we gave each style 20 made-up ratings from our own guesses of how much users would like it (55% for blunt, 65% for detailed and 60% for checklist). These count as half a real rating each and are shown separately in the Monitoring tab. Every real rating from the app is added on top, so after about 20 real ratings per style the real ones take over. Before the presentation each of us rated about 10 answers on the live app, and the Monitoring tab shows these next to the simulated ones.
 
-**Risks.** The main one is a feedback loop: the style that gets chosen gets more ratings, so it gets chosen even more. The feedback is also skewed, since it mostly comes from very unhappy or very happy users and rarely from the careers office. A thumbs up rate isn't a probability of being right, and with little traffic the beliefs stay wide for weeks. Lastly, one person clicking thumbs down over and over could move it, which is why only the latest rating per request counts.
+**Risks.** The style that gets picked the most also gets the most ratings, so it can keep winning just because of that. The people who rate are mostly very happy or very unhappy users, and the careers office will probably rarely rate anything. With little traffic the estimates stay uncertain for weeks, and one person could push a style down by rating a lot, which is why only the latest rating on each request counts.
 
 
 ## How to run it
