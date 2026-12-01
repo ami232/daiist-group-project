@@ -26,7 +26,7 @@ import llm
 ROOT = Path(__file__).resolve().parent
 SPECS = ROOT / "data" / "aircraft_specs.json"
 INDEX = ROOT / "data" / "aircraft_index.npz"
-RETRIEVER = os.environ.get("RETRIEVER", "embedding")
+RETRIEVER = os.environ.get("RETRIEVER") or "embedding"
 TOP_K = 4
 
 # Generic placeholder records in the database ("Unidentified Fighter", ...): no facts, left out.

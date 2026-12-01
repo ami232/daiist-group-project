@@ -50,6 +50,11 @@ def _safe_serve(raw_input: str) -> dict:
         return serve(raw_input)
     except (vision.UnknownImage, llm.MissingKey) as error:
         raise gr.Error(str(error)) from error
+    except Exception as error:  # Gemini errors: show Google's message instead of a broken page
+        if getattr(error, "code", None) is None:
+            raise
+        message = getattr(error, "message", None) or str(error)
+        raise gr.Error(f"Gemini error {error.code}: {message}", duration=None) from error
 
 
 # --- App tab -----------------------------------------------------------------

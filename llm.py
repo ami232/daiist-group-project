@@ -17,18 +17,22 @@ env.load_env()  # before reading the model names below
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
 
-# Models (override with GEMINI_MODEL / GEMINI_JUDGE_MODEL in .env).
-ANSWER_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
-JUDGE_MODEL = os.environ.get("GEMINI_JUDGE_MODEL", "gemini-2.5-flash")
+# Models (override with GEMINI_MODEL / GEMINI_JUDGE_MODEL in .env). The 2.5 models are no longer
+# available to new API users; Google recommends 3.5 Flash-Lite for new projects.
+ANSWER_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+JUDGE_MODEL = os.environ.get("GEMINI_JUDGE_MODEL") or "gemini-3.6-flash"  # a stronger model than the one judged
 EMBED_MODEL = "gemini-embedding-001"
 EMBED_DIM = 768
 
-# Paid-tier list prices in USD per 1M tokens (ai.google.dev/gemini-api/docs/pricing, read 1 Dec 2026).
+# Paid-tier list prices in USD per 1M tokens, checked 1 Dec 2026 (ai.google.dev/gemini-api/docs/pricing;
+# 3.5 Flash-Lite and 3.6 Flash from OpenRouter's Google AI Studio listing and eesel.ai, which agree).
 # Thinking tokens are billed as output. The free tier costs 0, but we report what the volume would cost.
 PRICES_USD = {
+    "gemini-3.5-flash-lite": (0.30, 2.50),
+    "gemini-3.6-flash": (1.50, 7.50),
+    "gemini-3.1-flash-lite": (0.25, 1.50),
     "gemini-2.5-flash-lite": (0.10, 0.40),
     "gemini-2.5-flash": (0.30, 2.50),
-    "gemini-3.1-flash-lite": (0.25, 1.50),
     EMBED_MODEL: (0.15, 0.0),
 }
 USD_TO_EUR = 1 / 1.0894  # ECB reference rate, 30 Nov 2026
