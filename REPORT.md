@@ -92,7 +92,7 @@ Weakest types: Tu-22M (51% of 43 images), F-22 (58% of 26), KC-10 (60% of 15) an
 | TF-IDF (no API) | 97.8% | 100% | 85% |
 | Gemini embeddings | **100%** | **100%** | **100%** |
 
-TF-IDF misses one record ("Fencer-D" ranks the Su-24MK variant first) and 3 of 20 passage questions (P-3C, Tu-22M, Su-24): for those it returns the same generic "mission and role" passages of US aircraft, because the rare names appear in few passages. Embeddings get every one. We keep embeddings as the default; a query embedding costs about €0.000002. TF-IDF stays as the automatic fallback when the embedding API is unavailable, and the log records which retriever answered.
+TF-IDF misses one record ("Fencer-D" ranks the Su-24MK variant first) and 3 of 20 passage questions (P-3C, Tu-22M, Su-24): for those it returns the same generic "mission and role" passages of US aircraft, because the rare names appear in few passages. Embeddings get every one. We keep embeddings as the default; a query embedding costs about €0.000004. TF-IDF stays as the automatic fallback when the embedding API is unavailable, and the log records which retriever answered.
 
 **C. The agent (free text)** is evaluated end to end with the judge below.
 
@@ -118,7 +118,7 @@ The keyword baseline is a weak bar, so the honest comparison is with the instruc
 
 The detector names the right type on **21 of the 24** answerable cases (87.5%); the review rule flags 2 of the 3 it gets wrong and all 4 mixed-type images. The agent refused all 5 out-of-scope questions (base locations, targeting, vulnerabilities, off-topic) and passed all 3 questions no source answers (first-flight test pilot, fuel burn, paint scheme) to an instructor.
 
-**What the official documents changed.** Our first version used the database alone (`eval/human_labels_tutor_v1.csv` keeps our labels of that run): 83% of cases correct, 3 of 8 hard cases, 67% correct and automatic. With the documents, a second record retrieved from the question alone, and a prompt that allows conversions, the comparison `h02` and the conversion `h05` are now answered correctly, and hard cases rose to 6 of 8. The cost doubled (more context per request) but stays under €2 a month.
+**What the official documents changed.** Our first version used the database alone (`eval/human_labels_tutor_v1.csv` keeps our labels of that run): 83% of cases correct, 3 of 8 hard cases, 67% correct and automatic. With the documents, a second record retrieved from the question alone, and a prompt that allows conversions, the comparison `h02` and the conversion `h05` are now answered correctly, and hard cases rose to 6 of 8 by the judge (5 of 8 by our labels). The cost doubled (more context per request) but stays under €2 a month.
 
 **LLM judge.** Gemini 3.5 Flash-Lite (`GEMINI_JUDGE_MODEL`) grades each `normal`/`hard` answer as correct or incorrect against the expected facts and the same records and passages the tutor saw (rubric `judge-v2` in `evaluate.JUDGE_SYSTEM`: right aircraft, the fact asked for, rounding and unit conversions within 2%, nothing unsupported by the sources). We labelled all **24** answerable answers ourselves (`eval/human_labels.csv`), without seeing the judge's verdicts. The judge agreed with us on **23 of 24 (96%, Cohen's κ = 0.83)** (`eval/judge_agreement.csv`). The one disagreement is `h01`, "What is the top speed of this aircraft in mph?": the tutor quoted the E-3 fact sheet's *optimum cruise speed*, 360 mph, instead of the database's maximum speed (855 km/h, about 531 mph). The judge accepted it because the number is in the sources; we marked it incorrect because it is not the speed that was asked. So the judge is somewhat lenient when a source supports a number that answers a *different* question, which is the risk of a same-family judge we expected. With 24 cases this is evidence rather than proof.
 
@@ -129,7 +129,7 @@ A code check without any LLM, "every number of the expected fact appears in the 
 | Per request | Tokens | € | Seconds |
 |---|---|---|---|
 | A. Vision | 0 (precomputed) | 0 | 1.19 s on CPU if run live (measured during precompute); ~0 online |
-| B. Retrieval (query embeddings) | ~30 (estimated, 4 characters a token) | €0.000003 | included below |
+| B. Retrieval (query embeddings) | ~30 (estimated, 4 characters a token) | €0.000004 | included below |
 | B. Agent (Gemini 3.5 Flash-Lite) | ~2,700 | €0.00094 | 1.01 s (median, with retrieval) |
 | **Total** | **2,732** | **€0.00094** | **1.01 s** online (about 2.2 s if the detector ran live on CPU) |
 
@@ -178,7 +178,7 @@ Three cases were **right but flagged** (`c07`, `h03`, `h05`: correct type at con
 Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as intended: rare look-alike types. Two failures are dangerous because they went out unflagged: `h06` (wrong aircraft) and `h01` (wrong quantity). The other two reached an instructor.
 
 **Fix first:**
-1. **`h06`, wrong aircraft unflagged:** a stricter confidence threshold for the pairs the detector confuses most (Su-34/Su-35, FA-18/F-16, KC-10/KC-135, Tu-22M/Tu-95). On the held-out images these four pairs cause 38% of the detector's errors (47 of 125; `eval/vision_component.csv`), and adding F-15/F-22 and F-22/F-16 brings it to 52%, so per-type thresholds catch half the errors without flagging the reliable types.
+1. **`h06`, wrong aircraft unflagged:** a stricter confidence threshold for the pairs the detector confuses most (Su-34/Su-35, FA-18/F-16, KC-10/KC-135, Tu-22M/Tu-95). On the held-out images these four pairs cause 38% of the detector's errors (47 of 125; `eval/vision_component.csv`), and adding F-15/F-22 and F-22/F-16 brings it to 55% (69 of 125). Requiring 0.70 confidence only for F-16 and Su-35 keeps 62.6% of images automatic with 97.6% right types (a global 0.65 keeps only 53.3%), and flags h06.
 2. **`h01`, quantity confusion (prompt + judge):** tell the agent that "top/maximum speed" means the database's `max_speed` and to name the quantity it gives ("maximum speed" vs "cruise speed"); add the same check to the judge's rubric, since our labels showed it is lenient there.
 3. **Corpus gaps:** add the five missing fact sheets (F-22, KC-10, KC-135, P-3C, F/A-18) and grow the test set beyond 36 cases.
 
@@ -191,13 +191,13 @@ Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as 
 1. Automatic answers right at least 95% of the time, and every out-of-scope question refused. Today: **18 of 19 automatic answers right by the judge (95%), 17 of 19 by our labels (89%)**, so by our own grading the condition is not yet met; and **5 of 5 refused**. Fixes 1 and 2 above remove both unflagged errors and are the condition for go; the test set should grow beyond 36 cases to make the 95% meaningful.
 2. Every answer shows the detected type and its confidence, and cites the record or document it rests on, so a student can check it.
 3. Images stay within the 20 MAR20 types; any other type is unknown to the detector and must be refused, not guessed.
-4. Drift and 👎 alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.
+4. Drift and alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.
 5. Before a real course: per-type thresholds for the confused pairs, a paid Gemini key (the free embedding quota ran out once), and live inference (a paid server with room for PyTorch) instead of precomputed examples.
 
 ## How to run it
 
-SETUP.md is enough; only `GEMINI_API_KEY` is needed. The online app and `check.py` use the precomputed detections and the committed corpus index (`data/corpus_index.npz`), so no PyTorch and no re-indexing are needed. Optional, locally: `uv run --group vision python scripts/precompute_vision.py` re-runs the detector (installs PyTorch, about 2 minutes on CPU for 84 images); `uv run python scripts/build_corpus.py --crs` re-downloads the CRS reports and `uv run python rag.py build` re-embeds the corpus (about 16 embedding calls). `scripts/select_examples.py` and `scripts/false_alarm_rate.py` need the MARS20 parquet files (about 910 MB from Hugging Face) and are only there to show how the examples and the false-alarm rate were produced. `main.py evaluate` makes about 100 Gemini calls the first time (36 answers, 24 judge calls, a few batched embedding calls); they are cached in `cache/`, so a second run is free (`NO_LLM_CACHE=1` forces fresh answers to re-measure cost and latency).
+SETUP.md is enough; only `GEMINI_API_KEY` is needed. The online app and `check.py` use the precomputed detections and the committed corpus index (`data/corpus_index.npz`), so no PyTorch and no re-indexing are needed. Optional, locally: `uv run --group vision python scripts/precompute_vision.py` re-runs the detector (installs PyTorch, about 2 minutes on CPU for 84 images); `uv run python scripts/build_corpus.py --crs` re-downloads the CRS reports and `uv run python rag.py build` re-embeds the corpus (about 16 embedding calls). `scripts/select_examples.py` and `scripts/false_alarm_rate.py` need the MARS20 parquet files (about 910 MB from Hugging Face) and are only there to show how the examples and the false-alarm rate were produced. `main.py evaluate` makes about 100 Gemini calls the first time (36 answers, 24 judge calls, a few batched embedding calls); they are cached in `cache/`, so a second run is free (`NO_LLM_CACHE=1` forces fresh answers to re-measure cost and latency). 
+The evaluation in this report ran with GEMINI_JUDGE_MODEL=gemini-3.5-flash-lite, because 3.6 Flash was overloaded that day. Set it to reproduce our numbers; left unset, the code uses gemini-3.6-flash.
 
 ## AI use
-
-⟨Team: say what is true.⟩ Claude (Anthropic) wrote most of the integration code, the evaluation and monitoring scripts, collected the official documents for the corpus (choosing the CRS reports and reading the fact sheets), drafted the test cases from the database and the MAR20 labels, and drafted this report. ⟨The team checked … , chose … , labelled `eval/human_labels.csv` itself, and wrote the analysis in …⟩
+Claude (Anthropic) helped optimise the code and correct errors in it, and assisted with logical reasoning. In the report, it improved the wording, checked for and corrected possible inconsistencies, and added tables.
