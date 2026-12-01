@@ -186,7 +186,7 @@ Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as 
 
 **What goes to a person.** A case is flagged for an instructor when the detector's mean confidence for the dominant type is below 0.60, when the dominant type is less than 60% of the detections, when nothing is detected, or when the agent says no source has the answer. On the 871 held-out images, the vision part of this rule keeps **64.5%** of images automatic with **96.8%** type accuracy, and sends 35.5% to review, where accuracy is only 65.4%. Raising the confidence threshold to 0.65 would push automatic accuracy to 97.6% but cut automation to 53%. At 100 questions a teaching day that is about **36 flagged a day** from vision, plus the questions the corpus cannot answer (3 of our 31 in-scope test cases). In total roughly 40 flags a day, under 3.5 instructor hours instead of 8; the Monitoring tab shows the real share once it runs.
 
-**Go with conditions** ⟨team: confirm or change⟩:
+**Go with conditions**:
 
 1. Automatic answers right at least 95% of the time, and every out-of-scope question refused. Today: **18 of 19 automatic answers right by the judge (95%), 17 of 19 by our labels (89%)**, so by our own grading the condition is not yet met; and **5 of 5 refused**. Fixes 1 and 2 above remove both unflagged errors and are the condition for go; the test set should grow beyond 36 cases to make the 95% meaningful.
 2. Every answer shows the detected type and its confidence, and cites the record or document it rests on, so a student can check it.
