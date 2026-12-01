@@ -88,3 +88,23 @@ uv run python check.py --url <url>        # also wakes your online app and sends
 ```
 
 `check.py` uses the keys in your environment, exactly as the professor will use his. If it fails for you, it will fail when grading too. Before you tag `final`, run it in a **fresh clone** of your fork, with a `.env` holding only the keys listed in `.env.example`. That is the quickest way to find a file you forgot to commit.
+
+## This project: "Too Good To Be True"
+
+Only one key is needed: `GEMINI_API_KEY` (component B and the LLM judge). Everything else runs locally.
+
+```bash
+cp .env.example .env              # paste GEMINI_API_KEY
+uv sync
+uv run python check.py            # works straight away: the trained model is in models/ and
+                                  # Gemini answers for the eval files are cached in eval/llm_cache.json
+uv run python app.py              # http://127.0.0.1:7860
+```
+
+- **The model is already trained** (`models/component_a.joblib`, ~1 MB, committed). To retrain it:
+  `uv run python train.py`. It downloads the dataset (50 MB, not in git) from
+  <https://huggingface.co/datasets/victor/real-or-fake-fake-jobposting-prediction> into `data/` and takes about 2 minutes.
+  The test split is saved as job ids in `data/test_ids.csv` (the texts come from the dataset).
+- `uv run python main.py evaluate` needs the dataset too (it downloads it the first time). Gemini answers are cached
+  in `eval/llm_cache.json`, so a second run costs nothing. Delete that file to call Gemini again (about 10 minutes).
+- If `GEMINI_API_KEY` is missing, the app still runs component A and says the AI assistant is off.

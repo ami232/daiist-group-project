@@ -1,9 +1,14 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PLACEHOLDERS. Choose yours and justify them in
-REPORT.md: how many false alarms on normal inputs you accept, and how big a
-shift has to be before it matters for your product.
+Thresholds (justified in REPORT.md, "Operations"):
+- drift: PSI > 0.25 (the usual "large shift" rule of thumb) AND > 3x the PSI that
+  chance alone gives with our sample sizes (psi_noise). PSI uses +0.5 smoothing per bin.
+  Measured on 300 random windows of normal held-out postings: 1-2% false alarms
+  (windows of 14-20), 0% (windows of 100); it still fires on eval/shifted.csv;
+- 👎: more than 40% of rated answers (we expect ~10-20% on normal use);
+- review: more than 25% of requests sent to a person (we measured 7-21%); above that
+  the careers office cannot keep up (about 50 cases x 15 min per day).
 """
 
 from pathlib import Path
@@ -15,11 +20,12 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
-NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds this (rule of thumb: > 0.25 = large shift)...
+NOISE_MULTIPLE = 3     # ...and 3x the PSI expected by chance (2x gave 10-23% false alarms, 3x gives 1-2%)
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎
+REVIEW_ALERT = 0.25      # alert when this share of requests goes to a person (careers office capacity)
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -51,9 +57,10 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
-    expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
+    # +0.5 in every bin (Laplace smoothing): an empty reference bin would otherwise count as
+    # 0.0001 and ONE unusual live input (e.g. 8 "!") would make the PSI explode.
+    expected = (np.bincount(ref_bins, minlength=n_bins) + 0.5) / (len(reference) + 0.5 * n_bins)
+    actual = (np.bincount(cur_bins, minlength=n_bins) + 0.5) / (len(current) + 0.5 * n_bins)
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 
@@ -103,8 +110,8 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
         "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
-    if "f_confidence" in df:
-        signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+    if "f_scam_probability" in df:
+        signals["mean scam probability (A)"] = df["f_scam_probability"].resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 
@@ -136,4 +143,6 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
+    if len(window) >= MIN_WINDOW and window["review"].mean() > REVIEW_ALERT:
+        fired.append(f"{window['review'].mean():.0%} of the last {len(window)} requests went to review (> {REVIEW_ALERT:.0%}).")
     return fired

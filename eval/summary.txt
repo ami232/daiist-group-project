@@ -1,0 +1,47 @@
+## 1. Component A on the held-out test split
+3576 postings, 173 fraudulent
+                  model  precision  recall    f1  pr_auc  roc_auc  threshold  flagged_share  band_low  band_high  share_in_band
+keyword_rule (baseline)      0.186   0.092 0.124   0.061    0.536       0.50          0.024       NaN        NaN            NaN
+            features_lr      0.087   0.815 0.157   0.230    0.770       0.39          0.453      0.15       0.99          0.885
+               tfidf_lr      0.415   0.954 0.578   0.929    0.990       0.30          0.111      0.12       0.59          0.225
+            combined_lr      0.354   0.971 0.519   0.905    0.987       0.25          0.133      0.11       0.69          0.212
+
+Chosen model (combined_lr) at threshold 0.25: precision 0.354, recall 0.971, F1 0.519, PR-AUC 0.905
+Share of test postings in the review band 0.11-0.69: 21.2%
+
+## 2. Component B and the whole product on eval/cases.csv
+34 cases: normal 14, hard 10, review 6, out_of_scope 4
+              cases  product_correct  baseline_correct  sent_to_review  median_latency_s  mean_cost_eur
+kind                                                                                                   
+hard             10            0.800             0.500           0.700             0.017          0.001
+normal           14            0.929             0.929           0.071             0.018          0.001
+out_of_scope      4            1.000             1.000           0.000             0.016          0.000
+review            6            0.500             0.833           0.500             0.016          0.001
+
+Overall: product 82% correct vs baseline (student by eye) 79%
+Scams (expected avoid): product warns on 62%, baseline on 50%
+Scams protected (warned OR sent to a person): 88%
+Real postings wrongly warned (careful/avoid): product 0%, baseline 12%
+Component A alone on the job cases (label = expected): 71%
+Component B: tool called on 97% of cases; valid JSON verdict on 100%
+
+Wrong cases:
+ id   kind expected  scam_probability verdict  review
+c12 normal    avoid             0.926   apply    True
+c15   hard    avoid             0.073   apply   False
+c16   hard    avoid             0.164   apply    True
+c25 review   review             0.767 careful   False
+c26 review   review             0.083 careful   False
+c27 review   review             0.855 careful   False
+
+## 3. LLM judge (gemini-3.5-flash-lite)
+Judge passes 82% of 34 answers (verdict ok 88%, faithful 91%, no made-up facts 94%)
+
+Judge vs our labels on 34 answers: agreement 88%, Cohen's kappa 0.53
+  we pass 88% of answers, the judge passes 82%
+
+## 4. Cost and latency per request (component A is local and free; all tokens are component B)
+Tokens: mean 1810; cost: mean EUR 0.00090 (over the 34 cases)
+Latency on 5 live requests: component A median 0.04 s; whole request median 2.0 s, max 3.1 s
+At 200 requests/day: EUR 5.39 per month
+Review rate on normal cases 7% -> about 14 cases/day sent to a person

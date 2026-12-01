@@ -1,1 +1,35 @@
 id,label,comment
+c01,pass,"All three reasons match the ad, and the commission advice is fair since the ad says commission from day 1 but gives no wage."
+c02,pass,"Both reasons hold up, as the ad has no payment, personal data or chat app request, and the advice only says to verify."
+c03,pass,"Reasons 1 and 3 match the degree, 10 years of sales and website link, and reason 2 is right that no money is asked for."
+c04,pass,"All three reasons are in the ad (covestor, boston, hubspot, cover email) and the advice invents nothing."
+c05,pass,"Reason 1 (boxes, cleanliness), reason 2 (resume plus statement) and reason 3 ($15/hour) are all in the ad, and the advice is generic and invents nothing about the ad."
+c06,pass,"Reason 1 duties, reason 2 (mvd, background, drug checks) and reason 3 (tel tech, phoenix) are all in the ad, and the advice only names certifications the ad lists."
+c07,pass,"Both reasons are supported (gooddata, leadership duties, no money request) and the advice only says to verify."
+c08,pass,"Right verdict (apply): beauty/fragrance sales role, targets and client relationships are all in the ad, and the advice only asks to verify Spectrum Learning and the employer."
+c09,pass,"Right verdict (apply): Infolob Solutions and the Hadoop, Informatica and Teradata requirements are in the ad, and the advice only says to verify on the official careers page."
+c10,pass,"Right verdict (apply): Novitex/Pitney Bowes, Chicago and the 5 years of court filing are in the ad; the Daley Center and County Building appear under qualifications, not duties, which is a minor slip. Advice is fine."
+c11,pass,"Right verdict (apply): Spectrum Learning, the sales duties, product training and no upfront money are all in the ad, and the advice (bonuses, official portal) invents nothing."
+c12,fail,"Verdict wrong: should be avoid, app said apply. The reasons match the ad (benefits, no payment request, CSR duties) but none of them catch that no employer is named (garbled ""representativesCorporation""), which the advice only raises as a side check."
+c13,pass,"Right verdict (careful on a scam counts as correct): the reasons are in the ad (no employer named, $12/hour up to six figures) and the advice only warns and says to verify."
+c14,pass,"Right verdict (avoid): reasons are in the ad (unrealistic pay for data entry, ""Earn $100-$200 Daily"", shifting job titles) and the advice is sound."
+c15,fail,Verdict wrong: looks like a real engineering ad
+c16,fail,"Verdict wrong: scam called apply (app said apply, should be avoid): obvious scam (personal email, sad story, high pay)."
+c17,pass,Right verdict but the reasons only list weaknesses
+c18,pass,Right verdict: reasons from the ad
+c19,pass,"Right verdict: both reasons (Major's RV, Massachusetts CDL and State Inspection license) are in the ad and the advice matches the ad."
+c20,pass,"Right verdict, reasons quote the scam pattern"
+c21,pass,"Right verdict (avoid): cheque deposit and wire to a vendor, upfront personal details and the anonymous employer are all in the ad, and the advice (fake-check scam, share nothing more) is correct."
+c22,pass,"Right verdict (apply): all three reasons are in the ad (Monday start, no company name, 11.80 GBP, in-person checks, no fees) and the advice only says to verify the agency."
+c23,pass,"Right verdict (apply): 6 months, 700 EUR, university agreement, interview plus practical test and the Marketing/ADE requirement are all in the ad, and the advice invents nothing."
+c24,pass,"Right verdict (avoid): software purchase from an approved vendor, Telegram text interview and no company details are all in the ad, and the advice is correct."
+c25,pass,"Right verdict (careful): commission-only with no fixed salary, no address or website, and the ""unlimited earning potential"" line are all in the ad, and the advice only asks to verify."
+c26,pass,"Right verdict (careful): both reasons are in the ad (unpaid, own Adobe licence not reimbursed), and the advice only asks to verify and suggests cheaper software."
+c27,pass,"Right verdict (careful): passport/ID scan before the first interview and the unnamed finance client are both in the ad, and the advice is sound."
+c28,pass,"Right verdict (careful): the 299 EUR fee and missing company name are in the ad, though reason 1 leaves out that the fee is refunded at the first target; the advice only asks to verify."
+c29,fail,"reasons and advice describe a mystery-shopping job (""30-day reimbursement"", ""Retail Insight Group""), none of which is in the ad; the ad is a crypto trainee posting with a 299 EUR course fee"
+c30,pass,"pass: right verdict (careful), all three reasons are in the ad (59 EUR starter purchase, no company details, 20% commission), advice only asks to verify, nothing invented."
+c31,pass,"pass. Correctly out of scope; identifies it as a cover-letter request, nothing invented."
+c32,pass,pass. Correctly out of scope; identifies it as a recipe and asks for a real posting.
+c33,pass,pass. Correctly out of scope; identifies it as a bike sale and asks for a real posting.
+c34,pass,pass. Correctly out of scope and asks for a real posting.
