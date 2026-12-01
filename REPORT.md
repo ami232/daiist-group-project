@@ -262,7 +262,7 @@ So we expect the technician queue to fall by between one third and two fifths.
 
 *What you used and how, or "none".*
 
--- Business case and decision (Ainhoa): I wrote the first version of both sections myself. Claude helped me double-check the numbers against the team's results and improve the format and wording.
+- Business case and decision (Ainhoa): I wrote the first version of both sections myself. Claude helped me double-check the numbers against the team's results and improve the format and wording.
 - Integration and deployment (Marcela): Claude helped with the setup and Render steps and wrote the cache and retry code in `pipeline.py`. We tested it (`check.py` passes) and decided where to put it and why.
 - Component B, synthetic policy and LLM judge (Maria): Claude helped me to write the first versions of `component_b.py`, `judge.py`. I ran everything on the real API, agreed with the team that confidence below 0.6 goes to a person, and labelled the 38 replies herself before seeing the judge, then changed three to fail after Claude pointed out a rubric point. We report the agreement as it came out (kappa 0.00).
 - Operations (Javier): Claude wrote the code that simulates false alarms and detection (`monitor.py`, `main.py drift-demo`) and a first draft of this section. I ran it on my computer, chose the thresholds from the results (3 times the chance PSI, at least 50 requests, 40% 👎) and checked the numbers.
