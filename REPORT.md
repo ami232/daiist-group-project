@@ -20,6 +20,58 @@
 
 ## Architecture
 
+```
+ "mar20_2364 | What is this aircraft and what is its role?"
+        │
+        ▼
+ ┌──────────────────────────┐   dominant type, confidence,     ┌────────────────────────────────────┐
+ │ A. Vision (vision.py)    │   share of detections, counts    │ B. RAG agent (rag.py, pipeline.py) │
+ │ YOLOv8s vauban_detect_v3 │ ───────────────────────────────▶ │ 1 retrieve: the detected type's    │
+ │ 20 MAR20 aircraft types  │   e.g. B-1B, 0.71, 5 of 5        │   record + 2 records + 4 passages  │
+ │ (precomputed outputs)    │                                  │   of official US documents         │
+ └──────────────────────────┘                                  │ 2 Gemini answers ONLY from them,   │
+                                                               │   cites them, decides: answered /  │
+                                                               │   not_in_database / out_of_scope   │
+                                                               └─────────────────┬──────────────────┘
+                                                                                 ▼
+                                         review rule: low confidence, mixed types or not in the corpus
+                                                     → flagged for an instructor
+```
+
+**One request.** The learner picks satellite image 2364 and asks about its role. (1) The detector's saved output for that image says 5 aircraft, all B-1B, mean confidence 0.71. (2) **Hand-off:** "B-1B" becomes the record the agent must use (it is always first in the context, because "this aircraft" refers to it), and its full name is added to the passage search. (3) Retrieval (Gemini embeddings, cosine) adds the 2 records most similar to the question *alone*, which is what lets the agent answer comparisons such as "Is its combat radius longer than an F-16's?", and the 4 document passages most similar to the question plus the type's name (for example the B-1B paragraphs of the USAF fact sheet and a CRS report on bombers). (4) Gemini 3.5 Flash-Lite answers in JSON (`status`, `answer`, `sources`) under a prompt (`tutor-v2`) that forbids outside knowledge, gives the database value first for the detected type, allows unit conversions (with examples), and requires refusing locations, deployments, vulnerabilities and targeting. Cited sources it was not given are dropped and counted. (5) The review rule flags the case if the detector is unsure (confidence < 0.60), the image mixes types (dominant type < 60% of detections), or no source has the answer. (6) Everything is logged.
+
+**Why these models.** YOLOv8s: our teammate already trained it on MAR20 for Vauban-IMINT, and the brief asks us not to rebuild what exists. PyTorch does not fit in Render's 512 MB, so the detector was run once on the 84 example images (`scripts/precompute_vision.py`, same settings as his `generate_predictions.py`); the online app reads those outputs and refuses any other image. Gemini 3.5 Flash-Lite: Google's recommended low-cost model for new projects ($0.30 / $2.50 per million input/output tokens); the cheaper 2.5 models are no longer available to new API users. It is enough for extractive answers from seven short sources. `gemini-embedding-001` for retrieval, compared with a no-API TF-IDF retriever, which is also the automatic fallback if the embedding API is unavailable. Gemini 3.5 Flash-Lite is also the judge: we planned a stronger judge (Gemini 3.6 Flash), but it was overloaded (HTTP 503) on the day we ran the evaluation. A model grading answers of its own kind can be too lenient, which is why our own labels below check it, and they caught one such case (`h01`).
+
+**Detector training (`vauban_detect_v3`, `eval/vision/detection_v3/`).** YOLOv8s (11.2M parameters, 3.7x more than the v2 nano model) trained on a free Google Colab T4 GPU (15 GB VRAM) with the MAR20 dataset (20 military aircraft types, VOC annotations converted to YOLO format). The MAR20 official train/test split is respected; the test set was split further into validation and held-out test.
+
+| Setting | Value |
+|---|---|
+| Architecture | YOLOv8s (small) |
+| Input resolution | 960 px (v2 used 640) |
+| Epochs | 80 |
+| Batch size | 4 |
+| Frozen layers | 0 (full fine-tune; v2 froze the backbone) |
+| Learning rate | lr0 = 0.001, lrf = 0.01, warmup = 5 epochs |
+| Patience | 20 epochs |
+
+Data augmentation was chosen for satellite imagery, where aircraft appear at any orientation and lighting varies:
+
+| Augmentation | Value | Reason |
+|---|---|---|
+| Rotation | 180 degrees | aircraft face any direction from above |
+| Flip (horizontal + vertical) | 0.5 each | same reason |
+| Mosaic | 1.0 | combine 4 images for context diversity |
+| Mixup | 0.15 | blend images for regularization |
+| Copy-paste | 0.3 | copy aircraft between images, helps rare types |
+| HSV (hue/sat/val) | 0.02 / 0.5 / 0.4 | simulate lighting variation |
+| Scale | 0.6 | aircraft appear at different sizes |
+| Close mosaic | last 15 epochs | fine-tune on clean images at the end |
+
+Rare-class oversampling: classes with fewer than 400 training instances were augmented with rotated, flipped and colour-jittered copies of their images (labels transformed accordingly) to reach approximately 400 instances each.
+
+The v2-to-v3 improvements (nano to small, 640 to 960, frozen to full fine-tune, oversampling, copy-paste and mixup) brought mAP@0.5 from 0.82 to **0.90** and image-level accuracy from 78% to **85.6%**. Training curves, confusion matrices and F1/P/R/PR-confidence curves are in `eval/vision/detection_v3/training/` and `eval/vision/detection_v3/val_standard/`.
+
+**Reused work.** The detector, its training notebooks and metrics, the saved test predictions (`eval/vision/vision_predictions.csv`) and the aircraft database are from ⟨teammate's name⟩'s Vauban-IMINT project (https://github.com/denizmeten/Vauban-IMINT). ⟨Anything reused from assignments 1–3: whose and where.⟩
 **Development workflow.** As part of this group assignment, the team trained the aircraft detection model locally on one team member's machine and shared the resulting model and outputs through GitHub for integration into Vauban Tutor.
 
      "mar20_2364 | What is this aircraft and what is its role?"
