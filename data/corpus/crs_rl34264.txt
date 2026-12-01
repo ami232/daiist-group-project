@@ -1,0 +1,107 @@
+World War II. Since then, strategic airlift has provided timely worldwide reach for both combat and humanitarian relief operations. The Department of Defense (DOD) currently operates a mix of C-5 and C-17 aircraft. C-5s were built in two production batches, designated the C-5A and C-5B, respectively. A total of 52 C-5s are scheduled to undergo two major modification programs, after which they will be redesignated C-5M Super Galaxies ; the remaining 59 C-5s will a major avionics upgrade. C-17s are currently in production, but the C-17 production line is scheduled to close unless additional orders are placed in an anticipated FY2008 supplemental appropriations bill.
+
+money for the purchase of more C-17s in the FY2008 emergency supplemental bill and, if so, for how many. A third potential issue is the optimal mix of C-5s and C- 17s that Congress should fund in FY2009 authorization and appropriation bills and in the out years. At least five options have been proposed for C-5 modernization and C-17 procurement including the following:
+
+! Buy additional C-17s and pursue modernization of all C-5s. ! Halt C-17 production but modernize the current C-5 fleet. ! Maintain the C-5 fleet but forego modernization on all or part of the
+
+modified C-5s. Independent studies have analyzed policy options by attempting to measure long-term costs associated with various alternatives of C-5 modernization with C-17 acquisition. However, there remains disagreement over how many aircraft are required, and of what type. Policy considerations include costs, budget constraints, industrial base risk, aircraft performance considerations, and optimal fleet mix.
+
+commercial aircraft, encourage foreign or civilian sales of the C-17, bolster reliance on pre-positioning of equipment, leverage potential KC-X airlift capability, pursue airships or hybrid airships, or simply accept less strategic airlift capability.
+
+C-5 Galaxy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+C-17 Globemaster III . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+92, Additional Troops . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13 Army Transformation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 C-5 Modernization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 Africa Command (AFRICOM) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+Budget . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 C-17 Production Line and Risk . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+Other Strategic Airlifters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 C-17 Production Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23 Smart Shutdown Option . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23 Long-term Cost Considerations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23 Long-Term Force Structure Implications . . . . . . . . . . . . . . . . . . . . . . . 24
+
+Fleet Mix Options for C-5 Modernization/C-17 Acquisition . . . . . . . . . . . . . . . 27
+
+Modernize All C-5s and Halt Acquisition of the C-17 . . . . . . . . . . . . . . . . 28 Forego RERP on Some or All C-5s and Buy More C-17s . . . . . . . . . . . . . . 28 Replace All C-5As with C-17s . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29 Replace 30 C-5As with 30 C-17s . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+
+Increased Use of Commercial Aircraft . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31 Encourage Civilian/Foreign C-17 Sales . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+
+Appendix B. C-5 System Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+
+Appendix C. C-17 System Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+
+Figure 1. DOD Base Budget and GWOT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 Figure 2. Comparison of C-5 and C-17 Capabilities . . . . . . . . . . . . . . . . . . . . . 25 Figure 3. Number and Cost of An-124 Missions Contracted by Air
+
+Figure 4. C-5 Galaxy at Balad Air Base, Iraq . . . . . . . . . . . . . . . . . . . . . . . . . . . 44 Figure 5. C-17 Globemaster III Taking Off from Unfinished Runway . . . . . . . . 45
+
+Table 1. Current C-5 Fleet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 Table 2. RERP Production Schedules and Cost Growth . . . . . . . . . . . . . . . . . . . . 7 Table 3. C-5 Modernization vs. C-17 Procurement . . . . . . . . . . . . . . . . . . . . . . . 18 Table 4. Life-Cycle Cost (LCC) Estimates of Potential Alternatives to
+
+Table 5. Comparison of 180 C-17s with Various C-5 Fleets . . . . . . . . . . . . . . . . 29 Table 6. Typical Load Capabilities of 30 C-5A, C-5M, and C-17
+
+Table 7. C-17 Foreign Sales . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35 Table 8. KC-135 and Potential KC-X Airlift Capabilities . . . . . . . . . . . . . . . . . . 38
+
+airlift capability. Both posses intercontinental range and the ability to transport outsized and oversized cargo. The C-5 is the Air Force’s largest strategic airlift aircraft and can carry some loads too large for any other DOD airlifter. In addition to its strategic airlift capabilities, the C-17 can perform the tactical airlift mission, which the C-5 cannot.
+
+partially modernize 59 C-5s, and end C-17 production. This represents a departure from prior DOD plans that called for fully modernizing the Air Force’s entire C-5 fleet and was part of changes announced when DOD re-certified one of the C-5’s two major modification programs following high program costs growth. The Administration did not request C-17s in either its FY2008 or FY2009 budget requests. Further, the Administration’s FY2009 budget request did not contain funding to close the C-17 production line. However, the Air Force’s FY2009 Unfunded Priority List contained a request for 15 additional C-17s.
+
+and the C-17 Globemaster III . Both are capable of being refueled in-flight. The C-5 is equipped with a nose section that opens, whereas both aircraft have rear-opening doors to facilitate rapid on-loading and offloading. Also, DOD utilizes air refueling aircraft and contract civilian carriers to provide additional strategic airlift.
+
+DOD inventory. (C-5 specifications and basing appear in Appendix B .) The Air Force operates a total of 111 C-5s in the active, Air National Guard, and Reserve components. C-5s were built in two production batches, and aside from age, both models are interchangeable operationally. The first production aircraft were designated A-models, while later aircraft were designated as B-models. Two A- models were later modified to carry outsize cargo such as NASA rocket components and were redesignated C-models. The entire A/C-model fleet received new wings during the 1980s. In 2004, the Air Force retired 14 A-model C-5s. Table 1 highlights key factors of the C-5 fleet.
+
+mobile scissors bridge, that no other U.S. aircraft can hold. However, the C-5 has been plagued by reliability problems. FY2005-FY2007 data show C-5 mission capable rates of only 48% for C-5A/C and 65% for the C-5B. To address reliability issues, the Air Force proposed two major modification programs designed to bring
+
+C-5 mission capable rates to a goal of 75% — the Avionics Modernization Program (AMP) and the Reliability Enhancement Re-engining Program (RERP). After completing these two programs, C-5s will be designated C-5M Super Galaxies .
+
+to upgrade C-5 communications, navigation, and air traffic control surveillance components. AMP is intended to ensure C-5s comply with emerging air traffic management requirements, allowing C-5s to fly in global airspace without restrictions. Operational testing of AMP was completed in 2006, and the last of the 111 C-5s planned for upgrade is scheduled to be complete by 2015. As of September 2007, 30 C-5s had completed AMP modification, which establishes the digital baseline for follow-on components to be installed under RERP.
+
+reportedly $7. billion comprehensive modernization plan with more than 70 initiatives to upgrade major C-5 systems. The goal of RERP is to improve availability, reliability, and maintainability of a portion of the C-5 fleet. The centerpiece of RERP is replacing C-5 engines with modern General Electric CF6 engines. Air Force officials expect the C-5M (C-5s modernized through both AMP and RERP) to bolster the strategic airlift capability by making more of the C-5 fleet available on a daily basis. For example, C-5 mission-capable rates are expected to improve from the low 50% range today to at least 76% in the future. In addition, the C-5M is expected to possess operational improvements that will require 30% less takeoff distance, while enabling the Super Galaxy to reach cruise altitude 58% faster that current C-5s. Finally, the C-5M is anticipated to be more environmentally friendly by creating less noise and fewer carbon emissions. Currently, three C-5s have been modified with RERP — one A-model and two B-models — and are undergoing operational testing.
+
+many in Congress prompting legislation. As a result of changes in program costs, in February 2008, DOD announced changes for the C-5 RERP.
+
+about anticipated significant C-5 RERP cost growth. As late as December 2006, the SAR for the C-5 RERP showed average procurement unit cost growth of 2.9% over the current acquisition program baseline and 16% over the original baseline. This rate of cost growth is significantly lower than 15% and 30% cost growth, respectively, required to trigger a Nunn-McCurdy breech notification. In September 2007, the Air Force declared C-5 RERP had breached Nunn-McCurdy thresholds. The September 2007 SAR followed, showing a cost increase of approximately $6 billion and estimating RERP will now cost a total of $17. billion.
+
+estimates for C-5 RERP. Lockheed Martin has submitted a combination firm-fixed price (FFP)/not-to-exceed (NTE) contract offer for approximately $11. billion dollars. Further, many contributing factors to RERP cost growth reported in the SAR appeared to be one-time management problems that may not affect future costs. For example, a permanent waiver to the Berry Amendment would allow the Air Force to proceed with purchase of new General Electric engines that are built in part with imported specialty metals. The impact of other factors affecting cost growth has proven more difficult to reconcile.
+
+explained their perspectives on cost growth. Ms. Payton, Assistant Secretary of the Air Force for Acquisition, testified that the C-5’s AMP upgrade, a prerequisite the RERP, has taken longer than anticipated, because the Air Force has encountered unexpected repairs on its aging C-5s during the modification process. In addition,
+
+directed the Air Force to identify options for accelerating the C-5 RERP operational testing. Congress also directed DOD to task IDA to perform an objective analysis
+
+of the Air Force’s cost position regarding the C-5 RERP and to forward the review to congressional defense committees by March 1, 2008.
+
+for Acquisition, Technology, and Logistics, John Young, re-certified the C-5 RERP, but with changes. Under the new program, the Air Force can contract with Lockheed Martin to perform RERP modifications to the remaining 47 C-5Bs and 2 C-5Cs. DOD officials expect the changes to save $9. billion by foregoing the RERP on 59 older C-5As. This represents a departure from prior DOD plans that called for fully modernizing the Air Force’s entire C-5 fleet.
+
+Act (P.L. 108-136, Sec. 132) prohibited the retirement of C-5A aircraft until the effectiveness of the C-5A AMP and RERP efforts has been determined through testing and evaluation and reported to Congress. As such, the Air Force modified one C-5A through both AMP and RERP and is currently conducting operational testing on the aircraft. In 2007, Congress amended this restriction, allowing the Air Force to retire strategic airlifters beginning October 1, 2008, as long as the Air Force maintains a strategic airlift fleet of at least 299 aircraft — seven aircraft above the MCS baseline.
+
+frequently requested permission to retire some C-5A aircraft independent of flight test results on C-5A RERP and AMP. To support their request, former Secretary of the Air Force, Michael W. Wynne, and former Air Force Chief of Staff, General T. Michael “Buzz” Moseley, testified that some subset of the C-5A fleet is composed of “bad actors,” — aircraft that are “hard broke” and prime candidates for retirement.
+
+SEC. WYNNE: I can tell you, sir, that right now some worry about the entirety of the C-5 fleet. There are two things we should know about this. First is that we don’t — we want to line up worst to best, and we think there are between 20, 25 and 30 of bad actors that we would like to retire.
+
+Moseley’s “bad actor” testimony and requested the Air Force provide a list of these “hard broke” aircraft, presumably to make a judgement on whether these aircraft should indeed be retired early. Others were skeptical, concerned that Congress had not received “factual data” on the health and performance of the C-5A fleet.
+
+Secretary of the Air Force for Acquisition, and General Norton A. Schwartz, Commander of U.S. Transportation Command, stated that they were unaware of specific “bad actor” C-5 aircraft. Further, an examination of C-5 reliability and maintainability statistics for the past three fiscal years did not identify any obvious subset of the C-5 fleet that stands out as notably “bad actors.” Reliability and availability measures studied included the amount of time spent in a depot or otherwise unavailable because of maintenance, mission capable rate, and mission departure reliability. (Graphic representation of data and analysis of the C-5 fleet can be found in Appendix D .)
+
+may have many hours of life remaining, it is an older aircraft than the C-17. However, the Air Force’s Fleet Viability Board found the C-5A fleet — with appropriate investments — has at least 25 years of life remaining. In addition, the Defense Science Board and the Institute for Defense Analysis have also endorsed the viability of the C-5A fleet. Further, C-5A performance and reliability are not uniformly inferior to the C-5B. Over the past three years, for example, the C-5A fleet
+
+has averaged a marginally higher mission departure reliability rate (83.1%) than the C-5B fleet (81.3%). This data may lead one to conclude that C-5A mission capable rates lag behind those of the C-5B because of management decisions rather than aging aircraft maintenance issues.
+
+specifications and basing are located in Appendix C .) Because it can use short and unfinished runways and has high maneuverability on the ground, the C-17 can operate in environments traditionally confined to smaller airlifters. Thus, C-17s can often deliver payloads from the United States directly to forward bases near the battle. Like C-5s, C-17s can carry outsize and oversize cargo such as helicopters and missile launchers.
+
+did not request additional C-17s in either its FY2008 or FY2009 budget requests. Further, the Administration’s FY2009 budget request did not contain funding to close the C-17 production line. However, the Air Force’s FY2009 Unfunded Priority List contained a request for $3. billion to fund 15 additional C-17s.
+
+criticism followed in September 2006 after the final MCS was released. Others criticized the study for not adequately addressing DOD intra-theater airlift needs and for focusing on “near-term” capabilities rather than taking a longer view. Criticism of the MCS with regard to intra-theater airlift requirements is particularly germane because the C-17 can be used in both the strategic and intra-theater roles. As a result, some believe DOD requires more C-17s to meet tactical requirements, even if strategic airlift requirements can be met with DOD’s current programs of record.
+
+! Planned growth of the Army and Marine Corps by 92, troops ! Army’s ongoing transformation ! C-5 Modernization Program Changes ! Stand up of United States Africa Command (USAFRICOM)
+
+transformation will have on future requirements. A key facet of the Army plan is the Brigade Combat Team (BCT). BCTs and future forces are being designed to be lighter and more easily air transportable. Therefore, the Army set a goal of obtaining the capability to deploy a “BCT anywhere in the world in 96 hours after liftoff, a division on the ground in 120 hours, and five divisions in theater in 30 days.” Although this organizational initiative may have merit, it is not clear that the current strategic airlift fleet will be able to meet these deployability targets. For example, a typical Stryker BCT consists of approximately 3, soldiers, 327 Stryker vehicles, 600 wheeled vehicles, field and air defense artillery, and engineering equipment. When considering the feasability of Army plans, a June 2003 GAO study found that “at present, it would take from five to 14 days, depending on brigade location and destination, and require over one third of the Air Force’s C-17 and C-5 transport aircraft fleet to deploy one Stryker brigade by air.” Some might argue this illustrates a shortfall in strategic airlift capability. Others may point to pre- positioning and fast sealift as better methods to accelerate BCT deployment timelines. Further, some may propose a change in the composition of ground maneuver units to make them more deployable.
+
+System (FCS). A 2007 Defense Science Board (DSB) report cautioned increasing weights of FCS vehicles stating, “vehicles originally intended to weigh 17 to 18 tons are now approaching 30 tons.” The additional weight could prove significant: FCS vehicles may become too heavy for C-130 tactical transports, leaving only strategic- sized airlifters capable of moving the FCS. While testifying before Congress, General T. Michael Moseley stated,
+
+The Future Combat System vehicle that we have counted on being able to fit in the C-130, we’re told now that it likely won’t fit in the C- 130. We’ll have to put it into C-17s and C-5s ... And sir, as we look at the difference up-armored Humvees and MRAPs, and to be able to move those, it takes us away from the C-130 capability.
+
+Further, some have suggested that the Army use the C-17 as the “sizing template” for carrying future Army vehicles — this concept, if accepted, would almost certainly require more strategic airlift aircraft.
+
+entire C-5 fleet. However, cost growth identified in 2007 led to changes in DOD’s modernization plans for the C-5 fleet. The Air Force’s current plan is to modernize all C-5s through the Avionics Modernization Program and a total of 52 C-5s with the Reliability Enhancement and Re-engining Propgram (RERP) — all 49 C-5Bs, 2 C- 5Cs, and 1 C-5A. The program change was announced when DOD re-certified the C-5 RERP following costs growth estimates for the previous 111-aircraft program reached $17. billion. As a result, some may question whether the current program of record for 190 C-17s — an increase of 10 aircraft over force structure recommend in the most recent MCS and QDR — is sufficient to compensate for capability lost by forgoing the RERP on 59 C-5As.
+
+projection capabilities? In November 2007, General Schwartz reportedly told Members of Congress that he believes the “sweet spot” for the strategic airlift fleet is 205 C-17s and 111 fully modernized C-5s — an increase of 15 C-17s over the current program of record. In March of 2008 — with the C-5’s RERP program reduced and recertified by DOD — General Schwartz reiterated that he believes DOD needs a fleet of 111 C-5s and 205 C-17s.
+
+airlift fleet while considering emerging requirements to transport new Army equipment such as the Future Combat System and leveraging new capabilities such as the anticipated airlift capability of future Air Force air refueling aircraft. Further, the study is expected to to analyze whether the estimated cost of C-5 RERP makes a RERP-modified C-5 fleet’s life cycle costs higher when compared with alternative fleets with fewer C-5Ms and more C-17s. This study is required to forecast requirements for 2012, 2018, and 2024, respectively.
+
+$20 million more per aircraft than C-17s procured via multiyear contracts. Consequently, some may question whether it is appropriate to compare these costs to those incurred by acquisitions included in annual Air Force budgets. Table 3 summarizes some factors to consider when comparing costs of C-5 modernization with C-17 procurement.

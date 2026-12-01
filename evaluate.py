@@ -111,33 +111,51 @@ def retrieval_questions() -> list[tuple[str, str]]:
 
 
 def retrieval_component() -> dict:
-    """Hit = the expected record, or a record with the same name (aliases such as Su-35 / Su-35S), is retrieved."""
+    """Records: hit = the expected record, or one with the same name (aliases such as Su-35 / Su-35S), is ranked
+    first (hit@1) or in the top 4. Passages: hit = one of the PASSAGES passages retrieved for "the mission and
+    role of the <aircraft>" names that aircraft (types the documents never mention cannot score)."""
     questions = retrieval_questions()
-    rows, out = [], {"questions": len(questions)}
+    rows, out = [], {"record_questions": len(questions), "passage_questions": len(YOLO_TYPES)}
     for method in ("tfidf", "embedding"):
-        hits1 = hitsk = 0
+        hits1 = hits4 = 0
         for question, key in questions:
-            got = rag.retrieve(question, method=method)["keys"]
+            got = rag.rank_records(question, n=4, method=method)
             same = lambda k: rag.records()[k]["name"] == rag.records()[key]["name"]  # noqa: E731
-            hit1, hitk = same(got[0]), any(same(k) for k in got)
-            hits1, hitsk = hits1 + hit1, hitsk + hitk
-            rows.append({"method": method, "question": question, "expected": key, "retrieved": ";".join(got),
-                         "hit_at_1": hit1, f"hit_at_{rag.TOP_K}": hitk})
-        out[method] = {"hit_at_1": round(hits1 / len(questions), 3), f"hit_at_{rag.TOP_K}": round(hitsk / len(questions), 3)}
+            hit1, hit4 = same(got[0]), any(same(k) for k in got)
+            hits1, hits4 = hits1 + hit1, hits4 + hit4
+            rows.append({"method": method, "kind": "record", "question": question, "expected": key,
+                         "retrieved": ";".join(got), "hit_at_1": hit1, "hit_at_k": hit4})
+        passage_hits = 0
+        for key in YOLO_TYPES:
+            question = f"What is the mission and role of the {rag.records()[key]['name']}?"
+            got = rag.rank_passages(question, method=method)
+            hit = any(key in rag.aircraft_in(rag.passages()[g]["text"]) for g in got)
+            passage_hits += hit
+            rows.append({"method": method, "kind": "passage", "question": question, "expected": key,
+                         "retrieved": ";".join(got), "hit_at_1": None, "hit_at_k": hit})
+        out[method] = {"record_hit_at_1": round(hits1 / len(questions), 3),
+                       "record_hit_at_4": round(hits4 / len(questions), 3),
+                       f"passage_hit_at_{rag.PASSAGES}": round(passage_hits / len(YOLO_TYPES), 3)}
     pd.DataFrame(rows).to_csv(EVAL / "retrieval_component.csv", index=False)
-    print(f"\n=== 2. Retrieval component ({len(questions)} questions naming an aircraft) ===")
+    words = rag.corpus_words()
+    out["corpus"] = {"records": len(rag.records()), "passages": len(rag.passages()), "documents": len(rag.sources()),
+                     "words": words["records"] + words["passages"]}
+    print(f"\n=== 2. Retrieval component ({len(questions)} questions naming an aircraft, "
+          f"{len(YOLO_TYPES)} passage questions) ===")
     print(json.dumps(out, indent=1))
     return out
 
 
 # --- 3. End to end ---------------------------------------------------------------
 
-JUDGE_VERSION = "judge-v1"
+JUDGE_VERSION = "judge-v2"
 JUDGE_SYSTEM = """You grade the answers of an aircraft reference tutor for students.
 You get the student's question, the reference answer (the correct aircraft and the correct facts from the
-database), the database records the tutor was given, and the tutor's answer.
+database), the sources the tutor was given (database records and passages from official documents), and the
+tutor's answer.
 The answer is "correct" when it is about the reference aircraft and states the reference facts. Allow rounding
-and unit conversions within 2%, and extra facts as long as the records support them. It is "incorrect" when it
+and unit conversions within 2%, and extra facts as long as the sources support them (an official document may
+give a slightly different figure than the database: that is fine if the reference figure is also stated). It is "incorrect" when it
 names another aircraft as the one in the image, gets a fact wrong, misses the fact asked for, or states
 something the records do not support. Give a one-sentence reason."""
 JUDGE_SCHEMA = {
@@ -148,9 +166,8 @@ JUDGE_SCHEMA = {
 
 
 def judge(question: str, expected: str, result: dict) -> dict:
-    keys = result["outputs"]["retrieval"]["keys"]
-    records = "\n\n".join(rag.document(k) for k in keys)
-    prompt = (f"Question: {question}\n\nReference answer: {expected}\n\nRecords the tutor was given:\n{records}\n\n"
+    sources = rag.context(result["outputs"]["retrieval"]["keys"])
+    prompt = (f"Question: {question}\n\nReference answer: {expected}\n\nSources the tutor was given:\n{sources}\n\n"
               f"Tutor's answer: {result['outputs']['agent']['answer']}")
     reply = llm.generate_json(llm.JUDGE_MODEL, JUDGE_SYSTEM, prompt, JUDGE_SCHEMA)
     return reply["data"] | {"cost_eur": reply["cost_eur"]}
@@ -189,7 +206,7 @@ def baseline_correct(case: dict) -> bool:
     if case["kind"] not in ("normal", "hard"):
         return False
     question = pipeline.parse(case["input"])[1]
-    top = rag.retrieve(question, k=1, method="tfidf")["keys"][0]
+    top = rag.rank_records(question, n=1, method="tfidf")[0]
     return rag.records()[top]["name"] == rag.records()[expected_key(case)]["name"]
 
 

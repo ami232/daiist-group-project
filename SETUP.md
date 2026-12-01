@@ -96,7 +96,8 @@ Only `GEMINI_API_KEY` is needed (free key: <https://aistudio.google.com/apikey>)
 ```bash
 uv sync
 cp .env.example .env              # paste your GEMINI_API_KEY
-uv run python rag.py build        # embeds the aircraft database once -> data/aircraft_index.npz (commit it)
+uv run python scripts/build_corpus.py   # downloads the official fact sheets into data/corpus/ (commit it)
+uv run python rag.py build        # embeds the corpus once -> data/corpus_index.npz (commit it)
 uv run python app.py              # http://127.0.0.1:7860
 uv run python main.py evaluate    # ~140 Gemini calls the first time, cached in cache/ afterwards
 uv run python check.py

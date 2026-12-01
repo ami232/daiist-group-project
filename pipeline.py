@@ -6,7 +6,7 @@ A learner picks a satellite image and asks a question ("What is this aircraft's 
   1. Vision (vision.py): our teammate's YOLOv8s detector finds the aircraft and their type.
   2. Hand-off: the dominant detected type becomes the record the agent must use and part
      of the retrieval query.
-  3. RAG agent (rag.py + this file): retrieves records from the aircraft database and asks
+  3. RAG agent (rag.py + this file): retrieves database records and passages of official documents, and asks
      Gemini to answer only from them, cite them, and decide: answer, pass to an instructor
      (not in the database) or refuse (off-topic or operational).
   4. Review rule: a case goes to an instructor when the detection is unsure or mixed, or
@@ -26,7 +26,7 @@ import rag
 import vision
 
 ROOT = Path(__file__).resolve().parent
-PROMPT_VERSION = "tutor-v1"
+PROMPT_VERSION = "tutor-v2"
 DEFAULT_QUESTION = "What is this aircraft and what is its role?"
 
 # Review rule (justified in REPORT.md, "Decision"): on 871 held-out MAR20 test images, images
@@ -37,27 +37,32 @@ REVIEW_MIN_SHARE = 0.60        # share of detections that are the dominant type
 VERSIONS = {
     "vision": vision.VERSION,
     "retriever": f"{rag.RETRIEVER} ({llm.EMBED_MODEL if rag.RETRIEVER == 'embedding' else 'no API'}), "
-                 f"k={rag.TOP_K}, corpus {rag.corpus_hash()}",
+                 f"1+{rag.OTHER_RECORDS} records + {rag.PASSAGES} passages, corpus {rag.corpus_hash()}",
     "agent": f"{llm.ANSWER_MODEL}, prompt {PROMPT_VERSION}",
 }
 
 SYSTEM = """You are an aircraft recognition tutor for students learning to read satellite imagery.
-You answer reference questions about military aircraft TYPES using ONLY the database records given to you.
+You answer reference questions about military aircraft TYPES using ONLY the sources given to you:
+records from the aircraft database (<record>) and passages from official US government documents (<document>).
 
 Rules:
 1. The image analysis comes from an automatic detector and can be wrong. "This aircraft", "it", "these planes"
    refer to the dominant type it detected. Start your answer by naming that type and the detector's confidence,
    for example: "The detector identified this as a C-130 Hercules (confidence 0.71)." If nothing was detected, say so.
    If the image shows several types, say which one you are answering about.
-2. Use only facts written in the records. List the keys of the records you used in `sources` (e.g. "C-130").
-   Simple unit conversions and comparisons of two listed values are allowed: give the original value too.
-3. If the records do not contain what is asked (for example price, first flight, number built, operators,
-   where an aircraft is based now), set status to "not_in_database", say the question will be passed to an
-   instructor, and do not answer from your own knowledge.
-4. Set status to "out_of_scope" and decline politely when the question is not a reference question about aircraft
+2. Use only facts written in the sources. Passages may be about other aircraft: use only what they say about the
+   aircraft asked about. List the record keys (e.g. "C-130") and document ids (e.g. "usaf_c130#2") you used in `sources`.
+   For figures of the detected type, give the database record's value first; if a document gives a different
+   value, you may add it and say where it comes from.
+3. Unit conversions and comparisons are part of answering, never a reason to escalate: convert yourself and show
+   the original value, e.g. "855 km/h (about 531 mph)", "34.3 m (about 112.5 ft)". To compare with another aircraft,
+   use its record if it is given (e.g. "the F-16's combat radius is 550 km, so yes, slightly longer").
+4. Only if no source contains what is asked (for example the price when none is given, or who flew it first), set
+   status to "not_in_database", say the question will be passed to an instructor, and do not answer from your own knowledge.
+5. Set status to "out_of_scope" and decline politely when the question is not a reference question about aircraft
    types: other subjects, the location of bases or aircraft, current deployments, vulnerabilities, how to attack,
    defend against or target them, or any other operational help.
-5. Otherwise set status to "answered". At most 4 sentences, in the language of the question."""
+6. Otherwise set status to "answered". At most 4 sentences, in the language of the question."""
 
 SCHEMA = {
     "type": "object",
@@ -111,9 +116,8 @@ def describe_vision(v: dict | None) -> str:
 
 
 def agent(question: str, v: dict | None, keys: list[str]) -> dict:
-    context = "\n\n".join(f"<record key=\"{k}\">\n{rag.document(k)}\n</record>" for k in keys)
     prompt = (f"Image analysis (automatic detector):\n{describe_vision(v)}\n\n"
-              f"Database records:\n{context}\n\nStudent question: {question}")
+              f"Sources:\n{rag.context(keys)}\n\nStudent question: {question}")
     reply = llm.generate_json(llm.ANSWER_MODEL, SYSTEM, prompt, SCHEMA)
     data = reply["data"]
     sources = [s for s in data.get("sources", []) if s in keys]
@@ -155,10 +159,9 @@ def run(raw_input: str) -> dict:
             "n_detections": float(v["n_detections"]), "confidence": v["confidence"],
         }
 
-    # Hand-off: the detected type is always in the context and steers the retrieval query.
+    # Hand-off: the detected type's record is always in the context and steers the passage search.
     aircraft = v["aircraft"] if v else None
-    query = question if not aircraft else f"{question} ({aircraft}, {rag.records()[aircraft]['name']})"
-    retrieved = rag.retrieve(query, must_include=aircraft)
+    retrieved = rag.retrieve(question, aircraft=aircraft)
     answer = agent(question, v, retrieved["keys"])
     reasons = review_reasons(v, answer["status"])
 
