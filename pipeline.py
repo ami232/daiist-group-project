@@ -1,91 +1,56 @@
-"""
-Your product's logic: the two components and how one feeds the other.
+"""Your product's logic: the two components and how one feeds the other.
 
-Everything here is a PLACEHOLDER so the template runs end to end without any
-key: component A is a keyword "classifier" and component B a canned "writer".
-Replace both with your real components (or import them from your own modules)
-but keep what `run()` returns, because app.py, evaluate.py, main.py and
-check.py all read it:
+Component A (component_a.py): Gemini vision classifies a solar-panel photo into
+Clean / Dusty / Bird-drop / Electrical-damage / Physical-Damage.
+Component B: PLACEHOLDER (part 3 replaces it with the agentic LLM). It receives A's label.
 
-    run(raw_input) -> {
-        "input_summary": str,          # short, no personal data: it is logged
-        "features": {name: number},    # what the drift check watches
-        "outputs": {component: ...},   # each component's output, JSON-serialisable
-        "versions": {component: str},  # model and prompt versions
-        "review": bool,                # does this case go to a person?
-        "tokens": int,                 # tokens spent on this request (0 if none)
-        "cost_eur": float,             # cost of this request in euros
-    }
-
-`raw_input` is what the App tab's input gives you: text, or a file path if you
-switch the input to gr.Image / gr.File with type="filepath". The `input` column
-of eval/cases.csv uses the same convention.
+run(raw_input) keeps the contract that app.py, evaluate.py, main.py and check.py read.
+`raw_input` is a path to a photo (gr.Image(type="filepath"), or the `input` column of eval/cases.csv).
 """
 
-from pathlib import Path
+import component_a
 
 VERSIONS = {
-    "component_a": "placeholder-keywords-v0",
+    "component_a": component_a.VERSION,
     "component_b": "placeholder-template-v0",
 }
 
-# Placeholder thresholds. Yours must be justified in REPORT.md.
-REVIEW_BELOW_CONFIDENCE = 0.6
+# Review rule (justified in REPORT.md, "Decision"): Gemini's confidence is not informative
+# (0.94 when right, 0.90 when wrong), so the rule uses the predicted label. A photo is handled
+# automatically only if A says Clean or Dusty; everything else goes to a person.
+AUTO_LABELS = {"Clean", "Dusty"}
 
-_NEGATIVE = {"broken", "late", "missing", "wrong", "refund", "bad", "problem", "error"}
-_POSITIVE = {"thanks", "great", "perfect", "fine", "good", "works"}
-
-
-def read_input(raw_input: str) -> str:
-    """Text as it is; for a file path, the file's text. Replace for images."""
-    path = Path(str(raw_input))
-    if len(str(raw_input)) < 300 and path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    return str(raw_input)
+# Rough price estimate for the cost column. [CHECK Google's price page for the model in use.]
+EUR_PER_1K_TOKENS = 0.0004
 
 
-def input_features(text: str) -> dict[str, float]:
-    """Numbers that describe the input, for the drift check (lengths, brightness, language...)."""
-    words = text.split()
-    letters = [c for c in text if c.isalpha()]
-    return {
-        "n_words": float(len(words)),
-        "share_uppercase": sum(c.isupper() for c in letters) / len(letters) if letters else 0.0,
-    }
-
-
-def component_a(text: str) -> dict:
-    """PLACEHOLDER first component: label the input and say how sure it is."""
-    words = {w.strip(".,!?;:").lower() for w in text.split()}
-    negative, positive = len(words & _NEGATIVE), len(words & _POSITIVE)
-    if negative == positive:
-        return {"label": "unclear", "confidence": 0.5}
-    label = "complaint" if negative > positive else "no_issue"
-    confidence = 0.5 + 0.5 * abs(negative - positive) / (negative + positive)
-    return {"label": label, "confidence": round(confidence, 3)}
-
-
-def component_b(text: str, a: dict) -> dict:
-    """PLACEHOLDER second component: uses component A's output to write a reply."""
+def component_b(a: dict) -> dict:
+    """PLACEHOLDER second component: turns A's label into a recommendation."""
     replies = {
-        "complaint": "We are sorry about the problem. We will contact you within 48 hours.",
-        "no_issue": "Thank you for your message. No action is needed.",
-        "unclear": "Thank you. A member of the team will review your message.",
+        "Clean": "The panel looks clean. No action is needed.",
+        "Dusty": "The panel is dusty. We recommend a cleaning.",
+        "Bird-drop": "There are bird droppings on the panel. We recommend a cleaning.",
+        "Electrical-damage": "Possible electrical damage. A technician will contact you; this may be covered by the warranty.",
+        "Physical-Damage": "Possible physical damage. A technician will contact you; this may be covered by the warranty.",
     }
     return {"reply": replies[a["label"]], "tokens": 0}
 
 
 def run(raw_input: str) -> dict:
-    text = read_input(raw_input)
-    a = component_a(text)
-    b = component_b(text, a)
-    features = input_features(text) | {"confidence": a["confidence"]}
+    path = str(raw_input)
+    a = component_a.classify(path)
+    b = component_b(a)
+    tokens = int(a.get("tokens", 0)) + int(b["tokens"])
+    features = component_a.image_features(path)
     return {
-        "input_summary": text[:120],
+        "input_summary": f"photo {path.rsplit('/', 1)[-1]}",
         "features": features,
-        "outputs": {"component_a": a, "component_b": b},
+        "outputs": {
+            "component_a": {"label": a["label"], "confidence": a["confidence"]},
+            "component_b": b,
+        },
         "versions": VERSIONS,
-        "review": a["confidence"] < REVIEW_BELOW_CONFIDENCE,
-        "tokens": b["tokens"],
-        "cost_eur": 0.0,
+        "review": a["label"] not in AUTO_LABELS,
+        "tokens": tokens,
+        "cost_eur": round(tokens / 1000 * EUR_PER_1K_TOKENS, 6),
     }
