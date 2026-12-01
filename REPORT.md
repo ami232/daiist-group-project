@@ -154,7 +154,13 @@ Measured on 36 fresh requests (`eval/cost_measured.json`, 1 Dec 2026). At 2,000 
 | English share | 0.58 | **11.15** | 1.44 / 1.78 | fires |
 | detector confidence | 0.43 | **2.05** | 1.44 / 1.78 | fires |
 
-Quiet on normal inputs, fires on shifted ones. The darkened images also shift the detector's confidence: the model notices the change in its own output, not only in the pixels. ⟨Screenshot of the Monitoring tab with the alert.⟩
+Quiet on normal inputs, fires on shifted ones. The darkened images also shift the detector's confidence: the model notices the change in its own output, not only in the pixels.
+
+Output of `main.py drift-demo` (run by `check.py`, 1 Dec 2026): normal inputs stay quiet, shifted inputs raise the alert.
+
+![Drift demo, normal inputs: no alert](eval/drift_demo_normal.png)
+
+![Drift demo, shifted inputs: alert on brightness, contrast, English share and confidence](eval/drift_demo_shifted.png)
 
 **An operational lesson.** While re-indexing the larger corpus, our Gemini project hit the free tier's daily embedding quota (1,000 requests a day) and every request failed. We now batch embeddings (20 texts per call), cache them, and fall back to TF-IDF if the embedding API is unavailable, so the tutor keeps answering (with the weaker retriever, recorded in the log) instead of failing. In production this needs a paid key and an alert on the fallback share.
 
