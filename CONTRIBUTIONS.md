@@ -45,4 +45,5 @@
 | 2026-12-01 | Maria | Ran the end-to-end evaluation with the real Component B (eval/results.csv); the Component A and B caches (cache/) were filled in that run |
 | 2026-12-01 | Maria | Labelled the 38 replies by hand (eval/human_labels.csv: 35 pass, 3 fail) and measured the agreement with the LLM judge: raw agreement 0.92, kappa 0.00 |
 | 2026-12-01 | Maria | Fixed the judge after the free tier's quota stopped it: other model than B, one call per distinct prompt, verdicts saved as they arrive |
+| 2026-12-01 | Maria | Wrote the Architecture, Component B, End to end (LLM judge and our labels), Cost and latency and AI use parts of REPORT.md, with Claude's help |
 | | | |
