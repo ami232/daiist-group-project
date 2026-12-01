@@ -1,8 +1,8 @@
 # Group Assignment Report
 
-- **Team** Group 9
-- **Section**: BBADBA 5B
-- **App URL** (on Render): (https://maintenance-triage-h3sh.onrender.com/)
+- **Team** (Blackboard group name): Group 9
+- - **Section**: BBADBA 5B
+- **App URL** (on Render): https://maintenance-triage-h3sh.onrender.com/
 
 ## Business case
 
