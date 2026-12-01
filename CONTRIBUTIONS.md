@@ -31,7 +31,7 @@
 | `failures.py` (failure analysis) | Lucas; Eva reviewed it with the Failures section | Lucas |
 | `bandit.py`, `prompts/style_*.txt` (RL bonus) | Lucas; Jean built a separate version (PR #2), which Yasmin merged and integrated with Lucas's | Lucas, Yasmin (merge) |
 | `make_shifted.py`, `sample_reference.py`, the files in `eval/` | Yasmin; Lucas (updates to `make_shifted.py`, `sample_reference.py`) | Yasmin, Lucas |
-| REPORT.md | Eva (business case, failures), Lucas (architecture, data, operations, RL bonus, how to run), Yasmin (evaluation, decision), Jean and Phillip (RL layer) | Yasmin, Lucas |
+| REPORT.md | Eva (business case, failures), Lucas (architecture, data, operations, RL bonus, how to run), Yasmin (evaluation, decision), Jean and Phillip (RL layer), Jean (final pass: header, numbers, RL evidence) | Yasmin, Lucas, Jean |
 
 ## Log
 
@@ -62,4 +62,5 @@
 | 2026-11-30 | Eva | Presentation script and backup video |
 | 2026-11-30 | Yasmin | App tab rework and styling (`app.py`); vision and pipeline updates (`vision.py`, `pipeline.py`). |
 | 2026-12-01 | Yasmin | Larger evaluation set for the demo and the Monitoring tab: `cases.csv` (69), `shifted.csv` (114), sample images and re-evaluation (`monitor.py`, `main.py`, `sample_reference.py`). |
+| 2026-12-01 | Jean | Final REPORT.md pass: team header, section and app URL; fixed the component B cost row; re-ran the drift demo on the final code; RL evidence from the deployed app's real logs; added the shared-call and shared-signal RL risks; moved the `final` tag. |
 | 2026-12-01 | Yasmin | Final pass over the repo and pushed the final comments. The code itself was written by the whole team (see the lines above); Yasmin integrated it and pushed it. |
