@@ -21,6 +21,7 @@ dev = [
     "ipykernel>=6.29",
     "pytesseract>=0.3.13",
     "pytest>=9.2.0",
+    "matplotlib>=3.11.2",
 ]
 
 [tool.pytest.ini_options]
