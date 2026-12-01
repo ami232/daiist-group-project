@@ -130,6 +130,5 @@ Follow [SETUP.md](SETUP.md) and set `GEMINI_API_KEY` in the environment. The tra
 ## AI use
 
 - Fault model and integration (Javier): ChatGPT/Codex assisted with the model code, audit, integration checks, and assembling the technical report from recorded results.
-
 - Product evaluation (Nico): Claude helped draft the scoring rules in `evaluate.py`, check the 30 labels against the failure rules, and draft this Evaluation section.
-- Monitoring: Claude helped write the code changes in monitor.py. Raad chose the signals, reviewed the thresholds, ran the drift demo, constructed 6 human cases and edited the text.
+- Monitoring (Raad): Claude helped write the code changes in monitor.py.
