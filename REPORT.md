@@ -4,8 +4,7 @@
 - **Section:** BBADBA 5A
 - **App URL**: https://suitability-copilot.onrender.com
 - **Final commit:** tag `final`, added at the very end
-- Members and who did what go in [CONTRIBUTIONS.md](CONTRIBUTIONS.md), not here
-
+  
 ## 1. Business case
 
 Suitability Copilot is built for private-banking advisors recommending a portfolio to a client. Under MiFID II the advisor must check that the portfolio fits the client's risk profile and write a suitability statement explaining why. Today a points grid turns the client's questionnaire into a risk profile from 1 to 5, and the advisor checks each fund's risk score (SRI) by hand before writing the statement.
