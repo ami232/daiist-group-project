@@ -5,8 +5,7 @@
 ## Members
 
 | First name | GitHub username | Main areas |
-|---|---|---|
-| | | |
+|Ainhoa |Ainhoa-Olaechea | Business case and decision |
 | | | |
 | | | |
 | | | |
@@ -17,5 +16,5 @@
 *One line per piece of work: the date, who did it (more than one name is fine), and what. Code done in pair programming counts for both, even if only one of you committed it.*
 
 | Date | Who | What |
-|---|---|---|
+| 2026-12-01 | Ainhoa | Business case, value estimate, review volume, go/no-go decision |
 | | | |
