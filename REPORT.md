@@ -113,7 +113,32 @@ What the numbers say:
 
 ### End to end
 
-*How you wrote `eval/cases.csv` (counts by kind, two examples). Results against the baseline. Where the output is free text: the judge's rubric and your agreement with it on your own labels.*
+**The cases.** `eval/cases.csv` contains 38 photos not in Component A’s test set or drift reference: 35 from the valid/test set with the label expected, and 3 photos showing non panels (a table, a car, and a plant).
+
+| Kind | Cases | What they are |
+|---|---|---|
+| normal | 15 | 8 Clean, 7 Bird-drop |
+| hard | 6 | Dusty: light dust is easy to take for a clean panel |
+| review | 14 | 8 Electrical-damage, 6 Physical-Damage: a person must decide |
+| out_of_scope | 3 | Not a solar panel |
+
+Examples: c16 is lightly dusty and appropriately gave an automatic response suggesting a panel cleaning; c32 is damaged, which should have gone to a technician, but was labeled Dusty by A (0.95), and the customer got a response offering a panel cleaning.
+
+**What counts as correct.** Correct cases are those in which A gives the correct label and then responds automatically for Dusty and Clean cases, and sends to a human for any other cases. Out-of-scope photos are correct when they are sent to a person and B states no diagnosis. This is evaluated by `is_correct` in the evaluation code. The wording of B’s reply will be evaluated separately.
+
+**Results compared to the baseline** (all photos looked at by a technician, 6 minutes at 35€/hour, assumed to be 100% correct):
+
+| On the 38 cases | Baseline | Product |
+|---|---|---|
+| Correct outcome | 38 (assumed) | 33 (87%) |
+| Photos a technician looks at | 38 | 24 (63%) |
+| Photos answered automatically | 0 | 14 (37%) |
+| Damaged panels answered without a technician | 0 | 1 (7.1% of the 14 automatic) |
+| Technician time and cost | 228 min, €133 | 144 min, €84 |
+| API cost | €0 | €0.04 |
+| Time to an answer | when a technician is free | about 4 s |
+
+By category, the product correctly responds to 14/15 normal cases, 5/6 hard cases, 11/14 review cases and 3/3 out of scope cases. Since we assume the baseline to be 100% correct, the product cannot exceed this. It can however answer questions on photos in about 4 seconds saving 37% of technician time (€1.29 per photo in this dataset). Five incorrect results occur on this dataset, one of which failed to notice damage. This means on this dataset we narrowly miss the two main targets of the business case. 37% answers are automated (target 40%), and there are 7.1% of the automatic answers that are a missed damage (target 5%). The dataset used had 14 damaged panels out of 38, therefore real world cases may yield different results.
 
 **Component B's reply (free text).** A reply passes only if it meets all five rules: (1) it agrees with A's label, and if A's confidence is below 0.6 it states no diagnosis as fact and says a technician will look; (2) it follows the policy for that label; (3) in automatic cases it tells the customer to request a technician visit if production does not recover; (4) it is grounded and safe: prices, deadlines and warranty come from the policy, no promise of warranty cover, no personal data, no telling the customer to climb on the roof, clean the panel or touch damaged parts; (5) at most 80 words. The judge is another Gemini model (`gemini-3.1-flash-lite`, because a model favours its own writing), temperature 0, with a JSON verdict. It sees what B received and judges B's reply, not A's label. We first labelled all 38 replies by hand, without seeing the judge: **35 pass, 3 fail**.
 
@@ -154,7 +179,19 @@ This meets the business-case targets (under €0.01, an answer in seconds). At *
 
 ## Failures
 
-*Failed end-to-end cases grouped by cause (which component, or the hand-off between them), with counts, and what you would fix first.*
+From the 38 cases, 5 failed (shown in column `cause` in `eval/results.csv`). All 5 failed cases started in component A with a high confidence score of 0.85 or above, which is higher than the confidence score (below 0.6) required to activate the hand-off.
+
+| Cause | Cases | What the customer gets |
+|---|---|---|
+| A: damage labelled Dusty and answered automatically (missed damage) | 1: c32 (Physical-Damage → Dusty) | An automatic reply recommending a €75 cleaning. No technician sees it; only the safety-net sentence is left |
+| A: damage labelled Bird-drop; a person reviews it, but the first reply is wrong | 2: c25, c27 (Electrical-damage → Bird-drop) | A technician does see the photo, but the reply talks about droppings and a cleaning, without the warning not to touch the wiring |
+| A: wrong label answered automatically | 1: c14 (Clean → Dusty) | A recommendation for a €75 cleaning that is not needed |
+| A: wrong label sends a simple case to a person | 1: c21 (Dusty → Bird-drop) | The right advice (cleaning), but 6 technician minutes that were not needed |
+| B alone | 0 | No template fallback and no reply that contradicts A's label |
+
+B caused none of the failures, but it could not repair any of them either. It’s given only component A’s confidence and label, so it can only write a coherent response for the diagnosis given to it, regardless of whether that diagnosis is right or wrong. The 3 out of scope photos result in the correct outcome, but Component A’s confidence on those is only 0.1 so B says the photo is “unclear”, which we labeled as incorrect. Thus a technician spent 6 minutes on a photo of a table. With these 3 failures, there are 30 out of 38 correct cases.
+
+**Our priority fix:** differentiating between dirt and damage on A. From the 5 failed cases, 3 are because of damage being labeled as dirt (burns look like bird droppings and broken glass looks like a layer of dust). We would include an additional question on A for any photo labeled Clean, Dusty or Bird-drop (is there any burn, crack, or discolored cell?) which, if answered in the affirmative, would refer the case to a human. This would then be tested on 70 test photos. Finally, we would add the sixth label "not a solar panel" on A, which would allow B to explain its inability to assist and save technicians’ time.
 
 ## Decision
 
@@ -215,3 +252,4 @@ Caveats: the test set has 41% damaged panels (29 of 70). Real traffic may have a
 - Integration and deployment (Marcela): Claude helped with the setup and Render steps and wrote the cache and retry code in `pipeline.py`. We tested it (`check.py` passes) and decided where to put it and why.
 - Component B, synthetic policy and LLM judge (Maria): Claude helped me to write the first versions of `component_b.py`, `judge.py`. I ran everything on the real API, agreed with the team that confidence below 0.6 goes to a person, and labelled the 38 replies herself before seeing the judge, then changed three to fail after Claude pointed out a rubric point. We report the agreement as it came out (kappa 0.00).
 - Operations (Javier): Claude wrote the code that simulates false alarms and detection (`monitor.py`, `main.py drift-demo`) and a first draft of this section. I ran it on my computer, chose the thresholds from the results (3 times the chance PSI, at least 50 requests, 40% 👎) and checked the numbers.
+- End-to-end evaluation (Nacho): Claude wrote `is_correct`, the baseline comparison and the failure grouping in `evaluate.py`. I ran `main.py evaluate`, checked the 5 failed cases against their photos, wrote the End to End and Failures text in the report and decided what counts as a correct outcome and what to fix first.
