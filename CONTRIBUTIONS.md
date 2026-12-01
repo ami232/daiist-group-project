@@ -24,4 +24,4 @@
 | 2026-11-28 | Javier | Integrated the fault model, training/evaluation scripts and audit into the team fork (PR #1). |
 | 2026-11-28 | María | Improved the App tab guidance, queue presentation, and fallback messages (commit `9cf5e82`). |
 | 2026-11-29 | Enrique | Completed the Gemini router, fallback handling, prompt versioning, and four successful live smoke checks (PR #3, merged 1 Dec). |
-| 2026-11-30 | Javier | Prepared and validated case inputs and baseline outcomes with AI assistance. |
+| 2026-11-30 | Javier | Prepared and validated case inputs and baseline outcomes. |
