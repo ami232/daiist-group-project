@@ -34,14 +34,8 @@ Shared by everyone: the Business case and the go/no-go decision, rating ~10 answ
 | AI use | Clementine |
 
 ## Log
-
 *One line per piece of work: the date, who did it (more than one name is fine), and what. Code done in pair programming counts for both, even if only one of you committed it.*
 
 | Date | Who | What |
 |---|---|---|
-| | Clementine | |
-| | Paula | |
-| | Bernarda | |
-| | Nour | |
-| | Clementine | |
-| | Rakan | |
+| 2026-11-29 to 2026-12-01 | Clementine, Paula, Bernarda, Rakan, Nour  | Built the first version of the project together as a team, in sessions on Clementine's computer, so most of these commits are under her name. Then each person then took a main area (see Members above)|
