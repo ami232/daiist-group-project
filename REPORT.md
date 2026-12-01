@@ -17,13 +17,50 @@
 
 ## Data
 
-*Where each component's data comes from, with links, licences and sizes. Confirm that there is no personal data in your inputs or logs.*
+**Component A (vision).** Public dataset *Solar panel classification* (Roboflow Universe, v2, exported 2024-10-14), https://universe.roboflow.com/solar-panel-wtfa8/solar-panel-classification-xembb, licence CC BY 4.0 (attribution: the dataset's authors on Roboflow Universe). It has 5 classes: Clean, Dusty, Bird-drop, Electrical-damage and Physical-Damage. The export has 1,463 files, but the train folder contains 3 augmented copies (crop and rotation) of each source photo, so we deduplicated by original photo (the file name before `.rf.`): **587 unique photos** (Clean 176, Bird-drop 138, Dusty 123, Electrical-damage 90, Physical-Damage 60).
+
+We do not train anything: Component A is a prompted pretrained model, so the data is used only for evaluation and for the end-to-end sets. To avoid leakage we split by original photo and used only the valid/test photos (149 unique photos), never the augmented train copies:
+
+| Use | Size | File |
+|---|---|---|
+| Component A test set | 70 photos (Clean 16, Dusty 12, Bird-drop 13, Electrical 16, Physical 13) | `eval/component_a_test/` |
+| End-to-end cases | 35 | `eval/cases.csv` |
+| Drift reference | 35 | `eval/reference.csv` |
+| Shifted set (darkened or blurred) | 12 | `eval/shifted.csv` |
+
+Known limitations: the export stretches every image to 640×640 (aspect ratio is distorted); one file named `Bird-3` sits in the Physical-Damage folder (label noise) and some Electrical images exist as both .jpg and .png (possible duplicates); the classes are not balanced. Photos are close-ups of solar panels; [CONFIRM after reviewing the 70+35+35+12 images: no people, faces or locations are visible]. The logs store only the label, the confidence and three numeric image features, never the image.
 
 ## Evaluation
 
 ### Components
 
-*Each component on its own: the metric, the result, the test data and its size.*
+**Component A: Gemini (`gemini-3.5-flash-lite`) with a fixed prompt (p1), temperature 0, image resized to 768 px, structured JSON output with the five labels.** Metric: accuracy and per-class recall (a missed damage is the costly error: the customer gets no technician). Test set: 70 photos not used to write the prompt.
+
+**Accuracy 0.771 (54/70).**
+
+| Class | Precision | Recall | F1 | n |
+|---|---|---|---|---|
+| Clean | 0.76 | 1.00 | 0.86 | 16 |
+| Dusty | 0.73 | 0.67 | 0.70 | 12 |
+| Bird-drop | 0.73 | 0.85 | 0.79 | 13 |
+| Electrical-damage | 1.00 | 0.44 | 0.61 | 16 |
+| Physical-Damage | 0.75 | 0.92 | 0.83 | 13 |
+
+Confusion matrix (rows = true, columns = predicted):
+
+| | Clean | Dusty | Bird-drop | Electrical | Physical |
+|---|---|---|---|---|---|
+| Clean | 16 | 0 | 0 | 0 | 0 |
+| Dusty | 4 | 8 | 0 | 0 | 0 |
+| Bird-drop | 0 | 2 | 11 | 0 | 0 |
+| Electrical-damage | 1 | 1 | 3 | 7 | 4 |
+| Physical-Damage | 0 | 0 | 1 | 0 | 12 |
+
+What the numbers say:
+- **The main weakness is Electrical-damage**: it is never wrongly predicted (precision 1.00) but only 7 of 16 are recognised. Four more are labelled Physical-Damage, which still sends the customer to a technician, so the real damage that slips through is **6 of 29 damaged panels** (5 Electrical, 1 Physical), mostly labelled Bird-drop. Damage-versus-no-damage recall is 23/29 = 0.79.
+- Dusty is often taken for Clean (4 of 12), a mild error: no cleaning is recommended.
+- **The model's confidence is not usable.** Mean confidence is 0.94 when right and 0.90 when wrong. A threshold of 0.6 to 0.8 sends only 1% of photos to a person and catches none of the 6 missed damages; 0.9 sends 14% and raises the accuracy of the rest only to 0.817.
+- We kept the first prompt (p1). We wrote a second, more detailed prompt but did not adopt it: we decided to report the measured weakness and handle it with the review rule rather than keep tuning against a small test set.
 
 ### End to end
 
@@ -43,7 +80,19 @@
 
 ## Decision
 
-*Which cases go to a person: the rule, and how many cases a day that would be. Go / no-go / go with conditions: the conditions, and the evidence behind them.*
+Because confidence does not work, the rule for Component A is based on the predicted label: **a photo goes to a person unless A predicts Clean or Dusty.** We compared rules on the 70 test photos:
+
+| Rule | Photos reviewed | Errors caught (of 16) | Missed damages caught (of 6) |
+|---|---|---|---|
+| none | 0% | 0 | 0 |
+| confidence < 0.6 | 1% | 1 | 0 |
+| confidence < 0.8 | 1% | 1 | 0 |
+| predicted damage (Electrical or Physical) | 33% | 4 | 0 |
+| predicted Clean | 30% | 5 | 1 |
+| **anything except Clean/Dusty (chosen)** | **54%** | **8** | **4** |
+
+Why: in a warranty setting a missed damage costs far more than an extra review, and most missed damages were predicted as Bird-drop. The cost is that only 46% of photos are handled automatically. Among the 32 photos A handles alone, 24 are right (0.75) and 2 are still missed damages (Electrical predicted Clean or Dusty), so the system should not be sold as a replacement for the technician. Caveats: there are only 6 missed damages, so the figures are indicative; and we picked the rule after looking at this test set, so its numbers are somewhat optimistic.
+
 
 ## Bonus: reinforcement learning
 
