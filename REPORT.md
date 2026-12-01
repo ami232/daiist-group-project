@@ -77,7 +77,7 @@ Component A uses the EMSCAD job-posting dataset from [Hugging Face](https://hugg
 | `eval/reference.csv` | 60 dataset ads sampled from the test split, none in `cases.csv` | CC0 | 60 | Baseline for the drift check |
 | `eval/shifted.csv` | Written with Claude, so B isn't grading its own writing | Ours | 12 | Drift demo |
 
-**Personal data.** `scrub()` is the first step of `run()`, so A, Gemini and the logs only see scrubbed text. It hides emails, phone numbers, URLs and @handles. The handle rule is our fix (PR #1), after Gemini repeated a handle in a live test. It doesn't detect names, and the input box tells users not to paste personal data. So we can't promise that no personal data ever reaches the logs. [CHECK: is the old handle still in a log row?]
+**Personal data.** `scrub()` is the first step of `run()`, so A, Gemini and the logs only see scrubbed text. It hides emails, phone numbers, URLs and @handles. The handle rule is our fix (PR #1), after Gemini repeated a handle in a live test. It doesn't detect names, and the input box tells users not to paste personal data. So we can't promise that no personal data ever reaches the logs. One log row from our own testing contained a handle that was saved before the fix. We found it and deleted it from the database.
 
 **Reference**
 
