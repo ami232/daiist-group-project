@@ -22,6 +22,8 @@ MIN_DRIFTING_FEATURES = 2  # ...and only when at least this many features do so 
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
 THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+DRIFT_EXCLUDE = {"input_valid"}  # not tested with PSI: refused inputs have their own alert below
+REFUSED_ALERT = 0.20   # alert when more than this share of the window's requests were refused
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -90,10 +92,13 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
        features tested at once, one of them crossing its threshold by chance is
        common; two at once on normal traffic is rare, while a real shift in who
        the students are moves several features together.
+
+    Features in DRIFT_EXCLUDE (`input_valid`) are left out: a rise in refused
+    inputs is watched by its own alert in `alerts()`, not by PSI.
     """
     rows = []
     for feature in reference.columns:
-        if feature in current.columns:
+        if feature in current.columns and feature not in DRIFT_EXCLUDE:
             value = psi(reference[feature], current[feature])
             noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
             threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
@@ -142,13 +147,24 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
 
 
 def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
-    """The alert rules. Each fired alert is one message."""
+    """The alert rules. Each fired alert is one message.
+
+    - Drift: see `drift()` (at least MIN_DRIFTING_FEATURES features above their threshold).
+    - Refused inputs: more than REFUSED_ALERT of the last requests were refused
+      (input_valid == 0), e.g. free text or records with personal data.
+    - 👎: more than THUMBS_DOWN_ALERT of the rated requests.
+    All of them wait until there are MIN_WINDOW requests (or ratings).
+    """
     fired = []
     window = logs.tail(WINDOW)
     if reference is not None and len(window) >= MIN_WINDOW:
         report = drift(reference, live_features(window))
         for row in report[report["alert"]].itertuples():
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
+    if len(window) >= MIN_WINDOW and "f_input_valid" in window:
+        refused = (window["f_input_valid"].astype(float) == 0).mean()
+        if refused > REFUSED_ALERT:
+            fired.append(f"{refused:.0%} of the last {len(window)} requests were refused as invalid input (> {REFUSED_ALERT:.0%}).")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
