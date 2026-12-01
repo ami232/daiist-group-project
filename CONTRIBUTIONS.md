@@ -19,7 +19,7 @@
 
 | Date | Who | What |
 |---|---|---|
-| 2026-12-01 | Ainhoa | Business case, value estimate, review volume, go/no-go decision |
+| 2026-12-01 | Ainhoa | Process, users, baseline, success metric and value in euros. Rule for which cases go to a person and how many per day. Go / no-go with conditions and evidence. |
 | 2026-12-01 | Jaime | Chose the solar panel dataset (Roboflow, CC BY 4.0), counted classes and split it by original photo to avoid leakage |
 | 2026-12-01 | Jaime | Built eval/ files: 70-photo test set for Component A, 35 cases, 35 reference and 12 shifted inputs |
 | 2026-12-01 | Jaime | Built Component A (component_a.py, Gemini vision) and its evaluation (eval_component_a.py): accuracy 0.771 on 70 photos |
