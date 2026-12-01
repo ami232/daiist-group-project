@@ -19,7 +19,12 @@
 
 | Date | Who | What |
 |---|---|---|
-| 2026-12-01 | Ainhoa | Process, users, baseline, success metric and value in euros. Rule for which cases go to a person and how many per day. Go / no-go with conditions and evidence. |
+| 2026-12-01 | Ainhoa | Described the business process and users|
+| 2026-12-01 | Ainhoa | Defined the baseline |
+| 2026-12-01 | Ainhoa | Defined the success metric |
+| 2026-12-01 | Ainhoa | Estimated the value in euros|
+| 2026-12-01 | Ainhoa | Wrote the rule for which cases go to a person and estimated how many cases per day that means |
+| 2026-12-01 | Ainhoa | Wrote the go / no-go decision with its conditions and the evidence behind them |
 | 2026-12-01 | Jaime | Chose the solar panel dataset (Roboflow, CC BY 4.0), counted classes and split it by original photo to avoid leakage |
 | 2026-12-01 | Jaime | Built eval/ files: 70-photo test set for Component A, 35 cases, 35 reference and 12 shifted inputs |
 | 2026-12-01 | Jaime | Built Component A (component_a.py, Gemini vision) and its evaluation (eval_component_a.py): accuracy 0.771 on 70 photos |
