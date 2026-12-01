@@ -1,0 +1,13 @@
+,Copilot (product),Cutoff rule,Analyst reads every case
+cases,79,79,79
+decided automatically,36 (45.6%),41 (51.9%),0 (0.0%)
+real loans decided automatically (normal + hard),36 of 61,36 of 61,0
+correct among automatic decisions on real loans,26 of 36 (72.2%),26 of 36 (72.2%),not measurable (no record of analysts' decisions)
+"bad approvals (approved, then defaulted)",4,9,not measurable (no record of analysts' decisions)
+"lost good customers (declined, then repaid)",6,1,not measurable (no record of analysts' decisions)
+"cost of wrong automatic decisions, USD per real loan",741,1216,not measurable (no record of analysts' decisions)
+sent to a person (all cases),41.8%,35.4%,100.0%
+sent to a person (50 random normal loans),50.0%,38.0%,100.0%
+review cases sent to a person,8 of 8,3 of 8,8 of 8
+invalid inputs refused,10 of 10,10 of 10,10 of 10 (by hand)
+analyst minutes per case (mean),3.6,11.1,11.1

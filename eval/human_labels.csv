@@ -1,1 +1,25 @@
 id,label,comment
+c21-v1,bad,Too long: 107 words.
+c02-v1,good,All checks pass.
+c10-v2,good,All checks pass.
+c06-v2,good,All checks pass.
+c19-v1,bad,Too long: 109 words.
+c06-v3,bad,"Says grade B lowers risk, but grade is not a driver."
+c18-v2,good,All checks pass.
+c03-v3,good,All checks pass.
+c12-v2,good,All checks pass.
+c28-v1,bad,Too long: 107 words.
+c19-v3,good,All checks pass.
+c06-v1,good,All checks pass.
+c12-v3,good,All checks pass.
+c18-v3,good,All checks pass.
+c25-v3,good,All checks pass.
+c02-v2,good,All checks pass.
+c02-v3,good,All checks pass.
+c03-v2,good,All checks pass.
+c19-v2,good,All checks pass.
+c18-v1,good,All checks pass.
+c10-v3,good,All checks pass.
+c03-v1,good,All checks pass.
+c10-v1,good,All checks pass.
+c25-v2,good,All checks pass.

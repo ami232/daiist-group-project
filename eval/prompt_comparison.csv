@@ -1,0 +1,4 @@
+prompt_version,memos,gemini_errors,judge_good_%,code_good_%,matches_band_%,numbers_ok_%,llm_faithful_%,length_ok_%,mean_words,mean_tokens_in,mean_tokens_out,mean_cost_eur,median_latency_s,p95_latency_s
+memo-v1,30,0,86.7,90.0,100.0,100.0,96.7,90.0,89.1,282.0,161.2,0.00045,1.09,2.52
+memo-v2,30,0,96.7,100.0,100.0,100.0,96.7,100.0,75.7,376.0,125.1,0.000393,1.02,4.58
+memo-v3,30,0,93.3,100.0,100.0,100.0,93.3,100.0,84.1,460.0,155.4,0.000486,1.03,2.85

@@ -1,0 +1,10 @@
+per request,mean,median,p95
+tokens in (Gemini),375.0,375.0,382.0
+tokens out incl. thinking (Gemini),126.0,126.0,148.0
+"cost, EUR (valid application)",0.000395,0.000394,0.000445
+"latency component A, s (model + drivers)",0.605,0.04,0.097
+"latency component B, s (first Gemini call)",1.01,0.84,1.93
+"latency end to end, s (A + B)",1.62,0.89,1.97
+"latency end to end, s (measured this run; ~A only if cached)",1.08,0.92,2.02
+"cost, EUR (invalid input, refused)",0.0,0.0,0.0
+"LLM judge cost, EUR (evaluation only, not in the product)",0.000294,0.000289,0.000325

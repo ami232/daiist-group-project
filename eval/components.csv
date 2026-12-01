@@ -1,0 +1,7 @@
+part,metric,result,test data,source
+Component A: credit model (P2),AUC / PR-AUC / Brier,0.703 / 0.357 / 0.144,"50,000 held-out Lending Club loans",models/metrics.json
+"Component B: memo (memo-v2, P3)",good memos (LLM judge) / code checks,96.7% / 100.0%,30 memos,eval/prompt_comparison.csv
+LLM judge vs. P3's own labels,agreement / Cohen's kappa,95.8% / 0.83,24 labelled memos,eval/judge_agreement.csv
+Whole product (P5),correct among automatic decisions on real loans,26 of 36 (72.2%) (cutoff rule: 26 of 36 (72.2%)),79 cases in eval/cases.csv,eval/summary.csv
+Whole product (P5),"sent to a person, 50 random loans",50.0% (cutoff rule: 38.0%),50 normal cases,eval/summary.csv
+Whole product (P5),end-to-end memos judged good (LLM judge / code checks),95.7% / 100.0%,69 memos from this run,eval/results.csv
