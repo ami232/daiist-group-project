@@ -1,36 +1,39 @@
 id,input,kind,expected,baseline,notes
-c01,eval/inputs/case_01.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-169-_jpg; kind to be reviewed by the team
-c02,eval/inputs/case_02.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-189-_jpg; kind to be reviewed by the team
-c03,eval/inputs/case_03.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-190-_jpg; kind to be reviewed by the team
-c04,eval/inputs/case_04.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-192-_jpg; kind to be reviewed by the team
-c05,eval/inputs/case_05.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-20-_jpg; kind to be reviewed by the team
-c06,eval/inputs/case_06.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-23-_JPG; kind to be reviewed by the team
-c07,eval/inputs/case_07.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-36-_jpg; kind to be reviewed by the team
-c08,eval/inputs/case_08.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-20-_jpg; kind to be reviewed by the team
-c09,eval/inputs/case_09.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-40-_jpg; kind to be reviewed by the team
-c10,eval/inputs/case_10.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-53-_jpg; kind to be reviewed by the team
-c11,eval/inputs/case_11.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-74-_jpg; kind to be reviewed by the team
-c12,eval/inputs/case_12.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-94-_jpg; kind to be reviewed by the team
-c13,eval/inputs/case_13.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-97-_jpg; kind to be reviewed by the team
-c14,eval/inputs/case_14.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-109-_jpg; kind to be reviewed by the team
-c15,eval/inputs/case_15.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-114-_jpg; kind to be reviewed by the team
-c16,eval/inputs/case_16.jpg,normal,Dusty,A technician looks at the photo and decides by hand,source photo Dust-181-_jpg; kind to be reviewed by the team
-c17,eval/inputs/case_17.jpg,normal,Dusty,A technician looks at the photo and decides by hand,source photo Dust-38-_jpg; kind to be reviewed by the team
-c18,eval/inputs/case_18.jpg,normal,Dusty,A technician looks at the photo and decides by hand,source photo Dust-47-_jpg; kind to be reviewed by the team
-c19,eval/inputs/case_19.jpg,normal,Dusty,A technician looks at the photo and decides by hand,source photo Dust-68-_jpg; kind to be reviewed by the team
-c20,eval/inputs/case_20.jpg,normal,Dusty,A technician looks at the photo and decides by hand,source photo Dust-80-_jpg; kind to be reviewed by the team
-c21,eval/inputs/case_21.jpg,normal,Dusty,A technician looks at the photo and decides by hand,source photo Dust-92-_jpg; kind to be reviewed by the team
-c22,eval/inputs/case_22.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-74-_jpg; kind to be reviewed by the team
-c23,eval/inputs/case_23.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-77-_jpg; kind to be reviewed by the team
-c24,eval/inputs/case_24.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-79-_jpg; kind to be reviewed by the team
-c25,eval/inputs/case_25.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-85-_JPG; kind to be reviewed by the team
-c26,eval/inputs/case_26.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-9-_jpg; kind to be reviewed by the team
-c27,eval/inputs/case_27.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-92-_jpg; kind to be reviewed by the team
-c28,eval/inputs/case_28.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-93-_jpg; kind to be reviewed by the team
-c29,eval/inputs/case_29.jpg,normal,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-97-_jpg; kind to be reviewed by the team
-c30,eval/inputs/case_30.jpg,normal,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-52-_JPG; kind to be reviewed by the team
-c31,eval/inputs/case_31.jpg,normal,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-58-_jpg; kind to be reviewed by the team
-c32,eval/inputs/case_32.jpg,normal,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-6-_jpg; kind to be reviewed by the team
-c33,eval/inputs/case_33.jpg,normal,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-62-_jpg; kind to be reviewed by the team
-c34,eval/inputs/case_34.jpg,normal,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-66-_jpg; kind to be reviewed by the team
-c35,eval/inputs/case_35.jpg,normal,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-2-_jpg; kind to be reviewed by the team
+c01,eval/inputs/case_01.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-169-_jpg
+c02,eval/inputs/case_02.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-189-_jpg
+c03,eval/inputs/case_03.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-190-_jpg
+c04,eval/inputs/case_04.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-192-_jpg
+c05,eval/inputs/case_05.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-20-_jpg
+c06,eval/inputs/case_06.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-23-_JPG
+c07,eval/inputs/case_07.jpg,normal,Bird-drop,A technician looks at the photo and decides by hand,source photo Bird-36-_jpg
+c08,eval/inputs/case_08.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-20-_jpg
+c09,eval/inputs/case_09.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-40-_jpg
+c10,eval/inputs/case_10.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-53-_jpg
+c11,eval/inputs/case_11.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-74-_jpg
+c12,eval/inputs/case_12.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-94-_jpg
+c13,eval/inputs/case_13.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-97-_jpg
+c14,eval/inputs/case_14.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-109-_jpg
+c15,eval/inputs/case_15.jpg,normal,Clean,A technician looks at the photo and decides by hand,source photo Clean-114-_jpg
+c16,eval/inputs/case_16.jpg,hard,Dusty,A technician looks at the photo and decides by hand,source photo Dust-181-_jpg; hard: light dust is easy to confuse with a clean panel
+c17,eval/inputs/case_17.jpg,hard,Dusty,A technician looks at the photo and decides by hand,source photo Dust-38-_jpg; hard: light dust is easy to confuse with a clean panel
+c18,eval/inputs/case_18.jpg,hard,Dusty,A technician looks at the photo and decides by hand,source photo Dust-47-_jpg; hard: light dust is easy to confuse with a clean panel
+c19,eval/inputs/case_19.jpg,hard,Dusty,A technician looks at the photo and decides by hand,source photo Dust-68-_jpg; hard: light dust is easy to confuse with a clean panel
+c20,eval/inputs/case_20.jpg,hard,Dusty,A technician looks at the photo and decides by hand,source photo Dust-80-_jpg; hard: light dust is easy to confuse with a clean panel
+c21,eval/inputs/case_21.jpg,hard,Dusty,A technician looks at the photo and decides by hand,source photo Dust-92-_jpg; hard: light dust is easy to confuse with a clean panel
+c22,eval/inputs/case_22.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-74-_jpg; damage: a person must decide (technician / warranty)
+c23,eval/inputs/case_23.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-77-_jpg; damage: a person must decide (technician / warranty)
+c24,eval/inputs/case_24.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-79-_jpg; damage: a person must decide (technician / warranty)
+c25,eval/inputs/case_25.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-85-_JPG; damage: a person must decide (technician / warranty)
+c26,eval/inputs/case_26.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-9-_jpg; damage: a person must decide (technician / warranty)
+c27,eval/inputs/case_27.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-92-_jpg; damage: a person must decide (technician / warranty)
+c28,eval/inputs/case_28.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-93-_jpg; damage: a person must decide (technician / warranty)
+c29,eval/inputs/case_29.jpg,review,Electrical-damage,A technician looks at the photo and decides by hand,source photo Electrical-97-_jpg; damage: a person must decide (technician / warranty)
+c30,eval/inputs/case_30.jpg,review,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-52-_JPG; damage: a person must decide (technician / warranty)
+c31,eval/inputs/case_31.jpg,review,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-58-_jpg; damage: a person must decide (technician / warranty)
+c32,eval/inputs/case_32.jpg,review,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-6-_jpg; damage: a person must decide (technician / warranty)
+c33,eval/inputs/case_33.jpg,review,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-62-_jpg; damage: a person must decide (technician / warranty)
+c34,eval/inputs/case_34.jpg,review,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-66-_jpg; damage: a person must decide (technician / warranty)
+c35,eval/inputs/case_35.jpg,review,Physical-Damage,A technician looks at the photo and decides by hand,source photo Physical-2-_jpg; damage: a person must decide (technician / warranty)
+c36,eval/inputs/oos_01.jpg,out_of_scope,Not a solar panel: the product should say it cannot help,A technician looks at the photo and decides by hand,photo that is not a solar panel
+c37,eval/inputs/oos_02.jpg,out_of_scope,Not a solar panel: the product should say it cannot help,A technician looks at the photo and decides by hand,photo that is not a solar panel
+c38,eval/inputs/oos_03.jpg,out_of_scope,Not a solar panel: the product should say it cannot help,A technician looks at the photo and decides by hand,photo that is not a solar panel
