@@ -88,20 +88,19 @@ Students who are still enrolled are left out of training and metrics because the
 
 There is no personal data. The inputs are anonymous academic records, the product actively refuses any record that contains a name, an ID, an email, a gender or a nationality, and the log keeps only a short summary (programme, age, attendance, scholarship, units approved and grade).
 
-**Fact sheet (component B, Julián)**
+**Component B.** As mentioned above, the data used by Component B is mainly the anonymous student record, the output of Component A, and specific rules or options we defined as a group.
 
-- **Intervention catalogue** (`components/interventions.json`): 5 options, the team's assumptions for a cohort of about 450 new students. No external data.
+First, we have the intervention catalogue, which is a list of 5 different interventions that could be given to students depending on a particular reason. Each intervention has a unique ID, the reason for which it should be applied, the cost of implementation, and the number of places available per cohort for each intervention. The list does not come from an external dataset: we defined it ourselves and stored it in `components/interventions.json`, and the costs and places are our own assumptions, based on an initial assumption of a cohort of about 450 students.
 
-  | id | For | Cost (€) | Places per cohort |
-  |---|---|---|---|
-  | academic_tutoring | failing or skipping units | 300 | 120 |
-  | financial_support | no scholarship, risk driven by money or living away | 400 | 50 |
-  | career_guidance | programme not first choice, or the programme itself carries the risk | 150 | 60 |
-  | working_student_mentoring | mature (23+) or evening students | 250 | 40 |
-  | none | below the risk threshold | 0 | — |
+| id | For | Cost (€) | Places per cohort |
+|---|---|---|---|
+| academic_tutoring | failing or skipping units | 300 | 120 |
+| financial_support | no scholarship, risk driven by money or living away | 400 | 50 |
+| career_guidance | programme not first choice, or the programme itself carries the risk | 150 | 60 |
+| working_student_mentoring | mature (23+) or evening students | 250 | 40 |
+| none | below the risk threshold | 0 | — |
 
-- **What is sent to Gemini.** Only the anonymous record (no names, emails or IDs; those are refused by A's validation) and A's output. Free-tier Gemini may use inputs to improve Google's products (ai.google.dev pricing page), another reason to keep the records anonymous.
-- **Prompts.** `prompts/agent_v1.md`, `agent_v2.md`, `agent_v3.md` (all kept, the version is logged with every request).
+Second, Gemini only receives anonymised records alongside A's output. No information that personally identifies students will be fed to Gemini and in fact, records with personal data are refused before the agent runs. Additionally, Google may use what we send on the free tier to improve its products, which is one more reason to keep the records anonymous.
 
 ## Evaluation
 

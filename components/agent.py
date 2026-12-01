@@ -57,6 +57,10 @@ FALLBACK_MODEL = "gemini-3.5-flash"  # used if the main model is overloaded or u
 VERSION = f"{MODEL}/{PROMPT_VERSION}"
 
 MAX_MODEL_CALLS = 4  # hard limit on Gemini calls per student (tool loop + final answer)
+# Time limits for the live app. The offline evaluation raises them (scripts/evaluate_agent.py),
+# because there we measure the quality of Gemini's answers, not how fast a busy free tier is.
+CALL_TIMEOUT_S = float(os.environ.get("AGENT_CALL_TIMEOUT_S", 10))   # one Gemini call; normal calls take 2-7 s
+TOTAL_BUDGET_S = float(os.environ.get("AGENT_TOTAL_BUDGET_S", 22))   # whole agent, both models; then rules + review
 
 # Paid-tier price per 1M tokens in USD (ai.google.dev/gemini-api/docs/pricing, 30 Nov 2026).
 # The free tier costs nothing; we report what the same requests would cost on the paid tier.
@@ -241,15 +245,19 @@ def _answer_schema(risk: dict) -> dict:
 
 # ----------------------------------------------------------------------------- the agent
 
-def _run_gemini(record: dict, risk: dict, model: str) -> dict:
+class OutOfTime(Exception):
+    """The agent's time budget ran out: fall back to the rules and send the case to review."""
+
+
+def _run_gemini(record: dict, risk: dict, model: str, deadline: float) -> dict:
     from google import genai
     from google.genai import types
 
     client = genai.Client(
         api_key=os.environ["GEMINI_API_KEY"],
         http_options=types.HttpOptions(
-            timeout=20_000,  # ms per call: a stuck call fails fast and is retried, instead of hanging
-            retry_options=types.HttpRetryOptions(attempts=2, initial_delay=1.0, http_status_codes=[429, 500, 503, 504]),
+            # no retries: if Gemini is slow or down, fail fast (the backup model, then the rules)
+            retry_options=types.HttpRetryOptions(attempts=1),
         ),
     )
 
@@ -264,6 +272,13 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
     prompt_tokens = output_tokens = calls = 0
     tool_calls: list[str] = []
     call_seconds: list[float] = []  # how long each Gemini call took, to find where the time goes
+
+    def call_options():
+        """Timeout of the next call: CALL_TIMEOUT_S, or less if the total budget is almost spent."""
+        remaining = deadline - time.monotonic()
+        if remaining < 2:
+            raise OutOfTime(f"time budget of {TOTAL_BUDGET_S} s spent")
+        return types.HttpOptions(timeout=int(min(CALL_TIMEOUT_S, remaining) * 1000))
 
     def count(response):
         nonlocal prompt_tokens, output_tokens, calls
@@ -285,6 +300,7 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
     response = None
     while calls < MAX_MODEL_CALLS - 1:
         started = time.perf_counter()
+        tool_config.http_options = call_options()
         response = client.models.generate_content(model=model, contents=contents, config=tool_config)
         call_seconds.append(round(time.perf_counter() - started, 1))
         count(response)
@@ -312,6 +328,7 @@ def _run_gemini(record: dict, risk: dict, model: str) -> dict:
         response = client.models.generate_content(
             model=model, contents=contents,
             config=types.GenerateContentConfig(
+                http_options=call_options(),
                 system_instruction=system, temperature=0.2,
                 thinking_config=types.ThinkingConfig(thinking_level="LOW"),
                 response_mime_type="application/json", response_json_schema=schema,
@@ -381,13 +398,16 @@ def plan(record: dict, risk: dict) -> dict:
         return _rule_plan(record, risk, review_reason="GEMINI_API_KEY is not set: rule-based plan, check by hand")
 
     errors = []
+    deadline = time.monotonic() + TOTAL_BUDGET_S
     for model in (MODEL, FALLBACK_MODEL):
+        if deadline - time.monotonic() < 3:
+            errors.append(f"{model}: skipped, time budget of {TOTAL_BUDGET_S} s spent")
+            continue
         try:
-            answer = _run_gemini(record, risk, model)
+            answer = _run_gemini(record, risk, model, deadline)
             result = _guardrails(answer, record, risk) | {"version": VERSION, "cached": False}
             _cache_put(key, result)
             return result
         except Exception as error:
             errors.append(f"{model}: {type(error).__name__}: {str(error)[:120]}")
-            time.sleep(1)
     return _rule_plan(record, risk, review_reason="Gemini unavailable (" + " | ".join(errors) + "): rule-based plan, check by hand")

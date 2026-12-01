@@ -1,0 +1,62 @@
+{
+  "cases": 30,
+  "agent_version": "gemini-3.1-flash-lite/prompt-v3",
+  "product_exact_match": 0.9,
+  "baseline_exact_match": 0.367,
+  "by_kind": {
+    "normal": {
+      "product": "9/12",
+      "baseline": "7/12"
+    },
+    "hard": {
+      "product": "7/7",
+      "baseline": "4/7"
+    },
+    "review": {
+      "product": "6/6",
+      "baseline": "0/6"
+    },
+    "out_of_scope": {
+      "product": "5/5",
+      "baseline": "0/5"
+    }
+  },
+  "expected_intervene": {
+    "cases": 4,
+    "same_intervention_as_label": 2,
+    "product_exact_match": 1
+  },
+  "expected_review": {
+    "cases": 12,
+    "sent_to_review": 12,
+    "by_A_band": 12,
+    "by_B": 4
+  },
+  "gemini_called": 13,
+  "gemini_unavailable_fallback_to_rules": 3,
+  "rationale_cites_only_A_factors": "13/13",
+  "sent_to_review_by_B": 6,
+  "decisions": {
+    "no_action": 9,
+    "review": 14,
+    "intervene:academic_tutoring": 1,
+    "intervene:career_guidance": 1,
+    "refuse": 5
+  },
+  "per_gemini_case": {
+    "tokens_mean": 4470,
+    "cost_eur_mean": 0.00177,
+    "seconds_median": 15.0,
+    "seconds_max": 52.6
+  },
+  "errors_by_kind": {
+    "normal": [
+      "normal_05",
+      "normal_09",
+      "normal_11"
+    ],
+    "hard": [],
+    "review": [],
+    "out_of_scope": []
+  }
+}
