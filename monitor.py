@@ -108,6 +108,36 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
     return report
 
 
+def drift_rule_text(n_live: int, n_reference: int) -> str:
+    """The drift rule in plain words, built from the constants above so it never goes stale."""
+    excluded = ", ".join(f"`{f}`" for f in sorted(DRIFT_EXCLUDE))
+    return (
+        f"**How the drift check works.** It compares the last {WINDOW} requests (now {n_live}) with the "
+        f"{n_reference} students of the reference set, one feature at a time, using PSI "
+        f"(population stability index: 0 means the same mix of students). "
+        f"A feature *exceeds* when its PSI is above its threshold: {PSI_ALERT} or {NOISE_MULTIPLE}× the PSI "
+        f"that chance alone gives with this many requests, whichever is higher (so small windows need a bigger "
+        f"change). The **alert** fires only when at least {MIN_DRIFTING_FEATURES} features exceed at the same "
+        f"time: one feature alone crosses its threshold by chance too often, while a real change in who the "
+        f"students are moves several. {excluded} is not part of this check: refused inputs have their own alert "
+        f"(more than {REFUSED_ALERT:.0%} of the window). Nothing is checked until there are {MIN_WINDOW} requests."
+    )
+
+
+def dropout_histogram(reference: pd.DataFrame, current: pd.DataFrame, bins: int = 10) -> pd.DataFrame:
+    """Share of students per dropout-probability bin, reference set vs live window, for a bar chart."""
+    edges = np.linspace(0, 1, bins + 1)
+    labels = [f"{low:.0%}–{high:.0%}" for low, high in zip(edges[:-1], edges[1:])]
+    rows = []
+    for name, frame in (("reference set", reference), ("live window", current)):
+        values = frame["dropout_probability"].dropna().astype(float) if "dropout_probability" in frame else pd.Series(dtype=float)
+        counts = pd.cut(values.clip(0, 1), edges, labels=labels, include_lowest=True).value_counts().reindex(labels, fill_value=0)
+        shares = counts / max(len(values), 1)
+        rows += [{"dropout probability": label, "set": f"{name} ({len(values)})", "share": round(float(s), 3)}
+                 for label, s in shares.items()]
+    return pd.DataFrame(rows)
+
+
 def live_features(logs: pd.DataFrame) -> pd.DataFrame:
     """The features of the last WINDOW logged requests, without the `f_` prefix."""
     columns = [c for c in logs.columns if c.startswith("f_")]

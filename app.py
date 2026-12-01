@@ -219,13 +219,25 @@ def on_refresh():
         alert_text = "### 🚨 Alerts\n" + "\n".join(f"- {message}" for message in fired)
     else:
         alert_text = "### ✅ No alerts"
-    if reference is not None and len(logs) >= monitor.MIN_WINDOW:
-        drift_table = monitor.drift(reference, monitor.live_features(logs))
-    else:
-        drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
     period = monitor.quality_period(logs["timestamp"])[1] if not logs.empty else "hour"
     quality_plot = gr.update(value=monitor.quality(logs), label=f"Quality over time (per {period})")
-    return alert_text, monitor.summary(logs), quality_plot, drift_table
+
+    # Drift: the rule in words, then the table (or why there is none yet), and A's scores live vs reference.
+    if reference is None:
+        return alert_text, monitor.summary(logs), quality_plot, "", gr.update(visible=False), None, None
+    window = logs.tail(monitor.WINDOW)
+    live = monitor.live_features(logs) if not logs.empty else reference.head(0)
+    drift_text = monitor.drift_rule_text(len(window), len(reference))
+    if len(window) < monitor.MIN_WINDOW:
+        drift_text += f"\n\n**Not enough requests yet ({len(window)} / {monitor.MIN_WINDOW}).**"
+        drift_table = gr.update(value=None, visible=False)
+    else:
+        drift_table = gr.update(value=monitor.drift(reference, live), visible=True)
+    # two charts side by side with the same bins and scale (a BarPlot with `color` would stack them)
+    bars = monitor.dropout_histogram(reference, live)
+    charts = [gr.update(value=part, label=f"A's dropout probability: {name}")
+              for name, part in bars.groupby("set", sort=False)]
+    return alert_text, monitor.summary(logs), quality_plot, drift_text, drift_table, *charts
 
 
 with gr.Blocks(title=TITLE) as demo:
@@ -296,12 +308,21 @@ with gr.Blocks(title=TITLE) as demo:
     with gr.Tab("Monitoring"):
         refresh = gr.Button("Refresh")
         alert_box = gr.Markdown()
-        summary_table = gr.Dataframe(label="Summary", interactive=False)
-        quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=360,
-                                   y_lim=[0, 1], elem_id="quality-plot")
-        drift_table = gr.Dataframe(label=f"Drift: PSI of the last {monitor.WINDOW} requests against the reference set", interactive=False)
+        with gr.Row():
+            summary_table = gr.Dataframe(label="Summary", interactive=False, scale=1, column_widths=["62%", "38%"],
+                                         wrap=True, max_height=520)
+            quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=360,
+                                       y_lim=[0, 1], scale=2, elem_id="quality-plot")
+        gr.Markdown("### Drift: are today's students like the ones we tested with?")
+        drift_text = gr.Markdown()
+        drift_table = gr.Dataframe(label=f"PSI per feature, last {monitor.WINDOW} requests vs the reference set",
+                                   interactive=False)
+        with gr.Row():
+            chart_reference, chart_live = (
+                gr.BarPlot(x="dropout probability", y="share", height=280, y_lim=[0, 1], label=name)
+                for name in ("A's dropout probability: reference set", "A's dropout probability: live window"))
         gr.Markdown(f"<small>{LOG_TARGET}</small>")
-        outputs = [alert_box, summary_table, quality_plot, drift_table]
+        outputs = [alert_box, summary_table, quality_plot, drift_text, drift_table, chart_reference, chart_live]
         refresh.click(on_refresh, None, outputs, api_name=False)
         demo.load(on_refresh, None, outputs, api_name=False)
 
