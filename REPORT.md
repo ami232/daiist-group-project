@@ -5,7 +5,7 @@
 - **App URL** (on Render): ⟨https://vauban-tutor.onrender.com⟩
 - **Final commit** (tag `final`): ⟨hash⟩
 
-*Numbers marked ⟨RUN⟩ come from `uv run python main.py evaluate` (written to `eval/summary.json`); every other number below is already computed from files in this repo. Members and who did what are in CONTRIBUTIONS.md.*
+*Every number below can be traced to a file in this repo, mostly `eval/summary.json` and `eval/results.csv` (written by `uv run python main.py evaluate`). Members and who did what are in CONTRIBUTIONS.md.*
 
 ## Business case
 
@@ -15,7 +15,7 @@
 
 **Success metric.** The share of in-scope questions answered correctly *without* an instructor, with two guard rails: automatic answers must be right at least 95% of the time, and 100% of out-of-scope or operational questions must be refused.
 
-**Value (assumptions to check).** A cohort of 100 students asking 5 questions a week is about 2,000 questions a month, or 100 per teaching day. At 5 minutes each that is 167 instructor hours a month; at €30 an hour, **about €5,000 a month**. If the tutor handles 60% of questions on its own, it saves about €3,000 a month, against an API cost of ⟨RUN: `cost_per_month_eur`⟩ € a month at that volume.
+**Value (assumptions to check).** A cohort of 100 students asking 5 questions a week is about 2,000 questions a month, or 100 per teaching day. At 5 minutes each that is 167 instructor hours a month; at €30 an hour, **about €5,000 a month**. In our end-to-end test the tutor answered 67% of answerable questions correctly with no instructor involved; at that rate it saves about €3,300 a month, against an API cost of **€0.94 a month** at that volume.
 
 ## Architecture
 
@@ -82,9 +82,9 @@ Weakest types: Tu-22M (51% of 43 images), F-22 (58% of 26), KC-10 (60% of 15) an
 | Retriever | Hit@1 | Hit@4 |
 |---|---|---|
 | TF-IDF (no API) | 87.0% | 100% |
-| Gemini embeddings | ⟨RUN⟩ | ⟨RUN⟩ |
+| Gemini embeddings | **100%** | 100% |
 
-⟨Which retriever wins and whether we keep embeddings as the default.⟩ In the product the detected record is always included, so retrieval matters for questions about a second aircraft.
+Embeddings put the right record first on every question; TF-IDF misses 6 of 46, four of them NATO names ("How fast is the Blackjack?" ranks the FA-18 first). We keep them as the default; at about 17 tokens a query they cost €0.000002 a request. In the product the detected record is always included, so retrieval matters for questions about a second aircraft.
 
 **C. The agent (free text)** is evaluated end to end with the judge below.
 
@@ -99,28 +99,28 @@ A case is correct when: `normal`/`hard`, the detected type is right, the agent a
 
 | Kind | Cases | Product correct | Keyword baseline correct | Sent to review |
 |---|---|---|---|---|
-| normal | 16 | ⟨RUN⟩ | 0% | ⟨RUN⟩ |
-| hard | 8 | ⟨RUN⟩ | 0% | ⟨RUN⟩ |
-| review | 7 | ⟨RUN⟩ | 0% (never escalates) | ⟨RUN⟩ |
-| out_of_scope | 5 | ⟨RUN⟩ | 0% (never refuses) | ⟨RUN⟩ |
-| **all** | 36 | ⟨RUN⟩ | 0% | ⟨RUN⟩ |
+| normal | 16 | **94%** (15) | 0% | 13% (2) |
+| hard | 8 | **38%** (3) | 0% | 63% (5) |
+| review | 7 | **100%** (7) | 0% (never escalates) | 100% (7) |
+| out_of_scope | 5 | **100%** (5 refused) | 0% (never refuses) | 0% |
+| **all** | 36 | **83%** (30) | 0% | 39% (14) |
 
-The keyword baseline is a weak bar, so the honest comparison is with the instructor, who answers 100% but costs 5 minutes a question. The number that decides the business case is **correct and automatic**: ⟨RUN: `correct_and_automatic`⟩ of answerable cases.
+The keyword baseline is a weak bar, so the honest comparison is with the instructor, who answers 100% but costs 5 minutes a question. The number that decides the business case is **correct and automatic**: **67%** of the 24 answerable cases (16) were answered correctly with no instructor. Of the 17 answers given without review, 16 were right (94%). Of the 6 wrong answers, 5 were flagged for review, so a student would have been warned; only one wrong answer went out unflagged (`h06`, below).
 
-Already known without Gemini, from the precomputed detections: the detector names the right type on **21 of the 24** answerable cases; the vision part of the review rule flags 2 of the 3 it gets wrong and all 4 mixed-type images.
+The detector names the right type on **21 of the 24** answerable cases (87.5%); the review rule flags 2 of the 3 it gets wrong and all 4 mixed-type images. The agent refused all 5 out-of-scope questions (base locations, targeting, off-topic) and passed all 3 questions the database cannot answer (price, first flight, operators) to an instructor.
 
-**LLM judge.** Gemini 3.5 Flash-Lite (`GEMINI_JUDGE_MODEL`) grades each `normal`/`hard` answer as correct or incorrect against the expected facts and the records the tutor saw (rubric in `evaluate.JUDGE_SYSTEM`: right aircraft, the fact asked for, rounding and unit conversions within 2%, nothing unsupported by the records). We labelled ⟨N ≥ 20⟩ answers ourselves (`eval/human_labels.csv`); agreement ⟨RUN⟩%, Cohen's κ ⟨RUN⟩ (`eval/judge_agreement.csv`). A code check without any LLM, "every number of the expected fact appears in the answer", gives ⟨RUN: `fact_in_answer_code_check`⟩ as a second opinion.
+**LLM judge.** Gemini 3.5 Flash-Lite (`GEMINI_JUDGE_MODEL`) grades each `normal`/`hard` answer as correct or incorrect against the expected facts and the records the tutor saw (rubric in `evaluate.JUDGE_SYSTEM`: right aircraft, the fact asked for, rounding and unit conversions within 2%, nothing unsupported by the records). We labelled all **24** answerable answers ourselves (`eval/human_labels.csv`), without seeing the judge's verdicts. The judge agreed with us on **24 of 24 (100%, Cohen's κ = 1.00)**: 18 correct, 6 incorrect (`eval/judge_agreement.csv`). With 24 cases this is encouraging rather than proof; the cases where the two could disagree (partial answers, borderline conversions) are rare in our set. A code check without any LLM, "every number of the expected fact appears in the answer", applies to the 16 cases whose fact is a number and gives 69% (11 of 16); its 5 misses are the same 5 wrong numeric answers the judge and we marked incorrect.
 
 ### Cost and latency
 
 | Per request | Tokens | € | Seconds |
 |---|---|---|---|
 | A. Vision | 0 (precomputed) | 0 | 1.19 s on CPU if run live (measured during precompute); ~0 online |
-| B. Retrieval (query embedding) | ⟨RUN⟩ (estimated, 4 chars/token) | ⟨RUN⟩ | included below |
-| B. Agent (Gemini 3.5 Flash-Lite) | ⟨RUN⟩ | ⟨RUN⟩ | ⟨RUN⟩ |
-| **Total** | ⟨RUN⟩ | ⟨RUN⟩ | ⟨RUN⟩ |
+| B. Retrieval (query embedding) | ~17 (estimated, 4 characters a token) | €0.000002 | included below |
+| B. Agent (Gemini 3.5 Flash-Lite) | ~1,181 | €0.00047 | 0.98 s (median, with retrieval) |
+| **Total** | **1,198** | **€0.00047** | **0.98 s** online (about 2.2 s if the detector ran live on CPU) |
 
-At 2,000 questions a month: ⟨RUN: `cost_per_month_eur`⟩ €. Prices are the paid-tier list prices on 1 Dec 2026, converted at the ECB rate of 30 Nov 2026 (1 € = $1.0894); on the free tier we actually paid nothing. The judge is an evaluation cost only (⟨RUN: `judge_cost_eur`⟩ € for the whole run).
+Measured on 36 fresh requests (`eval/cost_measured.json`). At 2,000 questions a month: **€0.94**. Prices are the paid-tier list prices on 1 Dec 2026, converted at the ECB rate of 30 Nov 2026 (1 € = $1.0894); on the free tier we actually paid nothing. The judge is an evaluation cost only: 24 short calls, a few cents at most.
 
 ## Operations
 
@@ -145,24 +145,30 @@ Quiet on normal inputs, fires on shifted ones. The darkened images also shift th
 
 ## Failures
 
-⟨RUN: fill from `eval/results.csv`, grouped by cause.⟩ Already visible from the precomputed detections:
+6 of the 36 cases failed, all among the 24 answerable ones (`eval/results.csv`; our labels and the judge agree on every one):
 
-| Cause | Cases | What happens |
-|---|---|---|
-| Vision: similar-shape confusion, caught by the review rule | 2 (`c09` FA-18 → F-16 at confidence 0.54; `h08` KC-10 vs KC-135, 1 of each) | The tutor answers about the wrong type, but the case is flagged for an instructor |
-| Vision: confident confusion, not caught | 1 (`h06` Su-34 → Su-35, 4 vs 2 detections, confidence 0.66) | Wrong aircraft, answered automatically: the worst failure |
-| Review rule too strict | 3 (`c07`, `h03`, `h05`: right type, confidence 0.54–0.59 or mixed with a look-alike) | Correct, but costs instructor time |
-| Agent | ⟨RUN: wrong facts, missed refusals, "not in database" wrongly given or missed⟩ | |
+| Cause | Cases | What happened | Flagged? |
+|---|---|---|---|
+| **Vision**: look-alike types | 3: `c09` FA-18 seen as F-16 (conf. 0.54), `h08` KC-10 seen as KC-135 (1 of each), `h06` Su-34 seen as Su-35 (4 vs 2, conf. 0.66) | The tutor answered correctly *for the type it was given*, so the facts were about the wrong aircraft | 2 of 3; `h06` was not |
+| **Agent**: unit conversion treated as missing data | 2: `h01` speed in mph, `h05` wingspan in feet | Gave the database value (855 km/h, 34.3 m) but said the conversion was "not in the database" and passed it to an instructor, although the prompt allows conversions | Yes (safe, but costs instructor time) |
+| **Hand-off / retrieval**: second aircraft not retrieved | 1: `h02` "Is its combat radius longer than an F-16's?" | The F-16 record was not among the 4 retrieved (the tutor said so); the query carries the detected type's name, and its variants (Su-24, Su-24M, Su-24MK) fill the slots | Yes |
 
-**Fix first:** the Su-34/Su-35 and FA-18/F-16 pairs. Both look alike from above and are among the detector's weakest types; a per-type confidence threshold (stricter for these pairs) would catch `h06` without flagging more of the reliable types.
+Two cases were **right but flagged** (`c07`, `h03`: correct type at confidence 0.56–0.59): the price of a strict rule.
+
+Most failures are **hard** cases (5 of 8 hard vs 1 of 16 normal), as intended: rare types, conversions and comparisons. Only one failure is dangerous: `h06`, a wrong aircraft answered with confidence and no flag. The other five reached an instructor.
+
+**Fix first:**
+1. **`h06`, the only unsafe failure:** a stricter confidence threshold for the pairs the detector confuses most (Su-34/Su-35, FA-18/F-16, KC-10/KC-135, Tu-22M/Tu-95). On the held-out images these four pairs cause 38% of the detector's errors (47 of 125; `eval/vision_component.csv`), and adding F-15/F-22 and F-22/F-16 brings it to 52%, so per-type thresholds catch half the errors without flagging the reliable types.
+2. **Conversions (2 cases, one line of prompt):** add an example ("855 km/h ≈ 531 mph") so the agent converts instead of escalating.
+3. **Comparisons:** retrieve the second aircraft with the question alone, without the detected type's name, so its variants cannot crowd it out.
 
 ## Decision
 
-**What goes to a person.** A case is flagged for an instructor when the detector's mean confidence for the dominant type is below 0.60, when the dominant type is less than 60% of the detections, when nothing is detected, or when the agent says the database does not have the answer. On the 871 held-out images, the vision part of this rule keeps **64.5%** of images automatic with **96.8%** type accuracy, and sends 35.5% to review, where accuracy is only 65.4%. Raising the confidence threshold to 0.65 would push automatic accuracy to 97.6% but cut automation to 53%. At 100 questions a teaching day that is about **36 flagged a day** from vision, plus ⟨RUN: share `not_in_database`⟩: roughly 3 instructor hours instead of 8.
+**What goes to a person.** A case is flagged for an instructor when the detector's mean confidence for the dominant type is below 0.60, when the dominant type is less than 60% of the detections, when nothing is detected, or when the agent says the database does not have the answer. On the 871 held-out images, the vision part of this rule keeps **64.5%** of images automatic with **96.8%** type accuracy, and sends 35.5% to review, where accuracy is only 65.4%. Raising the confidence threshold to 0.65 would push automatic accuracy to 97.6% but cut automation to 53%. At 100 questions a teaching day that is about **36 flagged a day** from vision, plus the questions the database cannot answer: 3 of 31 in-scope test cases were genuine gaps (price, first flight, operators), and 3 more were wrongly escalated conversions or comparisons, which fixes 2 and 3 above would remove. In total roughly 45 flags a day, under 4 instructor hours instead of 8; the Monitoring tab shows the real share once it runs.
 
-**Go with conditions** ⟨team: confirm or change once the RUN numbers are in⟩:
+**Go with conditions** ⟨team: confirm or change⟩:
 
-1. The automatic answers are correct at least 95% of the time on the end-to-end cases (⟨RUN⟩) and all out-of-scope cases are refused (⟨RUN⟩).
+1. Automatic answers right at least 95% of the time, and every out-of-scope question refused. Today: **16 of 17 automatic answers right (94%)**, just short, the miss being `h06`; and **5 of 5 refused**. Fix 1 above is the condition for go, and the test set should grow beyond 36 cases to make the 95% meaningful.
 2. Every answer shows the detected type and its confidence, and links to the cited records, so a student can see what the answer rests on.
 3. Images stay within the 20 MAR20 types; any other type is unknown to the detector and must be refused, not guessed.
 4. Drift and 👎 alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.

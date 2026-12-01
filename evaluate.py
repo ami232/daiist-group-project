@@ -36,6 +36,7 @@ RESULTS = EVAL / "results.csv"
 HUMAN = EVAL / "human_labels.csv"
 TO_LABEL = EVAL / "to_label.csv"
 SUMMARY = EVAL / "summary.json"
+MEASURED = EVAL / "cost_measured.json"  # tokens, cost and latency of the last run with fresh Gemini calls
 REQUESTS_PER_MONTH = 2000  # business case volume, see REPORT.md
 
 
@@ -294,6 +295,11 @@ def cost(results: pd.DataFrame) -> dict:
     }
     if len(fresh):
         out["cost_per_month_eur"] = round(out["mean_cost_eur"] * REQUESTS_PER_MONTH, 2)
+        out["measured_at"] = time.strftime("%Y-%m-%d %H:%M")
+        MEASURED.write_text(json.dumps(out, indent=1))  # kept, so a cached rerun does not erase it
+    elif MEASURED.is_file():
+        out = json.loads(MEASURED.read_text()) | {
+            "note": "all answers came from cache/ this time; these figures are from the last run with fresh calls"}
     else:
         out["note"] = "all answers came from cache/: run with NO_LLM_CACHE=1 to measure tokens, cost and latency"
     print("\n=== 4. Cost and latency per request ===")
