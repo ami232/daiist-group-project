@@ -6,9 +6,12 @@
 
 | First name | GitHub username | Main areas |
 |---|---|---|
-| Deniz | denizmeten | Integration of the two components, RAG agent, evaluation, monitoring, app |
-| ⟨teammate⟩ | ⟨username⟩ | Vision: YOLOv8s detector `vauban_detect_v3`, its training and metrics, the aircraft database (Vauban-IMINT) |
-| ⟨name⟩ | ⟨username⟩ | ⟨area⟩ |
+| Deniz | denizmeten | RAG integration, application development, evaluation, human grading and monitoring |
+| Yan | xdYanou | YOLO model, computer vision, aircraft database and vision evaluation |
+| Jaime | jaimelbg | evaluation, aircraft database and vision evaluation |
+| Eli | elihomsi | database, vision evaluation, human grading|
+| Matias | MatiasVigueraa | report writing, report review and corrections|
+| Pablo | ptorresieu2022-prog | application development, report, human grading|
 
 ## Log
 
@@ -16,9 +19,12 @@
 
 | Date | Who | What |
 |---|---|---|
-| ⟨date⟩ | ⟨teammate⟩ | Trained `vauban_detect_v3` on MAR20, saved test predictions and metrics, built the aircraft database (Vauban-IMINT repo) |
+| 2026-11-30 | Yan | Development and training of the YOLO model and creation of the aircraft database |
+| 2026-12-01 | Yan | Exporting model weights and predictions |
 | 2026-12-01 | Deniz | Reused the detector: example selection from held-out MAR20 images, precomputed detections, image-level vision evaluation |
 | 2026-12-01 | Deniz | RAG agent over the aircraft database (Gemini), review rule, App and Monitoring tabs |
 | 2026-12-01 | Deniz | Evaluation: cases, retrieval comparison, LLM judge, cost; drift threshold calibration and false-alarm rate |
-| ⟨date⟩ | ⟨who⟩ | Labelled ⟨N⟩ answers in `eval/human_labels.csv` |
-| ⟨date⟩ | ⟨who⟩ | Deployed on Render, presentation |
+| 2026-12-01 | Matias | Report (written with Deniz): consistency checks against the repo and corrections, human labels for the LLM judge (eval/human_labels.csv) |
+| 2026-12-01 | Jaime | Helped with the evaluations and analysis of the results |
+| 2026-12-01 | Pablo | Helped develop the app, the report and the human grading |
+2026-12-01 | Eli | Helped with evaluation results review, revised answer quality and helped potential inconsistencies in the outputs
