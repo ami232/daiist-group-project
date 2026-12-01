@@ -159,11 +159,32 @@ Prompt versions we tested (3 test students, 30 Nov; v3 is the one in use):
 
 ### End to end
 
-*How you wrote `eval/cases.csv` (counts by kind, two examples). Results against the baseline. Where the output is free text: the judge's rubric and your agreement with it on your own labels.*
+As for the cases, eval/cases.csv has 30 cases written by the team: 12 normal (a random sample from the 2016-2017 cohorts, seed 3), 7 hard (students who passed every unit and still dropped out), 6 review (probability between 0.12 and 0.22) and 5 out of scope (free text, name and email, 2nd-year record, impossible age, a text description of a 2nd-year student).
+
+| Kind | Cases | Product | Today's rule |
+|---|---|---|---|
+| normal | 12 | 10 | 7 |
+| hard | 7 | 7 | 4 |
+| review | 6 | 6 | 0 |
+| out of scope | 5 | 5 | 0 |
+| **All** | **30** | **28 (93%)** | **11 (37%)** |
+
+Today's rule matches my expected label in 11 of the 30 cases (37%), almost all of them cases where nothing needed to be done, because it can't send cases to review or refuse invalid inputs. The product matches in 28 (93%), so the gap comes mostly from the cases the old rule cannot handle at all
+
+| Expected decision | Cases | Product | Today's rule |
+|---|---|---|---|
+| no action | 9 | 9 | 9 |
+| review | 12 | 12 | 0 |
+| intervene | 4 | 2 | 2 |
+| refuse | 5 | 5 | 0 |
+
+The product matches my label in 28 of 30 cases against 11 for today's rule. The rule scores zero on review and refusals because it cannot express them, and most of its 11 hits are cases where nothing is needed. The review score is partly by construction, since I labeled with the same band the pipeline uses. The only real test of the agent's choice is the 4 intervene cases: it got 2 right, and the other 2 (normal_09, normal_11) are disagreements with my label that I discuss under Failures. Four cases is too few to draw a conclusion about intervention quality.
+
+Judge: The accuracy is 88%, although that is misleading. I labeled 24 briefs (21 yes, 3 no; 16 from cases.csv, 8 extra). The judge answered yes to all 24. this gives it a Cohen's kappa of 0.00. It missed normal_09, review_05 and extra_04. This means that the judge is too lenient to be trusted alone, so human review of briefs is still needed. Furthermore, only 3 "no" labels make kappa unstable as it caught 0 of the 3 flawed briefs. 
 
 ### Cost and latency
 
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+The committed run cost €0.0297 and 76,287 tokens for 30 cases. Only the 16 at-risk cases call Gemini, so that is about €0.0019 and 4,800 tokens per at-risk student. At approximately 442 students per cohort with about 54% above the threshold, that is roughly 239 × 0.0019 = €0.45 per cohort. As for the latency, the median was about 2.8 seconds on normal and 4.5 seconds on review in the uncached run, with outliers of 20 to 84 seconds. The committed results.csv used the cache, so its latency column is not real.
 
 ## Operations
 
@@ -251,19 +272,44 @@ With the chosen rule, the live app (window of 50) raises a false alarm in 1% of 
 
 ## Failures
 
-*Failed end-to-end cases grouped by cause (which component, or the hand-off between them), with counts, and what you would fix first.*
+Two of the 30 cases failed end to end (`normal_09` and `normal_11`). Reading the 24 labelled briefs adds two more briefs whose decision was right but whose text was not, plus one failure that is not a case: the availability of Gemini.
+
+| Cause | Where | Cases | What happened |
+|---|---|---|---|
+| A describes a record with no exams taken as failed | A → B hand-off | `normal_09` | 0 of 5 units evaluated, but A says "failed 5 of 5" and lists 0 evaluations as protective. B repeated "failed all units". I expected mentoring; B chose tutoring and the unusual-record rule sent the case to a person. |
+| B follows the order of A's factors | A → B hand-off | `normal_11` | The programme was A's top factor (0.62), so B chose career guidance. I expected tutoring because of the 11.83 average and the failed unit (6 of 7 approved). |
+| B writes things that are not in the record | B | `review_05`, `extra_04` | "Balancing other responsibilities" stated as fact; order #6 called the "primary" risk when A ranks it third. |
+| Gemini unavailable | outside the components | 1 to 13 of the 16 at-risk cases per uncached run | Free-tier quota errors (429) and overload (503) made the rules write the plan and send the case to a person. Nothing crashed and nothing reached a tutor unchecked, but those plans are fallbacks, not agent answers. |
+
+By component, of the 3 bad briefs (`normal_09`, `review_05`, `extra_04`), 2 come from B's own wording and 1 is inherited from A's text. `normal_09` is also arguably a mistake in my label: a record with no exams taken should go to a person first, which is what the product did. I counted it as a failure and left the label as written.
+
+What I would fix first is the zero-evaluation record, because it is deterministic and the only error that A causes. A should describe it as "0 of 5 units evaluated (no exams taken)", and the pipeline should send it to a person before calling Gemini, which also saves about 3,700 tokens per case. Second, add a prompt rule to state only facts in the record, and a code check that a rationale does not call a factor main, primary or top unless it is first in A's list; then re-run the 24 labelled briefs. Third, I would not change the prompt because of `normal_11` yet: `cases.csv` has only 4 "intervene" cases, so I would first add 10 to 15 more and see whether programme-before-grades repeats. Trying a stronger model for B on the same briefs would cost roughly €1 per cohort (Gemini 3.5 Flash is about three times the price of Flash-Lite, on about €0.44 per cohort).
 
 ## Decision
 
-*Which cases go to a person: the rule, and how many cases a day that would be. Go / no-go / go with conditions: the conditions, and the evidence behind them.*
+**Which cases go to a person.** A case goes to a tutor for review if (1) A's probability is in the band 0.12–0.22, (2) the agent flags it (low confidence, intervention not eligible or no places left), (3) the record is unusual (no units enrolled or no exams taken), or (4) Gemini did not answer for an at-risk student. Refused inputs go back to whoever entered them.
 
-## Bonus: reinforcement learning
+At about 88 records a day, the band alone (16% of students, one point above our 15% target) is about 14 cases a day, or about 70 per cohort, which is about 23 tutor hours (€700). Flags (2) and (3) come on top. In our set only 1 of the 4 above-band cases was flagged by the agent (`normal_09`), which is too few to estimate a rate, so we expect slightly more than 14 a day and will measure it in the Monitoring tab. Rule (4) is the risk: with Gemini down, all at-risk students (54%) would go to a person, about 48 a day.
 
-*Delete this section if you did not do it. The loop (feedback → reward → update → behaviour), the reward and what it could reward by accident, the exploration strategy and its cost, the evidence from real logs (and which part was simulated), the risks.*
+**Go, with conditions.** We recommend a supervised pilot on the next 1st-semester cohort: the office reads every plan and nothing is sent to a student automatically.
 
-## How to run it
+Evidence:
+- The product costs €96,410 against €210,300 for today's rule on the test cohorts, and stays cheaper when only half or a third of interventions work (€58,540 vs €108,300; €42,800 vs €74,300).
+- Recall is 89% against 69% (Business case).
+- It matches my label in 28 of 30 end-to-end cases against 11 for today's rule, including all 12 review cases and all 5 refusals. Most of the rule's 11 are cases where nothing was needed, and the review score is partly by construction (see End to end).
+- Of the 10 cases in `cases.csv` whose real outcome is Dropout, the product gave an intervention or a review to 5 and today's rule to 1.
 
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
+The weakest assumption, that a tutor always decides correctly on reviewed cases, is worth part of the saving: without the review band the product costs €120,600 instead of €96,410 (Business case), still well below today's €210,300.
+
+| Condition | Evidence | How we check it |
+|---|---|---|
+| Tutors stay the check on every brief | 3 of 24 labelled briefs had statements the record does not support; the judge caught 0 of those 3 (kappa 0.00) | Re-run the 24 labelled briefs after the fixes in Failures |
+| Records with no exams taken go to a person before Gemini is called | `normal_09`: a wrong "failed all units" brief | Test on `normal_09` and one similar record |
+| Gemini on a paid plan, with retries | Between 1 and 13 of the 16 at-risk cases per uncached run fell back to the rules; an outage sends all at-risk students to a person; cost is about €0.4 per cohort | Share sent to a person in Monitoring; re-run failed cases when Gemini returns |
+| Review load measured in the first week | Band is 16% against a 15% target; agent flags are not yet known | If above 20% for the week, narrow the band to 0.12–0.17 (10% reviewed, about €7,000 more over the two test cohorts) |
+| Threshold and band re-fitted for each cohort | The threshold moved between 0.11 and 0.13 in assignment 1; half of the 10 dropouts in `cases.csv` got no action (students who passed every unit) | Re-fit when outcomes are known; read "no action" as "below the risk threshold", not "safe" |
+
+We would stop the pilot if recall on the first real cohort (known only when outcomes arrive) falls below today's 69%.
 
 ## AI use
 
@@ -282,3 +328,8 @@ With the chosen rule, the live app (window of 50) raises a false alarm in 1% of 
   - **Planning and drafts:** it explained the code and the results to me, prepared fact sheets with the numbers for my sections, and corrected the wording and typos of my paragraphs.
   - **Decisions it proposed** that I reviewed and adopted: Gemini 3.1 Flash-Lite as the model, no Gemini call for low-risk students, the eligibility rules (no financial support with a scholarship; mentoring only for students aged 23+ or attending in the evening), priority following A's risk band, unusual records going to review, and the time limits (after Antonio's request).
   - **My own work:** testing each agent version and reviewing its outputs, choosing what to keep, and the text of my report sections (Architecture, Data and Evaluation of component B).
+- **Juan Pablo .** Claude (Anthropic, in the Claude app) was used as a coding assistant.
+  - **Code it wrote:** the end-to-end evaluation script (`evaluate.py`), the LLM judge (`judge.py`) and the script that generated the 8 extra briefs (`make_extra_briefs.py`), plus small helper scripts to build `eval/cases.csv` that I deleted afterwards.
+  - **Analyses it ran:** it explained my results (product vs baseline, real-outcome check, judge agreement and why kappa is unstable) and checked my figures against the output files. The numbers in my sections come from my own runs of `evaluate.py` and `judge.py`.
+  - **Planning and drafts:** it helped with the structure of my report sections and reviewed my drafts against the numbers. It did not decide my labels or conclusions.
+  - **My own work:** sampling and writing the 30 cases, the expected label for each one, the 24 human labels and their comments, reading the results, the Failures and Decision sections, and the text of this report.

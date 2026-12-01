@@ -27,10 +27,10 @@
 | 2026-11-30 | Julián | Component B: Gemini agent (`components/agent.py`) with function calling (eligibility and capacity), structured JSON output, code guardrails (catalogue ids, only A's factors, eligibility, unusual records → review), rule-based fallback when the key is missing or Gemini fails, cache, tokens and €/request |
 | 2026-11-30 | Julián | Prompt iterations v1 → v2 → v3 (`prompts/`): briefs for the tutor, plain rationale, unusual records to review, from 4–6 to 2 Gemini calls per student (≈7,500 → ≈3,600 tokens, ≈€0.0013 per student) |
 | 2026-11-30 | Tomás | REPORT: wrote Business case, Architecture (request walk-through, choice of model, reuse and the removal of gender/nationality/marital status), Data and Components (A) |
-| 2026-11-30 | Juanpi | eval/cases.csv: 30 cases (12 normal, 7 hard, 6 review with the sampling script, 5 out_of_scope written by hand) and my own expected labels |
-| 2026-12-01 | Juanpi | evaluate.py: end-to-end correctness (exact match on the decision/intervention, review and refusals), product vs baseline, real-outcome metrics and Gemini-failure flag; results in eval/results.csv and eval/product_vs_baseline.csv |
-| 2026-12-01 | Juanpi | eval/human_labels.csv: 24 labels written by me (16 briefs from cases.csv, 8 extra briefs generated with a script, in eval/extra_briefs.csv) |
-| 2026-12-01 | Juanpi | judge.py: LLM judge (Gemini) for rationale and brief, agreement with my labels (accuracy 0.88, Cohen's kappa 0.00: the judge is too lenient) in eval/judge_results.csv |
+| 2026-11-30 | Juan Pablo | eval/cases.csv: 30 cases (12 normal, 7 hard, 6 review with the sampling script, 5 out_of_scope written by hand) and my own expected labels |
+| 2026-12-01 | Juan Pablo | evaluate.py: end-to-end correctness (exact match on the decision/intervention, review and refusals), product vs baseline, real-outcome metrics and Gemini-failure flag; results in eval/results.csv and eval/product_vs_baseline.csv |
+| 2026-12-01 | Juan Pablo | eval/human_labels.csv: 24 labels written by me (16 briefs from cases.csv, 8 extra briefs generated with a script, in eval/extra_briefs.csv) |
+| 2026-12-01 | Juan Pablo | judge.py: LLM judge (Gemini) for rationale and brief, agreement with my labels (accuracy 0.88, Cohen's kappa 0.00: the judge is too lenient) in eval/judge_results.csv |
 | 2026-12-01 | Antonio | #10: removed leftover merge-conflict markers from the CONTRIBUTIONS.md log, keeping every row in date order |
 | 2026-12-01 | Antonio | #11: drift alert rule in `monitor.py`: smoothed PSI (+0.5 per bin), alert only when ≥ 2 features exceed, `input_valid` out of PSI with its own refused-input alert (> 20%); false alarms on normal windows from 83% to 1% (window 12) and 71% to 8% (window 20); `drift-demo` passes |
 | 2026-12-01 | Antonio | #12: App tab: student form built from `RECORD_FIELDS`, raw JSON box with `/run` kept as one string, readable outputs with the review banner, 4 example students from the test cohorts, 👍/👎 unlocked after a run; found that `check.py --url` crashes on long JSON inputs |
@@ -41,3 +41,4 @@
 | 2026-12-01 | Julián | Agent time limits for the live app (10 s per Gemini call, no retries, 22 s total, then rules + review), after Antonio's request |
 | 2026-12-01 | Julián | `scripts/evaluate_agent.py`: component B on the 30 cases → `eval/agent_eval.csv`, `eval/agent_metrics.json` (28/30 vs 11/30 for the baseline; 16/16 rationales cite only A's factors) |
 | 2026-12-01 | Julián | REPORT: component B in Data and Evaluation → Components; AI use declaration |
+| 2026-12-01 | Juan Pablo | REPORT.md: my sections (Evaluation: End to end and Cost and latency, Failures, Decision, How to run, AI use), written from my own runs of evaluate.py and judge.py |
