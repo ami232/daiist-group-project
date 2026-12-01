@@ -111,15 +111,32 @@ def retrieval_questions() -> list[tuple[str, str]]:
     return questions
 
 
+def _embeddings_available(queries: list[str]) -> bool:
+    """Embed the queries up front (a few batched calls). False when the daily embedding quota is used up."""
+    try:
+        rag.embed_queries(queries, attempts=4)
+        return True
+    except Exception as error:  # noqa: BLE001
+        if getattr(error, "code", None) != 429:
+            raise
+        print("\nWARNING: Gemini embedding requests are refused (429: quota exhausted). "
+              "Retrieval falls back to TF-IDF for this run.")
+        return False
+
+
 def retrieval_component() -> dict:
     """Records: hit = the expected record, or one with the same name (aliases such as Su-35 / Su-35S), is ranked
     first (hit@1) or in the top 4. Passages: hit = one of the PASSAGES passages retrieved for "the mission and
     role of the <aircraft>" names that aircraft (types the documents never mention cannot score)."""
     questions = retrieval_questions()
     passage_questions = [f"What is the mission and role of the {rag.records()[k]['name']}?" for k in YOLO_TYPES]
-    rag.embed_queries([q for q, _ in questions] + passage_questions)  # a few batched calls, not one per question
+    methods = ["tfidf", "embedding"]
+    if not _embeddings_available([q for q, _ in questions] + passage_questions):
+        methods = ["tfidf"]
     rows, out = [], {"record_questions": len(questions), "passage_questions": len(YOLO_TYPES)}
-    for method in ("tfidf", "embedding"):
+    if "embedding" not in methods:
+        out["embedding"] = "not measured: Gemini embedding quota exhausted for today"
+    for method in methods:
         hits1 = hits4 = 0
         for question, key in questions:
             got = rag.rank_records(question, n=4, method=method)
@@ -231,7 +248,11 @@ def end_to_end() -> tuple[pd.DataFrame, dict]:
         image, question = pipeline.parse(case["input"])
         aircraft = vision.detect(image)["aircraft"] if image else None
         queries += rag.queries_for(question, aircraft)
-    rag.embed_queries(queries)
+    if rag.RETRIEVER == "embedding" and not _embeddings_available(queries):
+        rag.RETRIEVER = "tfidf"
+        pipeline.VERSIONS["retriever"] = pipeline.VERSIONS["retriever"].replace(
+            "embedding (gemini-embedding-001)", "tfidf (no API; embedding quota exhausted)")
+        print("\nThe end-to-end run uses the TF-IDF retriever (see above); results.csv says so per case.")
     rows, judge_cost = [], 0.0
     for i, case in enumerate(cases, 1):
         print(f"  {i}/{len(cases)} {case['id']}", end="\r", flush=True)
