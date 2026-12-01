@@ -121,7 +121,17 @@ The fault model barely reacts to tool wear in these examples: `r03` (wear 214) s
 
 ## Decision
 
-The app suggests human review for `review`, `priority_review`, and `data_review`, including manual fallback when the agent fails. The recorded case set would send 14 of 30 cases to a person versus 4 of 30 with the baseline. Daily reviews require a representative estimate of incoming volume and the share that would be flagged. A production decision and its conditions are pending team confirmation.
+A reading goes to a person whenever the app suggests review, priority_review or data_review. That includes the manual review fallback when Gemini fails. Readings the app keeps in monitor stay in routine monitoring, and invalid inputs are rejected before scoring.
+
+On our 30 cases the app sent 14 readings to a person, while the baseline sent 4. If we assume a plant produces around 200 readings a day with the same mix, that would be about 93 reviews a day with the app and about 27 with the baseline. Our case set was built to include many difficult and faulty readings, so real traffic would contain fewer faults and the true review load would be lower. We would need to measure it in a pilot.
+
+Our decision is to go, but with conditions. The app should not replace the current rule yet. It should run alongside it in a pilot first.
+
+The main reason to go ahead is that the app caught 9 of the 10 readings that needed review, while the baseline caught only 3. The baseline only looks at tool wear, so it misses every heat, power and overstrain failure. A missed review can lead to an unplanned breakdown, which costs far more than a planner spending a few minutes on an extra check.
+
+The app is not ready to run on its own, though. All 5 of its false alarms came from Gemini calls that failed and fell back to review, not from wrong decisions, and Gemini failed on 8 of the 25 valid inputs. Its only missed review, r03, was a tool wear failure at 214 minutes that the fault model scored too low. The final version uses a newer router (v2) that retries failed calls, but we have not yet measured it on the 30 cases. All of our data is also synthetic, so we have not seen how the app behaves with real sensor readings.
+
+We would go ahead under four conditions. First, rerun the 30-case evaluation with the v2 router and confirm that false alarms from API failures go down. Second, add tool wear of 180 minutes or more as an automatic review trigger, so cases like r03 do not depend on the model alone. Third, run a pilot on real plant readings next to the current rule, with planners checking every reading where the two disagree. Fourth, watch the Monitoring tab during the pilot. If the share sent to review stays above 40% or the drift alert fires, the team should pause and find the cause before relying on the app.
 
 ## How to run it
 
