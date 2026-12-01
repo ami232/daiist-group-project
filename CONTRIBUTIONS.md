@@ -9,7 +9,7 @@
 |Ainhoa |Ainhoa-Olaechea | Business case and decision |
 | Jaime | user28273828292388 | Image dataset, Component A (Gemini vision classifier), review rule, evaluation cases |
 | Marcela | mthieu2022-sys | Integration and deployment (app, Render, keys, check.py) |
-| | | |
+| Maria | mariaroman04 | Component B (agentic LLM), synthetic policy, LLM judge and human labels |
 | | | |
 | | | |
 
@@ -37,4 +37,9 @@
 | 2026-12-01 | Marcela, Jaime | Deployed the app on Render from the fork (Blueprint with web service + Postgres logs database), Gemini key only in Render's environment variables |
 | 2026-12-01 | Marcela | Ran check.py and found that the Gemini free tier breaks the drift demo (429 quota per minute, timeouts, disconnects) |
 | 2026-12-01 | Marcela | Added a cache and automatic retry around Component A in pipeline.py: each photo goes to Gemini once (cache/component_a.json), retries on 429/5xx/network errors; check.py now passes (drift alert quiet on normal, fires on shifted) |
+| 2026-12-01 | Maria | Developed Component B (component_b.py) with AI assistance: Gemini function calling with get_policy and get_service_price over synthetic data, prompt b1, token and cost counting, safety-net check and fallback |
+| 2026-12-01 | Maria | Wrote the synthetic policy and service catalogue (knowledge/service_policy.json) |
+| 2026-12-01 | Maria | Connected B to pipeline.py; confidence below 0.6 sends the case to a person (agreed with Jaime and Ainhoa) |
+| 2026-12-01 | Maria | Built the LLM judge and the judge-vs-human agreement computation (judge.py) |
+| 2026-12-01 | Maria | Tested B with the real Gemini API on a Dusty, an Electrical-damage and a low-confidence case |
 | | | |
