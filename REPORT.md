@@ -28,7 +28,7 @@ We do not train anything: Component A is a prompted pretrained model, so the dat
 | Drift reference | 35 | `eval/reference.csv` |
 | Shifted set (darkened or blurred) | 12 | `eval/shifted.csv` |
 
-Known limitations: the export stretches every image to 640×640 (aspect ratio is distorted); one file named `Bird-3` sits in the Physical-Damage folder (label noise) and some Electrical images exist as both .jpg and .png (possible duplicates); the classes are not balanced. Photos are close-ups of solar panels; [CONFIRM after reviewing the 70+35+35+12 images: no people, faces or locations are visible]. The logs store only the label, the confidence and three numeric image features, never the image.
+Known limitations: the export stretches every image to 640×640 (aspect ratio is distorted); one file named `Bird-3` sits in the Physical-Damage folder (label noise) and some Electrical images exist as both .jpg and .png (possible duplicates); the classes are not balanced. We reviewed all 152 images used in this repository. One test photo (a_041) shows a worker's face in profile, and a few show people at a distance, residential roofs or parked cars; none has a readable licence plate or address. Some images carry third-party watermarks, so the dataset's CC BY 4.0 licence may not cover every original image. The app never stores the uploaded image: the logs keep only the label, the confidence and three numeric image features.
 
 ## Evaluation
 
