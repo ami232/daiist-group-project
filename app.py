@@ -116,6 +116,19 @@ DECISIONS = {"intervene": "Offer an intervention", "no_action": "No action", "re
 FACTOR_COLUMNS = ["description", "contribution (log-odds)"]
 
 
+GEMINI_DOWN = ("B: Gemini was unavailable (overloaded, timed out or the API key was rejected), "
+               "so this is a rule-based plan: check it by hand.")
+
+
+def agent_reason(b: dict) -> str:
+    """B's reason for review, one line. A Gemini failure gets a short message; the full error
+    stays in the outputs (Raw outputs accordion) and in the logs."""
+    reason = b.get("review_reason") or ""
+    if b.get("model") == "rules" and reason.startswith("Gemini unavailable"):
+        return GEMINI_DOWN
+    return f"B: {reason or 'the agent asked for a person to check it.'}"
+
+
 def banner(record: dict) -> str:
     """Sent to a person and why, handled automatically, or refused."""
     a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
@@ -128,7 +141,7 @@ def banner(record: dict) -> str:
             reasons.append(f"A's dropout probability ({a['dropout_probability']:.0%}) is in the borderline band "
                            f"{a['threshold']:.2f}–{tabular.REVIEW_UPPER:.2f}.")
         if b.get("needs_review"):
-            reasons.append(f"B: {b.get('review_reason') or 'the agent asked for a person to check it.'}")
+            reasons.append(agent_reason(b))
         return "### ⚠️ Sent to a person for review\n" + "\n".join(f"- {r}" for r in reasons or ["review requested."])
     return "### ✅ Handled automatically\nNo review needed: the plan below can go to the tutor as it is."
 
