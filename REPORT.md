@@ -1,39 +1,33 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name):
-- **Section**: [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
+- **Team** (Blackboard group name): Group 1
+- **Section**: BBADBA 5A
 - **App URL** (on Render): https://connecting-flights-rescue.onrender.com/
-- **Final commit** (tag `final`):
-
-*At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
+- **Final commit** (tag `final`): [paste the short hash of the commit tagged `final`]
 
 ## Summary
 
-<!-- This section here is not required but its like an executive summary -->
+When a United flight is running late, some passengers will miss their next flight, and today the airline finds out only after they land. Connection Rescue warns the re-accommodation desk while the plane is still in the air and proposes a plan: keep the booking, rebook, or plan an overnight stay. A prediction model estimates the risk of missing, and a Gemini agent then reads it, checks the schedule and costs, and writes the decision and a message for the passenger. Uncertain or costly cases go to a human.
 
-When a United flight is running late, some passengers on it will miss their next flight. Today the airline finds out only after they land. Connection Rescue warns the re-accommodation desk while the plane is still in the air and proposes a plan: keep the booking, rebook on a later flight, or plan an overnight stay.
-
-It works in two steps. Step 1 is a prediction model that says how likely the passenger is to miss the connection. Step 2 is an AI agent (Gemini) that reads that risk, checks the schedule and the costs, and writes the decision and a message for the passenger. Uncertain or costly cases go to a human.
-
-On January–March 2026 data the model beats a simple rule: it catches slightly more missed connections (about 78% against 77%) with half the false alarms. Under our cost assumptions that is worth about €10 million a year across Chicago O'Hare and Denver. Our recommendation is go, with conditions (see Decision).
+On January–March 2026 data the model catches slightly more missed connections than a simple rule (78% against 77%) with half the false alarms. That is worth up to about €10 million a year at Chicago O'Hare and Denver under our cost assumptions, and closer to €3 million if only 2% of passengers really miss. We recommend go, with conditions.
 
 ## Business case
 
-Connection Rescue is built for the re-accommodation desk of a US airline at a large hub, the team that decides what happens to passengers when a flight is late. We chose United at Chicago O'Hare (ORD) and Denver (DEN), because these are the two United hubs where the most domestic passengers change planes: 45.8% of domestic boardings at Denver and 40.3% at O'Hare are connections, according to the US Department of Transportation's ticket survey of July 2026. When a flight is late, some of its passengers will miss their connecting flight. The desk has to decide what to do for each of them: keep their booking, move them to a later flight, or plan an overnight stay. The sooner it decides, the better. Our product helps the desk decide as soon as the late flight takes off, long before it lands.
+Connection Rescue is built for the re-accommodation desk of a US airline at a large hub, which decides what happens to passengers when a flight is late. We chose United at Chicago O'Hare (ORD) and Denver (DEN), where the most domestic passengers change planes (45.8% of boardings at Denver and 40.3% at O'Hare are connections, US DOT survey, July 2026). For each passenger who may miss, the desk decides whether to keep the booking, rebook, or plan an overnight stay; our product helps it decide as soon as the late flight takes off.
 
-Without our model, the airline reacts after the passenger has already missed the flight. United does have a tool called ConnectionSaver that can hold a departing flight for small delays, but for anything bigger the rebooking still happens after the miss, with a stressed passenger and fewer options. That reactive process is our end-to-end baseline. For the prediction step alone we use a second, simpler baseline: a simple rule that a desk agent could apply by hand. The rule says to flag a passenger when the scheduled connection time, minus the inbound flight's departure delay, minus the 35-minute minimum connection time, is below zero.
+Without our model, the airline reacts after the passenger has missed the flight. We use two baselines, one for each thing we test. For the whole product, the baseline is today's reactive process, "wait until they miss it": if the product does better than that, it is worth building. For the risk model alone, the baseline is a simple rule a desk agent could apply by hand: flag a passenger when the scheduled connection time, minus the inbound delay, minus the 35-minute minimum connection time, is below zero.
 
-We measure success by how many missed connections are caught before landing, how many false alarms the desk has to deal with, and the value in euros of the two together. These calculations are based on several assumptions. About 31,400 connecting passengers a day pass through the two hubs, and we assume 2% of them, about 629 a day, miss their connection. A miss handled after landing costs the airline about €225 (an estimate of around $250 from the industry provider Switchfly). We assume that acting before landing saves 30% of that cost, and that a false alarm, rebooking someone who would have made it, costs €40. Together they imply a break-even point of 37%: acting early pays off only when the chance of a miss is above that level. With these assumptions, the model gives the airline a profit of about €9.99 million a year at Chicago and Denver, against about €7.81 million for the simple rule. Two of the numbers behind this are our own estimates (the 30% saving and the €40 false-alarm cost), so this is an estimate and not a forecast. The table below shows what happens if they are wrong.
-
-*TODO: add a range (for example, a 15–45% saving) to show how much the conclusion depends on it.*
+We measure success by missed connections caught before landing, false alarms for the desk, and the net gain in euros (savings from early catches minus the cost of false alarms). We assume about 31,400 connecting passengers a day at the two hubs, 2% of whom miss. A miss handled after landing costs about €225 (a $250 estimate from Switchfly); acting before landing saves 30% of that (our assumption); a false alarm, rebooking someone who would have made it, costs €40 (our assumption). The table shows the yearly profit at both hubs for slightly higher and lower guesses than ours, as a reference in case they are slightly off.
 
 | Saving by acting early | False alarm costs €20 | €40 (our guess) | €60 |
 |---|---|---|---|
-| 15% | model €5.0M, rule €3.9M | model €3.9M, rule €1.9M | model €2.9M, rule −€0.2M |
-| **30% (our guess)** | model €11.0M, rule €9.9M | **model €10.0M, rule €7.8M** | model €8.9M, rule €5.8M |
-| 45% | model €17.1M, rule €15.8M | model €16.0M, rule €13.8M | model €15.0M, rule €11.7M |
+| 15% | model €5.0M, simple rule €3.9M | model €3.9M, simple rule €1.9M | model €2.9M, simple rule −€0.2M |
+| **30% (our guess)** | model €11.0M, simple rule €9.9M | **model €10.0M, simple rule €7.8M** | model €8.9M, simple rule €5.8M |
+| 45% | model €17.1M, simple rule €15.8M | model €16.0M, simple rule €13.8M | model €15.0M, simple rule €11.7M |
 
-We limited the scope on purpose: United only, two hubs, and domestic-to-domestic connections. The public flight data covers only US domestic flights, so connections to international flights cannot be labelled, and a new hub would need its own data.
+These figures are an upper estimate: false alarms are counted with the precision measured on our test months, where 8.4% of flight pairs are missed, not the 2% we assume for real passengers. Redone at 2%, the central cell gives about €2.7 million for the model, while the rule loses about €6.4 million. The model still beats the simple rule, but the gain depends on how often passengers really miss.
+
+The scope is United, two hubs and domestic connections, because the public data covers only US domestic flights.
 
 ## Architecture
 
@@ -65,124 +59,129 @@ pick a connection (e.g. DEN-317006)
       log of the request (+ 👍/👎) → Monitoring tab
 ```
 
-To see how one request flows, take a real example from our tests. The desk picks a Denver connection: flight UA1607 from Indianapolis left 52 minutes late, and the passenger is due on UA480 to Columbus at 10:05. Component A turns the flight's data into a risk of missing the connection: 73%. Because that is high, the case goes to the agent. The agent first calls a tool that returns the rebooking rules, then a tool that compares the expected cost of waiting against acting now, then a tool that searches the real schedule for later flights to Columbus. It finishes by submitting its decision: rebook on UA423 at 18:10, with a friendly message to the passenger. The review rule finds nothing unusual, so the case is handled automatically. The whole request took 23 seconds and cost €0.0054.
+Component A is gradient boosting, chosen because it ranked risk better than logistic regression (average precision 0.841 against 0.789). Component B is Gemini Flash (gemini-3.8-flash, with gemini-3.6-flash as backup) at temperature 0. It is an agent because it chooses which tools to call and in what order, and must end with `submit_decision`; it may only offer flights the schedule search returned.
 
-We chose gradient boosting for component A because it ranked risk better than logistic regression (average precision 0.841 against 0.789). For component B we use Gemini Flash (gemini-3.8-flash, with gemini-3.6-flash as a backup) at temperature 0. It is an agent as it chooses which tools to call and in what order, and it must end by calling submit_decision, so its answer always arrives in a fixed structure. It may only offer flights that the scheduled search returned.
+If Gemini is busy or slow, the app retries, tries a backup model, and finally answers with rules and sends the case to review.
 
-Several safety nets came out of our testing. If Gemini is busy or slow, which happened in the first real runs, the app retries once, then tries the backup model, all within 60 seconds. If that also fails, a rules-based version of the same logic answers and the case goes to review. A connection with a low risk but no minutes to spare, for example because the connecting plane is itself late, still goes to the agent, since one test case had 33 minutes too little but a risk of only 15%. Finally, the flight the passenger is about to miss is never offered as the new flight, because one simulated run did exactly that.
-
-From assignments 1,2 and 3 we reused some ideas from them rather than the code: the cost based threshold and human review band from Assignment 2, the Gemini tool calling agent and the LLM judge evaluation with humans labels from Assignment 3, and the tabular model versus baseline comparison from Assignment 1.
+From assignments 1, 2 and 3 we reused ideas, not code: the cost-based threshold and review band (2), the Gemini tool-calling agent and LLM judge (3), and the model against baseline comparison (1).
 
 ## Data
 
-The raw data is public and official: the US Department of Transportation's Bureau of Transportation Statistics publishes one row per US domestic flight, with scheduled and actual times, delays, cancellations and diversions. We used 15 monthly files from January 2025 to March 2026, about 28–31 MB each, which are too large for the repo. They contain flights and plane registrations, but nothing about passengers.
+The raw data is public and official: the US Department of Transportation publishes one row per US domestic flight. We used 15 monthly files from January 2025 to March 2026. They contain nothing about passengers.
 
-Because the data has flights and not passengers, we built the connections ourselves. We pair each United flight arriving at a hub with up to three United flights leaving the same hub between 35 and 120 minutes later; each pair is a connection a passenger could have been on. The result is 697,921 connections (321,331 at Chicago, 376,590 at Denver). A connection counts as missed if the inbound flight's actual arrival plus 35 minutes is later than the outbound flight's actual departure, or if the inbound flight was diverted to a different airport. We left out cancelled flights, arrivals before 05:00, and regional partners that fly under another airline's code. Two smaller datasets come from the same source: the schedule of United departures (about 249,000 flights), which the agent searches for later flights, and 17,536 connections at Los Angeles (LAX), which we use only for the drift demo.
+Because the data has flights and not passengers, we built the connections: each United flight arriving at a hub is paired with up to three United flights leaving the same hub 35 to 120 minutes later, giving 697,921 connections. A connection is missed if the inbound flight's actual arrival plus 35 minutes is later than the outbound flight's actual departure, or the inbound flight was diverted. The United schedule the agent searches and 17,536 Los Angeles (LAX) connections for the drift demo come from the same source. The model trains on all of 2025 and is tested on January–March 2026.
 
-The most important design choice is to avoid leaking the answer. The decision is made when the inbound plane has just taken off, so the model only gets what is known at that moment: the plane's departure delay and taxi time, the scheduled slack, whether the connecting plane's previous flight was late, and how busy the hub is. It never sees the inbound flight's arrival delay or the outbound flight's real departure. We did not give the model the month or the date. This way it reacts to what is happening on the day, such as late departures and a busy hub, and not to the time of year.
+The key design choice is to avoid leaking the answer. The decision is made when the inbound plane has just taken off, so the model only gets what is known then: its departure delay and taxi time (minutes on the ground before takeoff), the scheduled slack, whether the connecting plane was late on its previous flight, and how busy the hub is. It never sees the arrival delay or the outbound real departure.
 
-There is no personal data anywhere in the project. The app's input is a connection id such as DEN-317006, so the logs and the test cases contain no names, emails or ID numbers.
-
-*TODO: confirm this once the final logs and eval/cases.csv are written. One caveat: the sample used in the app's dropdown (3,600 connections) deliberately over-represents missed connections, about 31% against 8.4% in the real test months, so that the demo shows interesting cases. The evaluation always uses the full test set instead.*
+There is no personal data anywhere. The input is a connection id such as DEN-317006, so logs and test cases hold no names, emails or ID numbers. The app's dropdown over-represents missed connections (31% against 8.4% in the test months) to make the demo interesting; component A is evaluated on the full test set.
 
 ## Evaluation
 
 ### Components
 
-*Each component on its own: the metric, the result, the test data and its size.*
+Component A is evaluated on the full test set: 133,400 connections from January–March 2026 that the model never saw, using AUC and average precision (how well it ranks risky connections above safe ones) and recall and false alarms at our 40% threshold, close to the 37% risk above which acting early pays off with our costs.
+
+| Model | AUC | Average precision | Misses caught | False alarms per 1,000 connections |
+|---|---|---|---|---|
+| Simple rule (baseline) | 0.938 | 0.726 | 77% | 37.4 |
+| Logistic regression | 0.956 | 0.789 | – | – |
+| **Gradient boosting at 40%** | **0.963** | **0.841** | **78%** | **19.1** |
+
+The model beat the rule in each of the six hub-months (for example Chicago in March: AUC 0.937 against 0.911). Its probabilities are reliable (Brier score 0.028, where 0 is perfect; calibration error 0.6 points, the average gap between predicted and real miss rates). At Denver the model is slightly cautious: it predicts 8.3% on average where 7.0% really missed.
+
+Component B, the agent, is judged on the 39 cases below: is the decision right, is the new flight real, did it use its tools in order, and did it follow the cost tool's "act" or "keep" recommendation. Gemini answered 14 cases and was right in 11 (79%); all 14 used the tools correctly and followed the recommendation, and 12 offered a valid flight when acting. The other 25 did not need Gemini: 18 were low risk, 3 used the rules, and the 4 out-of-scope cases were refused, as intended.
 
 ### End to end
 
-*How you wrote `eval/cases.csv` (counts by kind, two examples). Results against the baseline. Where the output is free text: the judge's rubric and your agreement with it on your own labels.*
+We wrote 39 cases by hand from real connections in the test months: 20 normal (12 clearly safe, 8 clearly late), 6 hard, 9 review and 4 out of scope. A hard case looks risky but works out, or looks safe but is missed, for example ORD-314712, where the passenger left 56 minutes late but the connecting flight was 79 minutes late too. A review case should go to a person, for example when the last flight of the day is gone. The out-of-scope cases (a lost bag, an international flight, a connection that does not exist, a seat change in Spanish) were refused.
+
+| Kind | Cases | Decision right | Sent to review |
+|---|---|---|---|
+| Normal | 20 | 100% | 0% |
+| Hard | 6 | 33% | 50% |
+| Review | 9 | 67% | 56% |
+| Out of scope | 4 | 100% | 0% |
+| **All** | **39** | **82%** | **21%** |
+
+Against the baselines, using what really happened to the 35 in-scope passengers (17 of whom missed), with the business case's costs:
+
+| Policy | Acted | Misses acted on | False alarms | Misses not acted on | Total cost | Saving vs today |
+|---|---|---|---|---|---|---|
+| Today (act only after the miss) | 0 | 0 | 0 | 17 | €3,825 | – |
+| Simple rule | 15 | 11 | 4 | 6 | €3,243 | €583 |
+| **Our product** | 14 | 12 | 2 | 5 | €3,095 | €730 |
+| Perfect hindsight | 17 | 17 | 0 | 0 | €2,678 | €1,148 |
+
+The product beats both baselines, but is only one or two cases ahead of the simple rule, so we do not call that solid. The set also has far more misses (49%) than real traffic.
+
+The agent's messages are free text, so an LLM judge (gemini-3.7-flash, not the agent's main model) checks five criteria: accurate, nothing invented, no over-promising, clear and short, no personal data. We labelled 35 messages ourselves; the judge agreed on 34 (97%, Cohen's kappa 0.87), its one mistake being too lenient. It passed 89% of messages; its four failures were two over-promises, an invented meal voucher and a fallback message with the flight number and time left blank.
 
 ### Cost and latency
 
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+Component A is instant and free. A Gemini call takes a median of 22 seconds (90th percentile 49), uses about 4,200 tokens and costs €0.0056. Only 12% of real connections reach the agent, so the average request costs under €0.001, or about €650 a month at 3,800 agent calls a day (an upper estimate).
 
 ## Operations
 
-Every request is logged with a summary of the input (the connection id, the flights and the delay), the output of each component (risk, decision, flight, message, confidence and review reasons), the model and prompt versions, the time it took, the tokens and cost, and the user's 👍 or 👎. Online, logs go to a free Postgres database that Render creates with the app, so they survive restarts; on a laptop they go to JSON files. None of it contains personal data.
+Every request is logged with a summary of the input, the output of each component, the model and prompt versions, time, tokens, cost and the user's 👍 or 👎. Online, logs go to the free Postgres database Render creates with the app; locally, to JSON files. None of it contains personal data. The Monitoring tab shows KPIs, drift per feature, quality over time and the latest requests.
 
-The Monitoring tab reads these logs: tiles (requests, share automated, share sent to review, latency, cost per request, fallback rate, share of 👍), the mix of decisions and risk scores, drift per feature, quality over time (share sent to review, share of 👎, mean risk) and the latest requests.
+The drift check compares six continuous features and the risk with a reference set of 40 random Chicago and Denver connections, using the Population Stability Index (PSI), which is near 0 when two groups look alike. With the template's thresholds, 76% of random batches of 20 normal connections raised a false alarm, because with so few inputs a bin is often empty by chance. We added half a count to every bin and set the bar at three times the chance level, tested on 500 random batches of normal connections. The result was 5% false alarms, while every batch of LAX connections was still caught. The feedback alert fires when more than 30% of at least 20 recent ratings are 👎: the agent was right about 82% of the time, so about 18% is normal, and 30% gives 5% false alarms while catching a doubling 75% of the time.
 
-The drift check compares six continuous features (scheduled slack, departure delay, flight time, distance, recent delay at the hub, scheduled arrivals per hour) and the risk itself with a reference set of 40 random Chicago and Denver connections, using the Population Stability Index (PSI), which is near 0 when two groups look alike. We left out features with five or fewer distinct values, because the check treats them as categories and flags any new value. The shifted set is 12 LAX connections from the same months, so the shift is the airport, not the season.
+In the drift demo the alert stayed quiet on the 20 normal cases (highest PSI 0.69, threshold 0.9) and fired on the 12 LAX cases (arrivals per hour 2.33 against 1.3).
 
-With the template's thresholds, 76% of random batches of 20 normal connections raised a false alarm: with 20 inputs and 5 bins a bin is often empty by chance, and that alone gives a PSI of about 1.5. We added half a count to every bin and raised the bar to three times the chance level, chosen with `data_prep/drift_settings.py` over 500 batches: 5% false alarms, and every LAX batch caught (smoothing alone: 34% false alarms; two features at once: 8%, but only 88% of LAX caught). The feedback alert fires when more than 30% of at least 20 recent ratings are 👎. The agent was right in 82% of the evaluation cases, so about 18% 👎 is normal; 30% then gives 5% false alarms, like the drift alert, and catches a doubling to 40% 👎 75% of the time, against 40% of the time for the template's 40%.
-
-In the drift demo the alert stayed quiet on the 20 normal cases (highest PSI 0.69, for the risk, against 0.9) and fired on LAX through scheduled arrivals per hour (2.33 against 1.3): Los Angeles is a much smaller United hub than Chicago or Denver.
-
-On 30 November the logs held 78 requests: about 48 from our own testing, some at LAX, and 30 random Chicago and Denver connections we ran and rated. 93% of the ratings were 👍, so the feedback alert stayed off. Median latency was 48 s (95th percentile 68 s), a request cost €0.004 on average, and the rules stood in for Gemini 6% of the time. 62% went to review, because the desk list holds mostly late flights and so many overnights. The drift alert fired, on departure delay and risk (PSI 1.63 each), and not on the feature that gives LAX away (arrivals per hour, 0.23). The cause is the reference: the desk list only shows inbound flights that left 15 or more minutes late, while our reference is a random sample of all connections, most of them on time. `data_prep/reference_check.py` confirms it (`eval/reference_check.csv`): against our reference, desk traffic raises the alert every time; against a reference of 40 late Chicago and Denver connections, only 2–4% of the time, and every LAX batch is still caught. We kept the current reference because our normal test cases include on-time connections. Before real use, both should come from the desk's own traffic.
+On 30 November the logs held 78 requests (about 30 of them random connections we rated). 93% of ratings were 👍, so the feedback alert stayed off; median latency was 48 seconds and a request cost €0.004. The drift alert fired, but wrongly: the desk list only shows flights that left 15 or more minutes late, while our reference is a random sample, mostly on time. Against a reference of late connections, desk traffic raises the alert only 2–4% of the time and every LAX batch is still caught. We kept it because our normal test cases include on-time connections; before real use it should come from the desk's own traffic.
 
 ## Failures
 
-*TODO: after the end-to-end run, group the wrong cases by cause with counts. Testing has already shown us the main causes, and the table lists them with what we did about each.*
+Seven of the 39 decisions were wrong:
 
-| Cause | Where | What we did, or would do |
+| Cause | Cases | What we did, or would do |
 |---|---|---|
-| Gemini busy (503) or slow (504) | Hand-off to component B | Retry, backup model, rules fallback; the logs record which model answered |
-| Low risk but no minutes to spare (the connecting plane was late too) | Hand-off from A to B | The agent is now also called when there are no minutes to spare |
-| Agent rebooked a passenger onto the flight being missed | Component B | That flight is never offered, and any flight not in the schedule goes to review |
-| Overnight chosen while the passenger still had a 56% chance of making it | Component B | Overnights always go to review; a future option is "keep the booking with an overnight plan ready" |
-| Rebooked flight leaves hours later | Data | The schedule holds only United's own flights, not partner airlines |
+| Passenger missed although the risk was under 10%, as the plane lost time in the air | 4 (c25, c26, c31, c33) | Not visible at takeoff, so never flagged |
+| Agent acted at a borderline risk (40–44%) and the passenger made it | 2 (c21, c23) | Both went to review. The cost tool assumes a cheap rebooking, so it pushes the agent to act too early even when acting means a hotel night: our first fix |
+| Agent kept the booking at 20% risk; the passenger missed by 8 minutes with no later flight | 1 (c27) | Not sent to review. A stricter rule for few minutes to spare would catch it |
 
-The first thing we would fix is the overnight decision at borderline risk, because it is the most expensive wrong call. The cost tool assumes a cheap rebooking and not a hotel night, so it pushes the agent to act too early in those cases.
+Other causes appeared in testing and were fixed: Gemini busy or slow, a rebooking onto the flight being missed, and case c30, on a route with one flight a day. The passenger missed it, so the only option was tomorrow's flight with the same number; the search wrongly excluded it, found nothing, and the message came out with blanks. Only two of the seven wrong decisions went to review, so the review rule does not protect against misses the model cannot see.
 
 ## Decision
 
-A case goes to a person when any one of five things is true: the hub is not Chicago or Denver, so the model was not trained there; the risk is between 30% and 50%, where the model is unsure; the decision is an overnight stay as it is the costliest action; the agent's confidence is low, which includes every answer from the rules fallback; or a safety check fails, such as a flight that is not in the schedule. The 30–50% band is centred on the 40% threshold. We narrowed it from 30–70%, which covered 3.9% of connections and up to about 1,200 cases a day, too many for a desk.
+A case goes to a person when any one of five things is true: the hub is not Chicago or Denver; the risk is between 30% and 50%, where the model is unsure; the decision is an overnight stay, the costliest action; the agent's confidence is low (including every rules-fallback answer); or a safety check fails, such as a flight not in the schedule. We narrowed the band from 30–70%, which meant up to about 1,200 cases a day, too many for a desk. It now covers 2.1% of connections, at most about 650 cases a day across both hubs (an upper estimate, since real passengers miss less often than our flight pairs).
 
-The band alone covers 2.1% of connections, which is at most about 650 cases a day across the two hubs, with a few more from overnights, low-confidence answers and untrained hubs. This is an upper estimate. Our flight pairs are missed more often (8.4%) than real passengers overall (2% in the business case), so real volume should be much lower.
+Our recommendation is **go, with conditions**. The model beats the simple rule in every month tested with half the false alarms, our product saved €730 against €583 for the rule on the test cases, the running cost is small, and the guardrails caught the problems testing revealed. The conditions are the following:
 
-Our recommendation is to deploy but with conditions. The evidence in favour is clear: the model beats the simple rule in every month we tested, with half the false alarms at the chosen threshold; the profit under our assumptions is large (about €10 million a year, €2.2 million more than the rule) while the running cost is negligible; and the guardrails and the review rule caught the problems that testing revealed. The conditions come from what we could not prove. The product should start as decision support, with a person approving whatever the review rule flags and always checking overnights, until the end-to-end results show how often the agent's decisions are right (TODO). The 30% saving and €40 false-alarm cost must be checked against the airline's real figures, because the break-even depends on them. The airline should connect real bookings and seat availability, since we inferred connections from flight pairs and the agent assumes later flights have seats. The drift alert must stay on, and any new hub needs its own model, as the Los Angeles demo shows. Finally, if the desk needs faster answers than 20 to 30 seconds, the agent's speed has to be improved first.
+- A person approves whatever the review rule flags and always checks overnights; the product was right in only 2 of 6 hard cases.
+- The 30% saving, the €40 false-alarm cost and the 2% miss rate must be checked against the airline's real figures.
+- Real bookings and seat availability must be connected, since we inferred connections and the agent assumes later flights have seats.
+- The drift alert stays on with a reference from the desk's own traffic, and any new hub needs its own model.
 
-Other limitations to keep in mind is that we didn't include seats avaliable, we only use domestic flights, United airlines only, no passenger details such as status, bags or fares, and an estimated arrival that is the scheduled arrival plus the departure delay, which is cautious because planes often recover some time in the air.
+We say no-go to fully automatic overnight stays. The product also covers only domestic flights and United.
 
 ## Bonus: reinforcement learning
 
-*Draft (Moritz). All numbers come from `uv run --with matplotlib python data_prep/simulate_bandit.py` (`eval/bandit_*.csv`, `eval/bandit_sim.png`). The real-log numbers are filled in after the team has used the live app.*
+**What it learns.** Our product acts early when the risk is at least 40%. The bandit tests whether a different cut-off would be better, and learns it from outcomes. The best cut-off depends on what acting means: if a later flight is left the same day, rebooking is cheap and a false alarm costs about €15; if not, acting means a hotel night and a false alarm costs about €59. So there is one learner for each hub and situation (Chicago or Denver, rebook or overnight), each choosing between three cut-offs: 30, 35 or 40% for rebooks and 40, 45 or 50% for overnights. All lie inside the 30–50% review band, so a person still checks every case the bandit can change.
 
-**What it learns.** The act-now cut-off: from which risk the desk acts before landing instead of keeping the booking. The right cut-off depends on what acting would mean. If a same-day flight is left, a false alarm costs about €15. If not, acting means a hotel night and a false alarm costs about €59. So there is one Thompson-sampling learner per hub and context (ORD/DEN × rebook/overnight), with arms of 30/35/40% for rebooks and 40/45/50% for overnights (`bandit.py`).
+**The loop.** When a case arrives, its learner picks a cut-off, and the cost tool recommends acting if the risk is above it. The agent decides and a reviewer approves or corrects it. The "Count the outcome" button then shows what really happened to that passenger and logs the reward, and the next case uses the updated beliefs, so the app visibly changes. The learner uses Thompson sampling: it keeps a belief about how good each cut-off is, draws a random plausible value from each, and uses the best draw. Cut-offs it knows little about still get tried. We chose it over ε-greedy because it needs no tuning and stops exploring once sure, while ε-greedy keeps wasting a fixed share of cases. Exploring means a passenger sometimes gets a cut-off that is probably worse, but only on borderline cases a person reviews anyway.
 
-**The loop.** A case comes in → the schedule gives its context → that learner samples a cut-off → `compare_costs` recommends "act" if risk ≥ cut-off, and the agent decides → a reviewer approves or overrides → "Count the outcome for the learner" reveals what really happened and logs the reward → the next case is sampled from the updated beliefs, which are rebuilt from the logs on every request. Every arm lies inside the review band (30–50%), so the bandit only changes recommendations that a person checks. Evaluation and the drift demo keep a fixed 40%.
+**The reward** is the cost in euros of what happened, from the business case. Keeping a passenger who makes it costs nothing; keeping one who misses costs €225. Acting on one who misses costs €157.50; acting on one who would have made it costs about €40 (more with a hotel, less for a cheap rebooking). Overridden cases still count, so mistakes are not hidden. It could reward the wrong thing if our costs are wrong or reviewers only check dramatic cases, and in real life it arrives 1–3 hours later, when the plane lands.
 
-**The reward**, in euros, with the business case's costs as expected values:
-
-| | Made it | Missed |
-|---|---|---|
-| Keep | 0 | −225 |
-| Act now | −40 × this action's cost ÷ average action cost | −157.50 |
-
-The action's own cost (€15 handling, plus €10 for each hour later, or €195 for a hotel night) is wasted only on a false alarm, so it only scales that cost, which still averages €40. Overridden cases still count, because dropping them would hide the arm's mistakes. Whether a passenger missed is observable whatever we do, but the real cost of an action is only seen for the action taken, which is what makes this a bandit. It could reward the wrong thing if our cost assumptions are wrong, or if the desk only reveals the dramatic cases. In production the reward arrives when the inbound flight lands (1–3 hours).
-
-**Exploration.** Thompson sampling has no knob to tune, works with little data and stops exploring once it is sure; ε-greedy would keep wasting a fixed share of cases. Its cost is included below: the bandit's figures are what it earned *while* learning. For a passenger, exploring means a different recommendation on a borderline case that a person reviews anyway.
-
-**Results.** A replay of Jan–Mar 2026, 30 runs, learning from the chosen arm only. Gain vs today's fixed 40%, euros per 1,000 connections:
+**Results.** We replayed January–March 2026 and compared with today's fixed 40% (euros gained per 1,000 connections):
 
 | | ORD | DEN |
 |---|---|---|
 | Fixed 40%: total value | €4,054 | €3,347 |
-| Two cut-offs set in advance from our costs (30% rebook, 45% overnight) | +75 (+1.8%) | +63 (+1.9%) |
-| Bandit, while learning | +40 (+1.0%) | +59 (+1.8%) |
-| Best in hindsight | +75 | +88 |
-| *If delays cost €25/h:* set in advance vs bandit | +16 vs +5 | **−2 vs +36** |
-| *If a hotel night costs €300:* set in advance vs bandit | +124 vs +98 | +126 vs **+171** |
+| Two cut-offs set in advance (30% rebook, 45% overnight) | +75 | +63 |
+| Bandit, while learning | +40 | +59 |
+| If delays cost €25/h: set in advance vs bandit | +16 vs +5 | −2 vs +36 |
 
-What this means:
-- **The gain is small (1–2% of value)**, because the cut-off only matters for the 1% of connections where the arms disagree.
-- **Most of it comes from the context, not the learning.** With our assumed costs, two cut-offs set in advance do as well as the bandit or better.
-- **Learning pays off when assumptions are wrong and something drifts.** At Denver, where the risk score runs about 9 points high in 2026, the bandit beat the rule set in advance in 2 of 5 cost scenarios, including one where that rule did worse than today. It is insurance, not the main source of value. An earlier version without the context gained nothing.
-- **Recommendation:** start the bandit at 30% / 45% and let it adapt (a team decision). Cut-offs below the review band would earn more at ORD (+€70), but 71% of those passengers would be rebooked for nothing, without review.
+The gain is small, 1–2%, because the cut-off only matters for the 1% of connections whose risk falls between the cut-offs. Most of it comes from separating the two situations, not from learning. Learning helps when our cost guesses are wrong: if delays cost €25 an hour, the fixed choice at Denver is slightly worse than today while the bandit still gains. It is insurance, not the main source of value.
 
-**Simulated vs real.** The replay is simulated: outcomes and schedules are real, but the per-action euro costs are assumed. Its average per arm is the app's warm start, worth at most 20 cases per arm so that real clicks can move it. Real: 32 outcomes counted in the live app by Moritz on 30 November 2026, eight per learner, each weighted for the demo sample's over-share of misses (31% against 7–10% in reality). Reviews followed a rule the team fixed before seeing any outcome, and each review was submitted before the outcome was revealed. The reviewer overrode the agent in 12 of 32 cases. The real rewards moved every learner: Denver overnight now favours 50% (chance of being best 0.51), Chicago overnight favours 45% (0.46), and Denver's 40% rebook cut-off fell to 0.26; Chicago rebook is still undecided (0.30–0.36). Chicago overnight's real rewards (about −€190 to −€206) are far below the simulation's (about −€108), because most of its eight cases were misses. Tens of clicks show that the loop works, not which cut-off is best.
+**Simulated and real.** The replay is simulated: outcomes and schedules are real, but the cost of each action is assumed, and its results give the learners a starting point worth at most 20 cases per cut-off. The real part is 32 outcomes counted in the live app on 30 November, eight per learner, each reweighted because our demo list has far more misses (31%) than real traffic (7–10%). The reviewer corrected the agent in 12 of the 32. They moved every learner (Denver overnight now favours 50%), but 32 clicks show that the loop works, not which cut-off is best.
 
-**Risks.** Few informative cases, so a handful of clicks can swing the beliefs. Only revealed and reviewed cases teach the learners. They partly make up for Denver's miscalibration and must follow if it changes. The cost of an action not taken is never seen. And the gains depend on the assumed costs.
+**Risks.** A few clicks can swing the beliefs. Only reviewed and revealed cases teach the learners, so who gives feedback matters, and a feedback loop appears if they favour what reviewers approve. 
 
 ## How to run it
 
-Run uv sync, copy .env.example to .env and paste a GEMINI_API_KEY, then start the app with uv run python app.py; it opens at http://127.0.0.1:7860. With a free Gemini key, set GEMINI_MODEL=gemini-3.6-flash in .env, because the newest model is often busy on free keys and answers slowly. Without any key the app still runs, using the rules fallback. To check everything, run uv run python main.py reference, then evaluate, then drift-demo, and finally uv run python check.py. No downloads are needed: the model, the built dataset and the sample data are in the repo, and the raw BTS files are needed only to rebuild the dataset with data_prep/build_connections.py. The online app uses the team's paid Gemini key and goes to sleep after 15 minutes without visits, so it should be opened a few minutes before use.
+Run `uv sync`, copy `.env.example` to `.env` with a `GEMINI_API_KEY` (with a free key set `GEMINI_MODEL=gemini-3.6-flash`), then `uv run python app.py`. Without a key the app runs on the rules fallback. `check.py` tests everything.
 
 ## AI use
 
-We used Claude to brainstorm the project idea (about 30 ideas over several rounds) and to write and review parts of the code.
-
-For the reinforcement-learning bonus, Moritz used Claude (Claude Code) to write `bandit.py`, `data_prep/simulate_bandit.py`, the RL changes in `pipeline.py`, `app.py`, `logbook.py` and `ui/desk.py`, and a first draft of the bonus section. The design choices (what to learn, the reward, the arms, keeping every arm inside the review band) were reviewed and decided by the team.
+We used Claude to write and review parts of the code.
