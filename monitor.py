@@ -219,8 +219,18 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"metric": list(rows), "value": [str(v) for v in rows.values()]})
 
 
+# What the office should do when each alert fires (shown under the alert in the Monitoring tab).
+NEXT_STEPS = {
+    "drift": "Check where these records come from (a new cohort, programme or export?) and re-check "
+             "component A on the new students before trusting its scores.",
+    "refused": "Check the form and the data export: fields renamed or missing, free text, or personal data "
+               "in the records.",
+    "thumbs_down": "Read the briefs rated 👎 and pass the pattern to the agent's owner (prompt or catalogue).",
+}
+
+
 def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
-    """The alert rules. Each fired alert is one message.
+    """The alert rules. Each fired alert is one message, followed by what to do next.
 
     - Drift: see `drift()` (at least MIN_DRIFTING_FEATURES features above their threshold).
     - Refused inputs: more than REFUSED_ALERT of the last requests were refused
@@ -228,17 +238,25 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     - 👎: more than THUMBS_DOWN_ALERT of the rated requests.
     All of them wait until there are MIN_WINDOW requests (or ratings).
     """
+    def message(text: str, step: str) -> str:
+        return f"{text}  \n  ➜ *What to do:* {NEXT_STEPS[step]}"
+
     fired = []
     window = logs.tail(WINDOW)
     if reference is not None and len(window) >= MIN_WINDOW:
         report = drift(reference, live_features(window))
-        for row in report[report["alert"]].itertuples():
-            fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
+        drifting = report[report["alert"]]
+        if len(drifting):
+            details = ", ".join(f"`{r.feature}` (PSI {r.psi} > {r.threshold})" for r in drifting.itertuples())
+            fired.append(message(f"**Drift:** {len(drifting)} features changed together over the last "
+                                 f"{len(window)} requests: {details}.", "drift"))
     if len(window) >= MIN_WINDOW and "f_input_valid" in window:
         refused = (window["f_input_valid"].astype(float) == 0).mean()
         if refused > REFUSED_ALERT:
-            fired.append(f"{refused:.0%} of the last {len(window)} requests were refused as invalid input (> {REFUSED_ALERT:.0%}).")
+            fired.append(message(f"**Refused inputs:** {refused:.0%} of the last {len(window)} requests were "
+                                 f"refused as invalid (> {REFUSED_ALERT:.0%}).", "refused"))
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
-        fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
+        fired.append(message(f"**👎 ratings:** {(rated < 0).mean():.0%} of the last {len(rated)} rated requests "
+                             f"are 👎 (> {THUMBS_DOWN_ALERT:.0%}).", "thumbs_down"))
     return fired
