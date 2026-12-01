@@ -1,57 +1,76 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name):
-- **Section**: [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
-- **App URL** (on Render):
-- **Final commit** (tag `final`):
-
-*At most about 3,000 words, tables excluded. Members and who did what go in CONTRIBUTIONS.md.*
+- **Team** (Blackboard group name): Pending confirmation
+- **Section**: BBADBA 5B
+- **App URL** (on Render): Pending deployment
+- **Release reference**: Use the `final` Git tag once published.
 
 ## Business case
 
-*Who uses it, which decision or task it supports, what happens today without it (the baseline), the success metric, and a rough value in euros with the assumptions behind it.*
+A maintenance planner uses the app to decide which machine readings can stay in routine monitoring and which need a closer look. The project's comparison rule sends valid readings to review at 200 minutes of tool wear or above and rejects invalid records. The evaluation counts missed reviews, false alarms, and the number of cases sent to a person.
+
+The recorded run produced six fewer missed reviews and ten more reviews than the baseline on the 30-case set. To estimate value for a plant, multiply the reduction in missed reviews by the expected cost of leaving a case unchecked, then subtract the extra review time at the planner's hourly rate and any API charges. The expected cost of a missed review must account for the chance that it would lead to a breakdown. The case set was designed to exercise the app and does not establish real production volumes or fault rates.
 
 ## Architecture
 
-*The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
+```mermaid
+flowchart LR
+    A["Machine readings"] --> B["Fault score"]
+    B --> C["Gemini queue selection"]
+    C --> D["Suggested queue"]
+    C --> E["Request log"]
+```
+
+The first component is a compact decision tree fitted on AI4I data. It evaluates sensor readings, tool wear, product variant, and derived features such as estimated mechanical power. Its outputs are a score for ranking readings and a flag for readings outside the training ranges. Invalid inputs are rejected before either AI component is used.
+
+The second component is Gemini Flash-Lite. It receives the score, the range flag, maintenance context, and the queue choices allowed by the routing rules. A low-scoring reading can stay in routine monitoring or go to review. A score of at least 0.25 allows only priority review, and a reading outside the training ranges allows only a sensor data check. Gemini returns a queue ID through a function call, and the app renders a fixed description. Missing keys, API errors, and invalid responses produce a labelled manual review fallback. The app displays the outcome as a recommendation for the planner.
 
 ## Data
 
-*Where each component's data comes from, with links, licences and sizes. Confirm that there is no personal data in your inputs or logs.*
+The [AI4I 2020 Predictive Maintenance dataset](https://doi.org/10.24432/C5HS5C) contains 10,000 synthetic readings and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The final tree was fitted on the first 7,000 rows. The last 3,000 form the held-out model evaluation. The five AI4I rows in the product evaluation come from this held-out portion. Product identifiers and fault type flags are excluded from model inputs. The app uses numeric readings, a variant code and optional maintenance context. Logs store parsed features and fixed status fields without storing the original input text or personal details. Gemini receives the fault assessment and approved context.
 
 ## Evaluation
 
 ### Components
 
-*Each component on its own: the metric, the result, the test data and its size.*
+Three tree settings were compared on the validation slice before the selected model was refitted. On 3,000 held-out rows, with 61 faults, the exported model achieved average precision of 0.814. At the 0.25 cutoff, precision and recall were both 77.0% (47 true positives, 14 false positives and 14 misses). When each method could flag only 60 readings, the tree caught 47 faults and the sensor-limit rule caught 41. At the 0.25 cutoff, the model caught 3 of 15 labelled tool-wear faults. These results cover the synthetic benchmark. See [training results](data/risk_evaluation.json) and [the audit](data/risk_audit.json).
+
+For Gemini, the saved v1 evaluation found 12 correct decisions out of 13 answered cases where Gemini could choose between review and monitoring. Enrique reported four successful live smoke checks separately for the v2 router. The 30-case evaluation below is for v1.
 
 ### End to end
 
-Each of the five members wrote and labelled six cases, giving 30: 14 `normal`, 6 `hard`, 5 `review` and 5 `out_of_scope`. Expected outputs are 15 `monitor`, 10 `review` and 5 `out_of_scope`. Labels follow five review triggers taken from the AI4I failure modes: tool wear above 200 min, heat dissipation (process–air gap below 8.6 K at under 1,380 rpm), mechanical power below 3,500 W or above 9,000 W, overstrain (wear × torque above 11,000, 12,000 or 13,000 for L, M, H), and a `repeat_alert` history. Five cases (r01–r05) are real AI4I rows; the rest are written by hand. Two examples:
+The team assembled 30 cases: 14 `normal`, 6 `hard`, 5 `review` and 5 `out_of_scope`. Expected outputs are 15 `monitor`, 10 `review` and 5 `out_of_scope`. Labels follow five review triggers taken from the AI4I failure modes: tool wear above 200 min, heat dissipation (process–air gap below 8.6 K at under 1,380 rpm), mechanical power below 3,500 W or above 9,000 W, overstrain (wear × torque above 11,000, 12,000 or 13,000 for L, M, H), and a `repeat_alert` history. Five cases (r01–r05) are rows from the synthetic AI4I dataset. The other cases are constructed examples, including 18 drafted with ChatGPT assistance. Two examples:
 
 - `jc04` (`M,301.0,308.6,1340,44.0,88`, hard): wear is low, but a 7.6 K temperature gap at 1,340 rpm is a cooling risk. Expected `review`.
 - `setb04` (`H,299.3,309.8,1540,35.0,200,recent_service`, hard): wear is exactly 200 just after a service, with nothing else unusual. Expected `monitor`.
 
-The baseline is the plant's current fixed limit: review when tool wear is 200 min or more. Product outputs are collapsed to the same three labels (`review`, `priority_review` and `data_review` all count as `review`). Because a missed review means an unplanned breakdown while a false alarm costs a planner a few minutes, the headline metric is review recall, read together with false alarms.
+The baseline is the team's fixed-limit baseline: review when tool wear is 200 min or more. Product outputs are collapsed to the same three labels (`review`, `priority_review` and `data_review` all count as `review`). Because a missed review may leave a fault unchecked and a false alarm takes planner time, the headline metric is review recall, read together with false alarms.
 
-| Metric (30 cases) | Baseline | Product |
+| Metric (30 cases) | Baseline | Product, recorded v1 run |
 | --- | --- | --- |
 | Correct | 22/30 | 24/30 |
 | Review recall | 3/10 | 9/10 |
 | False alarms | 1 | 5 |
 | Invalid inputs accepted | 0 | 0 |
+| Sent to review | 4 | 14 |
 
 The baseline misses 7 of the 10 reviews: every case whose risk is not in tool wear (heat, power, overstrain, alert history). Its one false alarm is `setb04`, at the exact cutoff.
 
-The fault model alone signals the right outcome on 27 of 30 cases, and its output already forces a planner queue for 7 of the 10 expected reviews, independent of Gemini. All 5 invalid records are rejected before scoring. The remaining 18 cases (15 `monitor`, plus `setc04`, `r03` and `na05`) are decided by the routing agent choosing between `monitor` and `review`. Where Gemini had a real choice and answered (13 cases), it chose correctly 12 times; the miss is `r03`. On the other 5 of those 18 cases the Gemini call failed (4 network timeouts, one HTTP 503) and the pipeline fell back to `review`. All 5 were routine readings, which is where every product false alarm comes from. The product therefore trades the baseline's 7 missed reviews for 1, at the price of 4 extra false alarms, all caused by API failures rather than wrong decisions.
+The model and input validation signal the expected outcome on 27 of 30 cases. The model forces a planner queue for 7 of the 10 expected reviews, and all 5 invalid records are rejected before scoring. On 18 cases, Gemini could choose between `monitor` and `review`. It answered 13 and chose correctly 12 times. Across all 25 valid inputs, Gemini returned 17 valid responses and 8 fell back to manual review. Five fallbacks were on routine cases, causing all five product false alarms. The other three fallbacks were on cases already expected to go to review. These results come from the committed [v1 results file](eval/results.csv).
 
 ### Cost and latency
 
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+| Stage in recorded v1 run | Requests | Median latency | Mean tokens per request |
+| --- | ---: | ---: | ---: |
+| Fault model and parsing | 25 valid | <0.001 s | 0 |
+| Gemini routing, including fallbacks | 25 valid | 2.269 s | 139.0 |
+| Full product, including rejected inputs | 30 | 0.968 s | 115.8 |
+
+The run logged 3,475 tokens in total. The eight fallback cases had a median latency of 20.08 seconds. The recorded API cost was €0 under the free-tier assumption. Monthly API costs remain at €0 while usage stays within the applicable free quota. Staff time for manual review is a separate cost. The median timings use different groups of requests and should not be added together.
 
 ## Operations
 
-*What you log. The quality signal and the drift check you monitor, the reference set, and the alert threshold with its justification. The drift demo: what you shifted, and the result with the alert firing (screenshot or numbers). The rate of false alarms on normal inputs.*
+For each request, the app logs the parsed features, both component outputs, model and prompt versions, latency, Gemini tokens, and cost. The thumbs-up/down buttons save feedback against the request ID.
 
 ### Monitoring
 
@@ -98,23 +117,19 @@ The reference and the shifted readings both come from a synthetic dataset, so we
 | Gemini call failed, fallback sent a routine reading to `review` | `jc01`, `setc01`, `setc02`, `setc03`, `na03` | 5 |
 | Fault model scored a tool-wear failure low, agent kept it in `monitor` | `r03` | 1 |
 
-The fault model barely reacts to tool wear: `r03` (wear 214) scores 0.069 and `na05` (wear 232) scores 0.000, both under the 0.08 review threshold. In AI4I, tool-wear failures happen at a random point between 200 and 240 min, so the tree learns little from wear alone. The agent rescued `na05`, whose `repeat_alert` flag it read as a reason to escalate, but `r03` has no such context and stayed in `monitor`. Fix first: make wear above 200 min an explicit review trigger in `routing_agent.route`, so the agent is not offered `monitor` for it. It removes the only missed review, the costliest error. Second: retry a failed Gemini call once before falling back, which should remove most of the false alarms.
+The fault model barely reacts to tool wear in these examples: `r03` (wear 214) scores 0.069 and `na05` (wear 232) scores 0.000, both under the 0.08 review threshold. The agent escalated `na05` with the `repeat_alert` context; `r03` stayed in `monitor`. A separate wear trigger is an option to evaluate with the planner. In the 3,000-row holdout audit, an experimental 200-minute override caught 13 additional faults but also flagged 165 additional nonfault rows. The v2 router retries selected HTTP gateway/server errors once and uses fallback on network timeouts. Its effect on the 30 cases has not been measured in the committed results.
 
 ## Decision
 
-*Which cases go to a person: the rule, and how many cases a day that would be. Go / no-go / go with conditions: the conditions, and the evidence behind them.*
-
-## Bonus: reinforcement learning
-
-*Delete this section if you did not do it. The loop (feedback → reward → update → behaviour), the reward and what it could reward by accident, the exploration strategy and its cost, the evidence from real logs (and which part was simulated), the risks.*
+The app suggests human review for `review`, `priority_review`, and `data_review`, including manual fallback when the agent fails. The recorded case set would send 14 of 30 cases to a person versus 4 of 30 with the baseline. Daily reviews require a representative estimate of incoming volume and the share that would be flagged. A production decision and its conditions are pending team confirmation.
 
 ## How to run it
 
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
+Follow [SETUP.md](SETUP.md) and set `GEMINI_API_KEY` in the environment. The trained model is already in the repo. No dataset download is required to run the app. Download the original AI4I CSV only to reproduce model training or the holdout audit. See [data/README.md](data/README.md).
 
 ## AI use
 
-*What you used and how, or "none".*
+- Fault model and integration (Javier): ChatGPT/Codex assisted with the model code, audit, integration checks, 18 draft evaluation cases, and assembling the technical report from recorded results.
 
-- Product evaluation (Nico): Claude helped draft the scoring rules in `evaluate.py`, check the 30 labels against the failure rules, and draft this Evaluation section. The cases, labels and conclusions were reviewed by the team.
+- Product evaluation (Nico): Claude helped draft the scoring rules in `evaluate.py`, check the 30 labels against the failure rules, and draft this Evaluation section.
 - Monitoring: Claude helped write the code changes in monitor.py. Raad chose the signals, reviewed the thresholds, ran the drift demo and edited the text.
