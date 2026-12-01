@@ -15,6 +15,7 @@ Needs GEMINI_API_KEY. Optional: GEMINI_MODEL_B (default below).
 Try it:  uv run python component_b.py Dusty 0.9
 """
 
+import hashlib
 import json
 import os
 import sys
@@ -28,6 +29,15 @@ DEFAULT_MODEL = "gemini-3.5-flash-lite"
 PROMPT_VERSION = "b1"
 MAX_STEPS = 4            # model calls per request (tool rounds + the final answer)
 LOW_CONFIDENCE = 0.6     # below this A says it is unsure (A's prompt asks for <0.6 when the photo is unclear)
+
+# Cache, same idea as the one around A in pipeline.py. The free Gemini tier allows only a few requests per
+# minute and B makes 2-3 calls per request. At temperature 0 the reply depends only on A's label, on whether
+# A is unsure and on whether a person reviews the case, so each combination is sent to Gemini once and stored
+# in cache/component_b.json (keyed with the model+prompt version and a short hash of knowledge/service_policy.json:
+# a new prompt, model or policy/price edit starts a fresh cache, so a stale reply is never served).
+# The tokens, cost and latency of the first call are kept. Template fallbacks are never cached.
+# Set COMPONENT_B_CACHE=off to call Gemini every time (for example to measure real cost and latency).
+CACHE_FILE = Path(__file__).resolve().parent / "cache" / "component_b.json"
 
 # Price of the model's tokens. [CHECK] Google's pricing page does not list gemini-3.5-flash-lite,
 # so these are the prices of gemini-3.1-flash-lite (https://ai.google.dev/gemini-api/docs/pricing),
@@ -70,6 +80,11 @@ def _model() -> str:
 
 def _knowledge() -> dict:
     return json.loads(KNOWLEDGE_FILE.read_text(encoding="utf-8"))
+
+
+def _policy_hash() -> str:
+    """Short fingerprint of the policy file, part of the cache key."""
+    return hashlib.sha256(KNOWLEDGE_FILE.read_bytes()).hexdigest()[:8]
 
 
 # --- Tools the model can call -------------------------------------------------
@@ -177,6 +192,23 @@ def _agent(a: dict, automatic: bool, low_confidence: bool) -> dict:
     raise RuntimeError(f"no final reply after {MAX_STEPS} model calls")
 
 
+# --- Cache --------------------------------------------------------------------
+
+def _load_cache() -> dict:
+    try:
+        return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_cache(cache: dict) -> None:
+    try:
+        CACHE_FILE.parent.mkdir(exist_ok=True)
+        CACHE_FILE.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass  # the cache is only a speed-up; never fail a request because of it
+
+
 # --- Public entry point -------------------------------------------------------
 
 def respond(a: dict, automatic: bool) -> dict:
@@ -185,11 +217,16 @@ def respond(a: dict, automatic: bool) -> dict:
     `automatic` says whether the pipeline's review rule lets this case go without a person.
     If A is not confident, B asks for a person (`escalate` True) and does not state a diagnosis.
     """
+    low_confidence = float(a["confidence"]) < LOW_CONFIDENCE
+    automatic = automatic and not low_confidence
+    use_cache = os.environ.get("COMPONENT_B_CACHE", "on").strip().lower() != "off"
+    key = (f"{a['label']}|{'unsure' if low_confidence else 'sure'}|{'automatic' if automatic else 'person'}"
+           f"|{version()}|{_policy_hash()}")
+    if use_cache and (hit := _load_cache().get(key)):
+        return hit | {"cached": True}
     if not os.environ.get("GEMINI_API_KEY"):
         raise RuntimeError("GEMINI_API_KEY is not set. Put it in .env (local) or in Render's Environment page.")
     k = _knowledge()
-    low_confidence = float(a["confidence"]) < LOW_CONFIDENCE
-    automatic = automatic and not low_confidence
     started = time.perf_counter()
     fallback, error = False, ""
     try:
@@ -204,7 +241,7 @@ def respond(a: dict, automatic: bool) -> dict:
         reply, fixed = reply.rstrip() + " " + k["safety_net_sentence"], True
 
     cost = (out["input_tokens"] * USD_PER_M_INPUT + out["output_tokens"] * USD_PER_M_OUTPUT) / 1e6 * EUR_PER_USD
-    return {
+    result = {
         "reply": reply,
         "escalate": low_confidence,
         "tokens": out["tokens"],
@@ -217,7 +254,13 @@ def respond(a: dict, automatic: bool) -> dict:
         "fallback": fallback,
         "error": error,
         "safety_net_added": fixed,
+        "cached": False,
     }
+    if use_cache and not fallback:
+        cache = _load_cache()
+        cache[key] = result
+        _save_cache(cache)
+    return result
 
 
 if __name__ == "__main__":

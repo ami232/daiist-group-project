@@ -10,6 +10,13 @@ run(raw_input) keeps the contract that app.py, evaluate.py, main.py and check.py
 `raw_input` is a path to a photo (gr.Image(type="filepath"), or the `input` column of eval/cases.csv).
 """
 
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import httpx
+
 import component_a
 import component_b
 
@@ -28,9 +35,52 @@ AUTO_LABELS = {"Clean", "Dusty"}
 EUR_PER_1K_TOKENS = 0.0004
 
 
+# --- Integration (part 4): cache + retry around Component A ------------------
+# The free Gemini tier allows only a few requests per minute. The same photo always
+# gets the same answer (temperature 0), so each photo is sent to Gemini only once:
+# the result is stored in cache/component_a.json, keyed by the photo's content and
+# the model+prompt version (a new prompt or model gives a fresh cache entry).
+# The tokens of the first call are kept, so the logged cost stays the real one.
+CACHE_FILE = Path(__file__).parent / "cache" / "component_a.json"
+
+
+def _load_cache() -> dict:
+    try:
+        return json.loads(CACHE_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_cache(cache: dict) -> None:
+    try:
+        CACHE_FILE.parent.mkdir(exist_ok=True)
+        CACHE_FILE.write_text(json.dumps(cache, indent=1, sort_keys=True))
+    except OSError:
+        pass  # the cache is only a speed-up; never fail a request because of it
+
+
+def classify_cached(path: str, attempts: int = 4, wait_s: int = 30) -> dict:
+    key = hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16] + "|" + component_a.VERSION
+    cache = _load_cache()
+    if key in cache:
+        return cache[key]
+    for attempt in range(attempts):
+        try:
+            a = component_a.classify(path)
+            break
+        except Exception as e:  # quota (429), Gemini overloaded (5xx) or network error: wait and retry
+            retryable = isinstance(e, httpx.TransportError) or any(c in str(e) for c in ("429", "500", "503"))
+            if not retryable or attempt == attempts - 1:
+                raise
+            time.sleep(wait_s)
+    cache[key] = a
+    _save_cache(cache)
+    return a
+
+
 def run(raw_input: str) -> dict:
     path = str(raw_input)
-    a = component_a.classify(path)
+    a = classify_cached(path)
     automatic = a["label"] in AUTO_LABELS
     b = component_b.respond(a, automatic=automatic)  # B's input is A's output
     tokens = int(a.get("tokens", 0)) + int(b["tokens"])
