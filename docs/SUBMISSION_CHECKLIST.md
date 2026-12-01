@@ -5,7 +5,7 @@ From the assignment brief (README.md, "What you submit" and "Grading"). Tick eac
 ## Before the tag
 
 - [x] All open pull requests merged into `main`, or closed with a reason: WP2 (#21, #25), campaign kit (#23), final closure (#24); final results PR.
-- [ ] REPORT.md: Team and Section filled in; every `[pending]` or `[to fill]` replaced by a real number or left out with its reason; about 3,000 words without tables (`docs/REPORT_EXTENDED.md` keeps the full text).
+- [x] REPORT.md: Team and Section filled in; every `[pending]` or `[to fill]` replaced by a real number or left out with its reason; about 3,000 words without tables (`docs/REPORT_EXTENDED.md` keeps the full text).
 - [x] Agent-v2 evaluation committed (`eval/agent_v2/`) and its new human labels (`eval/agent_v2/human_labels.csv`: 34 blind labels by Ana, kappa 0.20 in `human_agreement.json`).
 - [x] WP2: the single test-split run of the sensitivity grid (criterion 1) committed and reported.
 - [x] RL bonus: start and end evidence exported (`eval/rl_evidence/start`, `eval/rl_evidence/end`, aggregated only, never `logs/`) and the RL section updated with the real numbers, or with the number reached and why.
