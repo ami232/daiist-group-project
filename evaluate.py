@@ -28,6 +28,7 @@ import env
 import llm
 import pipeline
 import rag
+import vision
 
 ROOT = Path(__file__).resolve().parent
 EVAL = ROOT / "eval"
@@ -115,6 +116,8 @@ def retrieval_component() -> dict:
     first (hit@1) or in the top 4. Passages: hit = one of the PASSAGES passages retrieved for "the mission and
     role of the <aircraft>" names that aircraft (types the documents never mention cannot score)."""
     questions = retrieval_questions()
+    passage_questions = [f"What is the mission and role of the {rag.records()[k]['name']}?" for k in YOLO_TYPES]
+    rag.embed_queries([q for q, _ in questions] + passage_questions)  # a few batched calls, not one per question
     rows, out = [], {"record_questions": len(questions), "passage_questions": len(YOLO_TYPES)}
     for method in ("tfidf", "embedding"):
         hits1 = hits4 = 0
@@ -223,6 +226,12 @@ def end_to_end() -> tuple[pd.DataFrame, dict]:
         cases = [r for r in csv.DictReader(f) if (r.get("input") or "").strip()]
     for case in cases:
         case["kind"] = case["kind"].strip().lower()
+    queries = []  # embed every case's retrieval queries up front, in a few batched calls
+    for case in cases:
+        image, question = pipeline.parse(case["input"])
+        aircraft = vision.detect(image)["aircraft"] if image else None
+        queries += rag.queries_for(question, aircraft)
+    rag.embed_queries(queries)
     rows, judge_cost = [], 0.0
     for i, case in enumerate(cases, 1):
         print(f"  {i}/{len(cases)} {case['id']}", end="\r", flush=True)
@@ -238,7 +247,7 @@ def end_to_end() -> tuple[pd.DataFrame, dict]:
             "id": case["id"], "kind": case["kind"], "expected": case["expected"],
             "detected": (out["vision"] or {}).get("aircraft"),
             "vision_correct": (out["vision"] or {}).get("aircraft") == expected_key(case) if expected_key(case) else None,
-            "status": out["agent"]["status"], "review": result["review"],
+            "status": out["agent"]["status"], "review": result["review"], "retrieval": out["retrieval"]["method"],
             "review_reasons": "; ".join(out["review_reasons"]),
             "answer": out["agent"]["answer"], "sources": ";".join(out["agent"]["sources"]),
             "fact_in_answer": fact_in_answer(case["expected"], out["agent"]["answer"]) if expected_key(case) else None,

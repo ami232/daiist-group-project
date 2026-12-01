@@ -62,13 +62,14 @@ def cost_eur(model: str, input_tokens: int, output_tokens: int) -> float:
     return (input_tokens * price_in + output_tokens * price_out) / 1e6 * USD_TO_EUR
 
 
-def _cached(kind: str, payload: dict, call):
-    """Return call()'s result, from cache/ if the same request was made before."""
+def _cached(kind: str, payload: dict, call, attempts: int = 8):
+    """Return call()'s result, from cache/ if the same request was made before.
+    NO_LLM_CACHE=1 re-asks for answers ("generate") only: embeddings are the same every time."""
     key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:32]
     path = CACHE / kind / f"{key}.json"
-    if path.is_file() and not os.environ.get("NO_LLM_CACHE"):
+    if path.is_file() and not (os.environ.get("NO_LLM_CACHE") and kind == "generate"):
         return json.loads(path.read_text(encoding="utf-8")), True
-    result = _retry(call)
+    result = _retry(call, attempts)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result), encoding="utf-8")
     return result, False
@@ -126,7 +127,7 @@ def generate_json(model: str, system: str, prompt: str, schema: dict, temperatur
     }
 
 
-def embed(texts: list[str], task_type: str, batch_size: int = 20) -> tuple[list[list[float]], int, bool]:
+def embed(texts: list[str], task_type: str, batch_size: int = 20, attempts: int = 8) -> tuple[list[list[float]], int, bool]:
     """Embeddings of `texts`. Returns (vectors, estimated tokens, cached).
 
     Sent in small batches, each cached and retried on its own, so a rate limit (429) part-way through
@@ -147,7 +148,8 @@ def embed(texts: list[str], task_type: str, batch_size: int = 20) -> tuple[list[
 
         if len(batches) > 1:
             print(f"  embedding batch {n}/{len(batches)}", end="\r", flush=True)
-        result, cached = _cached("embed", {"model": EMBED_MODEL, "dim": EMBED_DIM, "task": task_type, "texts": batch}, call)
+        result, cached = _cached("embed", {"model": EMBED_MODEL, "dim": EMBED_DIM, "task": task_type, "texts": batch}, call,
+                                 attempts)
         vectors += result["vectors"]
         if not cached:
             tokens += sum(len(t) for t in batch) // 4

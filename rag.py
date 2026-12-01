@@ -186,12 +186,26 @@ def _index() -> tuple[list[str], np.ndarray]:
     return _index()
 
 
-def _embedding_scores(queries: list[str]) -> tuple[list[dict[str, float]], int]:
+_QUERY_VECTORS: dict[str, list[float]] = {}
+
+
+def embed_queries(queries: list[str], attempts: int = 8) -> int:
+    """Embed the queries not seen yet in this process, in batches (the evaluation sends all its
+    questions up front, so it makes a few calls instead of one per question). Returns est. tokens."""
+    missing = [q for q in dict.fromkeys(queries) if q not in _QUERY_VECTORS]
+    if not missing:
+        return 0
+    vectors, tokens, _ = llm.embed(missing, "RETRIEVAL_QUERY", attempts=attempts)
+    _QUERY_VECTORS.update(zip(missing, vectors))
+    return tokens
+
+
+def _embedding_scores(queries: list[str], attempts: int = 8) -> tuple[list[dict[str, float]], int]:
     ids, matrix = _index()
-    vectors, tokens, _ = llm.embed(queries, "RETRIEVAL_QUERY")  # one call for all queries
+    tokens = embed_queries(queries, attempts)
     out = []
-    for v in vectors:
-        q = np.asarray(v, dtype=np.float32)
+    for query in queries:
+        q = np.asarray(_QUERY_VECTORS[query], dtype=np.float32)
         out.append(dict(zip(ids, (matrix @ (q / np.linalg.norm(q))).tolist())))
     return out, tokens
 
@@ -249,6 +263,11 @@ def rank_passages(query: str, n: int = PASSAGES, method: str | None = None) -> l
 
 # --- Retrieval for one request -------------------------------------------------------
 
+def queries_for(question: str, aircraft: str | None) -> list[str]:
+    """The two queries of one request: the question alone, and the question with the detected type's name."""
+    return [question, question if not aircraft else f"{question} ({aircraft}, {records()[aircraft]['name']})"]
+
+
 def retrieve(question: str, aircraft: str | None = None, method: str | None = None) -> dict:
     """Records and passages for one question about the detected `aircraft`.
 
@@ -256,8 +275,17 @@ def retrieve(question: str, aircraft: str | None = None, method: str | None = No
     ("C-17") and passage ids ("usaf_c17#2"), the detected record first.
     """
     method = method or RETRIEVER
-    with_name = question if not aircraft else f"{question} ({aircraft}, {records()[aircraft]['name']})"
-    (by_question, by_name), tokens = _scores([question, with_name], method)
+    queries = queries_for(question, aircraft)
+    if method == "embedding":
+        try:
+            (by_question, by_name), tokens = _embedding_scores(queries, attempts=3)
+        except Exception as error:  # noqa: BLE001 - Gemini rate limit or outage: keep answering
+            if getattr(error, "code", None) not in (429, 500, 502, 503, 504):
+                raise
+            (by_question, by_name), tokens = _scores(queries, "tfidf")
+            method = "tfidf (fallback: embedding API unavailable)"
+    else:
+        (by_question, by_name), tokens = _scores(queries, method)
     keys = [aircraft] if aircraft in records() else []
     keys += _top(by_question, records(), OTHER_RECORDS, exclude=keys)   # e.g. the F-16 in "longer than an F-16's?"
     passage_keys = _top(by_name, passages(), PASSAGES)
