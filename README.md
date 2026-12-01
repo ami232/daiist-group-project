@@ -12,7 +12,7 @@ photo ─► [1 vision: Gemini reads the label] ─► [2 tabular ML: Nutri-Scor
 |---|---|
 | Nutri-Score on real pack photos | 74% exact, 96% within one letter (customer's guess: 19% / 56%) |
 | Model on held-out data | 91% (official formula on label data only: 73%) |
-| Agent suggestions | 100% pass the guardrail, 90% accepted in our labels, 87% include own brand |
+| Agent suggestions | 94% pass the guardrail (2 intercepted: they dropped *gluten-free*), 86% accepted in our labels, 88% include own brand |
 | Cost and latency | €0.0012 and 2.2 s per scan (median) |
 
 ## Run it
@@ -33,7 +33,7 @@ uv run python check.py    # what the professor runs
 | `nutriscore.py` | Component 2: the scikit-learn model (`data/nutriscore_model.joblib`) |
 | `agent.py` | Component 3: Gemini with the `search_catalog` tool over `data/catalog.csv`, plus the guardrail |
 | `llm.py` | Gemini client, retries, token cost, cache of the eval answers (`cache/gemini.json`) |
-| `judge.py` | LLM judge for the swap messages |
+| `judge.py` | Judge for the swap: rule checks first (grades, type, dietary claims, message), then the LLM rubric; 91% agreement with our labels, 100% precision on pass |
 | `app.py`, `monitor.py`, `logbook.py` | App and Monitoring tabs, drift and alerts, logs |
 | `evaluate.py`, `latency.py` | Evaluation (`main.py evaluate`) and the uncached latency benchmark |
 | `training/` | Rebuild the data, the model and the catalogue from Open Food Facts |

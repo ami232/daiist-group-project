@@ -85,7 +85,7 @@ def run(raw_input: str) -> dict:
                     "status": "out_of_scope",
                     "message": "Esta app es para productos envasados de alimentación (snacks, galletas, yogures, bebidas sin alcohol). "
                                "Para este producto no hay Nutri-Score."}
-        return {"input_summary": _summary(label, None), "features": features | {"confidence": None, "predicted_grade": None}, "outputs": outputs,
+        return {"input_summary": _summary(label, None), "features": features, "outputs": outputs,
                 "versions": dict(VERSIONS), "review": False, "tokens": int(tokens), "cost_eur": round(cost, 6)}
 
     missing = [k for k in CORE if label.get(k) is None]
@@ -100,7 +100,7 @@ def run(raw_input: str) -> dict:
                     "message": "No vemos bien la tabla nutricional. Haz una foto a la parte de atrás del envase, con buena luz, "
                                "o pregunta en tienda: una persona lo revisará.",
                     "review_reasons": reasons}
-        return {"input_summary": _summary(label, None), "features": features | {"confidence": None, "predicted_grade": None}, "outputs": outputs,
+        return {"input_summary": _summary(label, None), "features": features, "outputs": outputs,
                 "versions": dict(VERSIONS), "review": True, "tokens": int(tokens), "cost_eur": round(cost, 6)}
 
     t0 = time.perf_counter()
