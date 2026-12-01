@@ -190,7 +190,7 @@ Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as 
 1. Automatic answers right at least 95% of the time, and every out-of-scope question refused. Today: **18 of 19 automatic answers right by the judge (95%), 17 of 19 by our labels (89%)**, so by our own grading the condition is not yet met; and **5 of 5 refused**. Fixes 1 and 2 above remove both unflagged errors and are the condition for go; the test set should grow beyond 36 cases to make the 95% meaningful.
 2. Every answer shows the detected type and its confidence, and cites the record or document it rests on, so a student can check it.
 3. Images stay within the 20 MAR20 types; any other type is unknown to the detector and must be refused, not guessed.
-4. Drift and alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.
+4. Drift and 👎 alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.
 5. Before a real course: per-type thresholds for the confused pairs, a paid Gemini key (the free embedding quota ran out once), and live inference (a paid server with room for PyTorch) instead of precomputed examples.
 
 ## How to run it
