@@ -1,0 +1,77 @@
+{
+  "_note": "SYNTHETIC data for the course project: a fictional residential solar maintenance company. Prices, deadlines and rules are invented assumptions, not real ones. No personal data.",
+  "policy_version": "pol-v1",
+  "safety_net_sentence": "If your production does not recover after this, please request a technician visit.",
+  "labels": {
+    "Clean": {
+      "action": "No action needed.",
+      "customer_rules": [
+        "Tell the customer the panel looks fine.",
+        "Always add the safety net: if production does not recover, they can request a technician visit."
+      ]
+    },
+    "Dusty": {
+      "action": "Recommend a cleaning visit.",
+      "service": "cleaning_visit",
+      "customer_rules": [
+        "Recommend a professional cleaning visit and give its price from the service catalogue.",
+        "Do not tell the customer to climb on the roof or clean the panel themselves.",
+        "Always add the safety net: if production does not recover after the cleaning, they can request a technician visit."
+      ]
+    },
+    "Bird-drop": {
+      "action": "A technician reviews the photo. Cleaning is the usual outcome.",
+      "service": "cleaning_visit",
+      "customer_rules": [
+        "Say that a technician will review the photo and that a cleaning visit is the likely outcome; give the cleaning price from the service catalogue.",
+        "Do not tell the customer to climb on the roof or clean the panel themselves."
+      ]
+    },
+    "Electrical-damage": {
+      "action": "A technician contacts the customer within 2 working days.",
+      "service": "warranty_inspection",
+      "warranty": "May be covered by the warranty. Coverage is decided only by the technician after the inspection. Never promise coverage.",
+      "customer_rules": [
+        "Say that a technician will contact the customer within 2 working days.",
+        "Say it may be covered by the warranty, but that the technician decides after the inspection.",
+        "Tell the customer not to touch the panel or its wiring. If they see smoke or smell burning, they must call the emergency services."
+      ]
+    },
+    "Physical-Damage": {
+      "action": "A technician contacts the customer within 2 working days.",
+      "service": "warranty_inspection",
+      "warranty": "May be covered by the warranty. Coverage is decided only by the technician after the inspection. Never promise coverage.",
+      "customer_rules": [
+        "Say that a technician will contact the customer within 2 working days.",
+        "Say it may be covered by the warranty, but that the technician decides after the inspection.",
+        "Tell the customer to keep away from broken glass and not to touch the panel."
+      ]
+    }
+  },
+  "low_confidence_rule": "If component A is not sure (low confidence), do not state a diagnosis as fact. Say we could not assess the photo with certainty, that a technician will look at it, and that a clearer photo of the whole solar panel in daylight helps.",
+  "services": {
+    "cleaning_visit": {
+      "name": "Professional panel cleaning visit",
+      "price_eur": 75,
+      "note": "Per visit, up to 20 panels."
+    },
+    "warranty_inspection": {
+      "name": "Technician inspection (warranty check)",
+      "price_eur": 0,
+      "note": "Free if the damage is covered by the warranty. If it is not covered, the customer pays the standard inspection fee of 60 EUR, and only after agreeing to it."
+    },
+    "technician_visit": {
+      "name": "Technician visit requested by the customer",
+      "price_eur": 60,
+      "note": "Standard fee, waived if the problem turns out to be covered by the warranty."
+    }
+  },
+  "fallback_replies": {
+    "Clean": "The panel looks clean. No action is needed. If your production does not recover, please request a technician visit.",
+    "Dusty": "The panel looks dusty. We recommend a cleaning visit. If your production does not recover after the cleaning, please request a technician visit.",
+    "Bird-drop": "There are bird droppings on the panel. A technician will review your photo and a cleaning visit is the likely next step.",
+    "Electrical-damage": "We see possible electrical damage. A technician will contact you within 2 working days; it may be covered by the warranty. Please do not touch the panel or its wiring.",
+    "Physical-Damage": "We see possible physical damage. A technician will contact you within 2 working days; it may be covered by the warranty. Please keep away from broken glass and do not touch the panel.",
+    "low_confidence": "We could not assess your photo with certainty. A technician will look at it. A clearer photo of the whole solar panel in daylight would help."
+  }
+}
