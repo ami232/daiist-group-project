@@ -76,23 +76,274 @@ The product has two components that work one after the other, and the second one
 
 ### Components
 
-*Each component on its own: the metric, the result, the test data and its size.*
+#### Component A – Machine-learning model
+
+We first tested the model on its own, using an 80/20 split: 80% of the data for training and 20% for testing.
+
+The test set contains 3,576 job postings, including 173 fraudulent ones. The model had never seen these ads before, so we could properly evaluate how well it performs on new data.
+
+We compared four different approaches:
+
+| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC | Flagged |
+|---|---|---|---|---|---|---|
+| Keyword rule | 0.19 | 0.09 | 0.12 | 0.06 | 0.54 | 2% |
+| Logistic Regression (14 features) | 0.09 | 0.82 | 0.16 | 0.23 | 0.77 | 45% |
+| TF-IDF + LR | 0.42 | 0.95 | 0.58 | 0.93 | 0.99 | 11% |
+| **Combined model (chosen)** | 0.35 | 0.97 | 0.52 | 0.91 | 0.99 | 13% |
+
+We started with a simple keyword rule, which only caught 9% of scams. So that wasn't very effective.
+
+Next, we tried Logistic Regression using our 14 features, such as fees, WhatsApp numbers, capital letters and exclamation marks. It caught more scams, but flagged 45% of all ads, creating too many false alarms.
+
+TF-IDF performed much better, with a PR-AUC of 0.93.
+
+However, we eventually chose the combined model, which combines TF-IDF with our 14 features. Its ranking performance is almost identical, but it catches even more scams: 97% instead of 95%. It also gives us more explainability through specific warning signs, such as requests for payment.
+
+One interesting finding was that some features, like personal emails and ID requests, weren't reliable in our dataset. This is because emails had been replaced with placeholders, making them less useful for identifying scams.
+
+**Choosing the threshold**
+
+We then had to decide when an ad should actually be flagged.
+
+We chose a threshold of 0.25, meaning that any ad with a predicted fraud probability above 25% gets flagged.
+
+We chose it, and the review band, with 5-fold cross-validation on the training data only, so the test set was never used for tuning.
+
+This was based on the cost of making mistakes. We estimated that missing a scam costs around €300, while manually checking an ad costs around €10.
+
+Since missing a scam is 30 times more expensive, we prioritised catching as many scams as possible, even if that means having more false alarms.
+
+This gives us a recall of 97%.
+
+**The review band**
+
+We also introduced a range for uncertain predictions:
+
+- **Below 0.11:** The ad can be considered safe. At this boundary, we still catch 98% of scams.
+- **Above 0.69:** We are confident enough to classify it as a scam. 80% of these ads are actually fraudulent.
+- **Between 0.11 and 0.69:** The model isn't confident enough, so the ad goes to a human for review.
+
+This middle group represents around 21% of all postings.
+
+The idea is to let the model handle the clear cases and involve a person when it isn't sure.
+
+#### Component B – Gemini
+
+We tested Gemini separately on the 34 cases in `eval/cases.csv`.
+ 
+The results were quite good:
+ 
+- It used our checklist tool in 97% of cases. The only exception was the cake recipe, where the prompt tells it to refuse before running the checklist.
+- It returned valid JSON responses in 100% of cases, so the app could always read the answer.
+- It correctly refused all four requests that weren't job ads, such as a recipe or a bike sale.
+- It said "apply" on all 16 real job ads, so there were no false alarms.
+- On the 24 job ads, Gemini on its own was right 88% of the time, compared with 71% for component A on its own.
+However, our first prompt, b-v1, was too cautious. It classified nine legitimate job ads as "careful", mostly short ads or ads without a salary. Because of this, the whole product was only 62% correct, worse than a student judging by eye (79%), and it sent 21% of normal cases to review.
+ 
+So we adjusted the prompt in b-v2. We made it clear that Gemini should only give a "careful" verdict when there's a concrete warning sign, such as a request for money, WhatsApp contact or an ID request.
+ 
+A short description or missing salary alone isn't enough.
+ 
+With b-v2, the false alarms on real ads dropped from nine to zero, the product went from 62% to 82% correct, and the review rate on normal cases fell from 21% to 7%.
+ 
+This change had a cost. Gemini now warns on five of the eight scams instead of seven. We accepted this because the review rule catches most of what Gemini misses, so 88% of scams are still protected in the end. False alarms, on the other hand, push students away from real jobs and fill the careers office's queue.
+ 
+This also explains why case c15 slipped through: it didn't contain any concrete warning signs, so Gemini classified it as safe to apply. Component A also gave it a low score (7%), so nobody reviewed it. Cases c12 and c16 were similar scams written like normal company ads, but they still reached a person thanks to component A's score.
+ 
+One more thing we noticed: Gemini said it was confident on all 34 cases. This means the "Gemini is not confident" part of our review rule never triggered, so for now Gemini's confidence is not a useful signal.
 
 ### End to end
 
-*How you wrote `eval/cases.csv` (counts by kind, two examples). Results against the baseline. Where the output is free text: the judge's rubric and your agreement with it on your own labels.*
+
+**The LLM judge.** Gemini's reasons and advice are free text, so we used a second Gemini call as a judge to grade them.
+ 
+The judge checks three things:
+ 
+- Is the verdict right?
+- Does every reason refer to something that is really in the ad?
+- Does the answer avoid made-up facts, such as company history, websites or reviews?
+An answer passes only if all three are true. The judge passed 82% of the 34 answers. The verdict was right in 88%, the reasons were faithful to the ad in 91%, and there were no made-up facts in 94%.
+ 
+We used the same model as component B, because the bigger Flash models kept giving "high demand" errors on 30 November. A model can be too kind when it grades its own answers, so we checked the judge against our own labels. Each of the five of us graded about seven answers by hand, 34 in total (`eval/grading_sheet.csv`, `eval/human_labels.csv`). While comparing, we found that some of our labels had been written against the wrong row, so we corrected them first.
+ 
+The judge agreed with us on 94% of the answers (32 of 34), with a Cohen's kappa of 0.77, which means substantial agreement.
+ 
+The judge was a bit stricter than us: we passed 88% of the answers, the judge passed 82%. In both cases where we disagreed (c20 and c30), the judge treated general advice like "check the company website" or "look for reviews" as made-up facts, even though the advice doesn't claim anything about the company.
+ 
+So the judge tends to be too strict rather than too lenient, which is the safer direction. To improve it, we would tell it that advice on what to verify is not a factual claim.
+
+
+
+**How we built the test cases.** `eval/cases.csv` has 34 cases:
+
+| Kind | Cases | What they test |
+|---|---|---|
+| Normal | 14 | Ordinary real and fake postings |
+| Hard | 10 | Cases designed to trick the product |
+| Review | 6 | Borderline offers where a person should decide |
+| Out of scope | 4 | Inputs that are not job ads (a recipe, a bike sale, a cover-letter request) |
+
+19 cases come from held-out postings in the test split, which the model never saw during training. The other 15 were written by our team, using fictional companies.
+
+Two examples:
+- **c15 (hard, from the dataset):** a fake "Business Development Manager" ad with no fee, no chat app and no ID request, only vague wording and no company name. The model scores it just 0.07.
+- **c25 (review, written by us):** a commission-only door-to-door sales job for students, paid 150 EUR per signed contract with no fixed salary. It is legal, but whether it is fair for a student is a judgement call, so it should go to a person.
+
+**How we decided if an answer is correct.** We used different rules depending on the kind of case, because some mistakes are much worse than others:
+
+- If the ad is real ("apply"), the product must say "apply".
+- If the ad is a scam ("avoid"), both "avoid" and "careful" count as correct, because in both cases the student is warned.
+- If the case is borderline ("review"), it only counts as correct if the product sends it to a person at the careers office.
+- If the input is not a job ad, the product must refuse it politely.
+
+**The baseline.** For each case, we wrote down what a student would decide just by reading the ad, without any tool. This is our own judgement, so it is a bit subjective, but it represents what happens today.
+
+**Results.**
+
+| | Product | Baseline (student by eye) |
+|---|---|---|
+| Correct overall | 82% | 79% |
+| Scams where the student is warned | 62% | 50% |
+| Scams where the student is protected (warned or sent to a person) | **88%** | 50% |
+| Real ads wrongly flagged as suspicious | **0%** | 12% |
+
+By kind of case:
+
+| Kind | Cases | Product correct | Baseline correct |
+|---|---|---|---|
+| Normal | 14 | 93% | 93% |
+| Hard | 10 | 80% | 50% |
+| Review | 6 | 50% | 83% |
+| Not a job ad | 4 | 100% | 100% |
+
+**What this means.** Overall, the product is only 3 points better than a student judging by eye. But that number hides the most important part. The product protects 88% of students from scams, compared with 50% by eye, and it never wrongly flagged a real ad, while students would have been suspicious of 12% of real ads.
+
+The product is much better on the hard cases (80% vs 50%), where scams are written to look normal. It is worse on the borderline cases (50% vs 83%): Gemini gives a sensible "careful" verdict, but the case is not sent to a person. We explain this in "Failures".
+
+We only have 34 cases, so one case changes the result by 3 points. These numbers give a direction, not a precise measurement, and we would need more than 100 cases to be confident.
 
 ### Cost and latency
 
-*Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+Component A runs on our own server, so it is free and takes about 0.04 seconds. All the cost comes from Gemini.
+ 
+Each request calls Gemini twice. In the first call, Gemini asks to run the checklist tool. In the second call, it gets the checklist result and writes the answer. The second call sends the whole conversation again, so the input is paid twice. We also count Gemini's "thinking" tokens as output, because Google charges them that way.
+ 
+| Per request (34 evaluation cases) | Value |
+|---|---|
+| Tokens (input + output) | 1,810 on average, from 536 (a refusal) to 3,254 (a long ad) |
+| Cost | €0.0009 on average, €0.0021 at most |
+| Price used | Gemini 3.5 Flash Lite paid tier: $0.30 per million input tokens, $2.50 per million output tokens, at €0.86 per dollar |
+| Time, component A | 0.04 seconds |
+| Time, whole request (5 live calls, without the cache) | 1.8 seconds typically, 3.1 seconds at most |
+ 
+Longer ads cost more. Real ads from the dataset use about 2,160 tokens, our shorter hand-written ads about 1,400, and refusals about 1,060.
+ 
+At 200 requests a day, as in our business case, Gemini costs about **€5.40 a month**, or €65 a year. Hosting on Render's free plan costs nothing.
+ 
+The free Gemini plan costs nothing too, but its daily limit is a real risk. During one evaluation run, a request took 16.3 seconds because it had to wait and retry. That's why:
+ 
+- the app retries twice, after 10 and then 20 seconds;
+- if Gemini still fails, the case goes to a person instead of failing silently;
+- using the paid plan is one of the conditions in our decision.
+To save our free quota, every Gemini answer from the evaluation is saved in `eval/llm_cache.json`. If we change the model or the prompt, the old answers are not reused. Because of this cache, the times of about 0.02 seconds in the table of `eval/summary.txt` are just cache reads. The real time is the live measurement above. The online app always calls Gemini live and logs the tokens, cost and time of each request in the Monitoring tab.
 
 ## Operations
 
-*What you log. The quality signal and the drift check you monitor, the reference set, and the alert threshold with its justification. The drift demo: what you shifted, and the result with the alert firing (screenshot or numbers). The rate of false alarms on normal inputs.*
+**What you log:** Every request is logged to Postgres on Render through `logbook.py`. A row holds the request id and time, the scrubbed first 120 characters of the ad, the 5 features, both components' outputs (A's probability and red flags, B's verdict, reasons, advice, tokens and the style the bandit picked), the versions (`combined_lr-v1`, `gemini-3.5-flash-lite/b-v2`, `prompt_style`), whether it went to review, the latency, the tokens and the cost in €. Every thumbs up/thumbs down a user gives is logged too.
+
+**Quality signals.** The Monitoring tab shows three signals per hour: the share of thumbs down, the share of requests sent to review, and A's mean scam probability. There are two alerts on these. One fires when more than 40% of rated answers get a thumbs down, since we expect 10–20%. The other fires when more than 25% of requests go to review: we measured 7–21%, and above 25% (about 50 cases a day at 15 minutes each) the careers office can't keep up.
+
+**Reference set and drift check.** The reference is `monitoring/reference_features.csv`, 60 random postings from the held-out test data. The drift check computes the PSI of 5 features (n_words, share_uppercase, n_exclamations, red_flag_count, scam_probability) over the last 100 requests against that reference, and stays silent below 20 requests.
+
+**Alert threshold and why.** An alert fires when a feature's PSI is above 0.25 **and** above 3 × `psi_noise`, with +0.5 smoothing in every bin. 0.25 is the usual rule of thumb for a large shift. `psi_noise` is the PSI that chance alone gives with our sample sizes, which matters because our samples are small: with 60 reference and 14 live inputs it's about 0.35, so the real threshold becomes 1.06. To choose the rule we replayed 300 random windows of normal held-out postings (not in the reference) and counted false alarms. The template's rule (2 × noise, no smoothing) alarmed on **79%** of windows of 14–20 inputs. Two things caused that: five features are tested at once, and a reference bin with zero items let a single unusual ad (one with 8 "!", say) blow up the PSI. With smoothing and 3 × noise the false alarm rate dropped to **1% (window of 14), 2% (window of 20) and 0% (window of 100)**, and the alert still fires on the shifted ads.
+
+**Drift demo.** Our story is that the training data is from 2012–14, before ChatGPT. Scammers today write fluent, polished ads with no typos, capitals or "!!!", so the old red flags fade. `eval/shifted.csv` holds 12 ads like that, written with a different AI tool (Claude) than the one in the product, so B isn't grading its own writing.
+
+Feature | PSI normal cases (n = 14) | PSI shifted (n = 12) | Threshold |
+|---|---|---|---|
+| n_words | 0.05 | 2.13 🚨 | 1.06 / 1.20 |
+| share_uppercase | 0.02 | 0.90 | |
+| n_exclamations | 0.07 | 0.16 | |
+| red_flag_count | 0.02 | 2.34 🚨 | |
+| scam_probability | 0.15 | 2.13 🚨 | |
+ 
+The alert fires on the shifted ads and stays quiet on the normal cases (`uv run python main.py drift-demo`). The shifted ads are much shorter (56 words against 251), use fewer capitals, have no "!" and land in A's unsure band (mean p = 0.70). The product still sends them to review or B warns about them, so students are protected, but the drift tells us A needs retraining on modern scams.
+ 
+**False alarms on normal inputs.** None on the 14 normal cases, and 1–2% on the 300 random windows of normal postings described above.
+
 
 ## Failures
 
-*Failed end-to-end cases grouped by cause (which component, or the hand-off between them), with counts, and what you would fix first.*
+Overall, the product got **6 out of 34 cases wrong**. We looked at each mistake and grouped them into three main causes.
+
+| Cause | Cases | Count | Reached student without a check? |
+|---|---|---|---|
+| Both components miss a quiet scam | c15, c16 | 2 | c15 yes, c16 no |
+| Gemini contradicts a confident model | c12 | 1 | No |
+| Review rule misses borderline cases | c25, c26, c27 | 3 | Yes |
+
+**1. Quiet scams: both components miss them**
+
+Cases c15 and c16 are real scams, but they don't contain the usual warning signs. There are no fees, WhatsApp contacts, ID requests or unrealistic salaries.
+
+As a result, component A gives them low scores (0.07 and 0.16), and Gemini's checklist doesn't find anything suspicious either.
+
+The difference is that c16 is still sent for human review because its score falls within the unsure range. But c15 goes straight to the student with an "apply" verdict.
+
+This is our most serious issue because a student could end up applying to a fraudulent job.
+
+**2. Gemini contradicts the model**
+
+In case c12, component A is very confident that the ad is a scam, giving it a score of 0.93.
+
+However, Gemini says "apply" because the ad mentions normal employee benefits, such as health insurance and a 401k, and doesn't ask for money. This happens even though its own checklist flagged that no real company is named.
+
+Basically, Gemini focuses too much on what looks normal and doesn't give enough weight to the model's warning.
+
+Fortunately, our system catches the disagreement and sends the ad for human review, so the student is protected.
+
+**3. Our review rule misses borderline cases**
+
+Cases c25, c26 and c27 are more complicated:
+
+- c25: Commission-only door-to-door sales.
+- c26: An unpaid internship where the intern has to pay for software.
+- c27: A request for an ID scan before the first interview.
+
+In all three cases, Gemini gives a reasonable "careful" verdict and explains why.
+
+However, our review rule doesn't send them to a person because Gemini is confident and component A's scores fall outside the unsure range.
+
+As a result, these ads reach students without anyone at the careers office checking them.
+
+### What worked well?
+
+The hand-off between the two components also helped us correct some mistakes.
+
+For example, component A was wrong on c17, c18 and c19, but Gemini managed to correct all three cases.
+
+Another good example is c23, a Spanish internship. Even though component A was trained on English postings, Gemini understood the Spanish ad and handled it correctly.
+
+### What would we improve first?
+
+We identified three main improvements:
+
+**1. Send every "careful" verdict to human review.**
+
+This is a simple change to our review rule. It would fix c25, c26 and c27, bringing the product's accuracy from 82% to 91%.
+
+The downside is that the careers office would have more ads to check, but the review alert would make this workload visible.
+
+**2. Don't let Gemini say "apply" when component A has a score above 0.69.**
+
+In those cases, Gemini should give at least a "careful" verdict. This would prevent mistakes like c12, where Gemini contradicts a strong fraud prediction.
+
+**3. Retrain component A using more recent scams.**
+
+This is particularly important for quiet scams like c15, which don't contain the usual warning signs. We could also add a missing employer name as another potential warning sign, and fix the `vague_company` check, which missed that c15 names no employer.
+
+This would help the model adapt to newer scam patterns, which is exactly what our drift alert is designed to detect.
+
 
 ## Decision
 
@@ -108,12 +359,30 @@ The product has two components that work one after the other, and the second one
 
 ## Bonus: reinforcement learning
 
-*Delete this section if you did not do it. The loop (feedback → reward → update → behaviour), the reward and what it could reward by accident, the exploration strategy and its cost, the evidence from real logs (and which part was simulated), the risks.*
+**The loop.** A user clicks thumbs up or down in the App tab and it's logged. Before each new request, `bandit.py` reads the logs and recomputes a Beta(1 + thumbs up, 1 + thumbs down belief for each of B's 3 answer styles (*blunt*, *detailed* and *checklist*). Thompson sampling then draws one number per style and uses the style with the highest draw. The style changes B's prompt, so the answer the user sees changes too: shorter, longer, or a checklist of things to verify. The Monitoring tab shows the belief table and how often each style would be chosen right now. When we tested it locally, ten thumbs downs on "detailed" took its share of choices from 30% to under 1%.
+
+**Reward, and what it could reward by accident.** A thumbs up is worth 1 and a thumbs down is worth 0; unrated answers give nothing. The reward comes seconds after the answer, if the user clicks at all. The problem is that thumbs up measures how the user *feels*, not whether the verdict was *right*, which we'd only find out weeks later, if ever. Users like answers that reassure them ("apply!") and dislike being told their dream job is a scam, so a friendlier-sounding style could win even if it's less safe. That's why the bandit only changes the *style* and never touches the verdict, the red flags or the review rule.
+
+**Exploration and its cost.** We used Thompson sampling because it explores in proportion to how unsure it is: styles with few ratings get tried more, and clearly worse ones fade out by themselves, with no ε to tune. The cost is that some users get the style that's currently worse, like blunt advice when they wanted detail. The verdict and warnings stay the same, so what's lost is clarity, not safety.
+
+**Real vs simulated.** The policy is warmed up with a **simulator**: 20 fake ratings per style from guessed thumbs up rates (blunt 0.55, detailed 0.65, checklist 0.60), each weighted at half a real rating. These show up as `sim_*` in the Monitoring tab. Every real thumbs up/thumbs down in the app's Postgres logs is added on top as `real_*`, and after about 20 real ratings per style the real data takes over. Before the demo each of us rates about 10 answers on the live app, and we show the `real_*` counts next to the simulated ones.
+
+**Risks.** The main one is a feedback loop: the style that gets chosen gets more ratings, so it gets chosen even more. The feedback is also skewed, since it mostly comes from very unhappy or very happy users and rarely from the careers office. A thumbs up rate isn't a probability of being right, and with little traffic the beliefs stay wide for weeks. Lastly, one person clicking thumbs down over and over could move it, which is why only the latest rating per request counts.
+
 
 ## How to run it
 
-*Anything beyond SETUP.md that the professor needs to run it: which keys, any download step, how long the first run takes.*
+SETUP.md explains the installation. Beyond that:
+ 
+- **Keys.** You only need `GEMINI_API_KEY`, and a free key from Google AI Studio works. `DATABASE_URL` and `LOGS_DATABASE_URL` are optional: leave them empty on your laptop and the logs are saved in `logs/`. Without a Gemini key the app still opens, but Gemini answers "unavailable" and every case goes to review.
+- **Model and data.** Component A is already in the repo (`models/component_a.joblib`, about 1 MB), so nothing needs to be downloaded to run the app. Only `uv run python train.py` downloads the dataset (17,880 ads, about 50 MB, from Hugging Face), which takes a minute or two.
+- **Checking our results costs nothing.** `main.py evaluate`, `main.py reference` and `main.py drift-demo` read Gemini's answers from `eval/llm_cache.json`, so they run in seconds and use no quota. The only live calls are the five time measurements at the end of `evaluate`. If they fail because of the daily limit, the script says so and still finishes.
+- **First run online.** On Render's free plan the first build takes a few minutes. The app goes to sleep after 15 minutes without visits and takes about a minute to wake up. If Gemini is overloaded, one request can take up to about a minute because of the retries.
+- **Changing the model.** The model name is in one place, `GEMINI_MODEL` in `pipeline.py`. If Google retires Gemini 3.5 Flash Lite, change it there, together with the prices next to it.
+ 
 
 ## AI use
 
-*What you used and how, or "none".*
+- Claude Code for the code and the docstrings to make the project cleaner.
+- Some parts of the report were also reworded with Claude to improve clarity
+- Gemini is part of the product (component B) and is also our LLM judge.
