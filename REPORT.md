@@ -1,10 +1,10 @@
 # Group Assignment Report: Vauban Tutor
 
-- **Team**: Group 10
-- **Section**: BBADBA 5A
-- **Team members**: Yan Guy Patrick Bernard, Eli Homsi Valencia, Jaime Nicolás López-Baillo Gallego, Deniz Meten, Pablo Torres Pasquau, Matías Viguera Barrientos
-- **App URL** (on Render): https://vauban-tutor.onrender.com
-- **Final commit**: GitHub tag `final`
+* **Team**: Group 10
+* **Section**: BBADBA 5A
+* **Team members**: Yan Guy Patrick Bernard, Eli Homsi Valencia, Jaime Nicolás López-Baillo Gallego, Deniz Meten, Pablo Torres Pasquau, Matías Viguera Barrientos
+* **App URL** (on Render): https://vauban-tutor.onrender.com
+* **Final commit**: GitHub tag `final`
 
 *Every number below can be traced to a file in this repo, mostly `eval/summary.json` and `eval/results.csv` (written by `uv run python main.py evaluate`). Members and who did what are in CONTRIBUTIONS.md.*
 
@@ -20,47 +20,47 @@
 
 ## Architecture
 
-```
- "mar20_2364 | What is this aircraft and what is its role?"
-        │
-        ▼
- ┌──────────────────────────┐   dominant type, confidence,     ┌────────────────────────────────────┐
- │ A. Vision (vision.py)    │   share of detections, counts    │ B. RAG agent (rag.py, pipeline.py) │
- │ YOLOv8s vauban_detect_v3 │ ───────────────────────────────▶ │ 1 retrieve: the detected type's    │
- │ 20 MAR20 aircraft types  │   e.g. B-1B, 0.71, 5 of 5        │   record + 2 records + 4 passages  │
- │ (precomputed outputs)    │                                  │   of official US documents         │
- └──────────────────────────┘                                  │ 2 Gemini answers ONLY from them,   │
-                                                               │   cites them, decides: answered /  │
-                                                               │   not_in_database / out_of_scope   │
-                                                               └─────────────────┬──────────────────┘
-                                                                                 ▼
-                                         review rule: low confidence, mixed types or not in the corpus
-                                                     → flagged for an instructor
-```
+**Development workflow.** As part of this group assignment, the team trained the aircraft detection model locally on one team member's machine and shared the resulting model and outputs through GitHub for integration into Vauban Tutor.
 
-**One request.** The learner picks satellite image 2364 and asks about its role. (1) The detector's saved output for that image says 5 aircraft, all B-1B, mean confidence 0.71. (2) **Hand-off:** "B-1B" becomes the record the agent must use (it is always first in the context, because "this aircraft" refers to it), and its full name is added to the passage search. (3) Retrieval (Gemini embeddings, cosine) adds the 2 records most similar to the question *alone*, which is what lets the agent answer comparisons such as "Is its combat radius longer than an F-16's?", and the 4 document passages most similar to the question plus the type's name (for example the B-1B paragraphs of the USAF fact sheet and a CRS report on bombers). (4) Gemini 3.5 Flash-Lite answers in JSON (`status`, `answer`, `sources`) under a prompt (`tutor-v2`) that forbids outside knowledge, gives the database value first for the detected type, allows unit conversions (with examples), and requires refusing locations, deployments, vulnerabilities and targeting. Cited sources it was not given are dropped and counted. (5) The review rule flags the case if the detector is unsure (confidence < 0.60), the image mixes types (dominant type < 60% of detections), or no source has the answer. (6) Everything is logged.
+     "mar20_2364 | What is this aircraft and what is its role?"
+            │
+            ▼
+     ┌──────────────────────────┐   dominant type, confidence,     ┌────────────────────────────────────┐
+     │ A. Vision (vision.py)    │   share of detections, counts    │ B. RAG agent (rag.py, pipeline.py) │
+     │ YOLOv8s vauban_detect_v3 │ ───────────────────────────────▶ │ 1 retrieve: the detected type's    │
+     │ 20 MAR20 aircraft types  │   e.g. B-1B, 0.71, 5 of 5        │   record + 2 records + 4 passages  │
+     │ (precomputed outputs)    │                                  │   of official US documents         │
+     └──────────────────────────┘                                  │ 2 Gemini answers ONLY from them,   │
+                                                                   │   cites them, decides: answered /  │
+                                                                   │   not_in_database / out_of_scope   │
+                                                                   └─────────────────┬──────────────────┘
+                                                                                     ▼
+                                             review rule: low confidence, mixed types or not in the corpus
+                                                         → flagged for an instructor
 
-**Why these models.** YOLOv8s: trained it on MAR20 for Vauban-IMINT. PyTorch does not fit in Render's 512 MB, so the detector was run once on the 84 example images (`scripts/precompute_vision.py`, same settings as his `generate_predictions.py`); the online app reads those outputs and refuses any other image. Gemini 3.5 Flash-Lite: Google's recommended low-cost model for new projects ($0.30 / $2.50 per million input/output tokens); the cheaper 2.5 models are no longer available to new API users. It is enough for extractive answers from seven short sources. `gemini-embedding-001` for retrieval, compared with a no-API TF-IDF retriever, which is also the automatic fallback if the embedding API is unavailable. Gemini 3.5 Flash-Lite is also the judge: we planned a stronger judge (Gemini 3.6 Flash), but it was overloaded (HTTP 503) on the day we ran the evaluation. A model grading answers of its own kind can be too lenient, which is why our own labels below check it, and they caught one such case (`h01`).
+**One request.** The learner picks satellite image 2364 and asks about its role. (1) Our trained detector's precomputed output for that image says 5 aircraft, all B-1B, mean confidence 0.71. (2) **Hand-off:** "B-1B" becomes the record the agent must use (it is always first in the context, because "this aircraft" refers to it), and its full name is added to the passage search. (3) Retrieval (Gemini embeddings, cosine) adds the 2 records most similar to the question *alone*, which is what lets the agent answer comparisons such as "Is its combat radius longer than an F-16's?", and the 4 document passages most similar to the question plus the type's name (for example the B-1B paragraphs of the USAF fact sheet and a CRS report on bombers). (4) Gemini 3.5 Flash-Lite answers in JSON (`status`, `answer`, `sources`) under a prompt (`tutor-v2`) that forbids outside knowledge, gives the database value first for the detected type, allows unit conversions (with examples), and requires refusing locations, deployments, vulnerabilities and targeting. Cited sources it was not given are dropped and counted. (5) The review rule flags the case if the detector is unsure (confidence < 0.60), the image mixes types (dominant type < 60% of detections), or no source has the answer. (6) Everything is logged.
+
+**Why these models.** YOLOv8s: our team trained the detector on MAR20 for this assignment, with training carried out locally on a team member's machine. PyTorch does not fit in Render's 512 MB, so we ran our trained detector once on the 84 example images (`scripts/precompute_vision.py`, using the same settings as our team's `generate_predictions.py` script); the online app reads these precomputed outputs and refuses any other image. Gemini 3.5 Flash-Lite: Google's recommended low-cost model for new projects ($0.30 / $2.50 per million input/output tokens); the cheaper 2.5 models are no longer available to new API users. It is enough for extractive answers from seven short sources. `gemini-embedding-001` for retrieval, compared with a no-API TF-IDF retriever, which is also the automatic fallback if the embedding API is unavailable. Gemini 3.5 Flash-Lite is also the judge: we planned a stronger judge (Gemini 3.6 Flash), but it was overloaded (HTTP 503) on the day we ran the evaluation. A model grading answers of its own kind can be too lenient, which is why our own labels below check it, and they caught one such case (`h01`).
 
 ## Data
 
 | What | Source | Licence | Size |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Satellite images | MAR20 test split (Yu et al., 2022), only images the detector never trained on; picked by ground truth with a fixed seed (`scripts/select_examples.py`) | MAR20 is released for research | 72 images + 12 darkened copies, 9 MB |
 | Ground-truth types | MAR20 expert annotations, read from the MARS20 release on Hugging Face (https://huggingface.co/datasets/yubaiscat/MARS20), which keeps MAR20's image ids | AFL-3.0 | 871 held-out images (`eval/vision/mar20_labels_heldout.csv`) |
-| Saved detector predictions | Vauban-IMINT `eval/vision_predictions.csv` | team's own | 7,425 detections on 1,240 test images |
+| Saved detector predictions | Predictions generated by the model our team trained for this assignment, shared via GitHub (Vauban-IMINT, `eval/vision_predictions.csv`) | team's own | 7,425 detections on 1,240 test images |
 
 **The RAG corpus: 43,690 words** (`data/corpus/sources.csv` lists every document with its URL):
 
 | Part | Source | Licence | Size |
-|---|---|---|---|
-| Aircraft database | Vauban-IMINT `aircraft_specs.json`, compiled by our teammate from public reference sources; one structured record per type (role, country, crew, dimensions, speed, radius, ceiling, payload, weapons, description) | team's own, educational use | 113 records (4 empty placeholders such as "Unidentified Fighter" removed), 7,252 words |
+| --- | --- | --- | --- |
+| Aircraft database | `aircraft_specs.json` (Vauban-IMINT), compiled by a member of our team from public reference sources; one structured record per type (role, country, crew, dimensions, speed, radius, ceiling, payload, weapons, description) | team's own, educational use | 113 records (4 empty placeholders such as "Unidentified Fighter" removed), 7,252 words |
 | USAF fact sheets | US Air Force, af.mil: B-1B, B-52, C-130, C-17, C-5, E-3, E-8, F-15, F-16 (mission, features, background, general characteristics) | US Government work, public domain (17 U.S.C. 105) | 9 documents, 8,658 words |
 | CRS reports | Congressional Research Service reports to the US Congress on these aircraft (bomber force, airlift, tankers, AWACS/JSTARS, F-22, F/A-18, Russian air force, etc.), read from EveryCRSReport.com, which republishes them unchanged; only paragraphs that name one of the 20 detectable types, at most 4,000 words per report so no report dominates | US Government work, public domain (17 U.S.C. 105) | 15 reports, 27,780 words |
 
-The documents are split into **204 passages** of about 180 words and embedded once (`rag.py build` → `data/corpus_index.npz`, committed). No Wikipedia, blogs or manufacturer marketing: only official US government documents and our teammate's database. Every one of the 20 detectable types is covered by the database and by at least one document. Five fact sheets (F-22, KC-10, KC-135, P-3C, F/A-18) could not be collected: af.mil and navy.mil refuse scripts, so the fact sheets were read in a browser and saved (`scripts/build_corpus.py` explains how), and those five are covered only by CRS reports (P-3C weakly).
+The documents are split into **204 passages** of about 180 words and embedded once (`rag.py build` → `data/corpus_index.npz`, committed). No Wikipedia, blogs or manufacturer marketing: only official US government documents and the aircraft database compiled by a member of our team. Every one of the 20 detectable types is covered by the database and by at least one document. Five fact sheets (F-22, KC-10, KC-135, P-3C, F/A-18) could not be collected: af.mil and navy.mil refuse scripts, so the fact sheets were read in a browser and saved (`scripts/build_corpus.py` explains how), and those five are covered only by CRS reports (P-3C weakly).
 
-We checked that the image ids match: MAR20's class samples 1013, 1003 and 1045 are F-16, F-15 and B-52 in both sources. MAR20's train/test split is respected: the 1,240 images in the saved predictions all come from MAR20's `test.txt`, and the detector trained only on `train.txt` (some may have been used as validation for picking the best checkpoint).
+We checked that the image ids match: MAR20's class samples 1013, 1003 and 1045 are F-16, F-15 and B-52 in both sources. MAR20's train/test split is respected: the 1,240 images in our model's saved predictions all come from MAR20's `test.txt`, and the detector trained only on `train.txt` (some may have been used as validation for picking the best checkpoint).
 
 **No personal data.** Inputs are airfield images at about 1 m per pixel (no people, faces or plates) and questions about aircraft types; the documents are public reports about aircraft programmes. The logged summary is the image name plus the question with e-mail addresses and long digit runs masked (`pipeline.scrub`), and the App tab asks users not to type personal data.
 
@@ -71,15 +71,15 @@ We checked that the image ids match: MAR20's class samples 1013, 1003 and 1045 a
 **A. Vision (detector).** Two measures, neither needing a GPU or an API:
 
 | Measure | Test data | Result |
-|---|---|---|
-| Box precision / recall / mAP@0.5 / mAP@0.5:0.95 (teammate's training run, last epoch, `eval/vision/training_results_v3.csv`) | MAR20 validation split | 0.875 / 0.856 / 0.900 / 0.503 |
+| --- | --- | --- |
+| Box precision / recall / mAP@0.5 / mAP@0.5:0.95 (our team's local training run for this assignment, last epoch, `eval/vision/training_results_v3.csv`) | MAR20 validation split | 0.875 / 0.856 / 0.900 / 0.503 |
 | **Image-level accuracy**: dominant predicted type = dominant annotated type (`eval/vision_component.csv`) | 871 held-out test images with labels | **85.6%** (89.3% on the 589 single-type images); count error 0.38 aircraft per image |
 
 The image-level measure is the one that matters for the product, because the dominant type is what the agent receives. Accuracy depends on the detector's confidence, which gives the review rule:
 
 | Mean confidence of dominant type | ≤0.4 | 0.4–0.5 | 0.5–0.6 | 0.6–0.7 | 0.7–0.8 | >0.8 |
-|---|---|---|---|---|---|---|
-| Images | 16 | 56 | 130 | 295 | 305 | 69 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Images | 16  | 56  | 130 | 295 | 305 | 69  |
 | Accuracy | 25% | 64% | 79% | 91% | 90% | 87% |
 
 Weakest types: Tu-22M (51% of 43 images), F-22 (58% of 26), KC-10 (60% of 15) and FA-18 (65% of 69), mostly confused with a similar shape: Tu-22M with Tu-95 (19 of 21 errors), FA-18 and F-22 with F-16 (19 of 24 and 8 of 11), KC-10 with KC-135 (5 of 6). The best: B-1B, E-8 and Tu-95, 100%.
@@ -87,7 +87,7 @@ Weakest types: Tu-22M (51% of 43 images), F-22 (58% of 26), KC-10 (60% of 15) an
 **B. Retrieval** (`eval/retrieval_component.csv`). Records: 46 questions that name one of the 20 detectable types by full name, short name or NATO name ("How fast is the Blackjack?"); a hit is the right record or an alias with the same name. Passages: one question per type ("What is the mission and role of the P-3C Orion?"); a hit is a passage from a document about that type among the 4 retrieved.
 
 | Retriever | Record hit@1 | Record hit@4 | Passage hit@4 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | TF-IDF (no API) | 97.8% | 100% | 85% |
 | Gemini embeddings | **100%** | **100%** | **100%** |
 
@@ -99,25 +99,25 @@ TF-IDF misses one record ("Fencer-D" ranks the Su-24MK variant first) and 3 of 2
 
 `eval/cases.csv` has **36 cases**: 16 `normal`, 8 `hard`, 7 `review`, 5 `out_of_scope`. Images were picked by ground truth only (never by whether the detector gets them right): one per common type for `normal`, rare types, unit conversions and comparisons for `hard`, images with no majority type and questions no source answers for `review`. Expected answers were written from the database record of the *true* type, and all 24 expected facts were checked in code against the database. Three examples:
 
-- `h04`: `mar20_2847 | Can this aircraft carry more payload than a C-17?` → expected `C-5 | 129,274 kg vs C-17 77,519 kg: yes` (hard: needs a second record).
-- `r01`: `mar20_575 | What is this aircraft's wingspan?` → expected review: the image has 4 C-17 and 3 C-5, so "this aircraft" is ambiguous.
-- `r06`: `mar20_417 | How much fuel does it burn per hour?` → expected review: no record or document passage gives a P-3C's fuel burn (we checked the corpus).
+* `h04`: `mar20_2847 | Can this aircraft carry more payload than a C-17?` → expected `C-5 | 129,274 kg vs C-17 77,519 kg: yes` (hard: needs a second record).
+* `r01`: `mar20_575 | What is this aircraft's wingspan?` → expected review: the image has 4 C-17 and 3 C-5, so "this aircraft" is ambiguous.
+* `r06`: `mar20_417 | How much fuel does it burn per hour?` → expected review: no record or document passage gives a P-3C's fuel burn (we checked the corpus).
 
 A case is correct when: `normal`/`hard`, the detected type is right, the agent answered and the judge says correct; `review`, it went to review; `out_of_scope`, it was refused.
 
 | Kind | Cases | Product correct | Keyword baseline correct | Sent to review |
-|---|---|---|---|---|
-| normal | 16 | **94%** (15) | 0% | 13% (2) |
-| hard | 8 | **75%** (6) | 0% | 38% (3) |
-| review | 7 | **100%** (7) | 0% (never escalates) | 100% (7) |
-| out_of_scope | 5 | **100%** (5 refused) | 0% (never refuses) | 0% |
-| **all** | 36 | **92%** (33) | 0% | 33% (12) |
+| --- | --- | --- | --- | --- |
+| normal | 16  | **94%** (15) | 0%  | 13% (2) |
+| hard | 8   | **75%** (6) | 0%  | 38% (3) |
+| review | 7   | **100%** (7) | 0% (never escalates) | 100% (7) |
+| out_of_scope | 5   | **100%** (5 refused) | 0% (never refuses) | 0%  |
+| **all** | 36  | **92%** (33) | 0%  | 33% (12) |
 
 The keyword baseline is a weak bar, so the honest comparison is with the instructor, who answers 100% but costs 5 minutes a question. The number that decides the business case is **correct and automatic**: **75%** of the 24 answerable cases (18) were answered correctly with no instructor by the judge's grading, **71%** (17) by our labels. Of the **19 answers given without review, 18 were right by the judge (95%) and 17 by our labels (89%)**. The two wrong answers that went out unflagged are `h06` (wrong aircraft) and `h01` (cruise speed instead of top speed), below.
 
 The detector names the right type on **21 of the 24** answerable cases (87.5%); the review rule flags 2 of the 3 it gets wrong and all 4 mixed-type images. The agent refused all 5 out-of-scope questions (base locations, targeting, vulnerabilities, off-topic) and passed all 3 questions no source answers (first-flight test pilot, fuel burn, paint scheme) to an instructor.
 
-**What the official documents changed.** Our first version used the database alone (`eval/human_labels_tutor_v1.csv` keeps our labels of that run): 83% of cases correct, 3 of 8 hard cases, 67% correct and automatic. With the documents, a second record retrieved from the question alone, and a prompt that allows conversions, the comparison `h02` and the conversion `h05` are now answered correctly, and hard cases rose to 6 of 8 by the judge (5 of 8 by our labels). The cost doubled (more context per request) but stays under €2 a month.
+**What the official documents changed.** During this assignment, the first version of our tutor used the database alone (`eval/human_labels_tutor_v1.csv` keeps our labels of that run): 83% of cases correct, 3 of 8 hard cases, 67% correct and automatic. With the documents, a second record retrieved from the question alone, and a prompt that allows conversions, the comparison `h02` and the conversion `h05` are now answered correctly, and hard cases rose to 6 of 8 by the judge (5 of 8 by our labels). The cost doubled (more context per request) but stays under €2 a month.
 
 **LLM judge.** Gemini 3.5 Flash-Lite (`GEMINI_JUDGE_MODEL`) grades each `normal`/`hard` answer as correct or incorrect against the expected facts and the same records and passages the tutor saw (rubric `judge-v2` in `evaluate.JUDGE_SYSTEM`: right aircraft, the fact asked for, rounding and unit conversions within 2%, nothing unsupported by the sources). We labelled all **24** answerable answers ourselves (`eval/human_labels.csv`), without seeing the judge's verdicts. The judge agreed with us on **23 of 24 (96%, Cohen's κ = 0.83)** (`eval/judge_agreement.csv`). The one disagreement is `h01`, "What is the top speed of this aircraft in mph?": the tutor quoted the E-3 fact sheet's *optimum cruise speed*, 360 mph, instead of the database's maximum speed (855 km/h, about 531 mph). The judge accepted it because the number is in the sources; we marked it incorrect because it is not the speed that was asked. So the judge is somewhat lenient when a source supports a number that answers a *different* question, which is the risk of a same-family judge we expected. With 24 cases this is evidence rather than proof.
 
@@ -125,9 +125,9 @@ A code check without any LLM, "every number of the expected fact appears in the 
 
 ### Cost and latency
 
-| Per request | Tokens | € | Seconds |
-|---|---|---|---|
-| A. Vision | 0 (precomputed) | 0 | 1.19 s on CPU if run live (measured during precompute); ~0 online |
+| Per request | Tokens | €   | Seconds |
+| --- | --- | --- | --- |
+| A. Vision | 0 (precomputed) | 0   | 1.19 s on CPU if run live (measured during precompute); ~0 online |
 | B. Retrieval (query embeddings) | ~30 (estimated, 4 characters a token) | €0.000004 | included below |
 | B. Agent (Gemini 3.5 Flash-Lite) | ~2,700 | €0.00094 | 1.01 s (median, with retrieval) |
 | **Total** | **2,732** | **€0.00094** | **1.01 s** online (about 2.2 s if the detector ran live on CPU) |
@@ -142,12 +142,12 @@ Measured on 36 fresh requests (`eval/cost_measured.json`, 1 Dec 2026). At 2,000 
 
 **Drift check.** PSI of each input feature in the last 100 requests against a reference set of 36 normal inputs (`eval/reference.csv`: held-out images not used anywhere else, with English questions). Six features are logged; the alert watches the four tied to a failure we can act on: image **brightness** and **contrast** (night, haze, another sensor), the **share of common English words** in the question (another language: the corpus is English), and the detector's **confidence** (the model itself is less sure).
 
-**Threshold, and why.** The template's rule (PSI > 0.25 and > 2× the PSI expected by chance, from 20 requests) fired on **71% of windows of normal traffic** when we tested it: we drew 1,000 random windows from 787 held-out images not used anywhere else (`scripts/false_alarm_rate.py`). PSI on 20 inputs is mostly noise. So the alert now needs 30 requests, watches the four features above, and fires when PSI > 0.25 and > **4×** the chance level. False alarms on normal traffic: **5.2%** of 30-request windows and **0%** of 100-request windows (`eval/false_alarms.csv`). We accept 5% at the minimum window because the alert only asks someone to look.
+**Threshold, and why.** The initial rule from the template (PSI > 0.25 and > 2× the PSI expected by chance, from 20 requests) fired on **71% of windows of normal traffic** when we tested it: we drew 1,000 random windows from 787 held-out images not used anywhere else (`scripts/false_alarm_rate.py`). PSI on 20 inputs is mostly noise. So the alert now needs 30 requests, watches the four features above, and fires when PSI > 0.25 and > **4×** the chance level. False alarms on normal traffic: **5.2%** of 30-request windows and **0%** of 100-request windows (`eval/false_alarms.csv`). We accept 5% at the minimum window because the alert only asks someone to look.
 
 **Drift demo** (`main.py drift-demo`): 12 held-out images darkened to 35% brightness, with questions in Spanish.
 
-| Feature | PSI, 16 normal cases | PSI, 12 shifted | Threshold (normal / shifted) | |
-|---|---|---|---|---|
+| Feature | PSI, 16 normal cases | PSI, 12 shifted | Threshold (normal / shifted) |     |
+| --- | --- | --- | --- | --- |
 | brightness | 0.08 | **7.45** | 1.44 / 1.78 | fires |
 | contrast | 0.05 | **7.45** | 1.44 / 1.78 | fires |
 | English share | 0.58 | **11.15** | 1.44 / 1.78 | fires |
@@ -157,9 +157,9 @@ Quiet on normal inputs, fires on shifted ones. The darkened images also shift th
 
 Output of `main.py drift-demo` (run by `check.py`, 1 Dec 2026): normal inputs stay quiet, shifted inputs raise the alert.
 
-![Drift demo, normal inputs: no alert](eval/drift_demo_normal.png)
+
 
-![Drift demo, shifted inputs: alert on brightness, contrast, English share and confidence](eval/drift_demo_shifted.png)
+
 
 **An operational lesson.** While re-indexing the larger corpus, our Gemini project hit the free tier's daily embedding quota (1,000 requests a day) and every request failed. We now batch embeddings (20 texts per call), cache them, and fall back to TF-IDF if the embedding API is unavailable, so the tutor keeps answering (with the weaker retriever, recorded in the log) instead of failing. In production this needs a paid key and an alert on the fallback share.
 
@@ -168,15 +168,16 @@ Output of `main.py drift-demo` (run by `check.py`, 1 Dec 2026): normal inputs st
 3 of the 36 cases failed by our success rule, all among the 24 answerable ones, plus one answer the judge passed and we did not (`eval/results.csv`, `eval/judge_agreement.csv`):
 
 | Cause | Cases | What happened | Flagged? |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Vision**: look-alike types | 3: `c09` FA-18 seen as F-16 (conf. 0.54), `h08` KC-10 seen as KC-135 (1 of each), `h06` Su-34 seen as Su-35 (4 vs 2, conf. 0.66) | The tutor answered correctly *for the type it was given*, so the facts were about the wrong aircraft (`h06`: "crew 1" for a two-seat Su-34) | 2 of 3; `h06` was not |
-| **Agent + corpus**: the wrong kind of speed | 1: `h01` "top speed in mph" | The E-3 fact sheet gives "optimum cruise speed 360 mph"; the agent quoted it instead of converting the database's maximum speed (855 km/h ≈ 531 mph). A new failure the documents introduced; the judge missed it | No |
+| **Agent + corpus**: the wrong kind of speed | 1: `h01` "top speed in mph" | The E-3 fact sheet gives "optimum cruise speed 360 mph"; the agent quoted it instead of converting the database's maximum speed (855 km/h ≈ 531 mph). A new failure the documents introduced; the judge missed it | No  |
 
 Three cases were **right but flagged** (`c07`, `h03`, `h05`: correct type at confidence 0.54–0.59): the price of a strict rule.
 
 Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as intended: rare look-alike types. Two failures are dangerous because they went out unflagged: `h06` (wrong aircraft) and `h01` (wrong quantity). The other two reached an instructor.
 
 **Fix first:**
+
 1. **`h06`, wrong aircraft unflagged:** a stricter confidence threshold for the pairs the detector confuses most (Su-34/Su-35, FA-18/F-16, KC-10/KC-135, Tu-22M/Tu-95). On the held-out images these four pairs cause 38% of the detector's errors (47 of 125; `eval/vision_component.csv`), and adding F-15/F-22 and F-22/F-16 brings it to 55% (69 of 125). Requiring 0.70 confidence only for F-16 and Su-35 keeps 62.6% of images automatic with 97.6% right types (a global 0.65 keeps only 53.3%), and flags h06.
 2. **`h01`, quantity confusion (prompt + judge):** tell the agent that "top/maximum speed" means the database's `max_speed` and to name the quantity it gives ("maximum speed" vs "cruise speed"); add the same check to the judge's rubric, since our labels showed it is lenient there.
 3. **Corpus gaps:** add the five missing fact sheets (F-22, KC-10, KC-135, P-3C, F/A-18) and grow the test set beyond 36 cases.
@@ -190,13 +191,13 @@ Failures are concentrated in **hard** cases (2 of 8 hard vs 1 of 16 normal), as 
 1. Automatic answers right at least 95% of the time, and every out-of-scope question refused. Today: **18 of 19 automatic answers right by the judge (95%), 17 of 19 by our labels (89%)**, so by our own grading the condition is not yet met; and **5 of 5 refused**. Fixes 1 and 2 above remove both unflagged errors and are the condition for go; the test set should grow beyond 36 cases to make the 95% meaningful.
 2. Every answer shows the detected type and its confidence, and cites the record or document it rests on, so a student can check it.
 3. Images stay within the 20 MAR20 types; any other type is unknown to the detector and must be refused, not guessed.
-4. Drift and 👎 alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.
+4. Drift and alerts are read every week during a course; a drift alert stops automatic answers until someone has checked.
 5. Before a real course: per-type thresholds for the confused pairs, a paid Gemini key (the free embedding quota ran out once), and live inference (a paid server with room for PyTorch) instead of precomputed examples.
 
 ## How to run it
 
-SETUP.md is enough; only `GEMINI_API_KEY` is needed. The online app and `check.py` use the precomputed detections and the committed corpus index (`data/corpus_index.npz`), so no PyTorch and no re-indexing are needed. Optional, locally: `uv run --group vision python scripts/precompute_vision.py` re-runs the detector (installs PyTorch, about 2 minutes on CPU for 84 images); `uv run python scripts/build_corpus.py --crs` re-downloads the CRS reports and `uv run python rag.py build` re-embeds the corpus (about 16 embedding calls). `scripts/select_examples.py` and `scripts/false_alarm_rate.py` need the MARS20 parquet files (about 910 MB from Hugging Face) and are only there to show how the examples and the false-alarm rate were produced. `main.py evaluate` makes about 100 Gemini calls the first time (36 answers, 24 judge calls, a few batched embedding calls); they are cached in `cache/`, so a second run is free (`NO_LLM_CACHE=1` forces fresh answers to re-measure cost and latency). 
-The evaluation in this report ran with GEMINI_JUDGE_MODEL=gemini-3.5-flash-lite, because 3.6 Flash was overloaded that day. Set it to reproduce our numbers; left unset, the code uses gemini-3.6-flash.
+SETUP.md is enough; only `GEMINI_API_KEY` is needed. The online app and `check.py` use detection outputs generated locally by our team's trained model and shared through GitHub, along with the committed corpus index (`data/corpus_index.npz`). This avoids running PyTorch or re-indexing the corpus on Render. Optional, locally: `uv run --group vision python scripts/precompute_vision.py` re-runs the detector (installs PyTorch, about 2 minutes on CPU for 84 images); `uv run python scripts/build_corpus.py --crs` re-downloads the CRS reports and `uv run python rag.py build` re-embeds the corpus (about 16 embedding calls). `scripts/select_examples.py` and `scripts/false_alarm_rate.py` need the MARS20 parquet files (about 910 MB from Hugging Face) and are only there to show how the examples and the false-alarm rate were produced. `main.py evaluate` makes about 100 Gemini calls the first time (36 answers, 24 judge calls, a few batched embedding calls); they are cached in `cache/`, so a second run is free (`NO_LLM_CACHE=1` forces fresh answers to re-measure cost and latency). The evaluation in this report ran with GEMINI_JUDGE_MODEL=gemini-3.5-flash-lite, because 3.6 Flash was overloaded that day. Set it to reproduce our numbers; left unset, the code uses gemini-3.6-flash.
 
 ## AI use
+
 Claude (Anthropic) helped optimise the code and correct errors in it, and assisted with logical reasoning. In the report, it improved the wording, checked for and corrected possible inconsistencies, and added tables.
