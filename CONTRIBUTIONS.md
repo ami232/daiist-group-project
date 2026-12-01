@@ -24,3 +24,4 @@
 | 2026-11-30 | Tomás | REPORT: Business case, Architecture, Data and Components (A); TASKS.md |
 | 2026-11-30 | Tomás | Render deployment (https://retention-copilot.onrender.com), collaborators added |
 | 2026-11-30 | Tomás | Validation fixes after review (unknown categories, empty fields, grade ranges); REPORT turned into fact sheets for the team's own prose; AI use declaration |
+| 2026-12-01 | Juampi | eval/cases.csv: 30 cases (12 normal, 7 hard, 6 review with the sampling script, 5 out_of_scope written by hand) and my own expected labels |
