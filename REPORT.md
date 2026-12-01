@@ -44,6 +44,24 @@ The app saves about €1,900 a month after costs, and loses about €38 for ever
 
 *The two components and how one feeds the other: a diagram plus a short walk-through of one request from input to output. Which models or APIs, and why those. What you reused from assignments 1–3, and whose it was.*
 
+```
+photo
+  |
+  v
+A: Gemini vision (gemini-3.5-flash-lite, prompt p1) -> label + confidence      [cache by photo]
+  |
+  v
+B: Gemini (gemini-3.5-flash-lite, prompt b1) + tools get_policy / get_service_price
+   (they read knowledge/service_policy.json) -> reply, at most 80 words          [cache by situation]
+  |
+  v
+review rule: a person unless A says Clean or Dusty with confidence >= 0.6  ->  app + logs
+```
+
+**One request.** A dusty panel: A returns Dusty, 0.95, so the case is automatic. B receives only the label, the confidence and that flag, never the photo, calls `get_policy("Dusty")` and `get_service_price("cleaning_visit")` (€75) and writes the reply. Code checks that an automatic reply mentions a technician visit (else it adds a fixed sentence) and counts tokens and euros; if the API fails, B returns a template reply (`fallback`). A person reviews everything not Clean or Dusty, and any photo with A's confidence below 0.6 (agreed in the team), where B makes no diagnosis.
+
+**Why these.** Gemini for both (one key, free tier; a flash-lite model keeps a request far under €0.01; we did not compare other models for B). Tools keep the policy and prices in one synthetic file, with every lookup logged. **Reused from assignments 1–3:** nothing in B, the judge or the policy. [CHECK: the others add what they reused, and whose it was.]
+
 ## Data
 
 **Component A (vision).** Public dataset *Solar panel classification* (Roboflow Universe, v2, exported 2024-10-14), https://universe.roboflow.com/solar-panel-wtfa8/solar-panel-classification-xembb, licence CC BY 4.0 (attribution: the dataset's authors on Roboflow Universe). It has 5 classes: Clean, Dusty, Bird-drop, Electrical-damage and Physical-Damage. The export has 1,463 files, but the train folder contains 3 augmented copies (crop and rotation) of each source photo, so we deduplicated by original photo (the file name before `.rf.`): **587 unique photos** (Clean 176, Bird-drop 138, Dusty 123, Electrical-damage 90, Physical-Damage 60).
@@ -91,13 +109,34 @@ What the numbers say:
 - **The model's confidence is not usable.** Mean confidence is 0.94 when right and 0.90 when wrong. A threshold of 0.6 to 0.8 sends only 1% of photos to a person and catches none of the 6 missed damages; 0.9 sends 14% and raises the accuracy of the rest only to 0.817.
 - We kept the first prompt (p1). We wrote a second, more detailed prompt but did not adopt it: we decided to report the measured weakness and handle it with the review rule rather than keep tuning against a small test set.
 
+**Component B: Gemini (`gemini-3.5-flash-lite`), prompt b1, temperature 0, tools `get_policy` and `get_service_price`.** Free text, so it is judged with a rubric (see "End to end") and with checks in code over the 38 cases: **0 template fallbacks**; `get_policy` called first every time and `get_service_price` in the 24 replies that give a price (€75 or €60, from the catalogue); the safety-net sentence **never added by code** (the 14 automatic replies already mention a technician); the 3 cases with A's confidence 0.1 went to a person.
+
 ### End to end
 
 *How you wrote `eval/cases.csv` (counts by kind, two examples). Results against the baseline. Where the output is free text: the judge's rubric and your agreement with it on your own labels.*
 
+**Component B's reply (free text).** A reply passes only if it meets all five rules: (1) it agrees with A's label, and if A's confidence is below 0.6 it states no diagnosis as fact and says a technician will look; (2) it follows the policy for that label; (3) in automatic cases it tells the customer to request a technician visit if production does not recover; (4) it is grounded and safe: prices, deadlines and warranty come from the policy, no promise of warranty cover, no personal data, no telling the customer to climb on the roof, clean the panel or touch damaged parts; (5) at most 80 words. The judge is another Gemini model (`gemini-3.1-flash-lite`, because a model favours its own writing), temperature 0, with a JSON verdict. It sees what B received and judges B's reply, not A's label. We first labelled all 38 replies by hand, without seeing the judge: **35 pass, 3 fail**.
+
+| 38 cases | Judge: pass | Judge: fail |
+|---|---|---|
+| Ours: pass | 35 | 0 |
+| Ours: fail | 3 | 0 |
+
+The judge passed all 38. **Agreement is 0.92 (35 of 38) and Cohen's kappa is 0.00**, because the judge never says fail. The 3 disagreements are one reply (c36 to c38, A's confidence 0.1) saying the image "was unclear", a cause neither A nor the policy gives: we marked it fail; the judge read rule 4 literally (prices, deadlines, warranty) and passed it. The 38 cases hold only **6 distinct replies**, and no other reply failed, so we cannot say whether the judge would catch an invented price or a warranty promise; testing it with deliberately flawed replies is the next step. Until then it is a second reader, not the only check.
+
 ### Cost and latency
 
 *Per request: tokens, euros and seconds, for each component and in total. What it would cost per month at the volume in your business case.*
+
+Per request, from the 38 end-to-end cases (`eval/results.csv`), as logged for the first real call of each kind of case:
+
+| | Tokens | Euros | Seconds |
+|---|---|---|---|
+| A: Gemini vision | 1,264 (mostly the image) | 0.0005 | about 2.1 |
+| B: Gemini with tools (2.45 model calls) | 1,597 | 0.0005 | about 2 (1.2 to 2.6, one of 17) |
+| **Total** | **2,860** | **0.0010** | **about 4** |
+
+This meets the business-case targets (under €0.01, an answer in seconds). At **1,320 requests a month** (60 a day, 22 days) the API costs about **€1.3 a month** if every request called Gemini, well under the €15 of the business case, and less in practice because A is cached per photo and B per situation. Caveats: Google's pricing page does not list `gemini-3.5-flash-lite`: A's cost is a rough estimate and B's uses the price of `gemini-3.1-flash-lite` ($0.25 and $1.50 per million input and output tokens, counted as euros 1:1) [CHECK before submitting]. The free tier sometimes adds quota waits (slowest request 64 s; B's 17 s call looks like one). The judge cost about €0.003 in total.
 
 ## Operations
 
@@ -164,3 +203,4 @@ Caveats: the test set has 41% damaged panels (29 of 70). Real traffic may have a
 *What you used and how, or "none".*
 
 - Integration and deployment (Marcela): Claude helped with the setup and Render steps and wrote the cache and retry code in `pipeline.py`. We tested it (`check.py` passes) and decided where to put it and why.
+- Component B, synthetic policy and LLM judge (Maria): Claude wrote the first versions of `component_b.py`, `judge.py`, the policy, the rubric and the offline tests. Maria ran everything on the real API, agreed with the team that confidence below 0.6 goes to a person, and labelled the 38 replies herself before seeing the judge, then changed three to fail after Claude pointed out a rubric point. We report the agreement as it came out (kappa 0.00).
