@@ -1,8 +1,23 @@
 {
+ "1ba86fe77d1a6187|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Dusty",
+  "tokens": 1264
+ },
  "27db31ee31900707|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Dusty",
   "tokens": 1264
+ },
+ "2d1926cc241bd391|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.85,
+  "label": "Bird-drop",
+  "tokens": 1265
+ },
+ "3e8ed6a754c39bc3|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Electrical-damage",
+  "tokens": 1265
  },
  "3f617695a0f754c3|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
@@ -19,10 +34,25 @@
   "label": "Clean",
   "tokens": 1263
  },
+ "50a9b0403969b463|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.1,
+  "label": "Clean",
+  "tokens": 1262
+ },
  "52f51bea5de66bb4|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Clean",
   "tokens": 1263
+ },
+ "58fb4464a58fb133|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Dusty",
+  "tokens": 1264
+ },
+ "5f6f3358d5f450c2|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.85,
+  "label": "Bird-drop",
+  "tokens": 1265
  },
  "60ed7a00840e9b47|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
@@ -39,15 +69,35 @@
   "label": "Clean",
   "tokens": 1263
  },
+ "6bf6dfce79c4b34d|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Dusty",
+  "tokens": 1264
+ },
  "6ee0493aa31802e3|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Clean",
   "tokens": 1263
  },
+ "70b07c5abf6ccac8|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Electrical-damage",
+  "tokens": 1265
+ },
  "710bc789ac32123c|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Bird-drop",
   "tokens": 1259
+ },
+ "72f3768c9b798199|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.85,
+  "label": "Dusty",
+  "tokens": 1264
+ },
+ "77f4742527f3dd2b|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.1,
+  "label": "Clean",
+  "tokens": 1265
  },
  "78a939fd6cbd68a1|gemini-3.5-flash-lite-p1": {
   "confidence": 0.85,
@@ -59,9 +109,44 @@
   "label": "Dusty",
   "tokens": 1258
  },
+ "7d031ee132e614e6|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Electrical-damage",
+  "tokens": 1265
+ },
+ "82dceecd9bcfe78a|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Physical-Damage",
+  "tokens": 1265
+ },
+ "8565475d8101bdb5|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.98,
+  "label": "Physical-Damage",
+  "tokens": 1265
+ },
  "879d43534af2b3f4|gemini-3.5-flash-lite-p1": {
   "confidence": 0.98,
   "label": "Bird-drop",
+  "tokens": 1265
+ },
+ "88568a17199a2fc0|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.85,
+  "label": "Bird-drop",
+  "tokens": 1265
+ },
+ "8d20ca32cfc26cb9|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Electrical-damage",
+  "tokens": 1265
+ },
+ "90c39fcb8eb054a3|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Dusty",
+  "tokens": 1264
+ },
+ "99f18048ca9de7e8|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Electrical-damage",
   "tokens": 1265
  },
  "9d42abca3c55c00b|gemini-3.5-flash-lite-p1": {
@@ -89,6 +174,11 @@
   "label": "Clean",
   "tokens": 1263
  },
+ "b472126ff031b914|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Physical-Damage",
+  "tokens": 1265
+ },
  "b546bc10f691eeef|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Bird-drop",
@@ -104,10 +194,25 @@
   "label": "Physical-Damage",
   "tokens": 1265
  },
+ "bd9fbd669886ee4e|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.98,
+  "label": "Physical-Damage",
+  "tokens": 1265
+ },
+ "be59af85d7432f44|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.85,
+  "label": "Electrical-damage",
+  "tokens": 1259
+ },
  "bfe1cf0e4acad5ce|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Bird-drop",
   "tokens": 1265
+ },
+ "d57eaf7e77ad4309|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.1,
+  "label": "Clean",
+  "tokens": 1262
  },
  "e31dfcb9bc598e71|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
@@ -129,9 +234,19 @@
   "label": "Dusty",
   "tokens": 1264
  },
+ "f738e56c705bef02|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.95,
+  "label": "Physical-Damage",
+  "tokens": 1265
+ },
  "f78fb5fc66c8b461|gemini-3.5-flash-lite-p1": {
   "confidence": 0.95,
   "label": "Bird-drop",
   "tokens": 1265
+ },
+ "fbc2609479bfd347|gemini-3.5-flash-lite-p1": {
+  "confidence": 0.85,
+  "label": "Dusty",
+  "tokens": 1258
  }
 }

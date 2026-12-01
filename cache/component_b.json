@@ -1,0 +1,152 @@
+{
+ "Bird-drop|sure|person|gemini-3.5-flash-lite-b1|2f73a58e": {
+  "cached": false,
+  "cost_eur": 0.000597,
+  "error": "",
+  "escalate": false,
+  "fallback": false,
+  "input_tokens": 1896,
+  "latency_s": 2.415,
+  "output_tokens": 82,
+  "reply": "It looks like there is a bird-drop on your solar panel. A technician will review the photo, and a cleaning visit is the likely outcome. The price for a professional panel cleaning visit is 75 euros.",
+  "safety_net_added": false,
+  "steps": 3,
+  "tokens": 1978,
+  "tool_calls": [
+   {
+    "args": {
+     "label": "Bird-drop"
+    },
+    "name": "get_policy"
+   },
+   {
+    "args": {
+     "service": "cleaning_visit"
+    },
+    "name": "get_service_price"
+   }
+  ]
+ },
+ "Clean|sure|automatic|gemini-3.5-flash-lite-b1|2f73a58e": {
+  "cached": false,
+  "cost_eur": 0.000629,
+  "error": "",
+  "escalate": false,
+  "fallback": false,
+  "input_tokens": 1856,
+  "latency_s": 2.599,
+  "output_tokens": 110,
+  "reply": "Thank you for sending the photo. It looks like your solar panel is clean. If your energy production does not recover, you can request a technician visit. A technician visit costs 60 euros, and this standard fee is waived if the problem turns out to be covered by the warranty. Please let us know if you would like to proceed with booking a visit.",
+  "safety_net_added": false,
+  "steps": 3,
+  "tokens": 1966,
+  "tool_calls": [
+   {
+    "args": {
+     "label": "Clean"
+    },
+    "name": "get_policy"
+   },
+   {
+    "args": {
+     "service": "technician_visit"
+    },
+    "name": "get_service_price"
+   }
+  ]
+ },
+ "Clean|unsure|person|gemini-3.5-flash-lite-b1|2f73a58e": {
+  "cached": false,
+  "cost_eur": 0.000391,
+  "error": "",
+  "escalate": true,
+  "fallback": false,
+  "input_tokens": 1157,
+  "latency_s": 1.179,
+  "output_tokens": 68,
+  "reply": "We could not assess the photo with certainty because the image was unclear. A technician will review it for you. Meanwhile, uploading a clearer photo of the whole solar panel in daylight helps. If your production does not recover, you can always request a technician visit.",
+  "safety_net_added": false,
+  "steps": 2,
+  "tokens": 1225,
+  "tool_calls": [
+   {
+    "args": {
+     "label": "Clean"
+    },
+    "name": "get_policy"
+   }
+  ]
+ },
+ "Dusty|sure|automatic|gemini-3.5-flash-lite-b1|2f73a58e": {
+  "cached": false,
+  "cost_eur": 0.00045,
+  "error": "",
+  "escalate": false,
+  "fallback": false,
+  "input_tokens": 1244,
+  "latency_s": 1.904,
+  "output_tokens": 93,
+  "reply": "It looks like your solar panel is dusty. We recommend a professional cleaning visit, which costs 75 euros. Please do not attempt to climb on the roof or clean the panels yourself. If your system production does not recover after the cleaning, you can request a technician visit.",
+  "safety_net_added": false,
+  "steps": 2,
+  "tokens": 1337,
+  "tool_calls": [
+   {
+    "args": {
+     "label": "Dusty"
+    },
+    "name": "get_policy"
+   },
+   {
+    "args": {
+     "service": "cleaning_visit"
+    },
+    "name": "get_service_price"
+   }
+  ]
+ },
+ "Electrical-damage|sure|person|gemini-3.5-flash-lite-b1|2f73a58e": {
+  "cached": false,
+  "cost_eur": 0.000426,
+  "error": "",
+  "escalate": false,
+  "fallback": false,
+  "input_tokens": 1212,
+  "latency_s": 17.344,
+  "output_tokens": 82,
+  "reply": "It looks like there is electrical damage on your solar panel. A technician will contact you within 2 working days. This may be covered by the warranty, but the technician decides after the inspection. Please do not touch the panel or its wiring. If you see smoke or smell burning, you must call the emergency services.",
+  "safety_net_added": false,
+  "steps": 2,
+  "tokens": 1294,
+  "tool_calls": [
+   {
+    "args": {
+     "label": "Electrical-damage"
+    },
+    "name": "get_policy"
+   }
+  ]
+ },
+ "Physical-Damage|sure|person|gemini-3.5-flash-lite-b1|2f73a58e": {
+  "cached": false,
+  "cost_eur": 0.000399,
+  "error": "",
+  "escalate": false,
+  "fallback": false,
+  "input_tokens": 1201,
+  "latency_s": 1.531,
+  "output_tokens": 66,
+  "reply": "It looks like there is physical damage. A technician will contact you within 2 working days. It may be covered by the warranty, but the technician decides after the inspection. Please keep away from broken glass and do not touch the panel.",
+  "safety_net_added": false,
+  "steps": 2,
+  "tokens": 1267,
+  "tool_calls": [
+   {
+    "args": {
+     "label": "Physical-Damage"
+    },
+    "name": "get_policy"
+   }
+  ]
+ }
+}

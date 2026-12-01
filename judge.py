@@ -9,8 +9,11 @@ The judge and you use the same rubric (RUBRIC below) and the same two labels: pa
 The judge grades B only against what B received (A's label, confidence, review flag, the policy),
 not whether A classified the photo correctly: that is measured in the end-to-end evaluation.
 
-Judge verdicts are cached in eval/judge_results.csv (same reply, same judge version: no new call).
-Optional: GEMINI_JUDGE_MODEL (default: Component B's model; a different model reduces self-preference bias).
+Judge verdicts are cached in eval/judge_results.csv, one per distinct judge prompt (same reply, same inputs, same
+judge model and version: no new call), and saved after every verdict, so a run that stops on the free tier's
+quota can simply be run again. The judge is a different model from Component B on purpose (a model tends to
+favour its own writing), and it has its own free-tier quota.
+Optional: GEMINI_JUDGE_MODEL to change it.
 """
 
 import argparse
@@ -18,7 +21,9 @@ import ast
 import hashlib
 import json
 import os
+import re
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -32,6 +37,9 @@ HUMAN = ROOT / "eval" / "human_labels.csv"
 SHEET = ROOT / "eval" / "label_sheet.csv"
 JUDGED = ROOT / "eval" / "judge_results.csv"
 JUDGE_VERSION = "j1"
+DEFAULT_JUDGE_MODEL = "gemini-3.1-flash-lite"   # not Component B's model (gemini-3.5-flash-lite); its price is the one used in component_b.py
+PACE_S = 3                                       # pause between Gemini calls: the free tier allows only a few requests per minute
+VERDICT_FIELDS = ("judge_label", "judge_reason", "judge_tokens_in", "judge_tokens_out")
 MIN_LABELS = 20
 LABELS = ("pass", "fail")
 
@@ -110,8 +118,12 @@ def _prompt(row: pd.Series) -> str:
         reply=row["reply"], rubric=RUBRIC)
 
 
+def _judge_model() -> str:
+    return os.environ.get("GEMINI_JUDGE_MODEL") or DEFAULT_JUDGE_MODEL
+
+
 def judge_one(row: pd.Series) -> dict:
-    model = os.environ.get("GEMINI_JUDGE_MODEL") or component_b._model()
+    model = _judge_model()
     data = component_b.generate({
         "contents": [{"parts": [{"text": _prompt(row)}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": SCHEMA},
@@ -123,24 +135,70 @@ def judge_one(row: pd.Series) -> dict:
             "judge_tokens_out": int(usage.get("totalTokenCount", 0)) - int(usage.get("promptTokenCount", 0))}
 
 
-def reply_hash(reply: str) -> str:
-    return hashlib.md5(f"{JUDGE_VERSION}|{reply}".encode()).hexdigest()[:12]
+def prompt_hash(row: pd.Series) -> str:
+    """Identifies everything the judge sees (reply, inputs, policy, rubric) plus the judge's model and version."""
+    return hashlib.md5(f"{JUDGE_VERSION}|{_judge_model()}|{_prompt(row)}".encode()).hexdigest()[:12]
+
+
+def _retry_delay(text: str) -> float | None:
+    """Seconds Gemini asks to wait, from the 429 body (\"retryDelay\": \"34s\"), if it is there."""
+    found = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', text)
+    return float(found.group(1)) if found else None
+
+
+def _judge_patiently(row: pd.Series, attempts: int = 6, wait_s: int = 30) -> dict:
+    """judge_one, waiting out the free tier's per-minute quota (429). A daily quota cannot be waited out."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return judge_one(row)
+        except RuntimeError as exc:
+            text = str(exc)
+            if "429" not in text:
+                raise
+            if "PerDay" in text:
+                raise SystemExit(
+                    f"The daily Gemini quota of {_judge_model()} is used up. What was judged is saved. Try again "
+                    "tomorrow, or run it with another model, e.g. GEMINI_JUDGE_MODEL=gemini-2.5-flash-lite") from None
+            if attempt == attempts:
+                raise SystemExit(
+                    "Gemini keeps answering 429 (quota). What was judged is saved: wait a few minutes and run the "
+                    "same command again.") from None
+            wait = (_retry_delay(text) or wait_s) + 1
+            print(f"\n  Gemini quota per minute reached; waiting {wait:.0f} s ({attempt}/{attempts - 1})...")
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def judge_all(results: pd.DataFrame) -> pd.DataFrame:
-    cache = pd.read_csv(JUDGED, dtype=str).set_index("id").to_dict("index") if JUDGED.is_file() else {}
-    rows = []
-    for i, row in enumerate(results.to_dict("records"), 1):
-        print(f"  judging {i}/{len(results)}", end="\r", flush=True)
-        h = reply_hash(row["reply"])
-        cached = cache.get(row["id"])
-        if cached and cached.get("reply_hash") == h:
-            verdict = {k: cached[k] for k in ("judge_label", "judge_reason", "judge_tokens_in", "judge_tokens_out")}
-        else:
-            verdict = judge_one(pd.Series(row))
-        rows.append({"id": row["id"], "kind": row["kind"], "reply_hash": h} | verdict)
+    """One verdict per case. Each distinct judge prompt is sent to Gemini once; the file is saved after every call."""
+    old = pd.read_csv(JUDGED, dtype=str).fillna("") if JUDGED.is_file() else pd.DataFrame()
+    old_rows = old.to_dict("records") if "prompt_hash" in old.columns else []
+    store = {}
+    for r in old_rows:
+        store.setdefault(r["prompt_hash"], {k: r[k] for k in VERDICT_FIELDS})
+    rows, new_calls = [], 0
+
+    def save() -> None:
+        done = {r["id"] for r in rows}
+        pd.DataFrame(rows + [r for r in old_rows if r["id"] not in done]).to_csv(JUDGED, index=False)
+
+    try:
+        for i, row in enumerate(results.to_dict("records"), 1):
+            print(f"  judging {i}/{len(results)}", end="\r", flush=True)
+            series = pd.Series(row)
+            h = prompt_hash(series)
+            if h not in store:
+                store[h] = _judge_patiently(series)
+                new_calls += 1
+                rows.append({"id": row["id"], "kind": row["kind"], "prompt_hash": h} | store[h])
+                save()
+                time.sleep(PACE_S)
+            else:
+                rows.append({"id": row["id"], "kind": row["kind"], "prompt_hash": h} | store[h])
+    finally:
+        save()
     judged = pd.DataFrame(rows)
-    judged.to_csv(JUDGED, index=False)
+    judged.attrs["new_calls"] = new_calls
     return judged
 
 
@@ -161,10 +219,13 @@ def agree() -> None:
     judged = judge_all(results)
     print(f"\nJudge pass rate by kind (all {len(judged)} replies):")
     print(judged.assign(passed=judged["judge_label"].eq("pass")).groupby("kind")["passed"].agg(["count", "mean"]).round(2).to_string())
-    tokens_in = pd.to_numeric(judged["judge_tokens_in"]).sum()
-    tokens_out = pd.to_numeric(judged["judge_tokens_out"]).sum()
+    distinct = judged.drop_duplicates("prompt_hash")
+    tokens_in = pd.to_numeric(distinct["judge_tokens_in"]).sum()
+    tokens_out = pd.to_numeric(distinct["judge_tokens_out"]).sum()
     cost = (tokens_in * component_b.USD_PER_M_INPUT + tokens_out * component_b.USD_PER_M_OUTPUT) / 1e6 * component_b.EUR_PER_USD
-    print(f"Judge cost for these replies (if none were cached): about EUR {cost:.4f} ({tokens_in + tokens_out} tokens).")
+    print(f"Judge model {_judge_model()}: {len(distinct)} distinct prompts for {len(judged)} cases, "
+          f"{judged.attrs.get('new_calls', 0)} new Gemini calls in this run.")
+    print(f"Judge cost of those {len(distinct)} calls: about EUR {cost:.4f} ({tokens_in + tokens_out} tokens).")
     if human.empty:
         print("\nNo human labels yet: run `judge.py sheet`, label the replies, then `judge.py import`.")
         return
