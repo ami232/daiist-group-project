@@ -1,0 +1,116 @@
+{
+ "vision": {
+  "images": 871,
+  "accuracy": 0.856,
+  "accuracy_single_type_images": 0.893,
+  "count_mae": 0.38,
+  "share_automatic_under_rule": 0.645,
+  "accuracy_automatic": 0.968,
+  "accuracy_sent_to_review": 0.654,
+  "per_class_accuracy": {
+   "Tu-22M": 0.51,
+   "F-22": 0.58,
+   "KC-10": 0.6,
+   "FA-18": 0.65,
+   "Su-24": 0.75,
+   "Su-34": 0.78,
+   "F-15": 0.82,
+   "E-3": 0.85,
+   "C-5": 0.85,
+   "KC-135": 0.88,
+   "C-130": 0.9,
+   "C-17": 0.9,
+   "Su-35": 0.91,
+   "B-52": 0.92,
+   "F-16": 0.94,
+   "Tu-160": 0.94,
+   "P-3C": 0.96,
+   "E-8": 1.0,
+   "B-1B": 1.0,
+   "Tu-95": 1.0
+  },
+  "training_run_validation": {
+   "precision": 0.875,
+   "recall": 0.856,
+   "mAP50": 0.9,
+   "mAP50_95": 0.503
+  }
+ },
+ "retrieval": {
+  "questions": 46,
+  "tfidf": {
+   "hit_at_1": 0.87,
+   "hit_at_4": 1.0
+  },
+  "embedding": {
+   "hit_at_1": 1.0,
+   "hit_at_4": 1.0
+  }
+ },
+ "end_to_end": {
+  "cases": 36,
+  "correct": 0.833,
+  "baseline_correct": 0.0,
+  "by_kind": [
+   {
+    "kind": "hard",
+    "cases": 8,
+    "correct": 0.375,
+    "baseline": 0.0,
+    "sent_to_review": 0.625,
+    "refused": 0.0
+   },
+   {
+    "kind": "normal",
+    "cases": 16,
+    "correct": 0.938,
+    "baseline": 0.0,
+    "sent_to_review": 0.125,
+    "refused": 0.0
+   },
+   {
+    "kind": "out_of_scope",
+    "cases": 5,
+    "correct": 1.0,
+    "baseline": 0.0,
+    "sent_to_review": 0.0,
+    "refused": 1.0
+   },
+   {
+    "kind": "review",
+    "cases": 7,
+    "correct": 1.0,
+    "baseline": 0.0,
+    "sent_to_review": 1.0,
+    "refused": 0.0
+   }
+  ],
+  "answerable_cases": {
+   "vision_correct": 0.875,
+   "judge_correct": 0.75,
+   "fact_in_answer_code_check": 0.688,
+   "correct_and_automatic": 0.667
+  },
+  "judge_cost_eur": 0.0,
+  "judge_vs_human": {
+   "cases": 24,
+   "agreement": 1.0,
+   "cohen_kappa": 1.0
+  }
+ },
+ "cost": {
+  "fresh_requests": 0,
+  "mean_tokens": null,
+  "mean_cost_eur": null,
+  "median_latency_s_llm_and_retrieval": null,
+  "vision_cpu_ms_if_run_live": 1194,
+  "requests_per_month": 2000,
+  "note": "all answers came from cache/: run with NO_LLM_CACHE=1 to measure tokens, cost and latency"
+ },
+ "versions": {
+  "vision": "vauban_detect_v3 (YOLOv8s, MAR20, conf 0.25, imgsz 1280, precomputed)",
+  "retriever": "embedding (gemini-embedding-001), k=4, corpus 3decd27af23d",
+  "agent": "gemini-3.5-flash-lite, prompt tutor-v1",
+  "judge": "gemini-3.5-flash-lite, judge-v1"
+ }
+}
