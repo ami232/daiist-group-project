@@ -88,7 +88,28 @@ The product has two components that work one after the other, and the second one
 
 ## Operations
 
-*What you log. The quality signal and the drift check you monitor, the reference set, and the alert threshold with its justification. The drift demo: what you shifted, and the result with the alert firing (screenshot or numbers). The rate of false alarms on normal inputs.*
+**What you log:** Every request is logged to Postgres on Render through `logbook.py`. A row holds the request id and time, the scrubbed first 120 characters of the ad, the 5 features, both components' outputs (A's probability and red flags, B's verdict, reasons, advice, tokens and the style the bandit picked), the versions (`combined_lr-v1`, `gemini-3.5-flash-lite/b-v2`, `prompt_style`), whether it went to review, the latency, the tokens and the cost in €. Every 👍/👎 a user gives is logged too.
+
+**Quality signals.** The Monitoring tab shows three signals per hour: the share of 👎, the share of requests sent to review, and A's mean scam probability. There are two alerts on these. One fires when more than 40% of rated answers get a 👎, since we expect 10–20%. The other fires when more than 25% of requests go to review: we measured 7–21%, and above 25% (about 50 cases a day at 15 minutes each) the careers office can't keep up.
+
+**Reference set and drift check.** The reference is `monitoring/reference_features.csv`, 60 random postings from the held-out test data. The drift check computes the PSI of 5 features (n_words, share_uppercase, n_exclamations, red_flag_count, scam_probability) over the last 100 requests against that reference, and stays silent below 20 requests.
+
+**Alert threshold and why.** An alert fires when a feature's PSI is above 0.25 **and** above 3 × `psi_noise`, with +0.5 smoothing in every bin. 0.25 is the usual rule of thumb for a large shift. `psi_noise` is the PSI that chance alone gives with our sample sizes, which matters because our samples are small: with 60 reference and 14 live inputs it's about 0.35, so the real threshold becomes 1.06. To choose the rule we replayed 300 random windows of normal held-out postings (not in the reference) and counted false alarms. The template's rule (2 × noise, no smoothing) alarmed on **79%** of windows of 14–20 inputs. Two things caused that: five features are tested at once, and a reference bin with zero items let a single unusual ad (one with 8 "!", say) blow up the PSI. With smoothing and 3 × noise the false alarm rate dropped to **1% (window of 14), 2% (window of 20) and 0% (window of 100)**, and the alert still fires on the shifted ads.
+
+**Drift demo.** Our story is that the training data is from 2012–14, before ChatGPT. Scammers today write fluent, polished ads with no typos, capitals or "!!!", so the old red flags fade. `eval/shifted.csv` holds 12 ads like that, written with a different AI tool (Claude) than the one in the product, so B isn't grading its own writing.
+
+Feature | PSI normal cases (n = 14) | PSI shifted (n = 12) | Threshold |
+|---|---|---|---|
+| n_words | 0.05 | 2.13 🚨 | 1.06 / 1.20 |
+| share_uppercase | 0.02 | 0.90 | |
+| n_exclamations | 0.07 | 0.16 | |
+| red_flag_count | 0.02 | 2.34 🚨 | |
+| scam_probability | 0.15 | 2.13 🚨 | |
+ 
+The alert fires on the shifted ads and stays quiet on the normal cases (`uv run python main.py drift-demo`). The shifted ads are much shorter (56 words against 251), use fewer capitals, have no "!" and land in A's unsure band (mean p = 0.70). The product still sends them to review or B warns about them, so students are protected, but the drift tells us A needs retraining on modern scams.
+ 
+**False alarms on normal inputs.** None on the 14 normal cases, and 1–2% on the 300 random windows of normal postings described above.
+
 
 ## Failures
 
@@ -108,7 +129,16 @@ The product has two components that work one after the other, and the second one
 
 ## Bonus: reinforcement learning
 
-*Delete this section if you did not do it. The loop (feedback → reward → update → behaviour), the reward and what it could reward by accident, the exploration strategy and its cost, the evidence from real logs (and which part was simulated), the risks.*
+**The loop.** A user clicks 👍 or 👎 in the App tab and it's logged. Before each new request, `bandit.py` reads the logs and recomputes a Beta(1 + 👍, 1 + 👎) belief for each of B's 3 answer styles (*blunt*, *detailed* and *checklist*). Thompson sampling then draws one number per style and uses the style with the highest draw. The style changes B's prompt, so the answer the user sees changes too: shorter, longer, or a checklist of things to verify. The Monitoring tab shows the belief table and how often each style would be chosen right now. When we tested it locally, ten 👎 on "detailed" took its share of choices from 30% to under 1%.
+
+**Reward, and what it could reward by accident.** A 👍 is worth 1 and a 👎 is worth 0; unrated answers give nothing. The reward comes seconds after the answer, if the user clicks at all. The problem is that 👍 measures how the user *feels*, not whether the verdict was *right*, which we'd only find out weeks later, if ever. Users like answers that reassure them ("apply!") and dislike being told their dream job is a scam, so a friendlier-sounding style could win even if it's less safe. That's why the bandit only changes the *style* and never touches the verdict, the red flags or the review rule.
+
+**Exploration and its cost.** We used Thompson sampling because it explores in proportion to how unsure it is: styles with few ratings get tried more, and clearly worse ones fade out by themselves, with no ε to tune. The cost is that some users get the style that's currently worse, like blunt advice when they wanted detail. The verdict and warnings stay the same, so what's lost is clarity, not safety.
+
+**Real vs simulated.** The policy is warmed up with a **simulator**: 20 fake ratings per style from guessed 👍 rates (blunt 0.55, detailed 0.65, checklist 0.60), each weighted at half a real rating. These show up as `sim_*` in the Monitoring tab. Every real 👍/👎 in the app's Postgres logs is added on top as `real_*`, and after about 20 real ratings per style the real data takes over. Before the demo each of us rates about 10 answers on the live app, and we show the `real_*` counts next to the simulated ones.
+
+**Risks.** The main one is a feedback loop: the style that gets chosen gets more ratings, so it gets chosen even more. The feedback is also skewed, since it mostly comes from very unhappy or very happy users and rarely from the careers office. A 👍 rate isn't a probability of being right, and with little traffic the beliefs stay wide for weeks. Lastly, one person clicking 👎 over and over could move it, which is why only the latest rating per request counts.
+
 
 ## How to run it
 
