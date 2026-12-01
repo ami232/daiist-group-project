@@ -1,11 +1,11 @@
 {
   "cases": 30,
   "agent_version": "gemini-3.1-flash-lite/prompt-v3",
-  "product_exact_match": 0.9,
+  "product_exact_match": 0.933,
   "baseline_exact_match": 0.367,
   "by_kind": {
     "normal": {
-      "product": "9/12",
+      "product": "10/12",
       "baseline": "7/12"
     },
     "hard": {
@@ -24,34 +24,33 @@
   "expected_intervene": {
     "cases": 4,
     "same_intervention_as_label": 2,
-    "product_exact_match": 1
+    "product_exact_match": 2
   },
   "expected_review": {
     "cases": 12,
     "sent_to_review": 12,
     "by_A_band": 12,
-    "by_B": 4
+    "by_B": 2
   },
-  "gemini_called": 13,
-  "gemini_unavailable_fallback_to_rules": 3,
-  "rationale_cites_only_A_factors": "13/13",
-  "sent_to_review_by_B": 6,
+  "gemini_called": 16,
+  "gemini_unavailable_fallback_to_rules": 0,
+  "rationale_cites_only_A_factors": "16/16",
+  "sent_to_review_by_B": 3,
   "decisions": {
     "no_action": 9,
-    "review": 14,
-    "intervene:academic_tutoring": 1,
+    "review": 13,
+    "intervene:academic_tutoring": 2,
     "intervene:career_guidance": 1,
     "refuse": 5
   },
   "per_gemini_case": {
-    "tokens_mean": 4470,
+    "tokens_mean": 4588,
     "cost_eur_mean": 0.00177,
-    "seconds_median": 15.0,
+    "seconds_median": 14.8,
     "seconds_max": 52.6
   },
   "errors_by_kind": {
     "normal": [
-      "normal_05",
       "normal_09",
       "normal_11"
     ],

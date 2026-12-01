@@ -131,7 +131,23 @@ The review band was chosen on the validation cohorts with the same cost logic, f
 
 We chose 15%, about 66 students or 22 hours of tutor time per cohort, as the most the office can absorb in the week after grades.
 
-**Fact sheet (B. Agent, Julián).** Final metric still to run on `eval/cases.csv` (intervention exact match with `expected`, and rationale supported by A's factors via Juampi's judge). Prompt iterations, 3 at-risk students from the 2016–2017 test cohorts (`.cache/agent_try.py`, not committed):
+**Component B.** In order to test the agent and analyze results, we wrote 30 test cases with labels of what we believed was the correct decision for each student. Four different types of cases were included to test different scenarios: 12 normal (ordinary students picked at random), 7 hard (tricky ones, for example students who pass their exams but still drop out), 6 review (unclear cases that should go to a person) and 5 out of scope (cases that should be refused). Each student was run through the app, and its decision counted as correct only if it was exactly the same as our label. However, it is important to mention that not every case reaches Gemini. There are 16 at risk students (12% dropout probability or more) that reach Gemini, 9 low-risk students (less than 12% dropout probability) that get no action without calling Gemini, and 5 invalid inputs which are refused by component A before the agent runs.
+
+| | Product (A + agent) | Today's rule (baseline) |
+|---|---|---|
+| All 30 cases | **28/30 (93%)** | 11/30 (37%) |
+| normal | 10/12 | 7/12 |
+| hard | 7/7 | 4/7 |
+| review | 6/6 | 0/6 |
+| out of scope | 5/5 | 0/5 |
+
+The results from our app were positive: the app's decision matched our label in 28 out of the 30 cases (93%). This is substantially better than the baseline, which only offers tutoring to anyone that fails 2 or more units, and which makes the right call in only 37% of the cases (11 of 30) when compared to our labels. Also, since today's rule never sends any case to review with a person and never refuses bad input, a big gap is seen here when compared to our product. For cases that need to go to review, 6/6 were correctly sent to a person by our product (mainly through component A's borderline band, with the agent also flagging 2 cases by itself) compared to 0/6 with the baseline. On the other hand, 5/5 out of scope cases were refused by component A compared to 0/5. Additionally, when an intervention was proposed for a certain case, it was always backed up with the real reasons of component A (16 of 16, checked by our code). In the human evaluation where we read the agent's rationales and briefs, 21 of 24 were correct, while in the judge's evaluation all 24 were marked correct. This means the judge missed all 3 mistakes we found, so the AI judge cannot be trusted to catch errors on its own and a person still needs to check the agent's explanations.
+
+The only case where the agent chose a different intervention without sending it to review was with case 'normal_11'. The agent chose career guidance instead of tutoring because it followed component A's order of reasons, where the programme came first, which points to career guidance, but we focused on the low grade of the student (11.83/20), leading us to believe tutoring was best. In another case, we expected mentoring for a working student (27 years old and attends class in the evening), but our own safety rule sent it to review because they took 0 exams and the record seemed unusual. When going through the agent's explanations, three of them say more than what the data supports. In one case, the agent made up a detail that is not in the student's data ("balancing other responsibilities"). In another, it said the student "failed all units", when in fact the student never took the exams. In the third, it called one of component A's reasons the main one, when A had ranked it third. To prevent this, an easy fix is to include a prompt rule saying that the agent should never state facts about the student that are not in the record.
+
+When performing the tests, Google's free Gemini was overloaded and it failed in many calls. We ran it about 4 times and it went from 7 of the 16 at-risk students not getting an answer in the first attempt, to 6 in the second, 3 in the third and none in the fourth. However, in each of the cases where the model failed, the agent fell back to the simple rules and sent the case to a person. Due to this, there was no crash in the system and nothing reached a tutor unchecked. In regards to cost, each student that reached Gemini used about 4,600 tokens, costing about €0.0018 per student with a median latency of 15 seconds. Because the free Gemini model can be overloaded at times, we added a time limit so the app never freezes. If Gemini does not answer within 10 seconds, the agent tries the backup model. If there is still no answer after 22 seconds in total, it uses the simple rules and sends the case to a person.
+
+Prompt versions we tested (3 test students, 30 Nov; v3 is the one in use):
 
 | Prompt | What changed | Gemini calls per student | Tokens | €/student | Seconds | Problems seen |
 |---|---|---|---|---|---|---|
@@ -139,8 +155,7 @@ We chose 15%, about 66 students or 22 hours of tutor time per cohort, as the mos
 | v2 | briefs for the tutor, plain rationale, unusual records to review, tools in one turn | 2–6 | 3,600–11,900 | 0.0015–0.0035 | 6–32 | the model still checked interventions one by one (up to 9 tool calls) |
 | v3 | catalogue in the prompt, one tool for several interventions | 2 | ≈3,600 | ≈0.0013 | 4.5–7 (one 54 s outlier) | none on these 3 |
 
-- In all three versions the agent chose academic tutoring for these 3 students, whose top factors were academic. The 0-unit student goes to review from v2 on.
-- The app on `main` (fresh clone, no key): low-risk → no_action without Gemini; at-risk → rule-based plan sent to review; free text → refused.
+
 
 ### End to end
 
@@ -180,3 +195,9 @@ We chose 15%, about 66 students or 22 hours of tutor time per cohort, as the mos
   - **Planning and drafts:** it proposed the task split (`TASKS.md`) and drafted the fact sheets with the numbers.
   - **Decisions it proposed** that the team reviewed and adopted: removing gender, nationality and marital status from the model, the 15% review capacity cap, and the intervention catalogue's costs and places.
   - **The team's own work:** the problem and the business framing (from Tomás's assignment 1), the choice of components, the cost assumptions, the test cases, the human labels, and the analysis and text of this report.
+- **Julián.** Claude (Anthropic, Claude Opus 5.5, in the Claude app) was used as a coding assistant.
+  - **Code it wrote:** the agent (`components/agent.py`), the three prompt versions (`prompts/`), the agent's time limits, and the evaluation script `scripts/evaluate_agent.py`.
+  - **Analyses it ran:** the Gemini model check and the prompt-version tests; I ran the evaluation on the 30 cases with my own key. The numbers in my sections come from those runs (`eval/agent_eval.csv`, `eval/agent_metrics.json`).
+  - **Planning and drafts:** it explained the code and the results to me, prepared fact sheets with the numbers for my sections, and corrected the wording and typos of my paragraphs.
+  - **Decisions it proposed** that I reviewed and adopted: Gemini 3.1 Flash-Lite as the model, no Gemini call for low-risk students, the eligibility rules (no financial support with a scholarship; mentoring only for students aged 23+ or attending in the evening), priority following A's risk band, unusual records going to review, and the time limits (after Antonio's request).
+  - **My own work:** testing each agent version and reviewing its outputs, choosing what to keep, and the text of my report sections (Architecture, Data and Evaluation of component B).
