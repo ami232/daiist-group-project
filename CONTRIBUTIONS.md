@@ -8,7 +8,7 @@
 |---|---|---|
 | Deniz | denizmeten | RAG integration, application development, evaluation, human grading and monitoring |
 | Yan | xdYanou | YOLO model, computer vision, aircraft database and vision evaluation |
-| ⟨name⟩ | ⟨username⟩ | ⟨area⟩ |
+| Jaime | jaimelbg | evaluation, aircraft database and vision evaluation |
 
 ## Log
 
@@ -22,4 +22,4 @@
 | 2026-12-01 | Deniz | RAG agent over the aircraft database (Gemini), review rule, App and Monitoring tabs |
 | 2026-12-01 | Deniz | Evaluation: cases, retrieval comparison, LLM judge, cost; drift threshold calibration and false-alarm rate |
 | ⟨date⟩ | ⟨who⟩ | Labelled ⟨N⟩ answers in `eval/human_labels.csv` |
-| 2026-12-01 | Jaime | Helped with the evaluations and analysis of the results|
+| 2026-12-01 | Jaime | Helped with the evaluations and analysis of the results |
