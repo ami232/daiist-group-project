@@ -8,7 +8,7 @@
 |---|---|---|
 |Ainhoa |Ainhoa-Olaechea | Business case and decision |
 | Jaime | user28273828292388 | Image dataset, Component A (Gemini vision classifier), review rule, evaluation cases |
-| | | |
+| Maria | mariaroman04 | Component B (agentic LLM), synthetic policy, LLM judge and human labels |
 | | | |
 | | | |
 | | | |
@@ -32,4 +32,8 @@
 | 2026-12-01 | Jaime | Connected Component A to pipeline.py and set the image input in app.py |
 | 2026-12-01 | Jaime | Assigned case kinds (normal, hard, review, out_of_scope), added 3 out-of-scope photos and created the drift reference file |
 | 2026-12-01 | Jaime | Wrote the Data, Component A evaluation and review-rule sections of REPORT.md, and reviewed all 152 images for personal data |
-| | | |
+| 2026-12-01 | Maria | Developed Component B (component_b.py) with AI assistance: Gemini function calling with get_policy and get_service_price over synthetic data, prompt b1, token and cost counting, safety-net check and fallback |
+| 2026-12-01 | Maria | Wrote the synthetic policy and service catalogue (knowledge/service_policy.json) |
+| 2026-12-01 | Maria | Connected B to pipeline.py; confidence below 0.6 sends the case to a person (agreed with Jaime and Ainhoa) |
+| 2026-12-01 | Maria | Built the LLM judge and the judge-vs-human agreement computation (judge.py) |
+| 2026-12-01 | Maria | Tested B with the real Gemini API on a Dusty, an Electrical-damage and a low-confidence case |
