@@ -1,0 +1,37 @@
+{
+ "images": 871,
+ "accuracy": 0.856,
+ "accuracy_single_type_images": 0.893,
+ "count_mae": 0.38,
+ "share_automatic_under_rule": 0.645,
+ "accuracy_automatic": 0.968,
+ "accuracy_sent_to_review": 0.654,
+ "per_class_accuracy": {
+  "Tu-22M": 0.51,
+  "F-22": 0.58,
+  "KC-10": 0.6,
+  "FA-18": 0.65,
+  "Su-24": 0.75,
+  "Su-34": 0.78,
+  "F-15": 0.82,
+  "E-3": 0.85,
+  "C-5": 0.85,
+  "KC-135": 0.88,
+  "C-130": 0.9,
+  "C-17": 0.9,
+  "Su-35": 0.91,
+  "B-52": 0.92,
+  "F-16": 0.94,
+  "Tu-160": 0.94,
+  "P-3C": 0.96,
+  "E-8": 1.0,
+  "B-1B": 1.0,
+  "Tu-95": 1.0
+ },
+ "training_run_validation": {
+  "precision": 0.875,
+  "recall": 0.856,
+  "mAP50": 0.9,
+  "mAP50_95": 0.503
+ }
+}

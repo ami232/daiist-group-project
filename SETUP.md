@@ -88,3 +88,28 @@ uv run python check.py --url <url>        # also wakes your online app and sends
 ```
 
 `check.py` uses the keys in your environment, exactly as the professor will use his. If it fails for you, it will fail when grading too. Before you tag `final`, run it in a **fresh clone** of your fork, with a `.env` holding only the keys listed in `.env.example`. That is the quickest way to find a file you forgot to commit.
+
+## Vauban Tutor: running our product
+
+Only `GEMINI_API_KEY` is needed (free key: <https://aistudio.google.com/apikey>). The detector's outputs are precomputed, so PyTorch is not needed to run the app, `check.py` or the evaluation.
+
+```bash
+uv sync
+cp .env.example .env              # paste your GEMINI_API_KEY
+uv run python rag.py build        # embeds the aircraft database once -> data/aircraft_index.npz (commit it)
+uv run python app.py              # http://127.0.0.1:7860
+uv run python main.py evaluate    # ~140 Gemini calls the first time, cached in cache/ afterwards
+uv run python check.py
+```
+
+In the App tab, pick an image and ask a question. In `eval/*.csv` and on the `/run` endpoint, a request is one line: `<image name> | <question>`, e.g. `mar20_2364 | What is this aircraft and what is its role?`. The online app only accepts the example images (their detections were computed in advance).
+
+Optional, and not needed to run anything:
+
+```bash
+uv run --group vision python scripts/precompute_vision.py   # re-run the detector on eval/inputs/ (installs PyTorch)
+uv run python scripts/select_examples.py <MARS20 data dir>   # how the example images were chosen
+uv run python scripts/false_alarm_rate.py <MARS20 data dir>  # false-alarm rate of the drift alert
+```
+
+The MARS20 data dir holds `train.parquet`, `validation.parquet` and `test.parquet` from <https://huggingface.co/datasets/yubaiscat/MARS20/tree/main/data> (about 910 MB).
