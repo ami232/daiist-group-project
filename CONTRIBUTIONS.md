@@ -10,6 +10,7 @@
 | Yan | xdYanou | YOLO model, computer vision, aircraft database and vision evaluation |
 | Jaime | jaimelbg | evaluation, aircraft database and vision evaluation |
 | Eli | elihomsi | database, vision evaluation, human grading|
+| Matias | MatiasVigueraa | report writing, report review and corrections|
 
 ## Log
 
@@ -22,6 +23,6 @@
 | 2026-12-01 | Deniz | Reused the detector: example selection from held-out MAR20 images, precomputed detections, image-level vision evaluation |
 | 2026-12-01 | Deniz | RAG agent over the aircraft database (Gemini), review rule, App and Monitoring tabs |
 | 2026-12-01 | Deniz | Evaluation: cases, retrieval comparison, LLM judge, cost; drift threshold calibration and false-alarm rate |
-| ⟨date⟩ | ⟨who⟩ | Labelled ⟨N⟩ answers in `eval/human_labels.csv` |
+| 2026-12-01 | Matias | Report (written with Deniz): consistency checks against the repo and corrections; human labels for the LLM judge (eval/human_labels.csv) |
 | 2026-12-01 | Jaime | Helped with the evaluations and analysis of the results |
 2026-12-01 | Eli | Helped with evaluation results review, revised answer quality and helped potential inconsistencies in the outputs.
