@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection Rescue · DAIIST group presentation</title>
+<link rel="icon" href="assets/united_globe.png">
+<style>
+/* Connection Rescue deck. One story, one style: navy sky on every slide, content on boarding-pass cards.
+   Story slides (1, 2, 9, 11) carry the characters; technical slides stay technical.
+   1920x1080 stage, scaled to the window. Colours = the live prototype's tokens (ui/style.css). */
+:root{
+  --blue:#1414d2; --navy:#0a0a5c; --ink:#0c2340; --sky:#6cace4; --gold:#f2a900;
+  --ok:#12805c; --ok-bg:#e7f6ef; --warn:#b25e00; --amber:#e39100; --warn-bg:#fff4e0; --bad:#c8102e; --bad-bg:#fdecee;
+  --line:#e2e6f0; --muted:#5b6478; --grey:#9aa1b3; --soft:#f3f5fb;
+  --ease:cubic-bezier(.45,0,.55,1);
+  --font:"Helvetica Neue",Helvetica,"Open Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;height:100%;background:#05052e;overflow:hidden;font-family:var(--font);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--navy);color:#fff;transform-origin:0 0}
+b,strong{font-weight:800}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+svg text{font-family:var(--font)}
+
+/* ---------- sky background (shared by every slide) ---------- */
+.sky{position:absolute;inset:-2%;background-size:cover;background-position:center 55%;filter:blur(3px);transition:opacity .8s ease}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,92,.97) 0%,rgba(10,10,92,.88) 55%,rgba(10,10,92,.5) 100%)}
+#sky-b{opacity:0}
+#stage.mount #sky-b{opacity:1}
+
+/* ---------- chrome ---------- */
+.topbar{position:absolute;left:96px;right:96px;top:26px;height:44px;z-index:30;display:flex;align-items:center;gap:16px}
+.topbar .chip{background:#fff;border-radius:9px;padding:6px 12px;display:flex}
+.topbar .chip img{height:26px;display:block}
+.topbar .prod{font-size:18px;font-weight:800;letter-spacing:.3px}
+.topbar .sp{flex:1}
+.tracker{display:flex;gap:28px;font-size:15px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.tracker span{padding:6px 0;border-bottom:3px solid transparent}
+.tracker span.on{color:#fff;border-bottom-color:var(--gold)}
+.meta{position:absolute;right:96px;bottom:28px;z-index:40;font-size:16px;font-weight:700;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+/* progress bar = the passenger's journey: check-in → boarding → takeoff → cruise → landing → walk out */
+#progress{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:40;pointer-events:none}
+#progress::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}
+#progress i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--gold)}
+.j-actor{position:absolute;left:0;bottom:4px;will-change:transform,opacity}
+.j-actor svg{display:block}
+.j-plane{transform-origin:50% 50%}
+.j-pax{transform-origin:70% 100%}
+.j-plane.air .jp-in{animation:jbob 1.6s ease-in-out infinite alternate}
+@keyframes jbob{to{transform:translateY(-1.2px)}}
+.j-pax .lg{transform-box:fill-box;transform-origin:50% 0}
+.j-pax.walk .lg1{animation:jleg .34s ease-in-out infinite alternate}
+.j-pax.walk .lg2{animation:jleg .34s ease-in-out infinite alternate-reverse}
+@keyframes jleg{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+/* the entrance: she hurries in with her suitcase, then slows down at the gate */
+.j-pax.hurry .lg1,.j-pax.hurry .lg2{animation-duration:.17s}
+.j-pax.hurry svg{animation:jhop .17s ease-in-out infinite alternate}
+@keyframes jhop{to{transform:translateY(-1.8px)}}
+.j-pax.hurry::before{content:"";position:absolute;left:-16px;top:8px;width:11px;height:7px;opacity:.55;
+  background:linear-gradient(#fff 0 1px,transparent 1px 3px,#fff 3px 4px,transparent 4px 6px,#fff 6px 7px)}
+.j-cloud{position:absolute;opacity:0;transition:opacity 1.2s ease .8s;animation:jdrift 7s ease-in-out infinite alternate}
+#progress.j-flying .j-cloud{opacity:var(--o)}
+@keyframes jdrift{to{transform:translateX(-14px)}}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:100px 96px 74px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,visibility 0s}
+.eyebrow{font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin:0 0 10px}
+.title{font-size:48px;font-weight:800;letter-spacing:-.6px;line-height:1.14;margin:0;max-width:1600px;text-wrap:balance}
+.head{margin-bottom:26px}
+h1{font-size:78px;font-weight:800;letter-spacing:-1px;line-height:1.06;margin:0;text-wrap:balance}
+.lede{font-size:30px;line-height:1.4;color:rgba(255,255,255,.88);margin:26px 0 0}
+.source{position:absolute;left:96px;bottom:28px;right:420px;font-size:15px;color:rgba(255,255,255,.5);z-index:2}
+
+/* ---------- the boarding pass: every slide's content card ---------- */
+.pass{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:1fr 470px;grid-template-rows:54px 1fr;background:#fff;color:var(--ink);
+  border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,30,.45)}
+.pass.full{grid-template-columns:1fr;grid-template-rows:54px 1fr auto}
+.pass .band{grid-column:1/-1;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  font-size:16px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;
+  background:var(--blue) url(assets/united_globe.png) no-repeat right center/54px 54px;padding-right:78px}
+.pass .band span:last-child{font-weight:600;opacity:.85;letter-spacing:1.6px}
+.pass::before,.pass::after{content:"";position:absolute;left:calc(100% - 470px - 19px);width:38px;height:38px;border-radius:50%;background:#15156a;z-index:3}
+.pass::before{top:-19px} .pass::after{bottom:-19px}
+.pass.full::before,.pass.full::after{display:none}
+.mainp{padding:34px 44px;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0}
+.stub{border-left:3px dashed #c5cbe0;background:#f8f9fe;padding:34px 38px 26px;display:flex;flex-direction:column;gap:26px;justify-content:center}
+.stub .bc{margin-top:auto;height:40px;opacity:.75;background:repeating-linear-gradient(90deg,#0c2340 0 3px,transparent 3px 6px,#0c2340 6px 7px,transparent 7px 11px,#0c2340 11px 15px,transparent 15px 17px)}
+.stub .bc + small{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--muted);margin-top:-18px}
+.pt{padding:0}
+.pt b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-right:10px;vertical-align:middle}
+.pt b{display:block;font-size:25px;line-height:1.25;margin-bottom:5px}
+.pt span{font-size:20px;line-height:1.42;color:var(--muted);display:block}
+.pt span .tofill{display:inline-flex;font-size:12px;padding:2px 10px}
+/* the bottom strip of the pass: label / value fields, like GATE and SEAT */
+.flds{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:3px dashed #c5cbe0;background:#f8f9fe}
+.fld{padding:16px 30px 18px;border-left:1px solid var(--line);min-width:0}
+.fld:first-child{border-left:none}
+.fld small{display:block;font-size:13px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue)}
+.fld b{display:block;font-size:36px;letter-spacing:-.8px;line-height:1.15;font-variant-numeric:tabular-nums}
+.fld span{display:block;font-size:16.5px;line-height:1.35;color:var(--muted)}
+.fld.txt b{font-size:25px;letter-spacing:-.3px;margin:3px 0}
+.fld.hot{background:#fff6dd}
+.fld.hot small{color:#7a5200}
+.vlabel{font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.blue{color:var(--blue)} .okc{color:var(--ok)} .badc{color:var(--bad)} .warnc{color:var(--warn)} .greyc{color:#6f7689}
+.tofill{display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;background:var(--warn-bg);color:var(--warn);
+  font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+.ph,.pt span.ph{display:inline;color:#7a4200;background:#ffd98a;border-radius:10px;padding:0 10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:18px;font-weight:800;white-space:nowrap}
+.pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.ok{background:var(--ok-bg);color:var(--ok)}
+
+.frag{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.frag.on{opacity:1;transform:none}
+html.rm *,html.rm *::before,html.rm *::after{transition:none !important;animation:none !important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms !important;animation-duration:1ms !important}}
+
+/* ---------- bars ---------- */
+.bars .grp{margin-bottom:34px}
+.bars .grp:last-of-type{margin-bottom:0}
+.bars .gl{font-size:23px;font-weight:800;margin-bottom:10px}
+.bars .gl small{font-weight:600;color:var(--muted);font-size:18px;margin-left:8px}
+.bars .r{display:grid;grid-template-columns:330px 1fr 190px;align-items:center;gap:20px;margin:10px 0}
+.bars .r .n{font-size:22px;font-weight:800}
+.bars .r .n small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:2px}
+.bars .tr{position:relative;height:58px;background:var(--soft);border-radius:8px}
+.bars .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0;transition:width 1s var(--ease)}
+.bars .tr .thr{position:absolute;top:-8px;bottom:-8px;border-left:3px dashed var(--ink)}
+.bars .tr .thr span{position:absolute;top:-24px;left:-60px;width:120px;text-align:center;font-size:15px;font-weight:700}
+.bars .v{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.bars .tr i.c-hind{background:repeating-linear-gradient(135deg,#dfe4f2 0 10px,#eef1f8 10px 20px)}
+.bars .tr.null{background:repeating-linear-gradient(135deg,#fff4e0 0 12px,#fff 12px 24px);border:2px dashed #d9b77a}
+.c-blue{background:var(--blue)} .c-grey{background:var(--grey)} .c-red{background:var(--bad)} .c-sky{background:#8a8ff5}
+.note{font-size:20px;color:var(--muted);line-height:1.45;margin-top:22px}
+
+/* ---------- slide 1 ---------- */
+#s1 .hero{flex:1;display:grid;grid-template-columns:1fr 720px;gap:70px;align-items:center}
+#s1 .scene{position:relative;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,30,.45)}
+#s1 .scene svg{display:block;width:100%}
+.minipass{position:absolute;left:28px;right:28px;bottom:26px;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,40,.25)}
+.minipass .t{background:var(--blue);color:#fff;font-size:13px;font-weight:800;letter-spacing:2px;padding:7px 18px;display:flex;justify-content:space-between}
+.minipass .b{display:flex;align-items:center;gap:18px;padding:10px 18px}
+.minipass .b b{font-size:34px;letter-spacing:.5px}
+.minipass .b .leg{flex:1;text-align:center;font-size:14px;color:var(--muted);font-weight:700;border-bottom:3px dashed var(--sky);padding-bottom:4px}
+.minipass .b .leg.r{border-bottom-color:var(--bad);color:var(--bad)}
+#s1 .late{position:absolute;left:28px;top:26px;font-size:22px;padding:10px 20px;box-shadow:0 8px 18px rgba(0,0,40,.2)}
+.disc{display:flex;gap:14px;align-items:center;font-size:14px;color:rgba(255,255,255,.55);position:absolute;left:96px;right:420px;bottom:24px;z-index:2}
+.disc img{height:28px}
+
+/* ---------- slide 2 ---------- */
+.two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.two .side{padding:22px 40px 18px;display:flex;flex-direction:column;min-width:0}
+.two .side + .side{border-left:3px dashed #c5cbe0}
+.two .lab{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800}
+.two svg{width:100%;flex:1;min-height:0}
+.two p{margin:6px 0 0;font-size:23px;line-height:1.4}
+.tline{display:flex;align-items:center;gap:16px;padding:16px 40px;background:var(--soft);border-top:1px solid var(--line);font-size:20px;font-weight:700}
+.tline .dash{flex:1;text-align:center;font-size:17px;color:var(--muted);border-bottom:3px dashed var(--sky);padding-bottom:6px;font-weight:600}
+.bob{animation:bob .32s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9px)}}
+.flyaway{animation:flyaway 5s linear infinite}
+@keyframes flyaway{from{transform:translate(-90px,40px)}to{transform:translate(220px,-90px)}}
+.cruise{animation:cruise 9s ease-in-out infinite alternate}
+@keyframes cruise{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
+
+/* ---------- slide 4: chain ---------- */
+.chain{display:flex;align-items:stretch;height:390px}
+.node{flex:1;min-width:0;background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:8px;
+  opacity:.3;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.node.lit{opacity:1}
+.node.cur{border-color:var(--blue);box-shadow:0 0 0 5px rgba(20,20,210,.1)}
+.node.ai{background:#f4f5ff;flex:1.45}
+.node .k{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.node.ai .k{color:var(--blue)}
+.node .nm{font-size:25px;font-weight:800;line-height:1.15}
+.node .wh{font-size:17px;color:var(--muted);line-height:1.35}
+.node .tools{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.node .tools code{font-size:15px;font-weight:700;color:var(--blue);background:#e6e8ff;padding:3px 9px;border-radius:6px;align-self:flex-start}
+.node .out{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.node .out small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:3px}
+.arr{flex:none;width:34px;display:flex;align-items:center;justify-content:center;color:#c7cde0;font-size:44px;font-weight:800;transition:color .4s}
+.arr.lit{color:var(--blue)}
+.strip{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;margin-top:22px}
+.strip div{font-size:18px;line-height:1.35;padding:13px 16px;border-radius:12px;background:var(--soft);color:var(--muted)}
+.strip div b{display:block;color:var(--ink);font-size:18px}
+.strip div.key{background:var(--navy);color:rgba(255,255,255,.85);font-size:19px}
+.strip div.key b{color:#fff;font-size:19px}
+
+/* ---------- slide 5: demo ---------- */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.st{border-top:5px solid var(--gold);padding-top:18px}
+.st .n{font-size:60px;font-weight:800;color:var(--blue);line-height:1}
+.st h3{font-size:31px;margin:10px 0 8px;font-weight:800}
+.st p{font-size:21px;color:var(--muted);line-height:1.4;margin:0 0 14px}
+.st code{font-size:22px;font-weight:800;background:#e6e8ff;color:var(--blue);padding:5px 12px;border-radius:8px;display:inline-block;margin:0 6px 6px 0}
+.demo-foot{display:flex;align-items:center;gap:30px;margin-top:44px}
+.btn-live{display:flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);font-size:27px;font-weight:800;padding:20px 26px;border-radius:14px;text-decoration:none}
+.btn-live small{display:block;font-size:15px;font-weight:600;opacity:.8}
+.backup{font-size:18px;color:var(--muted)}
+.backup a{color:inherit}
+
+/* ---------- slide 9: decision ---------- */
+.verdict{display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:center}
+.go{border:5px solid var(--gold);border-radius:22px;padding:30px 30px;background:var(--navy);color:#fff}
+.go .v{font-size:120px;font-weight:800;line-height:.95;letter-spacing:-3px}
+.go .s{font-size:27px;color:var(--gold);font-weight:800;margin-top:8px}
+.go p{font-size:20px;color:rgba(255,255,255,.8);line-height:1.4;margin:16px 0 0}
+.conds{list-style:none;margin:0;padding:0;counter-reset:c}
+.conds li{counter-increment:c;display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font-size:26px;font-weight:800;line-height:1.3}
+.conds li:last-child{border-bottom:none}
+.conds li::before{content:counter(c);font-size:32px;font-weight:800;color:var(--gold)}
+.conds li span{display:block;font-size:19px;font-weight:400;color:var(--muted);margin-top:2px}
+.agent{display:flex;gap:6px;align-items:flex-end}
+.agent svg{width:210px;flex:none}
+.agent div{font-size:19px;line-height:1.35;color:var(--muted);padding-bottom:10px}
+.agent div b{display:block;font-size:44px;letter-spacing:-1px;color:var(--warn);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid #ffd99a;background:var(--warn-bg);color:#7a4200;border-radius:10px;padding:6px 12px;font-size:17px;font-weight:700}
+
+/* ---------- slide 11: close ---------- */
+.close{flex:1;display:grid;grid-template-columns:330px 290px 1fr;gap:44px;align-items:center}
+.phone{width:330px;height:640px;border-radius:50px;background:#0b0b1f;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:linear-gradient(170deg,#2a2ae6 0%,#1414d2 30%,#0a0a5c 100%);color:#fff}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:28px;border-radius:15px;background:#0b0b1f}
+.phone .clock{text-align:center;margin-top:60px;font-size:60px;font-weight:300}
+.phone .date{text-align:center;font-size:15px;opacity:.8}
+.notif{margin:24px 14px 0;background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:13px 15px;font-size:15px;line-height:1.4}
+.notif .hd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.notif .hd img{width:22px;height:22px;border-radius:6px;background:var(--blue);padding:2px}
+.notif b{display:block;font-size:16px}
+.bp{margin:12px 14px 0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;font-size:14px}
+.bp .top{background:var(--blue);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700;font-size:13px}
+.bp .route{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px}
+.bp .route b{font-size:30px}
+.bp .g3{display:grid;grid-template-columns:repeat(3,1fr);padding:2px 16px 10px}
+.bp .g3 span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}
+.bp .g3 b{font-size:16px}
+.bp .bcode{height:32px;margin:0 16px 12px;background:repeating-linear-gradient(90deg,#0c2340 0 2px,transparent 2px 4px,#0c2340 4px 5px,transparent 5px 8px,#0c2340 8px 11px,transparent 11px 12px)}
+.slide.active .drop .notif{animation:drop .6s .3s ease-out both}
+.slide.active .drop .bp{animation:drop .6s .6s ease-out both}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- appendix ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:21px}
+.tbl th{text-align:left;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:9px 14px;border-bottom:2px solid var(--line)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.tbl tr.ours td{background:#fff8e6}
+.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.heat{border-collapse:separate;border-spacing:10px;font-size:22px;margin:0 auto}
+.heat th{font-size:17px;color:var(--muted);font-weight:700;padding:0 10px}
+.heat th.rh{text-align:right}
+.heat td{text-align:center;border-radius:12px;padding:18px 26px;font-weight:700;min-width:250px}
+.heat td b{display:block;font-size:36px}
+.heat td small{font-size:17px;font-weight:600;opacity:.85}
+.heat td.ours{outline:4px solid var(--gold);outline-offset:-2px}
+.img{display:flex;justify-content:center;align-items:center;flex:1;min-height:0}
+.img img{max-width:100%;max-height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 56px}
+
+/* ---------- overlays ---------- */
+.timer{position:absolute;right:96px;top:80px;z-index:60;background:#fff;color:var(--ink);border-radius:14px;padding:12px 18px;font-size:22px;font-weight:700;
+  font-variant-numeric:tabular-nums;display:flex;gap:22px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.timer small{display:block;font-size:13px;font-weight:600;opacity:.7;text-transform:uppercase;letter-spacing:1px}
+.timer.over{outline:4px solid #ffb020}
+.jumpbox{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:70;background:#fff;color:var(--ink);font-size:64px;font-weight:800;padding:22px 46px;border-radius:20px}
+.notes-panel{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:100;background:#0b0b2e;color:#fff;font:16px/1.5 var(--font);padding:16px 26px 20px;border-top:3px solid var(--gold)}
+.notes-panel h4{margin:0 0 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--sky)}
+.notes-panel .handoff{color:var(--gold);font-weight:700}
+.help{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100;background:#0b0b2e;color:#fff;font:15px/1.4 var(--font);padding:10px 18px;border-radius:12px}
+aside.notes{display:none}
+.coverage{position:absolute;inset:0;z-index:80;background:rgba(5,5,46,.97);color:#fff;padding:60px 90px;display:none}
+.coverage.on{display:block}
+.coverage h2{font-size:44px;margin:0 0 20px}
+.coverage table{width:100%;border-collapse:collapse;font-size:23px}
+.coverage td,.coverage th{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;vertical-align:top}
+.coverage th{font-size:15px;letter-spacing:1.4px;text-transform:uppercase;color:var(--sky)}
+.coverage .w{color:var(--gold);font-weight:800;white-space:nowrap}
+.coverage a{color:#3ddc97;font-weight:800;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+  <div class="sky" id="sky-a" style="background-image:url(assets/hero_clouds.jpg)"></div>
+  <div class="sky" id="sky-b" style="background-image:url(assets/hero_mountains.jpg)"></div>
+
+  <header class="topbar">
+    <div class="chip"><img src="assets/united_logo.png" alt="United Airlines"></div>
+    <div class="prod">Connection Rescue</div>
+    <div class="sp"></div>
+    <nav class="tracker" id="tracker">
+      <span data-s="problem">Problem</span><span data-s="how">How it works</span><span data-s="evidence">Evidence</span><span data-s="trust">Trust</span><span data-s="decision">Decision</span>
+    </nav>
+  </header>
+
+  <main id="slides">
+<!-- ================================================================
+     MAIN TALK · 11 slides · 6:00 (data-budget in seconds: 5:50 + 10 s buffer)
+     Maya is a fictional passenger for connection DEN-317006. The data holds no real passengers.
+     ================================================================ -->
+
+<!-- 1 · MEET MAYA -->
+<section class="slide" id="s1" data-sec="problem" data-presenter="Allan" data-budget="15" data-steps="1">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Connection Rescue · DAIIST group project</div>
+      <h1>Rebook connecting passengers before their late flight lands</h1>
+      <p class="lede">Meet Maya. Her flight to Denver just left 52 minutes late, and she has a connection to Columbus to catch.</p>
+    </div>
+    <div class="scene">
+      <svg id="scene1" viewBox="0 0 720 640"></svg>
+      <span class="pill bad late">UA1607 left 52 min late</span>
+      <div class="minipass">
+        <div class="t"><span>BOARDING PASS · THU 1 JAN 2026</span><span>DEN-317006</span></div>
+        <div class="b"><b>IND</b><span class="leg">UA1607</span><b class="blue">DEN</b><span class="leg r">UA480 · 10:05 · 61 min to connect</span><b>CMH</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="disc"><img src="assets/united_globe.png" alt=""><span>University project (DAIIST) built on public BTS on-time data. Maya is fictional: the data holds flights, not people. A concept, not affiliated with or endorsed by United Airlines; the United name and logo belong to United Airlines, Inc.</span></div>
+  <aside class="notes">
+    <p><b>Press → once to start:</b> Maya hurries in along the bottom bar with her suitcase just as her plane takes off without her, and a new plane rolls up to the gate. Press again for slide 2.</p>
+    <p>"This is Maya. She is on UA1607 from Indianapolis to Denver, which just left 52 minutes late. She has 61 minutes in Denver to catch her flight to Columbus."</p>
+    <p>Maya is a made-up name for the real connection DEN-317006, from the test months. No personal data anywhere.</p>
+  </aside>
+</section>
+
+<!-- 2 · THE PROBLEM -->
+<section class="slide" data-sec="problem" data-presenter="Allan" data-budget="30" data-steps="1">
+  <div class="head">
+    <div class="eyebrow">The problem</div>
+    <h2 class="title">At takeoff we already know Maya will miss her connection but today the desk finds out after she lands</h2>
+  </div>
+  <div class="pass full" style="grid-template-rows:54px 1fr auto">
+    <div class="band"><span>✈ Maya's day · Denver hub</span><span>IND → DEN → CMH</span></div>
+    <div class="two">
+      <div class="side">
+        <div class="lab badc"><span class="pill bad">Today</span>The desk reacts after landing</div>
+        <svg id="scene2a" viewBox="0 0 760 330"></svg>
+        <p>She lands at <b>10:03</b>. Her flight left at <b>10:04</b>. Only now does the rebooking queue start.</p>
+      </div>
+      <div class="side frag" data-step="1">
+        <div class="lab okc"><span class="pill ok">With us</span>The plan is ready at takeoff</div>
+        <svg id="scene2b" viewBox="0 0 760 330"></svg>
+        <p>At takeoff: <b>73% risk</b>. She is rebooked on <b>UA423 at 18:10</b> in 23 seconds.</p>
+      </div>
+    </div>
+    <div class="tline">
+      <span>✈ Takeoff, 52 min late</span><span class="pill ok frag" data-step="1">we act here</span>
+      <span class="dash">184 min in the air</span>
+      <span>Lands 10:03</span><span class="pill bad">today the desk acts here</span>
+    </div>
+  </div>
+  <div class="source">Source: app_data/connections.csv (DEN-317006); a live run in the app (73% risk, UA423, 23 s, €0.0054)</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…so what is acting three hours earlier worth? [continues]"</p>
+    <ul>
+      <li>Today (the end-to-end baseline): the desk reacts after the miss. She lands 59 min late at 10:03; UA480 leaves at 10:04.</li>
+      <li>→ With us: at takeoff the model says 73%, and the agent has UA423 at 18:10 ready in 23 s.</li>
+      <li>If asked: the simple desk rule also flags this case. Slide 6 shows where the model and the rule disagree.</li>
+      <li>If asked: the 184 min is the scheduled gate-to-gate time (taxiing included), not time in the air.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 3 · VALUE -->
+<section class="slide" data-sec="problem" data-presenter="Allan" data-budget="30">
+  <div class="head">
+    <div class="eyebrow">Business case</div>
+    <h2 class="title">Acting at takeoff is worth up to €10M a year at two hubs, €2.2M more than the desk rule</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ Value a year against reacting after landing, €M</span><span>United's desk at O'Hare + Denver · 31,400 connecting passengers a day</span></div>
+    <div class="mainp bars">
+      <div class="r"><span class="n blue">Connection Rescue<small>acts at takeoff, above 40% risk</small></span><div class="tr"><i class="c-blue" data-w="95.1"></i></div><span class="v blue">€9.99M</span></div>
+      <div class="r"><span class="n greyc">Desk rule<small>flags if slack − delay − 35 min &lt; 0</small></span><div class="tr"><i class="c-grey" data-w="74.4"></i></div><span class="v greyc">€7.81M</span></div>
+      <div class="r"><span class="n greyc">Today<small>the desk reacts after the miss</small></span><div class="tr"></div><span class="v greyc">€0</span></div>
+      <div class="note" style="margin-top:14px"><b style="color:var(--ink)">An upper estimate.</b> False alarms are counted at our test months' miss rate (8.4% of flight pairs). If only 2% of passengers really miss, the model is worth about <b style="color:var(--ink)">€2.7M</b> a year and the desk rule would <b style="color:var(--bad)">lose about €6.4M</b>.</div>
+    </div>
+    <div class="flds">
+      <div class="fld"><small>A miss costs</small><b>€225</b><span>when handled after landing</span></div>
+      <div class="fld"><small>Acting early saves</small><b>30%</b><span>of that cost (our estimate)</span></div>
+      <div class="fld"><small>A false alarm costs</small><b>€40</b><span>a needless rebooking (our estimate)</span></div>
+      <div class="fld hot"><small>So acting pays above</small><b>37% risk</b><span>The model beats the rule in all 9 cost scenarios</span></div>
+    </div>
+  </div>
+  <div class="source">Source: eval/threshold_table.csv (test Jan–Mar 2026); REPORT.md, Business case (including the 2% recalculation); pipeline.py cost constants</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…and here is how the product does it. Tomás?"</p>
+    <ul>
+      <li>User: United's re-accommodation desk at ORD and DEN, the two hubs with most domestic connections (40–46% of boardings).</li>
+      <li>Two baselines. End to end: today's desk reacts after the miss. For the prediction: a rule an agent can apply by hand.</li>
+      <li>Success measure: misses caught before landing, false alarms, and the euro value of both.</li>
+      <li>Read the bottom strip left to right: €225 × 30% saved against €40 per false alarm → act above 37%. The 30% and €40 are our guesses; backup A3 shows all nine combinations.</li>
+      <li>€10M is an upper estimate: false alarms are counted at the test months' 8.4% miss rate. At a real 2% the model is worth about €2.7M and the rule loses about €6.4M, so the gap to the rule grows.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 4 · THE CHAIN -->
+<section class="slide" data-sec="how" data-presenter="Tomás" data-budget="45" data-steps="5">
+  <div class="head">
+    <div class="eyebrow">How it works · two AI components in one flow</div>
+    <h2 class="title">A risk model flags who needs help and its output feeds an AI agent that plans the new trip</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ One request, end to end</span><span>Maya's connection · DEN-317006</span></div>
+    <div class="mainp" style="padding:26px 34px 24px">
+      <div class="chain" id="chain">
+        <div class="node"><span class="k">Input</span><span class="nm">Late flight takes off</span><span class="wh">A connection id. No personal data.</span><div class="out">DEN-317006</div></div>
+        <div class="arr">›</div>
+        <div class="node ai"><span class="k">A · Tabular ML</span><span class="nm">Risk model</span><span class="wh">Gradient boosting on 14 features known at takeoff. Outputs risk, estimated arrival, minutes to spare.</span><div class="out badc">73% risk<small>arrives 09:56, 26 min short</small></div></div>
+        <div class="arr">›</div>
+        <div class="node"><span class="k">Gate</span><span class="nm">Worth an AI call?</span><span class="wh">Below 20% with time to spare → keep</span><div class="out">Call the agent</div></div>
+        <div class="arr">›</div>
+        <div class="node ai"><span class="k">B · Agentic LLM</span><span class="nm">Rebooking agent</span><span class="wh">Gemini Flash chooses among 4 tools:</span>
+          <div class="tools"><code>rebooking_policy</code><code>compare_costs</code><code>find_next_flights</code><code>submit_decision</code></div>
+          <div class="out okc">Rebook UA423<small>18:10, plus a message to her</small></div></div>
+        <div class="arr">›</div>
+        <div class="node"><span class="k">Review rule</span><span class="nm">Auto, or a person?</span><span class="wh">5 triggers send it to the desk</span><div class="out okc">Automatic</div></div>
+        <div class="arr">›</div>
+        <div class="node"><span class="k">Log</span><span class="nm">Monitor</span><span class="wh">Every request, with feedback</span><div class="out">23 s<small>€0.0054</small></div></div>
+      </div>
+      <div class="strip">
+        <div class="key"><b>Guardrails, each from a failure in testing</b>The agent can only offer flights the schedule search returned.</div>
+        <div><b>Gemini busy?</b>Retry, backup model, then rules fallback, within 60 s</div>
+        <div><b>Never the missed flight</b>Unknown flights go to a person</div>
+        <div><b>No minutes to spare</b>Goes to the agent even at low risk</div>
+      </div>
+    </div>
+  </div>
+  <div class="source">Source: REPORT.md, Architecture and Failures; pipeline.py (AGENT_FROM 0.2, review_reasons); models/miss_risk.json</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…enough slides, let's see it running. Pilar?"</p>
+    <ul>
+      <li>Click through the six steps: input → A says 73% (26 min short) → gate → agent uses its tools and rebooks on UA423 → review rule finds nothing unusual → logged: 23 s, €0.0054.</li>
+      <li>Two components from different modules: tabular ML (A) and agentic LLM (B). A's output is B's input.</li>
+      <li>The agent chooses its tools but must end with submit_decision, so every answer has the same structure.</li>
+      <li>Reused from assignments 1–3: model vs baseline (A1), cost threshold + review band (A2), Gemini tools + LLM judge (A3).</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 5 · LIVE DEMO -->
+<section class="slide" data-sec="how" data-presenter="Pilar" data-budget="75">
+  <div class="head">
+    <div class="eyebrow">Live demo · deployed on Render</div>
+    <h2 class="title">The live app handles one case alone and sends one to a person while it monitors itself</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ Three things to watch</span><span>App tab · Monitoring tab</span></div>
+    <div class="mainp">
+      <div class="steps3">
+        <div class="st"><div class="n">1</div><h3>A normal case</h3><p>Maya's connection: the risk, the agent's tool calls, the rebooking.</p><code>DEN-317006</code></div>
+        <div class="st"><div class="n">2</div><h3>Sent to a person</h3><p>The model is unsure, or the hub is one it never saw.</p><code>DEN-346991</code><code>LAX-010340</code></div>
+        <div class="st"><div class="n">3</div><h3>Monitoring tab</h3><p>Quality over time, the drift table and the alert. Then count one outcome and watch the RL threshold move.</p></div>
+      </div>
+      <div class="demo-foot">
+        <a class="btn-live" href="https://connecting-flights-rescue.onrender.com/" target="_blank" rel="noopener">▶ <span>Open the live app<small>connecting-flights-rescue.onrender.com</small></span></a>
+        <div class="backup"><a href="https://www.youtube.com/watch?v=RiLsq4tIIKk" id="backup-link" target="_blank" rel="noopener">Backup video if the network fails ↗</a></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…that's it running. Why should you trust the numbers? Matias?"</p>
+    <ul>
+      <li>Open the Render URL 5 minutes before: it sleeps after 15 minutes. Live requests take about 48 s (median in our logs), so start case 1 early and talk over it.</li>
+      <li>1 · DEN-317006 (Maya). Backup: DEN-346434 (c13, risk 93%, rebook).</li>
+      <li>2 · DEN-346991 (c21, risk 40%, inside 30–50% → always reviewed) or LAX-010340 (c34, untrained hub: rules draft, no Gemini call).</li>
+      <li>3 · Monitoring: quality signals, drift table, alert. Then "Count the outcome for the learner": the RL bonus needs the demo to show the loop. Submit the review first, then count the outcome.</li>
+      <li>DEN-346991, LAX-010340 and the backup DEN-346434 are not in the dropdown: type the id into the box. DEN-317006 is in the list.</li>
+      <li>The Monitoring tab shows a drift alert on our own traffic: say why (slide 8) before anyone asks.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 6 · COMPONENT A -->
+<section class="slide" data-sec="evidence" data-presenter="Matias" data-budget="30">
+  <div class="head">
+    <div class="eyebrow">Evidence · component A</div>
+    <h2 class="title">The risk model catches as many missed connections as the desk rule with half the false alarms</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ Passengers the desk acts on, per 1,000 connections</span><span>Test set Jan to Mar 2026 · 133,400 connections</span></div>
+    <div class="mainp" style="padding:14px 44px 10px"><svg id="seats" viewBox="0 0 1640 540" style="width:100%;height:100%"></svg></div>
+    <div class="flds">
+      <div class="fld"><small>AUC</small><b>0.963</b><span>desk rule 0.938</span></div>
+      <div class="fld"><small>Average precision</small><b>0.841</b><span>desk rule 0.726</span></div>
+      <div class="fld"><small>Misses caught</small><b>78%</b><span>desk rule 77%</span></div>
+      <div class="fld txt" style="grid-column:span 2"><small>Why it wins</small><b>It sees when the connecting plane is late too</b><span>DEN-371430: the rule flags it, the model says 15% and the passenger connected</span></div>
+    </div>
+  </div>
+  <div class="source">Source: eval/threshold_table.csv; eval/component_a_metrics.csv; eval/component_a_by_month.csv; contrast cases from pipeline.component_a</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…that's the model alone. Does the whole product hold up? [continues]"</p>
+    <ul>
+      <li>Every seat is a passenger the desk acts on, per 1,000 connections. Green: a real miss caught before landing. Amber: a false alarm.</li>
+      <li>Model at 40%: 84 seats, 65 caught and 19 false alarms. Rule: 101 seats, 64 caught and 37 false alarms.</li>
+      <li>Data: BTS on-time files, 15 months, 697,921 connections. Trained on 2025, tested on Jan–Mar 2026, only facts known at takeoff.</li>
+      <li>Higher AUC than the rule in all 6 hub-months. Calibration: ECE 0.006; Denver overestimates in 30–50% (backup A5).</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 7 · WHOLE PRODUCT -->
+<section class="slide" data-sec="evidence" data-presenter="Matias" data-budget="30">
+  <div class="head">
+    <div class="eyebrow">Evidence · the whole product</div>
+    <h2 class="title">End to end the product gets 32 of 39 test cases right and saves 25% more than the desk rule</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ Saving against today's process on 35 real test connections, €</span><span>main.py evaluate · eval/cases.csv</span></div>
+    <div class="mainp bars">
+      <div class="r"><span class="n greyc">Perfect hindsight<small>acts on all 17 real misses, the upper limit</small></span><div class="tr"><i class="c-hind" data-w="100"></i></div><span class="v greyc">€1,148</span></div>
+      <div class="r"><span class="n blue">Connection Rescue<small>acts on 12 misses with 2 false alarms</small></span><div class="tr"><i class="c-blue" data-w="63.6"></i></div><span class="v blue">€730</span></div>
+      <div class="r"><span class="n greyc">Desk rule<small>acts on 11 misses with 4 false alarms</small></span><div class="tr"><i class="c-grey" data-w="50.8"></i></div><span class="v greyc">€583</span></div>
+      <div class="r"><span class="n greyc">Today<small>acts on none before landing</small></span><div class="tr"></div><span class="v greyc">€0</span></div>
+    </div>
+    <div class="flds">
+      <div class="fld"><small>Right decision</small><b>32 of 39</b><span>normal 20/20 · hard 2/6 · review 6/9 · out of scope 4/4</span></div>
+      <div class="fld"><small>LLM judge agrees with us</small><b>97%</b><span>34 of 35 team labels · kappa 0.87 · 5 criteria</span></div>
+      <div class="fld"><small>One agent call</small><b>€0.0056</b><span>22 s · 4,231 tokens · the risk model is free and takes 0.01 s</span></div>
+      <div class="fld"><small>A month at full volume</small><b>€647</b><span>3,822 agent calls a day: 12% of connections</span></div>
+    </div>
+  </div>
+  <div class="source">Source: eval/results.csv; eval/baseline_comparison.csv; eval/judge_agreement.csv; eval/cost_latency.csv; eval/component_b_metrics.csv</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…and once it's live, how do we know it still works? Carlota?"</p>
+    <ul>
+      <li>39 cases written by the team from real connections: 20 normal, 6 hard, 9 that should go to a person, 4 out of scope (all 4 refused).</li>
+      <li>Euros use what really happened to the 35 in-scope cases: 17 real misses. Today costs €3,825; the rule €3,243; the product €3,095; perfect hindsight €2,678.</li>
+      <li>The 7 wrong calls are all hard or review cases (backup A13): mostly misses at a risk below 20% that nothing known at takeoff could show.</li>
+      <li>Agent alone: Gemini answered 14 cases, 12 with a valid flight (86%), all followed the process and the threshold. 8 of 39 went to a person.</li>
+      <li>Judge: 5 criteria (accurate, no invention, no overpromise, clear and short, no personal data). It disagreed with us on 1 message of 35, where it was too lenient.</li>
+      <li>Speed: 22 s median per agent call, 49 s at the 90th percentile.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 8 · RUNNING IT -->
+<section class="slide" data-sec="trust" data-presenter="Carlota" data-budget="25">
+  <div class="head">
+    <div class="eyebrow">Trust · logging, monitoring, drift</div>
+    <h2 class="title">Every request leaves a log and in the drift demo the alert fires on Los Angeles but stays quiet at our hubs</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ Drift check: do today's inputs look like the ones we tested?</span><span>main.py drift-demo · PSI per feature</span></div>
+    <div class="mainp" style="padding:0;background:#07074a"><svg id="map" viewBox="-480 -30 1840 580" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block"></svg></div>
+    <div class="flds">
+      <div class="fld txt"><small>Every request logs</small><b>Nothing personal</b><span>Input, both outputs, versions, time, cost and 👍/👎 · 78 live requests, 93% 👍</span></div>
+      <div class="fld"><small>Alert rules</small><b>PSI &gt; 0.25</b><span>and 3 × what chance gives · 👎 alert above 30% of 20 ratings</span></div>
+      <div class="fld"><small>False alarms after tuning</small><b>76% → 5%</b><span>with every Los Angeles batch still caught</span></div>
+      <div class="fld txt hot"><small>Live drift alert</small><b>On, for a known reason</b><span>The desk list only shows flights 15+ min late. With a late-flight reference: 2–4% false alarms</span></div>
+    </div>
+  </div>
+  <div class="source">Source: monitor.py (PSI_ALERT 0.25, NOISE_MULTIPLE 3, THUMBS_DOWN_ALERT 0.3); eval/drift_settings.csv; eval/reference_check.csv; REPORT.md, Operations</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…so, should United rely on it? [continues]"</p>
+    <ul>
+      <li>The model trained on Chicago and Denver. On 20 normal cases the highest PSI is 0.69 (the risk), under the 0.90 line: quiet. On 12 Los Angeles cases, arrivals per hour reaches 2.33 against 1.30: alert. LAX is a much smaller United hub.</li>
+      <li>Quality signals over time in the Monitoring tab: share sent to review, share of 👎, mean risk.</li>
+      <li>"78 live requests, 93% 👍" is the count on 30 November. The Monitoring tab will show more by now (rehearsals included), so say "as of 30 November".</li>
+      <li>👎 alert at 30%: the agent is right in 82% of test cases, so about 18% 👎 is normal; 30% gives 5% false alarms.</li>
+      <li>Live drift alert (the gold field): in the live logs the alert fires on departure delay and risk. The desk list only shows flights that left 15+ min late, while our reference is a random sample, mostly on time. With a reference of late flights it fires 2–4% of the time and still catches every LAX batch (eval/reference_check.csv). That is the fix before real use; we kept the current reference because our normal test cases include on-time connections.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 9 · DECISION -->
+<section class="slide" data-sec="decision" data-presenter="Carlota" data-budget="30" data-bg="mount">
+  <div class="head">
+    <div class="eyebrow">Decision</div>
+    <h2 class="title">United should go live with conditions and keep a desk agent on up to 650 hard cases a day</h2>
+  </div>
+  <div class="pass">
+    <div class="band"><span>✈ Go / no-go</span><span>Review rule · at most ~650 cases a day</span></div>
+    <div class="mainp">
+      <div class="verdict">
+        <div class="go"><div class="v">GO</div><div class="s">with conditions</div><p>Up to €10M a year at two hubs. Half the false alarms of the desk rule. 32 of 39 test cases right.</p><p style="color:var(--gold);font-weight:800;margin-top:12px">No-go: fully automatic overnight stays</p></div>
+        <ol class="conds">
+          <li><div>Start as decision support<span>A person approves every flagged case and every overnight: hard cases were right only 2 of 6</span></div></li>
+          <li><div>Check our cost guesses and the miss rate<span>The 30% saving, the €40 false alarm and the 2% miss rate, with real airline figures</span></div></li>
+          <li><div>Connect real bookings and seats<span>Today the agent assumes later flights have seats</span></div></li>
+          <li><div>Keep the drift alert on<span>With a reference from the desk's own traffic; a new hub needs its own model</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="stub" style="gap:16px">
+      <div class="vlabel" style="margin:0">Who checks the hard cases</div>
+      <div class="agent"><svg id="scene9" viewBox="0 0 300 300"></svg><div><b>≤ ~650</b>cases a day go to the desk agent: 2.1% of 31,400 connections</div></div>
+      <div class="vlabel" style="margin:6px 0 0">Sent to her if any is true</div>
+      <div class="chips"><span class="chip">Risk 30–50%</span><span class="chip">Overnight stay</span><span class="chip">Untrained hub</span><span class="chip">Low confidence</span><span class="chip">Failed safety check</span></div>
+      <div class="bc"></div>
+    </div>
+  </div>
+  <div class="source">Source: REPORT.md, Decision; pipeline.py review_reasons; DECISIONS.md #25, #29</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…and one more thing we built. Mo?"</p>
+    <ul>
+      <li>~650 a day is an upper bound: our flight pairs miss more often (8.4%) than real passengers (2%).</li>
+      <li>Overnights always go to a person: it is the costliest action, and the agent acted too early at 40–44% risk twice in testing (backup A9). Only 2 of the 7 wrong decisions went to review: the rule cannot catch misses the model cannot see.</li>
+      <li>A wider 30–70% band would mean ~1,200 a day (backup A11).</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 10 · RL BONUS -->
+<section class="slide" data-sec="decision" data-presenter="Mo" data-budget="25" data-bg="mount">
+  <div class="head">
+    <div class="eyebrow">Bonus · reinforcement learning</div>
+    <h2 class="title">The threshold now learns from desk feedback which adds 1 to 2% of value at low risk</h2>
+  </div>
+  <div class="pass full">
+    <div class="band"><span>✈ The loop closes: feedback → reward → policy → behaviour</span><span>One Thompson sampling learner per hub × context</span></div>
+    <div class="mainp" style="padding:8px 30px"><svg id="loop" viewBox="0 0 1700 430" style="width:100%;height:100%"></svg></div>
+    <div class="flds">
+      <div class="fld txt"><small>Step 2 · the reward</small><b>Euros from our cost table</b><span>It arrives when the plane lands, 1 to 3 hours later</span></div>
+      <div class="fld txt"><small>Step 3 · exploration</small><b>Thompson sampling</b><span>It only tries 30% to 50%, the band a person reviews anyway</span></div>
+      <div class="fld"><small>Real logs</small><b>32 outcomes</b><span>counted in the live app on 30 Nov. Every learner moved</span></div>
+      <div class="fld txt"><small>Risks</small><b>Few cases teach it</b><span>Only reviewed cases count; wrong costs reward the wrong thing; Denver's risk runs high, so retune if the model changes</span></div>
+    </div>
+  </div>
+  <div class="source">Source: eval/bandit_value.csv (ORD 0.99%, DEN 1.76% while learning); bandit.py; REPORT.md, Bonus</div>
+  <aside class="notes">
+    <p class="handoff">Handoff: "…to close, back to Maya."</p>
+    <ul>
+      <li>README needs all five: the loop closes (diagram), the reward is justified, exploration is chosen, learning from real logs, the risks.</li>
+      <li>Context matters: a false alarm costs ~€15 when a same-day flight is left and ~€59 when only an overnight is left. Arms: 30/35/40% (rebook), 40/45/50% (overnight).</li>
+      <li>Simulated: a replay of Jan–Mar 2026 warms the learners up (at most 20 cases per arm). Real: 32 outcomes counted by Moritz on 30 November, eight per learner; the reviewer overrode the agent in 12.</li>
+      <li>After the real rewards: Denver overnight favours 50%, Chicago overnight 45%. Tens of clicks show the loop works, not which threshold is best.</li>
+      <li>Gains while learning: +1.0% ORD, +1.8% DEN (set in advance: +1.8%, +1.9%). Insurance if costs drift, not the main value.</li>
+      <li>Risks (README item 5): name all three out loud, and say the word "calibration", because the bonus only counts if the demo shows it too.</li>
+      <li>Feedback loops: an override costs €5 in the reward, so a learner could drift towards what reviewers approve. The outcome (€0 to €225) carries most of the reward, which limits this.</li>
+      <li>Who gives feedback and who doesn't: only reviewed cases in the 30–50% band whose outcome is revealed teach it. Passengers never do, and cases handled automatically never do. That is why it never tries 20–25%: 71–81% of those passengers would have made their flight, with no one checking.</li>
+      <li>Calibration: the cut-offs are compared with the raw risk. Chicago is calibrated, but Denver over-predicts by 8–11 points in 30–50% (37% predicted, 26% observed), and a calibrator fitted on 2025 did not fix it. One learner per hub partly makes up for it, and the learners must be reset if the model is retrained or recalibrated.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 11 · CLOSE -->
+<section class="slide" data-sec="decision" data-presenter="Mo" data-budget="15" data-steps="1" data-bg="mount">
+  <div class="close">
+    <div class="phone drop"><div class="screen">
+      <div class="notch"></div>
+      <div class="clock">10:03</div>
+      <div class="date">Thursday, 1 January</div>
+      <div class="notif"><div class="hd"><img src="assets/united_globe.png" alt="">United · now</div>
+        <b>Your connection has changed</b>Your flight is running late, so we moved you to UA423 to Columbus at 18:10. Your boarding pass is ready.</div>
+      <div class="bp"><div class="top"><span>BOARDING PASS</span><span>UA423</span></div>
+        <div class="route"><b>DEN</b><span>✈</span><b>CMH</b></div>
+        <div class="g3"><div><span>Date</span><b>1 Jan</b></div><div><span>Departs</span><b>18:10</b></div><div><span>Status</span><b>Rebooked</b></div></div>
+        <div class="bcode"></div></div>
+    </div></div>
+    <svg id="scene11" viewBox="0 0 300 460" style="width:290px"></svg>
+    <div>
+      <div class="eyebrow">Maya, at landing</div>
+      <h1 style="font-size:60px">Maya lands at 10:03 with her new boarding pass already on her phone</h1>
+      <div class="frag" data-step="1">
+        <div style="font-size:54px;font-weight:800;margin-top:46px">Thank you. Questions?</div>
+        <div style="font-size:21px;color:rgba(255,255,255,.7);margin-top:12px">connecting-flights-rescue.onrender.com · github.com/tomaslock27/daiist-group-project</div>
+      </div>
+    </div>
+  </div>
+  <div class="disc"><img src="assets/united_globe.png" alt=""><span>University project (DAIIST) built on public BTS on-time data. A concept, not affiliated with or endorsed by United Airlines; the United name and logo belong to United Airlines, Inc.</span></div>
+  <aside class="notes">
+    <p>"Instead of running to a closed gate, Maya already has a plan." → click → "Thank you."</p>
+    <p>Q&amp;A: press A for backup slides; number + Enter to jump (A1 = 12 … A13 = 24).</p>
+  </aside>
+</section>
+
+<!-- ================================================================
+     BACKUP (press A)
+     ================================================================ -->
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A1 · Component A</div><h2 class="title">All 14 features are known when the inbound plane takes off</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Features</span><span>models/miss_risk.json</span></div>
+    <div class="mainp" style="padding:14px 40px"><table class="tbl" id="feat-table" style="font-size:18px"></table></div></div>
+  <div class="source">Source: models/miss_risk.json; DECISIONS.md #12, #15</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A2 · Model choice</div><h2 class="title">Gradient boosting ranks best and still fits Render's 512 MB</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Component A · test Jan–Mar 2026</span><span>eval/component_a_metrics.csv</span></div>
+    <div class="mainp">
+      <table class="tbl">
+        <tr><th>Model</th><th>AUC</th><th>Average precision</th><th>Brier</th><th>Recall at the rule's budget</th></tr>
+        <tr><td class="greyc">Desk rule</td><td class="num">0.938</td><td class="num">0.726</td><td>–</td><td class="num">0.768</td></tr>
+        <tr><td>Logistic regression</td><td class="num">0.956</td><td class="num">0.789</td><td class="num">0.033</td><td class="num">0.823</td></tr>
+        <tr class="ours"><td><b>Gradient boosting</b></td><td class="num"><b>0.963</b></td><td class="num"><b>0.841</b></td><td class="num">0.028</td><td class="num"><b>0.836</b></td></tr>
+      </table>
+      <div class="note">Agent: gemini-3.8-flash, backup gemini-3.6-flash; temperature 0; at most 6 turns; must end with <code>submit_decision</code>.</div>
+    </div></div>
+  <div class="source">Source: eval/component_a_metrics.csv; DECISIONS.md #14, #17, #18</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A3 · Sensitivity</div><h2 class="title">The model beats the rule in all nine cost scenarios even if our two guesses are wrong</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Model's lead over the rule, €M a year</span><span>Gold = our assumptions</span></div>
+    <div class="mainp"><table class="heat" id="heat"></table></div></div>
+  <div class="source">Source: REPORT.md, Business case (3×3 table); DECISIONS.md #6, #28</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A4 · Drift</div><h2 class="title">Smoothing plus a 3 × chance bar cut false alarms from 76% to 5% and still caught Los Angeles</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Alert settings tried</span><span>500 random batches of 20 · LAX batches of 12</span></div>
+    <div class="mainp">
+      <table class="tbl" id="drift-table"></table>
+      <div class="note">PSI = Σ (a − e) · ln(a / e), 5 quantile bins, half a count added per bin. Chance alone ≈ (bins − 1)(1/n<sub>ref</sub> + 1/n<sub>now</sub>). Alert above max(0.25, 3 × that).</div>
+    </div></div>
+  <div class="source">Source: monitor.py; eval/drift_settings.csv; DECISIONS.md #27, #30</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A5 · Calibration</div><h2 class="title">The model is well calibrated overall but Denver overestimates risk between 30% and 50%</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Reliability per hub</span><span>Jan–Mar 2026</span></div>
+    <div class="mainp"><div class="img"><img src="assets/calibration_reliability.png" alt="Calibration reliability per hub"></div></div></div>
+  <div class="source">Source: eval/calibration_summary.csv; eval/calibration_reliability.png</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A6 · Threshold</div><h2 class="title">Value stays flat from 35% to 50% so acting at 40% is a safe choice</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Value a year by the threshold we act at, €M</span><span>eval/threshold_table.csv</span></div>
+    <div class="mainp" style="padding:16px 30px"><svg id="curve" viewBox="0 0 1150 600" style="width:100%;height:100%"></svg></div>
+    <div class="flds">
+      <div class="fld hot"><small>Our threshold</small><b>40%</b><span>€9.99M against €7.81M for the rule</span></div>
+      <div class="fld"><small>Break even</small><b>37%</b><span>€40 ÷ (€225 × 30% + €40)</span></div>
+      <div class="fld"><small>Review band</small><b>30% to 50%</b><span>where the model is unsure a person decides</span></div>
+    </div>
+    </div>
+  <div class="source">Source: eval/threshold_table.csv; pipeline.py (FLAG_AT 0.4, REVIEW_BAND)</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A7 · Threshold per hub</div><h2 class="title">Value peaks at 40% at O'Hare and 45% at Denver</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Net value per threshold</span><span>eval/cutoff_value_by_hub.csv</span></div>
+    <div class="mainp"><div class="img"><img src="assets/cutoff_value_by_hub.png" alt="Net value per threshold by hub"></div></div></div>
+  <div class="source">Source: eval/cutoff_value_by_hub.csv</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A8 · RL bonus</div><h2 class="title">The bandit settles on a threshold per hub and context within the review band</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Bandit simulation</span><span>eval/bandit_sim.png</span></div>
+    <div class="mainp" style="padding:16px 24px"><div class="img"><img src="assets/bandit_sim.png" alt="Bandit simulation"></div></div>
+    <div class="flds">
+      <div class="fld txt"><small>Reward if we keep</small><b>€0 or −€225</b><span>she makes it, or she misses</span></div>
+      <div class="fld txt"><small>Reward if we act now</small><b>−€157.50 or about −€40</b><span>a miss handled early, or a false alarm scaled by the action's cost</span></div>
+      <div class="fld txt"><small>Arms</small><b>30/35/40% and 40/45/50%</b><span>same day flight left, or only an overnight left</span></div>
+    </div>
+    </div>
+  <div class="source">Source: REPORT.md, Bonus; bandit.py</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A9 · Failures</div><h2 class="title">Seven of 39 decisions were wrong and most were misses nothing known at takeoff could show</h2></div>
+  <div class="pass full"><div class="band"><span>✈ The 7 wrong decisions, by cause</span><span>REPORT.md, Failures</span></div>
+    <div class="mainp">
+      <table class="tbl">
+        <tr><th>Cause</th><th>Cases</th><th>What we did, or would do</th></tr>
+        <tr><td>Missed although the risk was under 10%: the plane lost time in the air</td><td class="num">4 (c25, c26, c31, c33)</td><td>Not visible at takeoff, so never flagged</td></tr>
+        <tr class="ours"><td><b>Agent acted at 40–44% risk and the passenger made it</b></td><td class="num">2 (c21, c23)</td><td>Both went to review. <b>First fix:</b> the cost tool assumes a cheap rebooking even when acting means a hotel night</td></tr>
+        <tr><td>Kept at 20% risk; missed by 8 minutes with no later flight</td><td class="num">1 (c27)</td><td>Not sent to review; a stricter rule for few minutes to spare would catch it</td></tr>
+        <tr><td class="greyc">Fixed during testing: Gemini busy or slow; a rebooking onto the flight being missed; c30, a route with one flight a day</td><td class="num greyc">–</td><td class="greyc">Retry and backup model; that flight is never offered; tomorrow's flight with the same number is allowed</td></tr>
+      </table>
+      <div class="note">Only 2 of the 7 went to review: the review rule does not protect against misses the model cannot see.</div>
+    </div></div>
+  <div class="source">Source: REPORT.md, Failures; eval/results.csv</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A10 · Limitations</div><h2 class="title">What we could not prove explains why the go comes with conditions</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Limitations</span><span>REPORT.md, Decision</span></div>
+    <div class="mainp"><div class="grid3">
+      <div class="pt"><b>No seat availability</b><span>The agent assumes later flights have seats.</span></div>
+      <div class="pt"><b>Domestic only</b><span>BTS has no international flights to label.</span></div>
+      <div class="pt"><b>Two hubs only</b><span>A new hub needs its own data and model.</span></div>
+      <div class="pt"><b>Inferred connections</b><span>Flight pairs 35–120 min apart, not real bookings.</span></div>
+      <div class="pt"><b>No passenger details</b><span>No status, bags or fares: everyone treated the same.</span></div>
+      <div class="pt"><b>Cautious arrival estimate</b><span>Planes often recover time in the air.</span></div>
+    </div></div></div>
+  <div class="source">Source: REPORT.md, Decision; DECISIONS.md, Limitations</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A11 · Review rule</div><h2 class="title">Reviewing risks of 30% to 50% halves the desk workload compared with 30% to 70%</h2></div>
+  <div class="pass full"><div class="band"><span>✈ A person checks the case if any is true</span><span>pipeline.py review_reasons</span></div>
+    <div class="mainp">
+      <table class="tbl">
+        <tr><th>Trigger</th><th>Why</th></tr>
+        <tr><td>Hub is not ORD or DEN</td><td>The model was not trained there: no Gemini call, rules draft only</td></tr>
+        <tr><td>Risk 30–50%</td><td>The model is unsure around the 40% threshold. 2.1% of connections, ~650 a day (30–70% would be 3.9%, ~1,200)</td></tr>
+        <tr><td>Decision = overnight</td><td>The costliest action</td></tr>
+        <tr><td>Low confidence</td><td>Includes every rules-fallback answer</td></tr>
+        <tr><td>Failed safety check</td><td>New flight not in the schedule, or the flight being missed</td></tr>
+      </table>
+    </div></div>
+  <div class="source">Source: REPORT.md, Decision; DECISIONS.md #25, #29</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A12 · Team</div><h2 class="title">Each team member owns one part of the product and of the talk</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Crew</span><span>CONTRIBUTIONS.md</span></div>
+    <div class="mainp">
+      <table class="tbl">
+        <tr><th>Name</th><th>Main areas (everyone: the data pipeline)</th><th>Slides</th></tr>
+        <tr><td><b>Allan</b></td><td>Risk model; calibration; reinforcement-learning bonus</td><td>1–3 Maya, the problem, value</td></tr>
+        <tr><td><b>Tomás</b></td><td>Rebooking agent; app setup and web design; drift and monitoring; presentation slides</td><td>4 How it works</td></tr>
+        <tr><td><b>Pilar</b></td><td>Rebooking agent; app and web design; presentation slides</td><td>5 Live demo</td></tr>
+        <tr><td><b>Matias</b></td><td>Risk model; calibration; evaluation and LLM judge</td><td>6–7 Risk model, whole product</td></tr>
+        <tr><td><b>Carlota</b></td><td>Report and business case; test cases; drift and monitoring</td><td>8–9 Monitoring, decision</td></tr>
+        <tr><td><b>Mo</b></td><td>Risk model; evaluation; reinforcement-learning bonus</td><td>10–11 RL bonus, close</td></tr>
+      </table>
+    </div></div>
+  <div class="source">Source: CONTRIBUTIONS.md; our presentation split. Everyone can answer on every part.</div>
+</section>
+
+<section class="slide appendix" data-presenter="Q&amp;A">
+  <div class="head"><div class="eyebrow">A13 · Evaluation detail</div><h2 class="title">All 7 wrong calls are hard or review cases and most are misses that looked safe at takeoff</h2></div>
+  <div class="pass full"><div class="band"><span>✈ Right decision by kind of test case</span><span>eval/results.csv · eval/judge_verdicts.csv</span></div>
+    <div class="mainp">
+      <table class="tbl">
+        <tr><th>Kind</th><th>Right</th><th>What went wrong</th></tr>
+        <tr><td>Normal</td><td class="num"><b>20 of 20</b></td><td>Nothing</td></tr>
+        <tr><td>Hard</td><td class="num"><b>2 of 6</b></td><td>c21 and c23: acted at 40–44% risk on connections that were made, both sent to a person. c25 and c26: kept at 4–5% risk, then missed</td></tr>
+        <tr><td>Should go to a person</td><td class="num"><b>6 of 9</b></td><td>c27, c31, c33: kept at 1–20% risk, then missed</td></tr>
+        <tr><td>Out of scope</td><td class="num"><b>4 of 4</b></td><td>All refused</td></tr>
+      </table>
+    </div>
+    <div class="flds">
+      <div class="fld"><small>Agent offered a valid flight</small><b>12 of 14</b><span>of the cases Gemini answered (86%)</span></div>
+      <div class="fld"><small>Sent to a person</small><b>8 of 39</b><span>21% of test cases</span></div>
+      <div class="fld txt"><small>Judge rubric · 5 criteria</small><b>34 of 35 labels agree</b><span>accurate · no invention · no overpromise · clear and short · no personal data</span></div>
+    </div></div>
+  <div class="source">Source: eval/results.csv; eval/component_b_metrics.csv; eval/judge_agreement.csv</div>
+</section>
+
+<!-- coverage map (C): rehearsal only -->
+<div class="coverage" id="coverage">
+  <div class="eyebrow">Rehearsal only · press C to close</div>
+  <h2>Coverage map: every README requirement → the slide that shows it</h2>
+  <table>
+    <tr><th>README step</th><th>Weight</th><th>Slides</th></tr>
+    <tr><td>1 · Who uses it, baseline, success measure, value in €</td><td class="w">15%</td><td><a data-go="2">2</a> · <a data-go="3">3</a> · <a data-go="14">A3</a></td></tr>
+    <tr><td>2 · Two connected AI components, one flow</td><td class="w">30%</td><td><a data-go="4">4</a> · <a data-go="12">A1</a> · <a data-go="13">A2</a></td></tr>
+    <tr><td>3 · Deployed: App + Monitoring tabs, live</td><td class="w">part of 20%</td><td><a data-go="5">5</a></td></tr>
+    <tr><td>4 · Log every request, no personal data</td><td class="w">15%</td><td><a data-go="8">8</a> · <a data-go="4">4</a></td></tr>
+    <tr><td>5 · Quality signal, drift check, justified alert rule</td><td class="w">15%</td><td><a data-go="8">8</a> · <a data-go="15">A4</a></td></tr>
+    <tr><td>6 · Each component, 30+ cases vs baseline, judge, cost</td><td class="w">20%</td><td><a data-go="6">6</a> · <a data-go="7">7</a> · <a data-go="24">A13</a> · <a data-go="16">A5</a> · <a data-go="17">A6</a></td></tr>
+    <tr><td>7 · Review rule + cases a day, go/no-go with conditions</td><td class="w">15%</td><td><a data-go="9">9</a> · <a data-go="22">A11</a> · <a data-go="21">A10</a></td></tr>
+    <tr><td>Presentation: live product, the 4 classmate questions</td><td class="w">20%</td><td>Understand <a data-go="2">2</a> · Works <a data-go="5">5</a> · Trust <a data-go="8">8</a>, <a data-go="9">9</a> · Buy <a data-go="3">3</a>, <a data-go="9">9</a></td></tr>
+    <tr><td>Bonus · RL: loop, reward, exploration, real logs, risks</td><td class="w">+10%</td><td><a data-go="10">10</a> · <a data-go="5">5</a> (demo) · <a data-go="19">A8</a></td></tr>
+  </table>
+</div>
+  </main>
+
+  <div class="meta" id="meta"></div>
+  <div id="progress" aria-hidden="true"><i></i>
+    <div id="j-clouds-back"></div>
+    <div class="j-actor j-plane" id="j-plane"><div class="jp-in"><svg viewBox="0 0 50 16" width="44" height="14">
+      <path d="M3.5,8 L1,1.2 Q.8,.4 1.8,.4 L5,.4 L12.5,6.8 Z" fill="#6cace4"/>
+      <g stroke="#9aa1b3" stroke-width=".9"><line x1="14" y1="12.5" x2="14" y2="15"/><line x1="40" y1="12.5" x2="40" y2="15"/></g>
+      <g fill="#0c2340" stroke="#9aa1b3" stroke-width=".5"><circle cx="14" cy="15.1" r=".85"/><circle cx="40" cy="15.1" r=".85"/></g>
+      <path d="M2.5,9.5 Q2.5,6.6 5,6.6 L41,6.6 Q47.5,6.6 49.6,10 Q47.8,12.8 42.5,12.8 L5,12.8 Q2.5,12.8 2.5,10.8 Z" fill="#fff"/>
+      <rect x="4" y="10.6" width="43" height="1.1" fill="#1414d2"/>
+      <g fill="#6cace4"><rect x="13" y="8.1" width="1.3" height="1.5"/><rect x="16" y="8.1" width="1.3" height="1.5"/><rect x="19" y="8.1" width="1.3" height="1.5"/><rect x="22" y="8.1" width="1.3" height="1.5"/><rect x="25" y="8.1" width="1.3" height="1.5"/><rect x="28" y="8.1" width="1.3" height="1.5"/><rect x="31" y="8.1" width="1.3" height="1.5"/><rect x="34" y="8.1" width="1.3" height="1.5"/><rect x="37" y="8.1" width="1.3" height="1.5"/></g>
+      <path d="M43.2,8 L46.4,8 Q47.6,8.6 48.3,9.6 L43.6,9.6 Z" fill="#0a0a5c"/>
+      <path d="M24,11.4 L32,11.4 L22,15 L18.6,15 Z" fill="#c5cbe0"/>
+      <ellipse cx="27.5" cy="13.2" rx="3.2" ry="1.3" fill="#9aa1b3"/>
+    </svg></div></div>
+    <div class="j-actor j-pax" id="j-pax"><svg viewBox="0 0 30 24" width="28" height="22.4">
+      <line x1="8.4" y1="12.2" x2="12.8" y2="11.7" stroke="#e9edfa" stroke-width="1.3" stroke-linecap="round"/>
+      <rect x="1.5" y="12" width="8" height="9.4" rx="1.6" fill="#6cace4"/><rect x="1.5" y="15.2" width="8" height="1" fill="#4b8fcc"/><rect x="1.5" y="18.2" width="8" height="1" fill="#4b8fcc"/>
+      <circle cx="3.6" cy="22.4" r="1.2" fill="#e9edfa"/><circle cx="7.4" cy="22.4" r="1.2" fill="#e9edfa"/>
+      <line class="lg lg1" x1="18.6" y1="16" x2="18.6" y2="22.8" stroke="#e9edfa" stroke-width="2.2" stroke-linecap="round"/>
+      <line class="lg lg2" x1="20.4" y1="16" x2="20.4" y2="22.8" stroke="#c5cbe0" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="16.3" y="8.2" width="6.6" height="8.6" rx="2.6" fill="#f2a900"/>
+      <line x1="17.4" y1="10" x2="12.8" y2="11.8" stroke="#d48f00" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="15.8" cy="2.4" r="1.9" fill="#2b1d4f"/><circle cx="19.2" cy="4.4" r="3.9" fill="#2b1d4f"/>
+      <circle cx="20" cy="4.9" r="3.3" fill="#f2bd96"/><circle cx="21.7" cy="4.5" r=".45" fill="#0c2340"/>
+    </svg></div>
+    <div id="j-clouds-front"></div>
+    <div class="j-actor j-taxi" id="j-taxi"><svg viewBox="0 0 46 18" width="42" height="16.4">
+      <rect x="21" y="0" width="7" height="2.4" rx=".7" fill="#fff"/>
+      <path d="M2,13 L2,9.5 Q2,8 4,7.8 L12,7.2 L16,2.8 Q16.8,2 18,2 L31,2 Q32.4,2 33.2,3 L37,7.2 L43,7.8 Q45,8.1 45,10 L45,13 Q45,14 44,14 L3,14 Q2,14 2,13 Z" fill="#f2c200"/>
+      <path d="M17.2,3.6 L23,3.6 L23,7.2 L13.9,7.2 Z M24.4,3.6 L31.4,3.6 Q32,3.6 32.4,4.2 L35.2,7.2 L24.4,7.2 Z" fill="#6cace4"/>
+      <line x1="3" y1="10.4" x2="44" y2="10.4" stroke="#0c2340" stroke-width="1.4" stroke-dasharray="1.6 1.6"/>
+      <line x1="24" y1="7.2" x2="24" y2="13.6" stroke="#b08600" stroke-width=".6"/>
+      <rect x="43.4" y="8.4" width="1.6" height="1.3" fill="#fff8c0"/><rect x="2" y="8.6" width="1.3" height="1.3" fill="#c8102e"/>
+      <g fill="#0c2340" stroke="#9aa1b3" stroke-width="1"><circle cx="11" cy="14" r="3"/><circle cx="36" cy="14" r="3"/></g>
+    </svg></div>
+  </div>
+  <div id="jumpbox" class="jumpbox" hidden></div>
+  <div id="timer" class="timer" hidden></div>
+</div>
+</div>
+<div id="notes-panel" class="notes-panel" hidden></div>
+<div id="help" class="help" hidden><b>Keys</b> → / Space / click next · ← back · number + Enter jump · F fullscreen · N notes · P timer (R reset) · A backup slides · C coverage map · ? help</div>
+
+<script>
+"use strict";
+/* Figures used by the charts, each from a repo file. */
+const DATA = {
+  thresholds: [ // eval/threshold_table.csv
+    { t: 20, v: 9.04 }, { t: 25, v: 9.45 }, { t: 30, v: 9.70 }, { t: 35, v: 9.86 },
+    { t: 40, v: 9.99 }, { t: 45, v: 9.99 }, { t: 50, v: 9.89 }, { t: 60, v: 9.52 },
+  ],
+  rule: 7.81, breakEven: 40 / (225 * 0.30 + 40) * 100,
+  sensitivity: { savings: [15, 30, 45], fa: [20, 40, 60], // REPORT.md 3x3: [model, rule]
+    cells: [[[5.0, 3.9], [3.9, 1.9], [2.9, -0.2]], [[11.0, 9.9], [10.0, 7.8], [8.9, 5.8]], [[17.1, 15.8], [16.0, 13.8], [15.0, 11.7]]] },
+  drift: [ // eval/drift_settings.csv
+    { s: "Template settings", fa: 0.758, lax: 1.0 }, { s: "Smoothing", fa: 0.342, lax: 1.0 },
+    { s: "Smoothing + 3 × chance (ours)", fa: 0.046, lax: 1.0, ours: true },
+    { s: "Smoothing + 2 features together", fa: 0.076, lax: 0.884 }, { s: "Smoothing + 3 × chance + 2 features", fa: 0.0, lax: 0.314 },
+  ],
+  features: [ // models/miss_risk.json · values for DEN-317006 from app_data/connections.csv
+    ["sched_slack_min", "Scheduled time between the two flights", "61 min"],
+    ["naive_margin_min", "Slack − departure delay − 35 (the rule's margin)", "−26 min"],
+    ["in_dep_delay_min", "Inbound departure delay", "52 min"],
+    ["in_taxi_out_min", "Inbound taxi-out time", "31 min"],
+    ["in_sched_block_min", "Inbound scheduled flight time", "184 min"],
+    ["in_distance_mi", "Inbound distance", "976 mi"],
+    ["in_sched_arr_hour", "Scheduled arrival hour", "9"],
+    ["day_of_week", "Day of the week (0 = Monday)", "3"],
+    ["same_aircraft", "The same plane continues", "no"],
+    ["out_prev_leg_known", "Has the connecting plane's previous leg left?", "no"],
+    ["out_prev_leg_dep_delay_min", "Its departure delay, if known", "0"],
+    ["out_first_flight_of_day", "Connecting plane's first flight of the day", "yes"],
+    ["hub_recent_arr_delay_min", "Recent arrival delay at the hub", "−18 min"],
+    ["hub_sched_arrivals_hour", "Scheduled arrivals at the hub that hour", "11"],
+  ],
+};
+
+if (/[?&]rm=1/.test(location.search)) document.documentElement.classList.add("rm");
+const STEP0 = +((location.search.match(/[?&]step=(\d+)/) || [])[1] || 0);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent && parent.appendChild(e); return e; };
+const US = "M619.5,313.8L646.0,311.5L650.5,327.3L656.9,350.5L659.3,355.5L661.4,358.2L660.9,360.2L662.8,361.1L660.4,363.7L660.8,366.1L659.8,369.4L662.0,374.8L661.4,379.8L663.7,384.7L655.9,385.7L622.5,389.1L622.2,391.6L626.1,394.8L625.8,397.9L627.2,399.4L625.0,402.3L622.9,403.1L618.6,400.4L617.8,395.9L616.5,395.5L615.3,399.1L615.1,402.5L610.9,401.9L607.4,373.4L608.1,337.6L608.5,316.8L606.8,315.0L619.5,313.8ZM240.4,473.3L240.2,472.3L241.2,472.6L241.4,473.7L240.5,473.9ZM239.0,471.7L239.9,472.2L239.9,473.5L239.0,471.7ZM232.9,466.8L234.1,466.5L234.3,467.4L232.8,467.5ZM230.9,468.0L232.5,467.7L233.3,468.8L235.2,469.6L236.0,470.3L236.7,471.0L237.0,471.8L237.9,472.5L239.0,473.4L239.9,475.8L238.8,476.7L238.1,475.5L236.8,475.1L236.3,476.2L237.3,476.0L237.6,477.4L235.3,476.2L234.7,475.5L233.7,474.9L234.1,474.0L233.9,472.3L232.5,470.7L231.9,470.0L230.8,468.3ZM232.0,473.1L233.1,472.7L233.5,473.8L232.0,473.1ZM228.7,464.7L228.5,463.7L230.5,463.7L232.3,464.3L233.6,464.9L233.3,466.3L232.1,467.0L230.5,467.5L229.9,466.1L229.7,465.1L228.7,464.7ZM228.9,467.8L227.5,466.5L227.5,465.3L229.6,465.5L230.1,466.6L229.7,468.2L230.2,470.0L229.3,470.4L228.5,468.8L228.9,467.8ZM227.5,469.5L224.9,467.6L223.8,467.0L223.1,464.8L221.9,463.8L222.4,462.3L223.9,462.8L225.0,463.7L226.6,466.8L227.5,469.5ZM223.6,457.4L224.8,457.6L227.0,459.2L226.3,459.8L227.3,460.5L228.0,462.0L227.4,463.2L226.5,464.7L225.7,463.6L225.3,461.8L224.5,460.6L223.6,458.3L222.4,456.5L223.6,457.4ZM221.4,464.2L222.7,465.0L222.0,466.3L221.7,465.0L221.4,464.2ZM218.4,459.0L219.4,458.8L221.1,458.5L220.8,459.5L221.3,458.7L222.5,458.7L223.4,459.2L223.4,460.5L224.6,462.1L223.7,462.6L221.7,461.7L222.2,463.1L221.1,463.7L220.5,463.0L219.7,462.6L218.8,461.5L218.0,461.1L217.7,460.1L218.0,458.7ZM180.7,452.9L179.5,454.6L178.4,455.8L178.5,454.8L179.6,453.6L180.2,452.4ZM178.9,450.5L178.8,451.9L178.5,453.4L178.2,451.3L178.9,450.5ZM172.3,387.9L173.7,388.3L175.2,388.0L176.1,388.1L177.2,388.4L178.3,388.8L179.6,388.8L180.7,388.1L182.0,387.3L183.7,387.7L184.6,388.3L185.7,388.9L187.1,389.3L188.1,389.4L200.0,449.2L201.6,449.5L203.3,449.4L204.0,448.1L205.9,447.6L206.0,449.4L207.8,450.2L208.3,451.0L212.4,453.6L213.4,455.6L215.0,453.5L216.0,452.4L215.6,451.2L216.0,450.0L217.0,449.5L218.2,448.2L220.1,449.3L220.2,450.2L220.8,451.0L223.1,452.0L223.9,453.0L225.4,453.4L228.8,456.3L229.4,457.2L230.4,457.9L232.1,459.7L233.7,461.1L234.8,461.9L234.9,463.1L235.9,463.2L236.4,464.5L237.3,464.1L239.4,464.8L240.5,464.6L241.9,465.0L243.4,465.3L244.1,467.5L244.6,468.6L245.8,470.3L245.3,472.9L244.6,474.6L243.6,474.5L242.8,473.3L242.1,472.3L242.6,471.3L241.8,472.3L240.8,472.4L238.9,471.5L238.9,469.9L238.1,470.7L237.0,470.5L237.2,469.5L235.2,468.5L234.2,467.9L234.6,466.9L234.8,465.8L234.7,464.5L232.8,464.1L231.6,463.1L229.6,462.8L228.8,460.3L227.9,459.1L226.0,457.9L224.0,457.4L221.9,456.0L219.9,451.9L219.9,453.0L220.3,453.8L221.4,455.4L222.2,457.0L222.4,457.9L220.9,457.0L219.3,457.6L218.9,456.1L218.0,455.0L215.2,454.8L216.3,455.3L217.5,456.1L218.2,456.9L218.9,457.7L217.9,458.6L216.3,458.8L215.4,458.6L213.5,457.7L212.2,456.9L211.0,455.4L209.2,455.1L208.1,454.6L206.3,454.1L205.1,453.5L205.0,452.6L204.9,451.0L204.9,450.0L204.4,451.5L203.0,452.7L200.9,452.8L199.1,452.3L198.2,452.0L197.3,451.7L195.3,451.6L194.3,451.7L191.9,452.5L191.1,452.8L189.9,452.1L188.5,451.9L187.7,450.4L186.8,450.6L186.6,451.5L184.8,450.6L182.9,451.2L182.2,452.4L181.7,451.4L182.5,450.9L184.0,450.0L183.0,449.8L181.9,449.1L181.0,447.2L179.9,448.1L178.0,448.4L177.3,449.4L177.0,447.9L176.2,449.3L177.2,450.6L177.8,451.5L177.6,452.6L177.9,454.5L177.0,454.8L175.8,455.0L174.4,454.9L173.2,454.8L172.7,455.7L172.3,456.7L171.4,457.5L170.7,458.1L169.6,458.7L168.3,460.2L167.3,460.3L166.4,460.7L165.1,460.1L165.3,459.0L166.1,458.6L167.8,457.3L166.5,457.6L165.4,457.1L165.8,455.0L166.7,453.8L166.8,452.8L167.1,451.6L166.6,450.4L167.7,450.0L169.6,448.2L170.8,449.0L171.7,448.2L170.6,447.4L169.4,446.9L167.7,447.4L167.2,448.3L166.3,448.5L165.3,449.6L164.4,450.7L163.7,451.9L163.5,453.3L162.4,454.2L162.5,455.8L161.5,456.0L161.4,457.3L160.5,457.8L159.7,458.3L157.9,459.5L157.7,461.5L159.2,461.6L160.3,462.1L160.2,463.8L159.4,464.4L158.6,465.0L158.3,466.0L157.8,467.1L156.7,468.1L155.5,468.4L154.4,468.7L153.7,469.5L152.3,471.3L151.2,471.2L150.1,472.1L150.1,473.2L149.3,474.9L148.1,475.1L147.1,475.8L145.1,477.2L144.3,476.8L144.1,477.8L142.7,477.9L142.1,478.8L143.1,479.1L141.9,481.1L138.6,481.6L137.6,483.3L137.6,481.8L136.2,481.9L134.8,483.0L134.2,483.8L133.0,483.3L131.5,484.3L130.5,484.1L130.4,482.4L129.9,483.8L128.3,485.8L126.7,485.7L126.7,484.4L126.0,486.0L124.7,485.3L124.5,486.2L123.1,486.9L123.9,487.3L122.1,488.0L120.3,487.7L119.3,488.1L118.0,488.8L117.1,487.3L118.8,485.7L121.4,485.1L122.7,485.2L123.1,486.2L123.6,484.8L125.3,484.7L126.6,483.1L128.0,481.7L129.8,480.6L131.7,480.2L133.3,480.3L132.9,481.4L134.5,481.2L135.3,482.0L134.5,480.8L135.2,478.8L136.1,477.9L137.4,477.1L139.2,476.4L140.6,475.3L141.8,475.7L141.8,474.2L142.9,472.8L144.3,471.9L145.4,470.6L146.5,464.9L147.9,463.6L147.8,462.5L144.6,463.9L143.7,463.6L142.9,462.6L141.9,463.3L142.3,464.7L141.1,465.0L140.1,462.7L139.5,461.6L138.7,462.3L138.0,461.7L137.2,460.4L135.3,461.5L133.6,462.2L132.0,463.3L131.5,462.5L132.1,461.8L132.2,459.9L132.0,457.9L132.9,457.2L132.4,455.5L131.9,454.5L131.6,453.1L131.0,452.4L130.7,453.6L128.4,454.3L126.8,454.4L125.2,453.7L125.3,452.6L123.9,450.6L122.4,448.5L123.2,447.9L123.6,446.6L123.5,445.3L122.0,444.9L122.1,443.8L121.4,442.7L121.6,441.8L121.3,440.0L122.4,440.2L122.6,439.0L125.3,435.9L126.1,435.4L126.1,434.3L127.1,432.5L127.8,431.9L129.0,431.7L129.8,432.2L130.9,433.5L133.0,432.5L134.3,431.0L136.3,431.5L137.6,431.2L138.8,429.6L138.5,427.5L138.6,426.5L137.9,425.4L137.6,424.5L139.3,424.1L138.6,422.0L137.7,423.0L136.3,423.2L135.3,423.6L134.4,424.1L134.0,425.0L133.5,424.2L132.5,424.7L131.5,423.5L129.5,423.2L128.0,423.7L126.4,423.1L124.3,422.2L123.7,421.0L124.1,420.2L123.5,419.3L124.3,418.2L124.4,417.1L123.0,416.6L121.9,416.1L120.5,414.8L122.3,413.5L124.4,412.4L125.9,411.8L126.5,412.4L127.6,412.0L129.2,410.5L131.3,410.1L132.4,410.2L132.5,411.6L132.2,412.8L132.4,413.7L134.1,414.0L135.2,413.9L136.1,414.4L137.5,414.7L138.4,413.3L139.3,413.6L138.6,412.3L137.6,412.5L137.8,411.5L137.1,410.3L136.3,409.8L136.2,408.7L137.6,409.7L137.7,411.2L138.5,412.0L137.9,410.1L138.6,408.4L137.2,408.3L136.2,408.0L133.5,406.9L133.3,404.2L132.1,402.7L130.8,400.9L130.2,400.2L128.6,398.7L127.6,397.9L128.5,397.5L129.0,396.6L129.4,394.6L131.4,395.2L134.0,395.1L135.9,394.0L137.1,392.7L137.5,391.2L138.1,390.0L139.1,389.0L140.7,387.1L141.7,387.6L143.0,387.1L143.9,386.5L145.9,384.5L147.4,384.6L149.5,384.5L150.9,383.6L152.3,381.7L154.9,382.6L154.3,383.8L154.0,384.9L155.0,384.6L155.6,383.6L156.1,382.7L157.1,383.8L157.5,384.7L158.5,384.5L159.4,384.4L161.4,384.4L161.8,386.2L163.2,386.5L164.6,387.5L165.5,386.7L166.4,386.7L167.5,386.6L168.4,386.4L170.0,387.1L171.0,387.6L172.3,387.9ZM162.0,468.2L160.8,468.1L161.6,466.4L162.8,464.7L163.5,466.1L164.9,466.3L164.9,467.4L163.5,467.5L162.0,468.2ZM158.5,471.5L159.5,470.6L158.6,470.4L159.3,469.2L159.9,470.3L160.2,468.7L161.5,468.9L162.7,468.5L163.6,469.1L163.7,471.0L164.8,470.8L164.1,472.1L162.7,471.6L163.2,472.5L162.2,472.8L162.2,474.1L161.1,474.5L160.1,474.6L159.4,475.9L158.3,476.7L158.1,475.2L157.2,476.0L156.5,475.1L156.4,473.7L156.1,471.6L157.5,470.7L158.5,471.5ZM156.4,477.6L155.6,478.9L156.4,477.6ZM152.3,482.0L152.7,483.4L151.7,483.2L152.3,482.0ZM136.4,485.3L136.1,486.6L134.8,487.7L135.5,486.0L136.4,485.3ZM134.1,484.6L134.7,485.3L134.0,486.1L133.0,485.9L132.9,484.7L134.1,484.6ZM127.4,486.3L127.0,487.2L127.4,486.3ZM125.0,489.2L125.6,490.1L125.0,489.2ZM114.4,488.9L113.9,489.9L114.4,488.9ZM113.6,489.7L112.3,490.1L112.7,489.1L113.6,489.7ZM118.7,449.3L119.6,449.7L120.8,450.2L120.6,452.1L119.3,452.8L117.9,452.5L116.3,451.3L115.3,450.5L115.6,449.5L116.7,449.9L118.0,449.4ZM111.0,490.1L110.0,491.7L111.8,491.3L111.0,492.3L109.8,492.5L108.4,493.5L107.4,493.3L105.3,494.1L106.2,493.0L107.6,492.8L108.2,491.5L109.1,491.6L108.2,491.3L108.4,490.1L110.0,489.9L110.1,490.8L111.0,490.1ZM100.7,493.7L102.4,492.8L103.3,491.8L104.2,491.7L104.6,493.0L102.8,493.6L101.6,494.7L100.7,493.7ZM96.6,494.5L95.6,494.9L96.6,494.5ZM92.7,494.8L92.0,495.7L92.7,494.8ZM107.7,424.2L109.6,425.7L111.1,425.2L112.1,426.0L113.1,427.5L114.8,428.5L115.6,429.0L114.9,429.8L113.4,429.4L112.4,430.6L112.0,429.6L111.5,428.9L110.8,427.9L109.6,426.7L107.7,427.0L107.0,425.5L107.7,424.2ZM85.4,494.9L84.5,495.6L85.4,494.9ZM80.4,495.1L82.3,495.9L80.5,495.9ZM78.0,493.4L78.8,492.8L79.3,493.6L78.4,493.9L77.6,494.4L75.8,494.6L75.0,494.1L76.3,494.1L78.0,493.4ZM68.9,493.3L69.3,494.2L68.5,493.8L67.1,494.4L67.1,493.0L67.9,492.2L68.3,493.1ZM66.5,491.8L66.1,493.2L66.5,491.8ZM62.7,490.6L63.7,491.9L62.7,492.5L62.7,490.6ZM33.0,469.3L31.8,469.9L26.1,467.1L27.5,466.7L33.0,469.3ZM296.6,268.9L281.9,374.5L250.1,369.8L232.9,359.8L195.9,337.9L198.1,334.0L201.3,333.9L202.4,332.5L202.3,328.9L200.2,328.3L200.6,321.3L204.2,319.3L205.1,316.6L205.4,312.2L207.8,309.3L210.5,308.5L212.8,306.5L210.3,303.2L209.2,298.0L207.4,294.5L207.8,292.1L209.2,289.8L209.6,286.3L209.1,282.5L210.3,271.5L215.9,271.8L217.2,274.4L218.7,274.6L220.8,271.7L223.7,256.8L275.3,265.7L296.6,268.9ZM511.4,291.3L575.6,288.9L577.1,292.4L574.9,294.8L572.8,298.5L582.4,297.9L582.2,301.4L580.0,302.6L579.7,305.5L577.1,308.8L577.6,313.3L576.4,316.7L574.9,317.3L575.9,318.9L573.6,320.5L572.7,323.7L571.2,324.6L571.6,328.3L568.9,329.5L569.1,330.7L566.1,334.0L567.1,336.0L564.5,339.1L562.3,345.0L565.2,347.4L563.9,349.0L564.9,352.8L563.9,355.5L525.9,356.6L519.1,356.7L518.9,346.8L516.7,346.0L513.7,347.0L512.1,345.2L512.3,312.1L509.2,291.3L511.4,291.3ZM118.5,134.4L129.9,137.5L147.6,142.8L161.4,146.4L153.3,178.0L147.3,201.0L161.2,222.0L174.7,242.3L185.6,258.6L193.5,270.6L207.8,292.1L207.4,294.5L209.2,298.0L210.3,303.2L212.8,306.5L210.5,308.5L207.8,309.3L205.4,312.2L205.1,316.6L204.2,319.3L200.6,321.3L200.2,328.3L202.3,328.9L202.4,332.5L201.3,333.9L198.1,334.0L177.5,331.5L160.6,329.5L159.3,326.7L160.1,322.9L160.0,318.1L158.6,314.4L154.9,308.9L149.8,303.3L148.4,304.2L146.3,302.9L147.1,301.2L145.3,296.9L141.6,296.8L136.1,292.6L135.7,290.1L132.3,286.4L127.5,285.3L124.0,283.1L118.9,282.3L116.9,279.2L118.9,274.3L118.2,273.3L119.7,269.8L116.6,266.1L117.4,262.4L116.0,261.8L114.5,258.0L113.0,256.8L112.8,254.6L109.4,245.6L107.4,242.7L108.5,236.7L109.4,237.5L111.4,234.3L110.3,230.6L107.7,230.3L105.2,226.4L104.7,223.8L105.6,221.7L104.8,218.4L106.1,213.6L108.7,214.3L109.6,207.4L108.2,207.8L107.0,211.0L104.1,210.9L101.5,207.4L102.2,203.0L101.1,199.0L98.9,196.1L98.0,193.3L95.3,187.4L96.4,186.2L96.4,179.6L98.2,176.5L98.5,171.1L96.5,165.1L94.0,161.3L94.3,157.9L100.1,151.0L101.6,148.5L101.6,146.3L104.5,141.2L104.9,136.0L103.8,134.3L105.6,130.6L118.5,134.4ZM322.5,196.2L352.9,199.8L376.2,201.8L404.1,203.9L402.9,222.8L399.5,279.3L385.3,278.3L365.6,276.8L328.5,273.0L320.4,272.0L296.6,268.9L299.6,247.1L299.7,245.0L301.9,229.2L306.8,194.2L322.5,196.2ZM801.6,149.2L818.4,145.2L821.3,156.3L821.0,158.2L819.7,158.2L814.1,161.1L807.0,162.5L804.6,165.7L801.5,167.3L798.2,170.4L796.7,168.5L799.6,165.7L798.2,164.4L795.8,150.4L801.6,149.2ZM779.0,197.6L778.2,200.1L777.0,201.7L778.0,204.5L780.6,206.8L782.2,211.2L786.2,215.3L787.6,215.2L789.7,221.4L780.5,223.2L774.2,200.3L776.1,197.7L779.0,197.6ZM759.5,217.4L761.6,218.8L760.2,221.1L758.6,218.7L759.5,217.4ZM655.9,385.7L663.7,384.7L666.5,389.9L688.5,388.4L709.0,387.0L710.4,390.8L712.3,390.4L712.4,386.6L711.3,383.2L712.6,381.6L716.4,382.6L720.9,382.6L723.1,390.5L726.5,399.2L733.0,410.2L742.2,421.7L741.3,422.8L742.6,428.5L746.7,434.6L753.7,446.9L755.4,450.9L756.0,455.1L756.8,470.5L755.2,471.0L754.4,476.0L755.2,477.4L752.5,481.3L751.1,480.8L748.2,482.7L742.9,484.3L741.1,482.7L741.4,479.8L736.3,472.2L733.1,471.2L730.7,472.7L728.0,468.5L726.9,464.9L722.9,461.3L721.6,458.7L721.6,454.7L719.6,454.3L720.4,456.5L718.7,457.4L712.0,448.2L709.6,445.9L713.5,437.9L710.3,438.7L708.5,441.4L705.8,438.0L707.3,427.5L706.6,419.1L704.4,417.3L703.4,414.7L700.2,414.5L696.0,410.5L692.8,409.1L692.3,406.4L690.1,405.6L688.1,402.8L681.4,399.5L676.1,401.1L676.8,403.9L674.9,403.6L668.7,407.9L661.6,409.5L661.6,407.5L659.6,405.2L650.7,400.6L644.5,398.9L639.1,398.8L634.6,399.7L625.0,402.3L627.2,399.4L625.8,397.9L626.1,394.8L622.2,391.6L622.5,389.1L655.9,385.7ZM683.6,306.5L680.9,310.9L680.9,312.9L686.5,316.2L688.0,315.7L690.9,319.5L691.7,321.5L694.7,325.1L698.5,326.9L701.1,330.1L705.6,332.6L705.8,334.8L709.0,337.9L713.5,340.1L715.0,343.0L715.8,346.9L718.1,347.9L721.4,352.5L722.0,355.6L725.8,356.7L722.9,363.6L722.8,366.9L721.6,370.0L721.9,373.0L720.4,374.6L720.9,382.6L716.4,382.6L712.6,381.6L711.3,383.2L712.4,386.6L712.3,390.4L710.4,390.8L709.0,387.0L688.5,388.4L666.5,389.9L663.7,384.7L661.4,379.8L662.0,374.8L659.8,369.4L660.8,366.1L660.4,363.7L662.8,361.1L660.9,360.2L661.4,358.2L659.3,355.5L656.9,350.5L650.5,327.3L646.0,311.5L665.4,309.1L676.0,307.8L683.6,306.5ZM337.7,494.8L333.3,493.2L332.6,491.6L333.2,487.4L330.1,480.3L332.5,477.9L334.2,474.6L332.9,472.5L333.3,470.3L338.2,472.9L343.7,474.8L347.1,477.6L347.2,480.1L352.2,484.0L349.1,487.3L343.6,488.9L339.8,491.3L337.7,494.8ZM320.7,456.2L322.8,458.7L325.4,457.6L331.0,460.5L330.2,463.1L324.4,464.5L323.3,464.0L323.0,460.7L320.0,460.0L318.8,458.2L320.7,456.2ZM313.8,452.8L312.1,454.7L308.1,454.7L309.3,452.6L313.8,452.8ZM296.9,443.7L298.8,448.1L297.8,450.6L294.1,451.0L291.6,445.8L293.8,445.8L296.9,443.7ZM270.4,433.7L272.4,433.9L273.4,435.9L272.8,438.6L270.7,440.3L265.2,438.1L265.9,435.1L270.4,433.7ZM241.8,31.1L237.8,49.6L240.8,55.5L239.8,60.5L241.7,63.2L244.1,64.5L244.1,65.9L247.7,71.7L247.9,73.8L250.8,76.4L250.7,77.6L254.4,78.2L251.3,84.7L250.1,88.9L250.8,92.0L248.1,93.5L248.7,95.6L247.6,97.5L250.0,100.0L253.7,98.1L255.3,96.3L257.3,98.5L256.7,100.0L257.3,103.7L258.7,107.9L260.0,109.5L259.3,113.0L260.5,114.8L263.2,115.5L263.8,121.7L265.1,123.0L266.8,121.5L270.9,122.4L274.1,121.3L275.8,122.5L279.0,122.2L279.5,123.3L282.3,123.1L285.9,119.7L287.4,123.3L289.5,125.6L282.2,171.5L267.0,169.1L241.5,164.4L201.3,155.9L208.8,122.4L211.9,116.8L211.1,115.0L208.7,114.2L208.3,111.5L212.4,105.6L213.9,105.3L215.9,102.9L216.0,101.1L218.0,99.2L219.5,96.2L223.3,91.4L222.8,88.7L220.1,86.7L219.1,83.2L219.7,80.0L218.8,76.5L219.3,75.0L224.7,50.8L229.9,28.5L241.8,31.1ZM561.9,176.2L587.2,174.8L600.7,173.7L600.5,177.4L603.0,181.4L605.8,188.1L609.7,232.4L608.4,235.9L610.6,239.8L611.1,243.0L609.5,245.9L609.3,248.4L607.0,252.6L605.4,253.1L606.0,255.4L604.9,256.4L604.4,260.9L605.0,262.1L603.3,265.0L605.0,268.1L599.1,270.4L598.7,272.4L600.3,274.7L598.5,276.4L592.9,274.0L591.2,274.3L589.2,277.8L590.0,278.7L587.7,278.7L584.0,273.6L585.1,272.2L583.7,268.7L583.5,265.8L578.5,262.1L576.9,262.6L575.2,260.3L570.6,256.7L570.5,253.7L572.7,248.7L572.2,247.0L573.5,244.6L571.3,243.4L568.1,242.8L566.6,244.6L565.4,243.6L564.1,237.4L559.2,233.7L554.5,229.0L552.5,223.4L552.1,219.5L553.2,216.8L553.3,213.4L557.1,211.1L557.4,208.2L559.1,206.3L559.2,203.0L556.7,200.4L557.5,197.1L562.8,195.9L567.0,193.2L567.3,190.3L569.0,189.0L569.3,185.4L568.8,183.0L565.6,181.4L565.1,179.4L561.9,176.2ZM626.8,185.1L643.1,183.3L643.2,184.5L645.9,206.8L648.8,233.0L647.8,233.9L649.6,238.9L647.1,239.3L644.6,241.4L640.8,241.0L641.4,244.7L639.1,246.5L638.4,248.9L636.0,250.1L635.2,255.0L633.6,256.4L630.2,255.0L629.4,252.9L626.5,255.6L626.9,257.6L623.7,258.7L622.6,256.9L619.1,259.1L618.1,261.2L614.2,258.7L612.3,259.5L611.0,258.3L609.9,259.7L606.2,260.3L605.0,262.1L604.4,260.9L604.9,256.4L606.0,255.4L605.4,253.1L607.0,252.6L609.3,248.4L609.5,245.9L611.1,243.0L610.6,239.8L608.4,235.9L609.7,232.4L605.8,188.1L607.3,189.2L611.5,188.8L615.4,186.3L626.8,185.1ZM551.1,158.1L553.1,158.0L553.4,160.8L555.5,162.5L554.0,164.9L554.7,169.1L555.9,172.0L560.8,173.9L561.9,176.2L565.1,179.4L565.6,181.4L568.8,183.0L569.3,185.4L569.0,189.0L567.3,190.3L567.0,193.2L562.8,195.9L557.5,197.1L556.7,200.4L559.2,203.0L559.1,206.3L557.4,208.2L557.1,211.1L553.3,213.4L553.2,216.8L551.7,216.3L548.7,212.6L547.2,212.8L527.2,214.0L507.9,214.6L491.9,214.4L490.3,212.0L491.1,207.1L489.7,202.9L489.8,198.2L487.3,196.5L487.0,193.9L487.8,191.7L486.9,188.4L485.0,187.1L482.6,178.7L480.0,174.5L481.3,171.8L481.7,168.1L482.8,166.7L481.1,164.9L481.5,161.6L480.8,160.0L482.6,159.6L551.1,158.1ZM405.0,222.9L498.5,225.5L499.9,227.2L504.5,228.6L501.4,234.1L503.2,235.9L505.5,240.4L508.6,241.2L509.1,281.9L428.3,280.8L399.5,279.3L402.9,222.8L405.0,222.9ZM662.6,237.6L666.2,239.8L668.3,238.2L673.9,238.9L675.2,236.8L677.1,235.9L678.2,239.0L679.9,239.3L682.2,241.6L682.7,247.2L684.9,250.6L687.6,253.0L688.6,255.0L691.7,256.8L693.7,256.8L688.8,262.6L683.9,266.1L684.1,267.6L682.1,269.1L682.1,270.8L679.4,271.9L678.7,274.1L671.2,277.8L658.4,279.5L647.3,280.2L644.4,280.7L628.0,281.7L609.5,283.8L606.1,283.3L606.7,286.6L588.2,287.9L586.5,288.2L587.1,285.8L589.4,286.4L590.0,278.7L589.2,277.8L591.2,274.3L592.9,274.0L598.5,276.4L600.3,274.7L598.7,272.4L599.1,270.4L605.0,268.1L603.3,265.0L605.0,262.1L606.2,260.3L609.9,259.7L611.0,258.3L612.3,259.5L614.2,258.7L618.1,261.2L619.1,259.1L622.6,256.9L623.7,258.7L626.9,257.6L626.5,255.6L629.4,252.9L630.2,255.0L633.6,256.4L635.2,255.0L636.0,250.1L638.4,248.9L639.1,246.5L641.4,244.7L640.8,241.0L644.6,241.4L647.1,239.3L649.6,238.9L647.8,233.9L648.8,233.0L654.3,232.3L657.6,235.9L658.1,237.5L662.6,237.6ZM525.9,356.6L563.9,355.5L565.4,357.5L564.4,358.4L564.4,362.2L566.8,364.5L567.5,370.0L565.8,374.4L562.2,377.3L561.5,381.5L559.9,381.2L559.9,388.1L558.0,388.4L559.3,392.0L558.3,393.4L588.4,391.7L587.2,397.9L590.1,401.9L590.9,404.9L593.0,406.7L588.4,409.6L588.2,411.4L592.1,412.4L593.6,409.3L597.2,412.1L597.1,414.4L595.2,415.6L591.5,414.9L592.1,416.6L591.0,419.4L594.3,421.5L599.3,421.9L601.3,424.5L602.7,424.8L600.4,428.1L597.5,427.7L594.8,424.6L588.8,423.3L588.6,420.1L585.7,421.3L586.0,424.0L584.8,426.5L582.7,427.1L581.0,424.4L577.2,424.5L576.0,427.4L573.6,428.4L570.8,426.8L568.7,426.7L566.4,422.2L562.6,420.4L561.2,420.7L559.6,416.9L555.4,417.6L555.2,415.3L551.1,417.7L551.7,419.4L548.6,421.2L543.6,420.5L537.7,418.2L533.6,417.2L524.8,418.3L523.7,419.1L522.2,417.3L525.9,410.5L524.6,407.0L525.7,405.0L525.1,402.4L526.6,400.5L528.2,395.6L527.8,391.6L523.3,384.1L523.1,380.0L519.5,376.0L519.1,356.7L525.9,356.6ZM827.9,122.6L826.0,121.7L825.7,119.9L823.1,118.3L815.8,94.8L812.1,83.3L816.9,79.3L815.6,78.3L816.9,75.0L818.7,73.1L818.0,72.1L819.5,69.9L818.0,66.9L818.0,61.9L819.4,59.7L818.8,54.5L824.4,38.1L826.7,38.1L827.8,41.3L829.8,42.0L833.2,38.9L835.6,38.2L837.0,36.4L841.3,38.2L844.0,39.9L850.2,59.9L851.4,64.7L856.1,64.7L856.1,66.9L857.8,68.5L857.5,70.6L860.1,72.8L862.3,71.4L866.6,77.1L864.8,80.7L863.0,80.1L862.3,82.5L860.4,82.6L860.7,84.3L858.2,84.8L855.6,89.8L853.9,87.4L852.6,87.6L854.0,90.3L851.5,92.5L850.1,90.5L849.1,92.1L845.8,93.1L845.0,90.4L843.2,91.6L844.1,93.3L843.4,97.8L844.1,98.8L842.3,101.7L839.7,101.6L838.9,104.2L837.0,105.1L835.9,107.4L833.8,107.6L832.7,105.8L830.7,109.8L832.0,111.5L830.1,112.8L830.4,114.5L828.5,117.3L827.9,122.6ZM722.6,210.4L774.2,200.3L780.5,223.2L789.7,221.4L788.6,229.8L786.5,230.6L782.8,232.5L780.0,234.0L779.4,230.9L778.0,230.0L779.3,228.3L776.5,225.8L776.1,227.2L773.1,227.5L771.3,224.4L772.3,224.2L771.4,219.9L772.0,218.0L769.5,212.4L770.3,208.6L772.6,207.5L772.2,203.9L770.5,204.6L770.9,206.5L767.7,209.6L767.0,211.9L767.9,217.3L767.1,220.1L768.6,224.3L771.0,226.8L771.3,229.1L772.9,231.1L772.6,232.7L768.7,230.5L763.7,230.0L761.8,227.5L759.4,229.6L758.0,227.6L759.5,224.3L760.2,221.1L761.6,218.8L759.5,217.4L758.6,218.7L756.4,217.4L753.2,217.0L752.7,214.3L750.9,213.1L748.6,213.2L746.0,208.4L743.7,208.8L741.0,207.5L739.9,209.2L737.6,209.5L737.4,211.7L733.0,211.1L730.8,214.4L728.8,214.1L726.6,217.7L724.1,220.0L722.6,210.4ZM825.9,126.4L827.3,126.4L828.7,129.4L828.8,132.1L827.4,135.1L828.0,137.9L831.0,137.5L833.6,139.9L833.9,142.3L835.5,142.5L836.2,144.5L840.5,145.3L844.3,142.4L844.0,145.1L838.3,149.1L836.0,149.8L834.1,148.5L832.1,149.6L832.3,150.9L830.1,152.4L828.1,149.4L825.9,148.0L824.0,143.9L822.0,144.4L818.5,145.5L801.6,149.2L795.8,150.4L795.6,137.0L806.4,134.6L821.9,131.2L822.9,129.1L825.9,126.4ZM661.7,181.5L643.2,184.5L643.1,183.3L626.8,185.1L615.4,186.3L617.9,183.5L619.4,179.1L620.8,176.4L621.7,172.7L622.0,167.5L621.1,162.0L616.0,151.6L616.8,147.3L615.5,142.5L618.0,137.2L618.2,133.0L617.6,130.8L619.6,129.6L619.6,126.5L622.9,125.4L625.1,121.7L625.6,128.5L627.0,128.6L628.4,125.1L627.8,119.4L628.7,117.8L632.2,116.5L630.6,112.7L632.6,109.0L635.4,108.5L639.0,110.2L642.2,110.1L644.1,112.6L646.5,112.5L650.9,114.4L652.3,114.1L655.1,117.8L653.6,120.1L655.6,122.6L656.7,125.7L656.8,132.7L654.4,134.8L654.2,138.5L651.2,140.1L650.0,144.6L650.8,146.1L654.3,147.3L656.4,144.6L658.7,139.4L663.0,137.0L665.5,138.1L667.2,140.5L669.7,148.0L670.5,151.9L672.6,156.4L672.2,163.3L670.1,164.6L669.7,162.2L668.3,163.1L667.4,168.9L664.9,171.5L664.7,175.9L661.7,179.9L661.7,181.5ZM625.2,110.4L625.7,112.6L624.0,113.2L624.4,110.0L625.2,110.4ZM599.3,124.9L597.1,123.1L598.1,120.4L595.0,120.2L596.0,117.6L595.8,114.3L592.9,112.3L591.2,110.1L585.6,108.7L583.9,109.5L578.2,107.1L564.6,104.2L563.0,101.2L560.5,100.2L565.4,98.0L567.5,95.6L573.1,94.3L576.5,91.3L578.2,91.1L579.4,89.0L583.2,86.0L585.0,83.5L587.9,81.7L590.9,82.8L586.3,88.9L585.3,90.9L585.6,94.4L587.9,91.5L592.3,91.6L595.9,93.1L599.4,97.9L601.2,98.7L604.4,97.6L605.2,98.6L608.5,98.9L615.0,93.9L618.5,93.2L623.3,92.8L626.4,91.1L628.8,90.7L629.9,95.8L632.5,96.2L634.9,95.1L636.1,96.2L637.6,94.5L641.3,93.5L642.1,100.0L644.2,102.5L646.8,102.9L646.9,101.0L649.3,100.7L650.9,102.4L650.0,104.0L642.8,103.7L639.5,104.9L635.5,103.1L634.7,105.3L635.4,107.0L633.7,106.7L631.0,104.5L626.7,103.4L624.6,103.6L622.8,106.2L619.4,107.2L615.7,107.1L614.3,108.3L614.2,110.3L610.3,112.5L610.3,110.0L608.4,109.7L608.0,112.3L605.0,112.7L603.8,113.9L602.2,118.5L598.9,124.4ZM579.3,72.7L576.3,75.3L574.6,75.7L574.6,73.8L582.2,68.9L580.9,72.0L579.3,72.7ZM539.9,98.7L538.9,97.9L536.3,99.6L536.7,110.6L536.0,111.7L532.4,113.4L529.5,117.5L529.4,120.1L530.9,120.3L532.6,122.6L531.2,125.5L531.6,128.7L530.9,135.5L534.5,138.8L537.3,139.0L538.7,141.0L542.9,142.9L543.7,145.3L547.6,148.3L549.8,148.9L552.5,152.9L552.3,155.9L553.1,158.0L551.1,158.1L482.6,159.6L482.7,126.0L479.7,123.8L477.5,120.2L481.1,116.3L481.4,114.1L480.9,106.7L479.4,104.7L478.4,100.6L478.6,95.7L478.1,94.8L477.8,82.9L475.4,76.6L474.5,73.0L474.1,65.5L475.0,63.0L473.4,57.1L499.2,57.2L499.1,50.1L501.5,50.3L503.2,51.7L504.9,61.3L506.2,62.4L510.3,62.6L510.8,63.5L515.6,63.8L516.2,65.8L520.3,65.2L523.5,63.3L526.3,63.6L529.6,65.0L530.5,66.9L532.4,66.7L534.2,70.7L535.0,69.0L538.1,68.1L538.7,69.8L542.5,70.8L542.6,72.4L544.5,73.7L548.2,72.8L550.4,70.8L553.4,69.5L554.7,72.2L556.8,71.5L559.4,72.0L562.3,71.4L565.8,73.5L569.0,72.9L568.8,73.9L564.8,76.5L559.0,78.7L555.3,80.8L550.1,85.9L547.9,89.0L544.4,92.5L538.8,97.2L539.9,98.7ZM602.7,315.3L606.8,315.0L608.5,316.8L608.1,337.6L607.4,373.4L610.9,401.9L609.2,402.8L605.3,402.7L603.6,401.6L599.8,402.7L594.6,405.3L593.0,406.7L590.9,404.9L590.1,401.9L587.2,397.9L588.4,391.7L558.3,393.4L559.3,392.0L558.0,388.4L559.9,388.1L559.9,381.2L561.5,381.5L562.2,377.3L565.8,374.4L567.5,370.0L566.8,364.5L564.4,362.2L564.4,358.4L565.4,357.5L563.9,355.5L564.9,352.8L563.9,349.0L565.2,347.4L562.3,345.0L564.5,339.1L567.1,336.0L566.1,334.0L569.1,330.7L568.9,329.5L571.6,328.3L571.2,324.6L572.7,323.7L573.6,320.5L575.9,318.9L574.9,317.3L602.7,315.3ZM547.2,212.8L548.7,212.6L551.7,216.3L553.2,216.8L552.1,219.5L552.5,223.4L554.5,229.0L559.2,233.7L564.1,237.4L565.4,243.6L566.6,244.6L568.1,242.8L571.3,243.4L573.5,244.6L572.2,247.0L572.7,248.7L570.5,253.7L570.6,256.7L575.2,260.3L576.9,262.6L578.5,262.1L583.5,265.8L583.7,268.7L585.1,272.2L584.0,273.6L587.7,278.7L590.0,278.7L589.4,286.4L587.1,285.8L586.5,288.2L585.5,288.3L585.1,292.9L582.4,297.9L572.8,298.5L574.9,294.8L577.1,292.4L575.6,288.9L511.4,291.3L509.2,291.3L509.1,281.9L508.6,241.2L505.5,240.4L503.2,235.9L501.4,234.1L504.5,228.6L499.9,227.2L498.5,225.5L495.0,220.5L491.9,214.4L507.9,214.6L527.2,214.0L547.2,212.8ZM388.9,53.0L387.2,74.0L384.1,109.5L382.7,127.2L358.1,124.7L316.7,119.7L291.0,115.9L289.5,125.6L287.4,123.3L285.9,119.7L282.3,123.1L279.5,123.3L279.0,122.2L275.8,122.5L274.1,121.3L270.9,122.4L266.8,121.5L265.1,123.0L263.8,121.7L263.2,115.5L260.5,114.8L259.3,113.0L260.0,109.5L258.7,107.9L257.3,103.7L256.7,100.0L257.3,98.5L255.3,96.3L253.7,98.1L250.0,100.0L247.6,97.5L248.7,95.6L248.1,93.5L250.8,92.0L250.1,88.9L251.3,84.7L254.4,78.2L250.7,77.6L250.8,76.4L247.9,73.8L247.7,71.7L244.1,65.9L244.1,64.5L241.7,63.2L239.8,60.5L240.8,55.5L237.8,49.6L241.8,31.1L297.2,41.7L322.3,45.5L388.9,53.0ZM389.3,165.2L412.3,166.9L454.7,168.7L455.1,169.6L462.1,173.2L463.7,171.3L465.7,171.8L472.1,171.9L479.2,175.5L480.1,178.1L482.6,178.7L485.0,187.1L486.9,188.4L487.8,191.7L487.0,193.9L487.3,196.5L489.8,198.2L489.7,202.9L491.1,207.1L490.3,212.0L491.9,214.4L495.0,220.5L498.5,225.5L405.0,222.9L402.9,222.8L404.1,203.9L376.2,201.8L379.4,164.4L389.3,165.2ZM201.3,155.9L241.5,164.4L223.7,256.8L220.8,271.7L218.7,274.6L217.2,274.4L215.9,271.8L210.3,271.5L209.1,282.5L209.6,286.3L209.2,289.8L207.8,292.1L193.5,270.6L185.6,258.6L174.7,242.3L161.2,222.0L147.3,201.0L153.3,178.0L161.4,146.4L178.8,150.9L201.3,155.9ZM812.1,83.3L815.8,94.8L823.1,118.3L825.7,119.9L826.0,121.7L827.9,122.6L827.3,126.4L825.9,126.4L822.9,129.1L821.9,131.2L806.4,134.6L804.9,133.5L804.4,130.8L805.3,129.5L804.5,126.9L803.5,119.0L804.9,114.8L805.0,110.5L805.8,108.7L804.5,104.2L808.4,101.4L809.7,97.8L807.7,95.1L808.7,91.7L808.1,89.9L808.7,84.8L811.7,84.5L812.1,83.3ZM789.6,169.4L794.8,171.0L794.4,176.7L792.4,178.4L791.9,181.5L796.0,182.0L796.8,184.1L797.4,194.3L794.8,202.7L792.4,205.4L791.0,210.6L789.0,207.9L784.6,207.3L778.7,204.4L777.8,201.7L778.2,200.1L779.0,197.6L782.4,195.3L782.3,193.8L785.9,189.9L786.2,188.1L781.4,185.3L780.7,183.0L778.9,182.8L778.3,180.7L779.6,177.0L778.1,175.3L780.7,170.7L781.0,168.6L782.4,166.8L789.6,169.4ZM320.4,272.0L328.5,273.0L365.6,276.8L385.3,278.3L384.6,287.6L380.5,334.3L378.8,353.3L377.4,372.1L321.7,366.9L321.0,368.6L322.6,371.0L296.2,367.8L295.1,376.3L281.9,374.5L296.6,268.9L320.4,272.0ZM784.6,95.9L785.6,99.7L785.7,103.2L787.7,106.2L788.2,109.8L787.6,113.8L790.0,118.5L789.6,120.2L792.4,122.7L795.1,135.4L795.6,137.0L795.3,149.7L798.2,164.4L799.6,165.7L796.7,168.5L798.2,170.4L804.3,170.5L805.3,169.1L810.2,167.8L812.6,166.6L816.0,162.7L816.9,164.7L819.2,165.0L815.0,169.0L805.4,175.6L801.2,177.5L798.3,178.0L796.3,179.4L794.4,176.7L794.8,171.0L789.6,169.4L782.4,166.8L781.6,165.7L779.5,166.0L776.3,163.5L776.0,160.7L773.9,158.9L772.9,159.3L770.9,157.1L711.3,168.8L710.5,164.1L717.8,157.1L718.7,154.3L721.0,152.1L719.4,149.2L718.2,148.8L716.5,143.8L723.9,140.3L730.8,139.1L733.7,139.0L737.1,140.5L738.8,139.3L744.5,138.3L747.8,136.2L750.8,132.1L753.1,131.5L752.1,126.5L752.7,123.3L749.4,121.9L749.5,119.5L754.1,115.3L755.4,112.2L760.3,104.7L765.5,100.3L774.3,98.8L784.6,95.9ZM710.9,272.7L721.0,271.4L732.5,269.5L785.6,259.0L788.9,266.0L784.6,266.2L784.3,267.2L779.5,269.3L779.0,270.5L775.8,271.5L776.2,272.8L780.0,271.0L780.8,271.7L785.0,269.9L786.8,271.3L789.3,270.0L791.2,274.2L790.8,276.6L789.1,277.1L786.3,282.5L781.4,283.7L781.3,287.0L784.0,289.7L785.9,289.9L783.8,295.8L780.9,295.7L776.3,297.2L773.3,299.0L768.8,303.5L765.6,309.0L764.6,315.3L761.2,314.6L755.9,316.8L735.7,302.2L718.8,304.7L718.7,302.5L715.9,299.8L714.5,301.1L714.1,299.2L695.6,301.1L691.6,302.4L688.6,304.6L683.6,306.5L676.0,307.8L665.4,309.1L665.3,304.6L668.2,303.9L668.9,300.6L672.3,297.4L676.3,296.8L679.6,293.4L683.3,291.9L686.0,287.2L687.9,285.7L688.5,287.5L693.8,283.1L696.6,283.4L698.0,279.7L700.6,278.3L700.6,273.8L710.9,272.7ZM473.4,57.1L475.0,63.0L474.1,65.5L474.5,73.0L475.4,76.6L477.8,82.9L478.1,94.8L478.6,95.7L478.4,100.6L479.4,104.7L480.9,106.7L481.4,114.1L384.1,109.5L387.2,74.0L388.9,53.0L473.4,57.1ZM701.1,170.9L705.2,195.8L703.3,197.2L704.6,199.1L705.0,201.9L703.9,206.7L703.7,213.8L699.1,220.7L697.5,221.7L695.7,220.8L694.5,223.7L692.9,223.8L691.6,227.7L692.3,229.7L691.1,231.7L688.6,229.2L686.6,234.0L687.7,236.8L686.2,238.1L686.0,240.6L682.2,241.6L679.9,239.3L678.2,239.0L677.1,235.9L675.2,236.8L673.9,238.9L668.3,238.2L666.2,239.8L662.6,237.6L658.1,237.5L657.6,235.9L654.3,232.3L648.8,233.0L645.9,206.8L643.2,184.5L661.7,181.5L667.4,183.3L669.4,184.6L670.6,183.0L674.0,185.5L676.0,186.1L682.0,182.8L685.9,182.7L689.4,178.6L694.8,174.3L701.1,170.9ZM428.3,280.8L509.1,281.9L509.2,291.3L512.3,312.1L512.1,345.2L506.1,343.3L504.6,341.1L500.6,339.3L499.6,341.0L495.6,340.9L494.8,339.9L491.2,341.7L489.6,340.7L486.4,341.6L483.3,344.5L482.1,342.8L478.9,341.5L475.6,341.5L474.5,339.3L470.6,343.5L469.3,341.1L467.5,341.8L466.2,340.2L462.6,338.7L459.9,341.1L458.8,338.5L456.6,338.2L455.4,336.1L452.4,335.2L450.5,336.9L449.2,335.3L446.2,335.4L442.9,333.7L439.8,333.8L438.8,330.1L434.0,329.8L432.1,330.3L428.8,326.6L427.7,326.7L429.2,290.2L402.3,288.8L384.6,287.6L385.3,278.3L399.5,279.3L428.3,280.8ZM140.9,59.5L142.1,59.7L144.2,62.3L144.7,64.8L143.8,70.4L149.7,74.2L156.0,72.9L159.5,73.6L163.3,75.6L163.4,76.9L171.0,76.2L172.4,77.5L176.2,78.0L179.8,77.1L185.7,76.9L190.9,77.7L192.9,77.0L219.1,83.2L220.1,86.7L222.8,88.7L223.3,91.4L219.5,96.2L218.0,99.2L216.0,101.1L215.9,102.9L213.9,105.3L212.4,105.6L208.3,111.5L208.7,114.2L211.1,115.0L211.9,116.8L208.8,122.4L201.3,155.9L178.8,150.9L161.4,146.4L147.6,142.8L129.9,137.5L118.5,134.4L105.6,130.6L104.3,127.9L105.1,121.8L106.6,117.8L105.8,114.1L107.9,111.6L110.4,107.1L113.8,102.5L116.1,98.3L122.1,83.5L122.5,81.4L125.8,75.1L129.0,66.0L129.9,60.7L131.4,57.9L137.2,56.7L138.8,59.4L140.9,59.5ZM710.5,164.1L711.3,168.8L770.9,157.1L772.9,159.3L773.9,158.9L776.0,160.7L776.3,163.5L779.5,166.0L781.6,165.7L782.4,166.8L781.0,168.6L780.7,170.7L778.1,175.3L779.6,177.0L778.3,180.7L778.9,182.8L780.7,183.0L781.4,185.3L786.2,188.1L785.9,189.9L782.3,193.8L782.4,195.3L779.0,197.6L776.1,197.7L774.2,200.3L722.6,210.4L708.0,212.8L705.2,195.8L701.1,170.9L703.5,169.5L710.5,163.8ZM828.1,149.4L830.1,152.4L827.5,153.5L828.1,149.4ZM822.0,144.4L824.0,143.9L825.9,148.0L827.6,148.9L825.9,149.0L825.2,152.1L825.8,156.0L821.0,158.2L821.3,156.3L818.5,145.5L822.0,144.4ZM688.6,304.6L691.6,302.4L695.6,301.1L714.1,299.2L714.5,301.1L715.9,299.8L718.7,302.5L718.8,304.7L735.7,302.2L755.9,316.8L753.4,318.2L750.7,321.8L748.3,327.2L748.4,331.1L746.3,334.7L742.9,335.3L742.5,337.6L739.3,340.7L737.8,343.7L734.7,345.3L731.7,348.7L731.6,350.1L728.6,352.2L725.8,356.7L722.0,355.6L721.4,352.5L718.1,347.9L715.8,346.9L715.0,343.0L713.5,340.1L709.0,337.9L705.8,334.8L705.6,332.6L701.1,330.1L698.5,326.9L694.7,325.1L691.7,321.5L690.9,319.5L688.0,315.7L686.5,316.2L680.9,312.9L680.9,310.9L683.6,306.5L688.6,304.6ZM384.1,109.5L481.4,114.1L481.1,116.3L477.5,120.2L479.7,123.8L482.7,126.0L482.6,159.6L480.8,160.0L481.5,161.6L481.1,164.9L482.8,166.7L481.7,168.1L481.3,171.8L480.0,174.5L482.6,178.7L480.1,178.1L479.2,175.5L472.1,171.9L465.7,171.8L463.7,171.3L462.1,173.2L455.1,169.6L454.7,168.7L412.3,166.9L389.3,165.2L379.4,164.4L382.5,127.1L384.1,109.5ZM606.7,286.6L606.1,283.3L609.5,283.8L628.0,281.7L644.4,280.7L647.3,280.2L658.4,279.5L671.0,278.1L700.6,273.8L700.6,278.3L698.0,279.7L696.6,283.4L693.8,283.1L688.5,287.5L687.9,285.7L686.0,287.2L683.3,291.9L679.6,293.4L676.3,296.8L672.3,297.4L668.9,300.6L668.2,303.9L665.3,304.6L665.4,309.1L646.0,311.5L619.5,313.8L606.8,315.0L602.7,315.3L574.9,317.3L576.4,316.7L577.6,313.3L577.1,308.8L579.7,305.5L580.0,302.6L582.2,301.4L582.4,297.9L585.1,292.9L584.7,288.3L586.5,288.2L588.2,287.9L606.7,286.6ZM402.3,288.8L429.2,290.2L427.7,326.7L428.8,326.6L432.1,330.3L434.0,329.8L438.8,330.1L439.8,333.8L442.9,333.7L446.2,335.4L449.2,335.3L450.5,336.9L452.4,335.2L455.4,336.1L456.6,338.2L458.8,338.5L459.9,341.1L462.6,338.7L466.2,340.2L467.5,341.8L469.3,341.1L470.6,343.5L474.5,339.3L475.6,341.5L478.9,341.5L482.1,342.8L483.3,344.5L486.4,341.6L489.6,340.7L491.2,341.7L494.8,339.9L495.6,340.9L499.6,341.0L500.6,339.3L504.6,341.1L506.1,343.3L512.1,345.2L513.7,347.0L516.7,346.0L518.9,346.8L519.1,356.7L519.5,376.0L523.1,380.0L523.3,384.1L527.8,391.6L528.2,395.6L526.6,400.5L525.1,402.4L525.7,405.0L524.6,407.0L525.9,410.5L522.2,417.3L523.7,419.1L521.0,419.2L512.7,421.9L509.6,420.6L509.0,417.5L506.9,419.7L505.4,419.2L504.6,421.8L506.3,423.0L506.7,426.4L503.7,430.1L498.8,434.8L488.9,439.7L487.9,438.9L484.9,440.1L484.9,439.0L480.8,439.8L478.9,437.4L477.8,437.9L482.0,442.8L478.9,444.3L475.9,443.3L475.4,446.7L471.7,450.1L467.8,456.5L465.2,463.2L463.4,462.6L462.9,465.1L464.9,464.5L463.9,469.4L462.6,469.5L462.4,472.3L464.0,473.8L464.4,479.4L466.2,481.4L466.6,484.9L468.0,488.1L462.8,489.9L460.7,487.5L456.7,486.5L451.5,486.6L447.0,483.4L443.6,483.0L441.1,480.5L437.6,479.6L435.3,477.2L433.9,471.6L431.0,468.1L431.4,465.3L430.2,462.2L430.7,459.5L428.8,456.5L427.0,456.1L424.3,453.4L423.6,450.0L421.2,446.8L417.8,444.1L416.4,438.4L414.8,436.8L412.9,432.2L412.4,428.5L410.4,425.8L407.1,423.3L406.4,421.6L403.2,420.0L401.0,415.7L394.0,414.4L389.7,414.3L386.2,412.7L385.2,414.6L381.3,414.9L378.1,418.6L375.9,424.7L374.9,424.7L372.4,428.2L369.7,428.1L365.9,424.9L356.2,419.5L354.5,416.9L350.8,414.2L348.5,408.7L348.8,403.9L346.4,399.7L346.1,396.3L344.6,394.0L338.7,390.2L335.8,385.6L333.3,383.8L330.8,379.8L327.0,377.5L324.8,372.3L322.6,371.0L321.0,368.6L321.7,366.9L377.4,372.1L378.8,353.3L380.5,334.3L384.1,287.6L402.3,288.8ZM267.0,169.1L282.2,171.5L279.2,190.1L306.8,194.2L301.9,229.2L299.7,245.0L299.6,247.1L296.6,268.9L275.3,265.7L223.7,256.8L241.5,164.4L267.0,169.1ZM808.1,89.9L808.7,91.7L807.7,95.1L809.7,97.8L808.4,101.4L804.5,104.2L805.8,108.7L805.0,110.5L804.9,114.8L803.5,119.0L804.5,126.9L805.3,129.5L804.4,130.8L804.9,133.5L806.4,134.6L795.6,137.0L795.1,135.4L792.4,122.7L789.6,120.2L790.0,118.5L787.6,113.8L788.2,109.8L787.7,106.2L785.7,103.2L785.6,99.7L784.6,95.9L797.9,92.8L808.1,89.9ZM786.5,230.6L788.6,229.8L787.4,233.3L785.7,234.9L785.5,239.4L784.0,246.9L781.8,248.8L780.5,246.4L780.6,240.5L782.8,232.5L786.5,230.6ZM739.3,212.3L747.8,217.1L748.6,213.2L750.9,213.1L752.7,214.3L753.2,217.0L756.4,217.4L758.6,218.7L760.2,221.1L759.5,224.3L758.0,225.5L757.4,228.3L758.4,230.1L762.1,228.8L763.4,231.5L768.6,231.7L770.5,233.8L775.1,235.5L774.3,241.0L776.8,244.7L775.3,247.0L775.5,249.4L777.6,250.4L776.1,253.1L772.5,250.8L772.0,251.9L775.1,253.5L782.3,252.5L785.6,259.0L732.5,269.5L721.0,271.4L710.9,272.7L700.6,273.8L671.2,277.8L678.7,274.1L679.4,271.9L682.1,270.8L682.1,269.1L684.1,267.6L683.9,266.1L688.8,262.6L693.7,256.8L693.7,258.4L696.1,261.2L698.8,262.4L700.6,262.0L703.0,259.1L705.3,260.8L708.9,259.2L714.9,254.5L715.7,255.5L717.9,253.5L717.5,250.1L718.5,246.9L720.8,243.7L721.3,240.2L723.5,236.2L723.9,231.7L726.7,233.9L729.2,234.3L730.4,232.5L732.3,225.3L734.4,226.6L739.6,217.9L739.3,212.3ZM229.9,28.5L224.7,50.8L219.3,75.0L218.8,76.5L219.7,80.0L219.1,83.2L192.9,77.0L190.9,77.7L185.7,76.9L179.8,77.1L176.2,78.0L172.4,77.5L171.0,76.2L163.4,76.9L163.3,75.6L159.5,73.6L156.0,72.9L149.7,74.2L143.8,70.4L144.7,64.8L144.2,62.3L142.1,59.7L140.9,59.5L138.8,59.4L137.2,56.7L135.2,55.4L133.0,55.9L131.1,53.6L132.3,51.3L134.3,50.6L133.0,46.1L134.2,35.9L133.6,34.4L134.4,27.2L132.8,23.8L133.4,18.3L135.8,15.2L137.8,17.6L142.0,21.3L145.4,22.2L148.5,24.1L151.9,24.2L153.0,26.2L155.9,26.9L156.7,31.4L158.3,31.5L157.0,36.9L156.5,41.9L157.9,41.8L157.8,37.3L159.3,33.4L162.5,29.9L161.4,27.8L162.1,24.8L161.8,21.2L163.0,19.1L163.0,16.1L161.3,15.2L160.1,12.6L161.1,10.8L229.9,28.5ZM158.0,23.2L159.8,22.9L158.5,26.4L157.0,24.5L158.0,23.2ZM155.7,17.3L157.7,15.3L158.7,18.7L157.5,20.9L154.9,19.5L155.7,17.3ZM705.2,195.8L708.0,212.8L722.6,210.4L724.1,220.0L726.6,217.7L728.8,214.1L730.8,214.4L733.0,211.1L737.4,211.7L737.6,209.5L739.9,209.2L741.0,207.5L743.7,208.8L746.0,208.4L748.6,213.2L747.8,217.1L739.3,212.3L739.6,217.9L734.4,226.6L732.3,225.3L730.4,232.5L729.2,234.3L726.7,233.9L723.9,231.7L723.5,236.2L721.3,240.2L720.8,243.7L718.5,246.9L717.5,250.1L717.9,253.5L715.7,255.5L714.9,254.5L708.9,259.2L705.3,260.8L703.0,259.1L700.6,262.0L698.8,262.4L696.1,261.2L693.7,258.4L693.7,256.8L691.7,256.8L688.6,255.0L687.6,253.0L684.9,250.6L682.7,247.2L682.2,241.6L686.0,240.6L686.2,238.1L687.7,236.8L686.6,234.0L688.6,229.2L691.1,231.7L692.3,229.7L691.6,227.7L692.9,223.8L694.5,223.7L695.7,220.8L697.5,221.7L699.1,220.7L703.7,213.8L703.9,206.7L705.0,201.9L704.6,199.1L703.3,197.2L705.2,195.8ZM560.5,100.2L563.0,101.2L564.6,104.2L578.2,107.1L583.9,109.5L585.6,108.7L591.2,110.1L592.9,112.3L595.8,114.3L596.0,117.6L595.0,120.2L598.1,120.4L597.1,123.1L599.3,124.9L599.0,127.2L596.5,127.8L594.7,132.3L594.1,135.3L595.7,135.7L597.6,133.6L599.4,129.7L602.0,128.1L603.8,123.2L606.4,121.9L606.4,124.4L604.7,126.8L601.8,134.9L601.1,139.2L601.5,142.3L600.2,143.5L599.3,147.8L600.1,151.3L599.1,153.8L598.0,159.7L598.7,164.3L600.7,168.3L600.7,173.7L587.2,174.8L561.9,176.2L560.8,173.9L555.9,172.0L554.7,169.1L554.0,164.9L555.5,162.5L553.4,160.8L553.1,158.0L552.3,155.9L552.5,152.9L549.8,148.9L547.6,148.3L543.7,145.3L542.9,142.9L538.7,141.0L537.3,139.0L534.5,138.8L530.9,135.5L531.6,128.7L531.2,125.5L532.6,122.6L530.9,120.3L529.4,120.1L529.5,117.5L532.4,113.4L536.0,111.7L536.7,110.6L536.3,99.6L538.9,97.9L539.9,98.7L542.8,98.8L551.5,95.2L554.7,93.3L555.9,94.5L554.3,97.1L558.7,100.0L560.5,100.2ZM316.7,119.7L358.1,124.7L382.5,127.1L379.4,164.4L376.2,201.8L352.9,199.8L322.5,196.2L306.8,194.2L279.2,190.1L282.2,171.5L289.5,125.6L291.0,115.9L316.7,119.7ZM825.1,505.5L819.4,505.0L816.7,506.5L815.6,505.6L811.6,505.9L812.6,501.5L810.6,498.4L813.7,495.5L816.1,496.0L825.8,496.1L835.9,497.1L839.6,498.3L839.7,501.4L837.9,501.7L836.0,504.9L828.9,506.5L825.1,505.5Z";
+const PLANE = "M10,0 C10,-1 9,-1.6 7,-1.6 L2,-1.6 L-3,-8 L-5.5,-8 L-2.2,-1.6 L-6.5,-1.6 L-8.5,-4.2 L-10,-4.2 L-9,0 L-10,4.2 L-8.5,4.2 L-6.5,1.6 L-2.2,1.6 L-5.5,8 L-3,8 L2,1.6 L7,1.6 C9,1.6 10,1 10,0 Z";
+
+/* ======================================================================
+   Characters: one small rig, posed by joint positions (origin = feet on the ground, y up is negative).
+   Maya (passenger, gold jumper) and the desk agent (navy uniform, headset). Original drawings.
+   ====================================================================== */
+const K = { skin: "#f2bd96", ink: "#0c2340", gold: "#f2a900", goldD: "#d48f00", navy: "#0a0a5c", navyD: "#060640", blue: "#1414d2", sky: "#6cace4" };
+const MAYA = { top: K.gold, topD: K.goldD, legs: K.navy, legsD: K.navyD, hair: "#2b1d4f", bun: true };
+const AGENT = { top: "#1a1a8a", topD: K.navy, legs: K.navy, legsD: K.navyD, hair: "#6b3f1d", bun: false, headset: true };
+const pl = (pts, w, c) => `<polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function fig(p, o, face = "smile") {
+  const [hx, hy] = p.head;
+  const shoe = f => `<ellipse cx="${f[0] + 9}" cy="${f[1] + 3}" rx="21" ry="10" fill="#fff" stroke="${K.ink}" stroke-width="2.5"/>`;
+  const hand = h => `<circle cx="${h[0]}" cy="${h[1]}" r="11" fill="${K.skin}"/>`;
+  let s = pl([p.sh, p.be, p.bh], 22, o.topD) + hand(p.bh);
+  if (p.bk) s += pl([p.hip, p.bk, p.bf], 28, o.legsD) + shoe(p.bf);
+  s += pl([[hx - 3, hy + 18], p.neck], 18, K.skin) + pl([p.neck, p.hip], 62, o.top);
+  if (p.fk) s += pl([p.hip, p.fk, p.ff], 28, o.legs) + shoe(p.ff);
+  s += `<circle cx="${hx - 6}" cy="${hy - 5}" r="35" fill="${o.hair}"/>`;
+  if (o.bun) s += `<circle cx="${hx - 33}" cy="${hy - 34}" r="16" fill="${o.hair}"/>`;
+  s += `<circle cx="${hx}" cy="${hy}" r="31" fill="${K.skin}"/>`;
+  s += `<path d="M${hx - 31},${hy - 2} a31,31 0 0 1 58,-14 q-24,-4 -36,8 q-10,6 -22,6z" fill="${o.hair}"/>`;
+  s += `<circle cx="${hx + 9}" cy="${hy + 2}" r="3.4" fill="${K.ink}"/><circle cx="${hx + 23}" cy="${hy + 2}" r="3.4" fill="${K.ink}"/>`;
+  s += `<circle cx="${hx + 2}" cy="${hy + 12}" r="6" fill="#f08a7a" opacity=".45"/>`;
+  s += face === "worry"
+    ? `<path d="M${hx + 10},${hy + 18} q7,-7 14,0" fill="none" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/><path d="M${hx + 3},${hy - 9} l9,-4 M${hx + 20},${hy - 13} l9,4" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/><path d="M${hx + 40},${hy - 18} q7,10 0,14 q-7,-4 0,-14z" fill="${K.sky}"/>`
+    : `<path d="M${hx + 8},${hy + 13} q8,9 17,0" fill="none" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/>`;
+  if (o.headset) s += `<path d="M${hx - 26},${hy - 2} a28,30 0 0 1 40,-28" fill="none" stroke="${K.ink}" stroke-width="5" stroke-linecap="round"/><rect x="${hx - 34}" y="${hy - 8}" width="14" height="22" rx="6" fill="${K.ink}"/><path d="M${hx - 26},${hy + 14} q6,14 28,10" fill="none" stroke="${K.ink}" stroke-width="3.5" stroke-linecap="round"/>`
+    + `<path d="M${p.neck[0] - 12},${p.neck[1] + 6} l16,22 l14,-24z" fill="${K.sky}"/><circle cx="${p.neck[0] + 18}" cy="${p.neck[1] + 44}" r="7" fill="${K.gold}"/>`;
+  return s + pl([p.sh, p.fe, p.fh], 22, o.top) + hand(p.fh);
+}
+const POSE = {
+  sit:   { head: [-8, -262], neck: [-8, -222], hip: [0, -122], sh: [-8, -212], be: [16, -166], bh: [46, -160], fe: [24, -168], fh: [58, -194], bk: [74, -112], bf: [80, -14], fk: [80, -118], ff: [90, -14] },
+  run:   { head: [46, -266], neck: [34, -232], hip: [0, -146], sh: [32, -224], be: [-14, -180], bh: [-44, -130], fe: [62, -190], fh: [90, -218], bk: [-36, -84], bf: [-84, -58], fk: [52, -104], ff: [38, -40] },
+  stand: { head: [4, -282], neck: [2, -244], hip: [0, -146], sh: [2, -234], be: [-22, -192], bh: [-20, -150], fe: [26, -190], fh: [54, -214], bk: [-10, -72], bf: [-12, -8], fk: [10, -72], ff: [14, -8] },
+  desk:  { head: [4, -282], neck: [2, -244], hip: [0, -146], sh: [2, -234], be: [-16, -186], bh: [20, -162], fe: [30, -182], fh: [64, -160] },
+};
+const suitcase = (x, y, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot})"><path d="M-15,-108 v-36 h30 v36" fill="none" stroke="${K.ink}" stroke-width="5" stroke-linecap="round"/><rect x="-36" y="-110" width="72" height="102" rx="12" fill="${K.sky}"/><rect x="-36" y="-76" width="72" height="7" fill="#4b8fcc"/><rect x="-36" y="-46" width="72" height="7" fill="#4b8fcc"/><circle cx="-22" cy="-4" r="7" fill="${K.ink}"/><circle cx="22" cy="-4" r="7" fill="${K.ink}"/></g>`;
+const cloud = (x, y, s = 1, op = .95) => `<g transform="translate(${x},${y}) scale(${s})" fill="#fff" opacity="${op}"><ellipse cx="0" cy="0" rx="46" ry="18"/><ellipse cx="-18" cy="-12" rx="24" ry="18"/><ellipse cx="14" cy="-16" rx="26" ry="20"/></g>`;
+const plane = (x, y, rot, s, fill, cls = "") => `<g transform="translate(${x},${y})"><g class="${cls}"><path d="${PLANE}" transform="rotate(${rot}) scale(${s})" fill="${fill}" stroke="${K.navy}" stroke-width=".5"/></g></g>`;
+
+function buildScenes() {
+  // 1 · Maya in her seat, the flight just left late
+  $("#scene1").innerHTML = `
+    <defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cace4"/><stop offset="1" stop-color="#d9ecfb"/></linearGradient>
+      <clipPath id="winc"><rect x="390" y="84" width="200" height="270" rx="96"/></clipPath></defs>
+    <rect width="720" height="640" fill="#e9edfa"/>
+    <rect x="0" y="0" width="720" height="50" fill="#dfe4f5"/>
+    <rect x="378" y="72" width="224" height="294" rx="108" fill="#fff"/>
+    <rect x="390" y="84" width="200" height="270" rx="96" fill="url(#win)"/>
+    <g clip-path="url(#winc)">${cloud(430, 300, 1.5)}${cloud(550, 250, 1.1, .8)}${cloud(480, 160, .8, .7)}</g>
+    <rect x="0" y="470" width="720" height="170" fill="#d5dbee"/>
+    <g transform="translate(210,476)">
+      <rect x="-96" y="-306" width="70" height="236" rx="30" fill="${K.blue}"/><rect x="-90" y="-336" width="58" height="58" rx="22" fill="#2a2ae6"/>
+      <rect x="-80" y="-106" width="170" height="36" rx="16" fill="${K.navy}"/><rect x="-50" y="-72" width="100" height="72" fill="#b9c1da"/>
+      ${fig(POSE.sit, MAYA, "worry")}
+      <rect x="50" y="-222" width="24" height="42" rx="5" fill="${K.ink}" transform="rotate(14 62 -200)"/>
+    </g>
+    <g transform="translate(672,476)"><rect x="-10" y="-300" width="66" height="232" rx="28" fill="#2a2ae6"/><rect x="-6" y="-330" width="56" height="56" rx="22" fill="${K.blue}"/><rect x="0" y="-72" width="80" height="72" fill="#b9c1da"/></g>`;
+
+  const windowBand = inner => `<rect x="0" y="8" width="760" height="196" rx="18" fill="#dcebfb"/><g>${cloud(120, 150, 1.2)}${cloud(380, 80, .9, .8)}${cloud(650, 160, 1.1, .9)}</g>${inner}
+    <rect x="250" y="8" width="8" height="196" fill="#fff"/><rect x="510" y="8" width="8" height="196" fill="#fff"/><line x1="0" y1="318" x2="760" y2="318" stroke="#c5cbe0" stroke-width="4" stroke-linecap="round"/>`;
+  // 2a · today: she runs, the plane leaves
+  $("#scene2a").innerHTML = windowBand(plane(520, 120, -22, 3.6, "#1414d2", "flyaway")) + `
+    <rect x="610" y="150" width="130" height="168" rx="10" fill="${K.navy}"/><rect x="596" y="104" width="158" height="46" rx="8" fill="#c8102e"/>
+    <text x="675" y="134" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" letter-spacing="1.5">GATE CLOSED</text>
+    <g stroke="#9aa1b3" stroke-width="6" stroke-linecap="round"><line x1="40" y1="170" x2="110" y2="170"/><line x1="20" y1="210" x2="120" y2="210"/><line x1="56" y1="250" x2="116" y2="250"/></g>
+    <g class="bob">${suitcase(196, 312, 30)}<g transform="translate(310,318)">${fig(POSE.run, MAYA, "worry")}</g></g>`;
+  // 2b · with us: calm, coffee, new flight
+  $("#scene2b").innerHTML = windowBand(plane(120, 64, 0, 3.4, "#1414d2", "cruise")) + `
+    ${suitcase(196, 318)}
+    <g transform="translate(300,318)">${fig(POSE.stand, MAYA)}<rect x="44" y="-244" width="24" height="32" rx="4" fill="#fff" stroke="${K.ink}" stroke-width="2.5"/><rect x="42" y="-248" width="28" height="8" rx="3" fill="${K.ink}"/></g>
+    <g transform="translate(412,88)"><rect width="330" height="104" rx="18" fill="#fff" stroke="#12805c" stroke-width="4"/>
+      <circle cx="42" cy="52" r="22" fill="#12805c"/><path d="M31,52 l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="78" y="46" font-size="22" font-weight="800" fill="${K.ink}">New flight UA423</text><text x="78" y="74" font-size="18" fill="#5b6478">Denver → Columbus · 18:10</text></g>`;
+  // 9 · the desk agent who reviews the hard cases
+  $("#scene9").innerHTML = `
+    <g transform="translate(120,372)">${fig(POSE.desk, AGENT)}</g>
+    <rect x="186" y="118" width="100" height="72" rx="8" fill="#fff" stroke="${K.ink}" stroke-width="4"/><rect x="198" y="132" width="52" height="10" rx="5" fill="${K.gold}"/><rect x="198" y="150" width="76" height="6" rx="3" fill="#c5cbe0"/><rect x="198" y="164" width="60" height="6" rx="3" fill="#c5cbe0"/>
+    <rect x="228" y="190" width="16" height="22" fill="${K.ink}"/>
+    <rect x="6" y="210" width="288" height="90" rx="12" fill="${K.navy}"/><rect x="6" y="210" width="288" height="12" rx="6" fill="${K.blue}"/>`;
+  // 11 · Maya, relaxed, phone in hand
+  const p = { ...POSE.stand, fe: [28, -192], fh: [46, -226] };
+  $("#scene11").innerHTML = `<rect x="0" y="40" width="300" height="420" rx="150" fill="#e9edfa"/>${cloud(70, 130, .7)}${cloud(230, 190, .6, .8)}${suitcase(78, 430)}<g transform="translate(172,430)">${fig(p, MAYA)}<rect x="36" y="-252" width="22" height="38" rx="5" fill="${K.ink}"/><rect x="39" y="-248" width="16" height="26" rx="2" fill="${K.sky}"/></g>`;
+}
+
+/* ---------- slide 6: the seat map. One seat = one passenger the desk acts on, per 1,000 connections ---------- */
+function buildSeats() {
+  const G = "#12805c", A = "#e39100";
+  const row = (y, name, sub, good, fa, col) => {
+    const n = good + fa, cols = Math.ceil(n / 6), H = 182, x0 = 470, xe = x0 + cols * 46 + 10, mid = (x0 + xe) / 2;
+    let o = `<text x="0" y="${y + 84}" font-size="36" font-weight="800" fill="${col}">${name}</text><text x="0" y="${y + 118}" font-size="21" fill="#5b6478">${sub}</text>`;
+    o += `<polygon points="${mid - 60},${y + 2} ${mid + 70},${y + 2} ${mid + 10},${y - 28} ${mid - 30},${y - 28}" fill="${col}" opacity=".22"/><polygon points="${mid - 60},${y + H - 2} ${mid + 70},${y + H - 2} ${mid + 10},${y + H + 28} ${mid - 30},${y + H + 28}" fill="${col}" opacity=".22"/>`;
+    o += `<path d="M${x0 - 20},${y} H${xe} q26,0 26,26 V${y + H - 26} q0,26 -26,26 H${x0 - 20} a${H / 2},${H / 2} 0 0 1 0,-${H}z" fill="#f3f5fb" stroke="${col}" stroke-width="4"/>`;
+    o += `<path d="M${x0 - 88},${y + H / 2 - 30} q10,-14 30,-20 v100 q-20,-6 -30,-20z" fill="#6cace4"/>`;
+    for (let i = 0; i < n; i++) { const c = Math.floor(i / 6), r = i % 6; o += `<rect x="${x0 + c * 46}" y="${y + 12 + r * 26 + (r > 2 ? 14 : 0)}" width="36" height="20" rx="6" fill="${i < good ? G : A}"/>`; }
+    o += `<text x="1350" y="${y + 78}" font-size="22" fill="#5b6478"><tspan font-size="50" font-weight="800" fill="${G}">${good}</tspan> misses caught</text>`;
+    o += `<text x="1350" y="${y + 142}" font-size="22" fill="#5b6478"><tspan font-size="50" font-weight="800" fill="${A}">${fa}</tspan> false alarms</text>`;
+    return o;
+  };
+  $("#seats").innerHTML = `<rect x="0" y="4" width="26" height="18" rx="5" fill="${G}"/><text x="36" y="20" font-size="19" fill="#0c2340">a missed connection caught before landing</text>
+    <rect x="440" y="4" width="26" height="18" rx="5" fill="${A}"/><text x="476" y="20" font-size="19" fill="#0c2340">a false alarm: a passenger rebooked for nothing</text>`
+    + row(72, "Our model", "acts on 84 passengers, at 40% risk", 65, 19, "#1414d2") + row(322, "Desk rule", "acts on 101 passengers", 64, 37, "#8b93a7");
+}
+
+/* ---------- slide 8: the drift map. Trained at ORD and DEN, alert on LAX ---------- */
+function buildMap() {
+  const hub = (x, y, code, col) => `<g transform="translate(${x},${y})"><circle r="9" fill="none" stroke="${col}" stroke-width="2.5"><animate attributeName="r" values="9;34" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle r="10" fill="${col}" stroke="#07074a" stroke-width="2.5"/><text x="16" y="-12" fill="#fff" font-size="24" font-weight="800" paint-order="stroke" stroke="#07074a" stroke-width="5">${code}</text></g>`;
+  const card = (x, y, title, sub, status, ok, psi, thr) => { const col = ok ? "#12805c" : "#c8102e", W = 440, s = 400 / 2.5;
+    return `<g transform="translate(${x},${y})"><rect width="${W}" height="176" rx="16" fill="#fff"/>
+      <text x="20" y="36" font-size="22" font-weight="800" fill="#0c2340">${title}</text><text x="20" y="60" font-size="16" fill="#5b6478">${sub}</text>
+      <rect x="20" y="92" width="400" height="18" rx="9" fill="#e9ecf3"/><rect x="20" y="92" width="${(psi * s).toFixed(0)}" height="18" rx="9" fill="${ok ? "#8a8ff5" : col}"/>
+      <line x1="${20 + thr * s}" y1="82" x2="${20 + thr * s}" y2="120" stroke="#0c2340" stroke-width="3" stroke-dasharray="4 3"/>
+      <text x="20" y="152" font-size="18" fill="#0c2340"><tspan font-weight="800">PSI ${psi.toFixed(2)}</tspan> · alert line ${thr.toFixed(2)}</text>
+      <rect x="${W - 132}" y="132" width="112" height="30" rx="15" fill="${ok ? "#e7f6ef" : "#fdecee"}"/><text x="${W - 76}" y="153" text-anchor="middle" font-size="17" font-weight="800" fill="${col}">${status}</text></g>`; };
+  $("#map").innerHTML = `<defs><radialGradient id="sea" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#16169a"/><stop offset="1" stop-color="#07074a"/></radialGradient></defs>
+    <rect x="-900" y="-300" width="2800" height="1200" fill="url(#sea)"/>
+    <path d="${US}" fill="#2a2ac4" fill-opacity=".75" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
+    <path d="M365.6,222.5 Q480,150 600.1,183.5" fill="none" stroke="#f2a900" stroke-width="2.5" stroke-dasharray="8 6" opacity=".8"/>
+    <g fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".7"><path d="M-24,300 L132,299"/><path d="M900,170 L616,182"/><path d="M900,190 L384,221"/></g>
+    ${hub(600.1, 183.5, "ORD", "#f2a900")}${hub(365.6, 222.5, "DEN", "#f2a900")}${hub(147.3, 299.3, "LAX", "#ff5a6e")}
+    ${card(-464, 212, "Los Angeles, never seen in training", "12 requests · most shifted input: arrivals per hour", "ALERT ⚠", false, 2.33, 1.3)}
+    ${card(900, 92, "O'Hare and Denver, where it trained", "20 normal requests · most shifted input: the risk", "quiet ✓", true, 0.69, 0.9)}`;
+}
+
+/* ---------- slide 10: the RL loop ---------- */
+function buildLoop() {
+  const svg = $("#loop"), cx = 850, cy = 215, rx = 560, ry = 150;
+  el("ellipse", { cx, cy, rx, ry, fill: "none", stroke: "#6cace4", "stroke-width": 4, "stroke-dasharray": "12 9" }, svg);
+  // the dot is drawn right after the track, so the step boxes sit on top of it as it passes behind them
+  const dot = el("circle", { r: 10, fill: "#12805c", stroke: "#fff", "stroke-width": 3 }, svg);
+  const steps = [["Desk gives 👍 / 👎", "and the real outcome arrives"], ["Reward in €", "from the keep / act cost table"], ["Thompson sampling", "updates its belief per threshold"],
+    ["New act-now threshold", "per hub and context"], ["The app behaves differently", "on the next borderline case"]];
+  steps.forEach(([a, b], i) => {
+    const ang = -Math.PI / 2 + i * 2 * Math.PI / steps.length, x = cx + rx * Math.cos(ang), y = cy + ry * Math.sin(ang);
+    const g = el("g", { transform: `translate(${x},${y})` }, svg), hot = i === 3;
+    el("rect", { x: -170, y: -42, width: 340, height: 84, rx: 16, fill: hot ? "#f2a900" : "#fff", stroke: hot ? "#f2a900" : "#1414d2", "stroke-width": 3 }, g);
+    el("circle", { cx: -170, cy: -42, r: 19, fill: "#0a0a5c" }, g);
+    el("text", { x: -170, y: -35, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#fff" }, g, i + 1);
+    el("text", { y: -6, "text-anchor": "middle", "font-size": 23, "font-weight": 800, fill: "#0c2340" }, g, a);
+    el("text", { y: 22, "text-anchor": "middle", "font-size": 17, fill: "#3b4560" }, g, b);
+  });
+  el("text", { x: cx, y: cy - 8, "text-anchor": "middle", "font-size": 60, "font-weight": 800, fill: "#1414d2", "letter-spacing": -1 }, svg, "+1.0% · +1.8%");
+  el("text", { x: cx, y: cy + 28, "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: "#0c2340" }, svg, "value gained while learning, O'Hare · Denver");
+  el("text", { x: cx, y: cy + 56, "text-anchor": "middle", "font-size": 17, fill: "#5b6478" }, svg, "simulation with our assumed costs, against a fixed 40%");
+  if (!document.documentElement.classList.contains("rm")) el("animateMotion", { dur: "7s", repeatCount: "indefinite", path: `M${cx},${cy - ry} A${rx},${ry} 0 1,1 ${cx - .1},${cy - ry}` }, dot);
+  else { dot.setAttribute("cx", cx + rx * .35); dot.setAttribute("cy", cy - ry * .94); }
+}
+
+/* ---------- backup A6: value curve ---------- */
+function buildCurve() {
+  const svg = $("#curve"), W = 1150, H = 600, L = 90, R = 40, T = 50, B = 80;
+  const x = t => L + (t - 20) / 40 * (W - L - R), y = v => T + (10.4 - v) / (10.4 - 7.2) * (H - T - B);
+  el("rect", { x: x(30), y: T, width: x(50) - x(30), height: H - T - B, fill: "#ffb020", "fill-opacity": .14 }, svg);
+  el("text", { x: (x(30) + x(50)) / 2, y: T - 14, "text-anchor": "middle", "font-size": 19, "font-weight": 700, fill: "#b25e00" }, svg, "Review band 30–50%");
+  [7.5, 8, 8.5, 9, 9.5, 10].forEach(v => {
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#e2e6f0" }, svg);
+    if (v % 1 === 0) el("text", { x: L - 14, y: y(v) + 6, "text-anchor": "end", "font-size": 19, fill: "#5b6478" }, svg, "€" + v + "M");
+  });
+  [20, 30, 40, 50, 60].forEach(t => el("text", { x: x(t), y: H - B + 34, "text-anchor": "middle", "font-size": 20, fill: "#5b6478", "font-weight": t === 40 ? 800 : 400 }, svg, t + "%"));
+  el("text", { x: (L + W - R) / 2, y: H - 12, "text-anchor": "middle", "font-size": 19, fill: "#5b6478" }, svg, "Act when the predicted risk is above…");
+  el("line", { x1: x(DATA.breakEven), x2: x(DATA.breakEven), y1: T, y2: H - B, stroke: "#0c2340", "stroke-width": 2.5, "stroke-dasharray": "3 6" }, svg);
+  el("text", { x: x(DATA.breakEven) - 10, y: y(7.45), "text-anchor": "end", "font-size": 18, "font-weight": 700, fill: "#0c2340", stroke: "#fff8ec", "stroke-width": 6, "paint-order": "stroke" }, svg, "break-even 37%");
+  el("line", { x1: L, x2: W - R, y1: y(DATA.rule), y2: y(DATA.rule), stroke: "#9aa1b3", "stroke-width": 3, "stroke-dasharray": "10 8" }, svg);
+  el("text", { x: W - R, y: y(DATA.rule) - 14, "text-anchor": "end", "font-size": 21, "font-weight": 700, fill: "#6f7689" }, svg, "Desk rule €7.81M");
+  el("polyline", { points: DATA.thresholds.map(d => x(d.t) + "," + y(d.v)).join(" "), fill: "none", stroke: "#1414d2", "stroke-width": 5, "stroke-linejoin": "round" }, svg);
+  DATA.thresholds.forEach(d => el("circle", { cx: x(d.t), cy: y(d.v), r: 6, fill: "#1414d2" }, svg));
+  el("circle", { cx: x(40), cy: y(9.99), r: 16, fill: "#f2a900", stroke: "#fff", "stroke-width": 4 }, svg);
+  el("text", { x: x(40), y: y(9.99) - 32, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#0c2340", stroke: "#fff", "stroke-width": 8, "paint-order": "stroke" }, svg, "Ours: 40% → €9.99M");
+}
+
+/* ---------- appendix tables ---------- */
+function buildAppendix() {
+  $("#feat-table").innerHTML = `<tr><th>#</th><th>Feature</th><th>Meaning</th><th>DEN-317006</th></tr>` +
+    DATA.features.map((f, i) => `<tr><td class="num" style="padding:6px 14px">${i + 1}</td><td style="padding:6px 14px"><code>${f[0]}</code></td><td style="padding:6px 14px">${f[1]}</td><td class="num" style="padding:6px 14px"><b>${f[2]}</b></td></tr>`).join("");
+  const S = DATA.sensitivity, leads = S.cells.flat().map(([m, r]) => m - r), lo = Math.min(...leads), hi = Math.max(...leads);
+  const eur = v => (v < 0 ? "−" : "") + "€" + Math.abs(v).toFixed(1) + "M";
+  $("#heat").innerHTML = `<tr><th></th>${S.fa.map(c => `<th>False alarm €${c}</th>`).join("")}</tr>` + S.cells.map((row, i) =>
+    `<tr><th class="rh">${S.savings[i]}% saved</th>` + row.map(([m, r], j) => {
+      const a = .15 + .65 * ((m - r) - lo) / (hi - lo);
+      return `<td class="${i === 1 && j === 1 ? "ours" : ""}" style="background:rgba(20,20,210,${a.toFixed(2)});color:${a > .5 ? "#fff" : "#0c2340"}"><b>+€${(m - r).toFixed(1)}M</b><small>model ${eur(m)} · rule ${eur(r)}</small></td>`;
+    }).join("") + "</tr>").join("");
+  const pct = v => (v * 100).toFixed(1) + "%";
+  $("#drift-table").innerHTML = `<tr><th>Setting</th><th>False alarms on normal batches</th><th>LAX batches caught</th></tr>` +
+    DATA.drift.map(r => `<tr class="${r.ours ? "ours" : ""}"><td>${r.ours ? "<b>" + r.s + "</b>" : r.s}</td><td class="num">${pct(r.fa)}</td><td class="num">${pct(r.lax)}</td></tr>`).join("");
+}
+
+/* ---------- deck controller ---------- */
+const slides = $$("#slides > .slide");
+const MAIN = slides.filter(s => !s.classList.contains("appendix"));
+const APPX = slides.filter(s => s.classList.contains("appendix"));
+let idx = 0, step = 0, appxReturn = null;
+const T = { start: null, slideStart: Date.now() };
+const steps = s => +(s.dataset.steps || 0);
+
+function chainState(st) {
+  const nodes = $$("#chain .node"), arrs = $$("#chain .arr");
+  nodes.forEach((n, i) => { n.classList.toggle("lit", i <= st); n.classList.toggle("cur", i === st); });
+  arrs.forEach((a, i) => a.classList.toggle("lit", i < st));
+}
+function render(n, st) {
+  const prev = slides[idx], next = slides[n];
+  if (prev !== next || !next.classList.contains("active")) {
+    prev.classList.remove("active");
+    $$("[data-w]", prev).forEach(b => b.style.width = "0");
+    next.classList.add("active");
+    requestAnimationFrame(() => requestAnimationFrame(() => $$("[data-w]", next).forEach(b => b.style.width = b.dataset.w + "%")));
+    T.slideStart = Date.now();
+    history.replaceState && history.replaceState(null, "", "#" + (n + 1));
+  }
+  idx = n; step = st;
+  $$(".frag", next).forEach(f => f.classList.toggle("on", st >= +f.dataset.step));
+  if ($("#chain", next)) chainState(st);
+  const inMain = MAIN.includes(next);
+  $("#stage").classList.toggle("mount", next.dataset.bg === "mount");
+  $$("#tracker span").forEach(s => s.classList.toggle("on", s.dataset.s === next.dataset.sec));
+  const p = next.dataset.presenter || "";
+  $("#meta").textContent = (/^\d+$/.test(p) ? "Presenter " + p : p) + " · " + (inMain ? `${n + 1} / ${MAIN.length}` : "A" + (APPX.indexOf(next) + 1));
+  journey(inMain ? n : MAIN.length - 1, inMain && n === 0 ? st : 1);
+  if (!$("#notes-panel").hidden) showNotes();
+  updateTimer();
+}
+/* ---------- progress bar: the passenger's journey ----------
+   Slide 1 her original plane waits at the gate; she hurries in with her suitcase just as it takes off without her
+   and flies off screen (she missed it), then a new plane rolls up to the gate · 2 she boards · 3 takeoff · 4 to 9 cruise (the plane moves on each slide)
+   · 10 landing · 11 she walks to a taxi, gets in and it drives off screen. Backup slides keep that final state.
+   Clouds show while the plane is in the air (slides 3 to 9) and fade out as it lands. */
+const JR = { start: 40, gate: 170, climbTo: 420, cruiseTo: 1530, land: 1700, taxi: 1820, cruise: 7 };
+const jPax = $("#j-pax"), jPlane = $("#j-plane"), jTaxi = $("#j-taxi"), jTrail = $("#progress i"), jBar = $("#progress");
+// the plane she misses: a copy of hers, drawn behind her
+const jMissed = jPlane.cloneNode(true); jMissed.id = "j-missed"; jPlane.after(jMissed);
+// clouds: [x, bottom, size, in front of the plane]
+[[300, 15, .8], [395, 5, 1], [505, 16, .9, 1], [610, 8, 1.1], [735, 17, .75], [830, 4, 1, 1], [940, 13, 1.05], [1060, 6, .85],
+ [1170, 16, .95, 1], [1285, 9, 1.1], [1400, 17, .8], [1490, 4, .95, 1], [1600, 12, .9]].forEach(([x, b, s, f], i) => {
+  const w = 22 * s, h = 9 * s;
+  $(f ? "#j-clouds-front" : "#j-clouds-back").insertAdjacentHTML("beforeend",
+    `<svg class="j-cloud" viewBox="0 0 22 9" width="${w}" height="${h}" style="left:${x}px;bottom:${b}px;--o:${f ? .4 : .6};animation-delay:-${i * 1.3}s"><g fill="#fff"><ellipse cx="11" cy="6.6" rx="10.5" ry="2.4"/><ellipse cx="7.5" cy="5" rx="4.4" ry="3.4"/><ellipse cx="13.5" cy="3.8" rx="4.8" ry="3.8"/></g></svg>`);
+});
+let jLast = null, jLastSt = null, jCur = null;
+const jStill = () => document.documentElement.classList.contains("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ptf = (x, y = 0, r = 0) => `translate(${x}px,${-y}px) rotate(${r}deg)`;
+const door = x => x + 12;
+function jState(k, st = 1) {
+  // mx/my/mr/mo: the missed plane (gone off screen once the talk starts) · pl: her new plane's opacity
+  const L = MAIN.length, cab = { tx: JR.taxi, to: 0, mx: 2000, my: 12, mr: -1, mo: 0, pl: 1 };
+  if (k <= 0 && st < 1) return { px: -60, po: 0, x: JR.gate, y: 0, r: 0, ...cab, mx: JR.gate, my: 0, mr: 0, mo: 1, pl: 0 }; // before the talk starts: she is not here yet, her original plane is at the gate
+  if (k <= 0) return { px: JR.start, po: 1, x: JR.gate, y: 0, r: 0, ...cab };
+  if (k === 1) return { px: door(JR.gate), po: 0, x: JR.gate, y: 0, r: 0, ...cab };
+  if (k <= L - 3) { const x = JR.climbTo + (JR.cruiseTo - JR.climbTo) * (k - 2) / Math.max(1, L - 5); return { px: door(x), po: 0, x, y: JR.cruise, r: 0, ...cab }; }
+  if (k === L - 2) return { px: door(JR.land), po: 0, x: JR.land, y: 0, r: 0, ...cab };
+  return { px: JR.taxi - 12, po: 0, x: JR.land, y: 0, r: 0, tx: 1990, to: 0 }; // she is in the taxi, which has left the screen
+}
+function journey(k, st = 1) {
+  if (k !== 0) st = 1;
+  if (k === jLast && st === jLastSt) return;
+  const L = MAIN.length, s = jState(k, st), from = jCur || s, still = jStill(), fwd = jLast !== null && k === jLast + 1;
+  const entrance = k === 0 && st === 1 && jLast === 0 && jLastSt === 0;
+  [jPax, jPlane, jTaxi, jMissed].forEach(e => e.getAnimations().forEach(a => a.cancel()));
+  jPax.classList.remove("walk", "hurry");
+  jPax.style.transform = ptf(s.px); jPax.style.opacity = s.po;
+  jPlane.style.transform = ptf(s.x, s.y, s.r); jPlane.style.opacity = s.pl;
+  jMissed.style.transform = ptf(s.mx, s.my, s.mr); jMissed.style.opacity = s.mo;
+  jMissed.classList.toggle("air", s.my > 0);
+  jPlane.classList.toggle("air", s.y > 0);
+  jTaxi.style.transform = ptf(s.tx); jTaxi.style.opacity = s.to;
+  jBar.classList.toggle("j-flying", k >= 2 && k <= L - 3);
+  const walk = a => { jPax.classList.add("walk"); a.onfinish = () => jPax.classList.remove("walk"); };
+  let dur = 500, ease = "ease-in-out";
+  if (!still) {
+    if (jLast === null && k === 0) { // page opens: a plane waits at the gate (and she is there already if we start past step 0)
+      dur = 1000;
+      if (st >= 1) jPax.animate([{ transform: ptf(s.px, -8), opacity: 0 }, { transform: ptf(s.px), opacity: 1 }], { duration: 700, delay: 300, easing: "ease-out", fill: "backwards" });
+      (st >= 1 ? jPlane : jMissed).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 600, fill: "backwards" });
+    } else if (entrance) { // the talk starts: she hurries in with her bouncing suitcase as her plane takes off without her
+      dur = 2200; ease = "cubic-bezier(.3,.6,.35,1)";
+      jPax.classList.add("walk", "hurry");
+      const run = jPax.animate([{ transform: ptf(-60), opacity: 1 }, { transform: ptf(s.px - 26), opacity: 1, offset: .7 },
+        { transform: ptf(s.px), opacity: 1 }], { duration: 2200, easing: "cubic-bezier(.3,.6,.35,1)" });
+      const calm = setTimeout(() => jPax.classList.remove("hurry"), 1500); // too late: she slows to a walk
+      run.onfinish = () => { clearTimeout(calm); jPax.classList.remove("walk", "hurry"); };
+      // the missed plane: takeoff roll, rotate, climb, and away off the right edge of the screen
+      // a gentle climb: small nose-up, height gained gradually over a long stretch, levelling off as it leaves
+      const g = JR.gate, away = jMissed.animate([{ transform: ptf(g), opacity: 1, easing: "ease-in" },
+        { transform: ptf(g + 140), opacity: 1, offset: .24 }, { transform: ptf(g + 200, .4, -4), opacity: 1, offset: .31 },
+        { transform: ptf(g + 420, 3, -6), opacity: 1, offset: .45 }, { transform: ptf(g + 800, 7.5, -5), opacity: 1, offset: .63 },
+        { transform: ptf(g + 1250, 10.5, -3), opacity: 1, offset: .81 }, { transform: ptf(s.mx, s.my, s.mr), opacity: 1 }],
+        { duration: 2500, delay: 100, fill: "backwards" });
+      away.onfinish = () => jMissed.classList.remove("air");
+      jMissed.classList.add("air");
+      // then her new plane rolls up to the gate
+      jPlane.animate([{ transform: ptf(s.x - 50), opacity: 0 }, { transform: ptf(s.x), opacity: 1 }],
+        { duration: 900, delay: 2700, easing: "ease-out", fill: "backwards" });
+    } else if (fwd && k === 1) { // walks to the plane and boards
+      dur = 1600; ease = "linear";
+      walk(jPax.animate([{ transform: ptf(from.px), opacity: 1 }, { transform: ptf(s.px), opacity: 1, offset: .82 },
+        { transform: ptf(s.px, 3) + " scale(.6)", opacity: 0 }], { duration: 1600 }));
+    } else if (fwd && k === 2) { // takeoff roll, rotate, climb, level off
+      dur = 2400;
+      jPlane.animate([{ transform: ptf(from.x), easing: "ease-in" }, { transform: ptf(from.x + 130), offset: .45 },
+        { transform: ptf(from.x + 175, 1, -12), offset: .58 }, { transform: ptf(s.x - 70, s.y - 1, -9), offset: .85 },
+        { transform: ptf(s.x, s.y, 0) }], { duration: 2400 });
+    } else if (fwd && k === L - 2) { // descent, flare, touchdown, roll out
+      dur = 2200;
+      jPlane.animate([{ transform: ptf(from.x, from.y) }, { transform: ptf(from.x + 40, from.y - 1, 6), offset: .2 },
+        { transform: ptf(s.x - 60, 2, 5), offset: .6 }, { transform: ptf(s.x - 35, .3, -4), offset: .75, easing: "ease-out" },
+        { transform: ptf(s.x) }], { duration: 2200 });
+    } else if (fwd && k === L - 1) { // steps off the plane, walks to the taxi, gets in, and the taxi drives off screen
+      dur = 3800; ease = "ease-in";
+      walk(jPax.animate([{ transform: ptf(from.px, 3) + " scale(.6)", opacity: 0 }, { transform: ptf(from.px), opacity: 1, offset: .08 },
+        { transform: ptf(s.px), opacity: 1, offset: .5 }, { transform: ptf(s.px, 2) + " scale(.8)", opacity: 0, offset: .58 },
+        { transform: ptf(s.px), opacity: 0 }], { duration: 3800 }));
+      jTaxi.animate([{ transform: ptf(JR.taxi), opacity: 0 }, { transform: ptf(JR.taxi), opacity: 1, offset: .2 },
+        { transform: ptf(JR.taxi), opacity: 1, offset: .62, easing: "ease-in" }, { transform: ptf(s.tx), opacity: 1 }], { duration: 3800 });
+    } else { // cruising forward, going back, or jumping
+      dur = fwd ? 1300 : 500;
+      jPax.animate([{ transform: ptf(from.px), opacity: from.po }, { transform: ptf(s.px), opacity: s.po }], { duration: dur, easing: ease });
+      jPlane.animate([{ transform: ptf(from.x, from.y, from.r), opacity: from.pl }, { transform: ptf(s.x, s.y, s.r), opacity: s.pl }], { duration: dur, easing: ease });
+      const m = s.mo ? s : from, mt = ptf(m.mx, m.my, m.mr); // fades in or out where it stands, never flies backwards
+      jMissed.animate([{ transform: mt, opacity: from.mo }, { transform: mt, opacity: s.mo }], { duration: dur, easing: ease });
+      jTaxi.animate([{ transform: ptf(from.tx), opacity: from.to }, { transform: ptf(s.tx), opacity: s.to }], { duration: dur, easing: ease });
+    }
+  }
+  const lead = k === L - 1 ? 1920 : (k === 0 && st < 1) ? 0 : s.po ? s.px + 28 : s.x + 44;
+  jTrail.style.transition = still ? "none" : `width ${dur}ms ${ease}`;
+  jTrail.style.width = lead + "px";
+  jCur = s; jLast = k; jLastSt = st;
+}
+
+function nextStep() { if (step < steps(slides[idx])) render(idx, step + 1); else if (idx < slides.length - 1) render(idx + 1, 0); }
+function prevStep() { if (step > 0) render(idx, step - 1); else if (idx > 0) render(idx - 1, steps(slides[idx - 1])); }
+function go(n) { render(clamp(n, 0, slides.length - 1), 0); }
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $("#stage").style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+}
+const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function updateTimer() {
+  const t = $("#timer"); if (t.hidden) return;
+  const s = slides[idx], budget = +(s.dataset.budget || 0) * 1000, spent = Date.now() - T.slideStart;
+  t.classList.toggle("over", budget > 0 && spent > budget);
+  t.innerHTML = `<div><small>Total</small>${mmss(Date.now() - T.start)} / 6:00</div><div><small>This slide</small>${mmss(spent)}${budget ? " / " + mmss(budget) : ""}</div>`;
+}
+setInterval(updateTimer, 500);
+function showNotes() {
+  const s = slides[idx], n = $(".notes", s), budget = s.dataset.budget ? ` · ${s.dataset.budget} s` : "";
+  $("#notes-panel").innerHTML = `<h4>${$("#meta").textContent}${budget} · step ${step}/${steps(s)}</h4>` + (n ? n.innerHTML : "<p>No notes.</p>");
+}
+let jump = "";
+function setJump(v) { jump = v; const b = $("#jumpbox"); b.hidden = !v; b.textContent = v ? "→ " + v : ""; }
+
+document.addEventListener("keydown", e => {
+  const k = e.key;
+  if (/^[0-9]$/.test(k)) { setJump(jump + k); return; }
+  if (k === "Enter" && jump) { go(parseInt(jump, 10) - 1); setJump(""); return; }
+  if (k === "Escape") { setJump(""); $("#coverage").classList.remove("on"); $("#help").hidden = true; return; }
+  switch (k) {
+    case "ArrowRight": case "PageDown": case " ": e.preventDefault(); nextStep(); break;
+    case "ArrowLeft": case "PageUp": case "Backspace": e.preventDefault(); prevStep(); break;
+    case "f": case "F": document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); break;
+    case "n": case "N": { const p = $("#notes-panel"); p.hidden = !p.hidden; if (!p.hidden) showNotes(); break; }
+    case "p": case "P": { const t = $("#timer"); t.hidden = !t.hidden; if (!T.start) T.start = Date.now(); updateTimer(); break; }
+    case "r": case "R": T.start = Date.now(); T.slideStart = Date.now(); updateTimer(); break;
+    case "a": case "A": if (APPX.includes(slides[idx])) go(appxReturn ?? MAIN.length - 1); else { appxReturn = idx; go(slides.indexOf(APPX[0])); } break;
+    case "c": case "C": $("#coverage").classList.toggle("on"); break;
+    case "?": $("#help").hidden = !$("#help").hidden; break;
+    case "Home": go(0); break;
+    case "End": go(MAIN.length - 1); break;
+  }
+});
+document.addEventListener("click", e => {
+  if (e.target.closest("a,button,.coverage,#notes-panel,#help")) return;
+  if (e.button === 0) nextStep();
+});
+$$("#coverage [data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); $("#coverage").classList.remove("on"); go(+a.dataset.go - 1); }));
+addEventListener("resize", fit);
+
+fit(); buildScenes(); buildSeats(); buildMap(); buildLoop(); buildCurve(); buildAppendix();
+const start = clamp((parseInt((location.hash || "#1").slice(1), 10) || 1) - 1, 0, slides.length - 1);
+idx = start; render(start, Math.min(STEP0, steps(slides[start])));
+</script>
+</body>
+</html>
