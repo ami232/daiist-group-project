@@ -37,13 +37,15 @@ EXAMPLES = [
     "Can you help me write a cover letter for a marketing internship? I want it to sound confident.",
 ]
 
+MIN_WORDS = 10  # shorter inputs can't be a job ad; the model would score them as scams (very short text)
+
 VERDICT_TEXT = {
-    "apply": "✅ **Looks legitimate: you can apply** (still verify the basics)",
-    "careful": "⚠️ **Be careful: verify before applying**",
-    "avoid": "⛔ **Don't apply: this looks like a scam**",
-    "out_of_scope": "ℹ️ **This doesn't look like a job posting**",
-    "unavailable": "🔑 **The AI assistant is off: GEMINI_API_KEY is missing** (see SETUP.md)",
-    "error": "❌ **The AI assistant failed**: try again in a minute",
+    "apply": "**Looks legitimate: you can apply** (still verify the basics)",
+    "careful": "**Be careful: verify before applying**",
+    "avoid": "**Don't apply: this looks like a scam**",
+    "out_of_scope": "**This doesn't look like a job posting**",
+    "unavailable": "**The AI assistant is off: GEMINI_API_KEY is missing** (see SETUP.md)",
+    "error": "**The AI assistant failed**: try again in a minute",
 }
 
 
@@ -60,15 +62,26 @@ def serve(raw_input: str, style: str | None = None) -> dict:
 def on_run(raw_input):
     if raw_input is None or not str(raw_input).strip():
         raise gr.Error("Paste a job ad first.")
-    style = bandit.choose(logbook.load())  # RL bonus: the bandit picks B's answer style from past 👍/👎
+    if len(str(raw_input).split()) < MIN_WORDS:
+        raise gr.Error(f"This is too short to check: paste the full job ad (at least {MIN_WORDS} words).")
+    style = bandit.choose(logbook.load())  # RL bonus: the bandit picks B's answer style from past thumbs up/down
     record = serve(raw_input, style)
     a, b = record["outputs"]["component_a"], record["outputs"]["component_b"]
     verdict = VERDICT_TEXT.get(b["verdict"], b["verdict"])
-    flags = "\n".join(f"- {f}" for f in a["red_flags"]) or "- none"
-    model_text = f"**Scam probability: {a['scam_probability']:.0%}**\n\nTop red flags found by the model:\n{flags}"
+    model_text = f"**Scam probability: {a['scam_probability']:.0%}**\n\n"
+    if b["verdict"] == "out_of_scope":  # the model scores any text; for a non-ad the score means nothing
+        model_text = "*Not a job ad, so the scam score doesn't apply.*"
+    elif a["label"] == "scam" and a["red_flags"]:
+        model_text += "Top red flags found by the model:\n" + "\n".join(f"- {f}" for f in a["red_flags"])
+    else:  # below the threshold the "flags" are only small pushes, not warning signs: don't alarm the user
+        model_text += "No strong red flags found by the model."
     reasons = "\n".join(f"- {r}" for r in b["reasons"])
-    assistant_text = f"{verdict}\n\n{reasons}\n\n**What to check before applying:** {b['advice']}"
-    status = "👩‍💼 **Sent to the careers office for a human check.**" if record["review"] else "🤖 Handled automatically."
+    assistant_text = f"{verdict}\n\n{reasons}"
+    if b["advice"] and b["verdict"] == "out_of_scope":
+        assistant_text += f"\n\n{b['advice']}"
+    elif b["advice"]:
+        assistant_text += f"\n\n**What to check before applying:** {b['advice']}"
+    status = "**Sent to the careers office for a human check.**" if record["review"] else "Handled automatically."
     status += f"  Answer style: {b['style']}.  Latency {record['latency_s']} s, cost €{record['cost_eur']:.5f}."
     return model_text, assistant_text, status, record["id"]
 
@@ -90,13 +103,15 @@ def on_refresh():
     if reference is None:
         alert_text = "No reference set yet: run `uv run python main.py reference` and commit `monitoring/`."
     elif fired:
-        alert_text = "### 🚨 Alerts\n" + "\n".join(f"- {message}" for message in fired)
+        alert_text = "### Alerts\n" + "\n".join(f"- {message}" for message in fired)
     else:
-        alert_text = "### ✅ No alerts"
+        alert_text = "### No alerts"
     if reference is not None and len(logs) >= monitor.MIN_WINDOW:
         drift_table = monitor.drift(reference, monitor.live_features(logs))
-    else:
-        drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
+    else:  # too few requests for a meaningful PSI: say so instead of showing empty values
+        drift_table = None
+        alert_text += (f"\n\n*Drift check starts after {monitor.MIN_WINDOW} requests "
+                       f"({len(logs)} so far).*")
     return alert_text, monitor.summary(logs), monitor.quality(logs), drift_table, bandit.state(logs), bandit.share_chosen(logs)
 
 
@@ -131,11 +146,11 @@ CSS = """
 FORCE_LIGHT = "() => { document.body.classList.remove('dark'); }"
 
 with gr.Blocks(title=TITLE) as demo:
-    gr.HTML(f'<div id="header"><h1>🕵️ {TITLE}</h1><p>{DESCRIPTION.replace("**", "")}</p></div>')
+    gr.HTML(f'<div id="header"><h1>{TITLE}</h1><p>{DESCRIPTION.replace("**", "")}</p></div>')
     if missing := env.missing():
-        gr.Markdown(f"⚠️ **Missing environment variables:** {', '.join(missing)}. See SETUP.md.")
+        gr.Markdown(f"**Missing environment variables:** {', '.join(missing)}. See SETUP.md.")
 
-    with gr.Tab("🔍 Check an ad"):
+    with gr.Tab("Check an ad"):
         request_id = gr.State("")
         raw_input = gr.Textbox(label="Job ad", placeholder="Paste the full text of the job or internship ad here. "
                                "Do not include your own personal data.", lines=10)
@@ -143,28 +158,28 @@ with gr.Blocks(title=TITLE) as demo:
         run_button = gr.Button("Check this ad", variant="primary", size="lg")
         with gr.Row(equal_height=True):
             with gr.Column(elem_classes="card"):
-                gr.Markdown("### 📊 Machine-learning model")
+                gr.Markdown("### Machine-learning model")
                 out_a = gr.Markdown("*The scam probability and red flags will appear here.*")
             with gr.Column(elem_classes="card"):
-                gr.Markdown("### 🤖 AI assistant")
+                gr.Markdown("### AI assistant")
                 out_b = gr.Markdown("*The verdict and what to check will appear here.*")
         status = gr.Markdown(elem_id="status")
         with gr.Row(elem_id="feedback"):
             gr.Markdown("**Was this answer useful?**")
-            up = gr.Button("👍 Yes", size="sm")
-            down = gr.Button("👎 No", size="sm")
+            up = gr.Button("Yes", size="sm")
+            down = gr.Button("No", size="sm")
         run_button.click(on_run, raw_input, [out_a, out_b, status, request_id], api_name="run")
         up.click(lambda rid: on_feedback(rid, +1), request_id, None, api_name=False)
         down.click(lambda rid: on_feedback(rid, -1), request_id, None, api_name=False)
 
-    with gr.Tab("📈 Monitoring"):
-        refresh = gr.Button("🔄 Refresh", variant="primary")
+    with gr.Tab("Monitoring"):
+        refresh = gr.Button("Refresh", variant="primary")
         alert_box = gr.Markdown()
         summary_table = gr.Dataframe(label="Summary", interactive=False)
         quality_plot = gr.LinePlot(x="time", y="value", color="signal", label="Quality over time", height=300)
         drift_table = gr.Dataframe(label=f"Drift: PSI of the last {monitor.WINDOW} requests against the reference set", interactive=False)
         gr.Markdown("### RL bonus: which answer style the bandit prefers\n"
-                    "`sim_*` = SIMULATED warm-up ratings (weight 0.5); `real_*` = 👍/👎 from this app's logs.")
+                    "`sim_*` = SIMULATED warm-up ratings (weight 0.5); `real_*` = Yes/No ratings from this app's logs.")
         bandit_table = gr.Dataframe(label="Bandit belief per style (Beta(alpha, beta))", interactive=False)
         bandit_share = gr.BarPlot(x="style", y="share", label="How often each style is chosen now", height=250)
         gr.Markdown(f"<small>{LOG_TARGET}</small>")

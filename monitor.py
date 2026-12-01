@@ -108,7 +108,7 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
     rated = df["feedback"].dropna().astype(float)
     signals = pd.DataFrame({
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
-        "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
+        "share thumbs down (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
     if "f_scam_probability" in df:
         signals["mean scam probability (A)"] = df["f_scam_probability"].resample(freq).mean()
@@ -123,8 +123,8 @@ def summary(logs: pd.DataFrame) -> pd.DataFrame:
     rows = {
         "requests": len(logs),
         "sent to review": f"{logs['review'].mean():.0%}",
-        "rated 👍/👎": len(rated),
-        "share 👎 (of rated)": f"{(rated < 0).mean():.0%}" if len(rated) else "-",
+        "rated (thumbs up/down)": len(rated),
+        "share thumbs down (of rated)": f"{(rated < 0).mean():.0%}" if len(rated) else "-",
         "median latency (s)": round(float(logs["latency_s"].median()), 2),
         "mean cost per request (€)": round(float(logs["cost_eur"].mean()), 5),
         "total cost (€)": round(float(logs["cost_eur"].sum()), 4),
@@ -142,7 +142,7 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
-        fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
+        fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are thumbs down (> {THUMBS_DOWN_ALERT:.0%}).")
     if len(window) >= MIN_WINDOW and window["review"].mean() > REVIEW_ALERT:
         fired.append(f"{window['review'].mean():.0%} of the last {len(window)} requests went to review (> {REVIEW_ALERT:.0%}).")
     return fired

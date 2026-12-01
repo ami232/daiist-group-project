@@ -48,14 +48,21 @@ _EMAIL = re.compile(r"[\w.+-]+@([\w-]+\.[\w.]+)")  # keep only the domain (e.g. 
 _EMAIL_TOKEN = re.compile(r"#EMAIL_\w+#")  # the dataset's own masked emails
 _URL = re.compile(r"https?://\S+|www\.\S+|#URL_\w+#")
 _PHONE = re.compile(r"\+?\d[\d\s().-]{7,}\d|#PHONE_\w+#")
+# Amounts like "50.000", "1,200" or "50.000 - 60.000" look like phone numbers to _PHONE: keep them (salary info).
+_AMOUNT = re.compile(r"\d{1,3}(?:[.,]\d{3})+(?:\s*[-–]\s*\d{1,3}(?:[.,]\d{3})+)?")
+
+
+def _phone(match: re.Match) -> str:
+    return match.group(0) if _AMOUNT.fullmatch(match.group(0).strip()) else "[phone]"
 
 
 def scrub(text: str) -> str:
-    """Remove emails, URLs and phone numbers (used before logging and in eval files)."""
+    """Remove emails, URLs and phone numbers (used before logging and in eval files).
+    Names, ID numbers and dates of birth are NOT detected: the app asks users not to paste their own data."""
     text = _EMAIL.sub(r"[email @\1]", str(text))
     text = _EMAIL_TOKEN.sub("[email]", text)
     text = _URL.sub("[url]", text)
-    return _PHONE.sub("[phone]", text)
+    return _PHONE.sub(_phone, text)
 
 
 def posting_text(row) -> str:
