@@ -69,8 +69,19 @@ The product has two components that work one after the other, and the second one
 **What we reused from assignments 1 to 3.** We didn't reuse any code, everything was written for this project with help from AI. We reused the methods: logistic regression and choosing a threshold from costs from the tabular machine learning assignment, and tool calling and an LLM judge from the agentic LLM assignment.
 
 ## Data
+Component A uses the EMSCAD job-posting dataset from [Hugging Face](https://huggingface.co/datasets/victor/real-or-fake-fake-jobposting-prediction) (CC0 1.0). It has 17,880 postings, 866 of them fraudulent (4.84%), published between 2012 and 2014 (Vidros et al., 2017). Component B (Gemini) has no dataset of its own. It only gets the pasted ad and A's output.
 
-*Where each component's data comes from, with links, licences and sizes. Confirm that there is no personal data in your inputs or logs.*
+| File | Source | Licence | Size | Used for |
+|---|---|---|---|---|
+| `eval/cases.csv` | 14 dataset ads, 5 dataset ads where A is wrong, 15 written by us [CHECK] | CC0 / ours | 34 | End-to-end test (34 cases) |
+| `eval/reference.csv` | 60 dataset ads sampled from the test split, none in `cases.csv` | CC0 | 60 | Baseline for the drift check |
+| `eval/shifted.csv` | Written with Claude, so B isn't grading its own writing | Ours | 12 | Drift demo |
+
+**Personal data.** `scrub()` is the first step of `run()`, so A, Gemini and the logs only see scrubbed text. It hides emails, phone numbers, URLs and @handles. The handle rule is our fix (PR #1), after Gemini repeated a handle in a live test. It doesn't detect names, and the input box tells users not to paste personal data. So we can't promise that no personal data ever reaches the logs. [CHECK: is the old handle still in a log row?]
+
+**Reference**
+
+Vidros, S., Kolias, C., Kambourakis, G., & Akoglu, L. (2017). Automatic Detection of Online Recruitment Frauds: Characteristics, Methods, and a Public Dataset. *Future Internet*, 9(1), 6. https://doi.org/10.3390/fi9010006
 
 ## Evaluation
 
@@ -80,7 +91,7 @@ The product has two components that work one after the other, and the second one
 
 We first tested the model on its own, using an 80/20 split: 80% of the data for training and 20% for testing.
 
-The test set contains 3,576 job postings, including 173 fraudulent ones. The model had never seen these ads before, so we could properly evaluate how well it performs on new data.
+The test set contains 3,576 job postings, including 173 fraudulent ones. These postings were not used for training, although some have an identical twin in the training set (see Duplicates). So the numbers below are a good guide to how the model performs, but a little optimistic.
 
 We compared four different approaches:
 
@@ -105,7 +116,7 @@ One interesting finding was that some features, like personal emails and ID requ
 
 We then had to decide when an ad should actually be flagged.
 
-We chose a threshold of 0.25, meaning that any ad with a predicted fraud probability above 25% gets flagged.
+We chose a threshold of 0.25, meaning that any ad with a predicted fraud probability 25% or higher gets flagged.
 
 We chose it, and the review band, with 5-fold cross-validation on the training data only, so the test set was never used for tuning.
 
@@ -113,19 +124,31 @@ This was based on the cost of making mistakes. We estimated that missing a scam 
 
 Since missing a scam is 30 times more expensive, we prioritised catching as many scams as possible, even if that means having more false alarms.
 
-This gives us a recall of 97%.
+This gives us a recall of 97% on the test set.
 
 **The review band**
 
 We also introduced a range for uncertain predictions:
 
-- **Below 0.11:** The ad can be considered safe. At this boundary, we still catch 98% of scams.
-- **Above 0.69:** We are confident enough to classify it as a scam. 80% of these ads are actually fraudulent.
+- **Below 0.11:** We treat these ads as fine. If we flag everything from 0.11 up, we still catch 98% of scams.
+- **Above 0.69:** We are confident enough to classify it as a scam. At least 80% of these ads are actually fraudulent.
 - **Between 0.11 and 0.69:** The model isn't confident enough, so the ad goes to a human for review.
 
 This middle group represents around 21% of all postings.
 
 The idea is to let the model handle the clear cases and involve a person when it isn't sure.
+
+**Duplicates**
+
+Only 15,874 of the 17,880 postings are distinct texts. Because the split is random, 490 of the 3,576 test postings (13.7%, including 39 of the 173 scams) have an identical twin in the training set. Without them, we get precision 0.31, recall 0.96, F1 0.47 and PR-AUC 0.86 (`check_duplicates.py` reproduces this). The real-world score is probably closer to these numbers, or lower, because the 3,086 remaining postings still come from the same 2012-2014 data. We did not retrain, because it would change every number in this report.
+
+**What we saw when testing it ourselves**
+
+A scored the real ads we tried (Bending Spoons, TikTok) at 3% and 7%, which is the right call. On The Flex ad A said 6% while B said "careful", so B was more cautious than A there. On a Spanish ad (Provalliance) A gave 4% on the description alone and 8% on the full text. A was trained on English only, so a low score on a Spanish ad doesn't mean it's safe.
+
+**Limits**
+
+The data is from 2012-2014 and in English only. The features come only from the pasted text. `scrub()` doesn't detect names.
 
 #### Component B – Gemini
 
