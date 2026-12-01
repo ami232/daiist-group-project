@@ -1,7 +1,7 @@
 # Group Assignment Report
 
-- **Team** (Blackboard group name):
-- **Section**: [BBADBA 5A | BBADBA 5B | PPLEDBA 5A]
+- **Team** Group 12
+- **Section**: BBADBA 5A
 - **App URL** (on Render):
 - **Final commit** (tag `final`):
 
@@ -9,7 +9,36 @@
 
 ## Business case
 
-*Who uses it, which decision or task it supports, what happens today without it (the baseline), the success metric, and a rough value in euros with the assumptions behind it.*
+**Who uses it.** The customer-service and technical team of a residential solar installer and maintenance company. Customers who own solar panels send a photo of a panel when they suspect a problem (lower production, visible dirt or damage).
+
+**Decision it supports.** For each photo the decision tells the user what to do next: no action, recommend a cleaning, or send a technician (possibly under warranty). The app classifies the photo (Component A), drafts the recommendation and reply to the customer (Component B), and sends any photo that is not Clean or Dusty to a technician.
+
+**Baseline (today, without the app).** A technician looks at every photo by hand and decides. We assume the technician's decision is correct, so the baseline catches all damages, but every photo costs technician time and the customer waits until someone is free.
+
+**Success metric.**
+- Main: share of damaged panels that the app handles automatically without a technician (missed damages) which is a costly error. Here the target is to have at most 5% of automatically handled photos.
+- Secondary: share of photos handled automatically (technician time saved). Here the target is to have at least 40%.
+- Cost per request below €0.01, and an answer in a few seconds instead of hours.
+
+**Value in euros (assumptions, per working day, 22 days a month):**
+
+| Assumption | Value |
+|---|---|
+| Photos received per day | 60 (a mid-size installer with several thousand residential systems) |
+| Technician time per photo | 6 minutes |
+| Technician cost, including overheads | €35/hour → €3.50 per photo |
+| Share of photos handled automatically (Decision section) | 46% → about 28 photos/day |
+| Missed damages among photos handled automatically (test set) | 2 of 32 = 6.25% → about 1.7/day |
+| Cost of one missed damage (lost production until found, a second contact, customer dissatisfaction) | €30 |
+
+- Baseline cost: 60 × €3.50 = €210/day, about €4,600/month.
+- Technician time saved: 27.6 × €3.50 = €96.6/day, about **€2,125/month**.
+- Cost of missed damages: 1.7 × €30 = €51.8/day, about **€1,140/month**.
+- Spot-check of 10% of auto-handled photos (Decision section): about **€210/month**.
+- API cost: about 1,320 requests × under €0.01, under **€15/month** (final figure in "Cost and latency").
+- **Net value: about €760/month (about €9,100/year).**
+
+The app saves about €1,900 a month after costs, and loses about €38 for every euro a missed damage costs. If one missed damage costs more than about €50, the app loses money. Because we do not know this cost precisely, we only use the app as a sorting tool, with the conditions in the Decision section.
 
 ## Architecture
 
@@ -92,6 +121,20 @@ Because confidence does not work, the rule for Component A is based on the predi
 | **anything except Clean/Dusty (chosen)** | **54%** | **8** | **4** |
 
 Why: in a warranty setting a missed damage costs far more than an extra review, and most missed damages were predicted as Bird-drop. The cost is that only 46% of photos are handled automatically. Among the 32 photos A handles alone, 24 are right (0.75) and 2 are still missed damages (Electrical predicted Clean or Dusty), so the system should not be sold as a replacement for the technician. Caveats: there are only 6 missed damages, so the figures are indicative; and we picked the rule after looking at this test set, so its numbers are somewhat optimistic.
+
+**Cases per day sent to a person.** At 60 photos a day, the rule sends 54% to a technician so about 32 photos a day, and about 28 are handled automatically. A further 10% spot check of the automatic ones adds about 3 a day, so a technician sees about 35 photos a day instead of 60 (−42% workload).
+
+**Decision: go, with conditions as a one month pilot.** The app is worth using as a sorting tool that cuts the technician's photo queue by about 40%, not as a replacement for the technician. The evidence: 46% of photos handled automatically, a net value of about €760/month, but a 6.25% missed-damage rate on automatic photos (2 of 32), above our 5% target and based on a very small sample.
+
+Conditions:
+1. **Only Clean and Dusty are answered automatically.** Everything else goes to a technician (rule above).
+2. **Safety net in the automatic reply.** The reply to Clean or Dusty tells the customer to request a technician visit if production does not recover after cleaning, so a missed damage is delayed, not lost.
+3. **Spot-check for the first month.** A technician reviews a random 10% of automatic photos. Stop (no-go) if the missed damage rate is above 10% after at least 50 checked photos, widen automation only if it stays below 5%.
+4. **Drift alert.** When the Monitoring tab's drift alert fires (for example, darker or blurred photos), every photo goes to a technician until the inputs are checked.
+5. **Quality signal.**  falta update cuando person 5 acabe 
+6. **Component B.**  fatla update cuando person 3 acabe
+
+Caveats: the test set has 41% damaged panels (29 of 70). Real traffic may have a different mix, which changes the number of missed damages per day, so the spot-check in condition 3 is how we measure it on real photos.
 
 
 ## Bonus: reinforcement learning
