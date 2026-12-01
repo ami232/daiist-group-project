@@ -318,9 +318,10 @@ We would stop the pilot if recall on the first real cohort (known only when outc
 - **Tomás.** Claude Code (Anthropic, Claude Opus 5.5) was used as a coding assistant.
   - **Code it wrote:** the port of component A (`components/tabular.py`), the pipeline and contract (`pipeline.py`), the placeholder agent, and the scripts in `scripts/`.
   - **Analyses it ran:** the review-band search, the effectiveness sensitivity and the drift false-alarm simulation. The numbers in this report come from those runs.
-  - **Planning and drafts:** it proposed the task split (`TASKS.md`) and drafted the fact sheets with the numbers.
+  - **Planning:** it proposed the task split (`TASKS.md`)
+  - **Report checks:** It analyzed the drafts from my report to make sure no important data was missing and that the numbers and interpretations were correct. It did not make any decisions on labels or conclusions.
   - **Decisions it proposed** that the team reviewed and adopted: removing gender, nationality and marital status from the model, the 15% review capacity cap, and the intervention catalogue's costs and places.
-  - **The team's own work:** the problem and the business framing (from Tomás's assignment 1), the choice of components, the cost assumptions, the test cases, the human labels, and the analysis and text of this report.
+
 - **Antonio.** Claude Code (Anthropic) was used as a coding assistant. **Code it wrote:** the App tab form and readable outputs, the Monitoring tab, the drift and alert rules in `monitor.py`, and `scripts/replay.py`. **Analyses it ran:** the false-alarm simulations, the drift window comparison and the binomial check of the 👎 threshold; the numbers in Operations come from those runs. **Decisions it proposed that I reviewed and adopted:** smoothed PSI, the 2-feature rule, the 50-request window and the 30% 👎 threshold. **My own work:** choosing the alert rules and thresholds, the example students, and the analysis and text of the Operations section.
 - **Julián.** Claude (Anthropic, Claude Opus 5.5, in the Claude app) was used as a coding assistant.
   - **Code it wrote:** the agent (`components/agent.py`), the three prompt versions (`prompts/`), the agent's time limits, and the evaluation script `scripts/evaluate_agent.py`.
