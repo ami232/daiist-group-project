@@ -1,0 +1,6 @@
+model,accuracy,macro_f1,within_one,n
+"model, all test",0.908,0.899,0.983,19351
+"model, fiber hidden",0.869,0.855,0.976,19351
+"model, snack groups",0.941,0.914,0.99,4819
+formula with label data only,0.729,0.699,0.892,19351
+baseline: typical grade of the type,0.38,0.307,0.741,19351

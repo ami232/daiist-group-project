@@ -15,11 +15,23 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
-NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds the usual "large shift" level...
+NOISE_MULTIPLE = 2.5   # ...and 2.5x the PSI expected by chance (psi_noise); calibrated in eval/drift_false_alarms.json
+# Features the drift check watches (all numbers the pipeline logs in `features`):
+# the photo itself (brightness, contrast, sharpness), what Gemini read (label language,
+# nutrients read, legibility) and what the model says (confidence, predicted grade).
+# PSI is computed on the features below. Legibility and nutrients_read are logged but not used:
+# Gemini reports them on a coarse scale (0.95, 1.0...), and a single unseen value makes PSI explode.
+PSI_FEATURES = ["brightness", "contrast", "label_in_spanish", "confidence", "predicted_grade"]
+# Blur only matters in one direction: alert when too many live photos are blurrier than the
+# blurriest 10% of the reference. By chance we expect 10%; with 18+ photos, more than 35% has
+# a probability under 1.5% (binomial), so it is a real change, not noise.
+LOW_SIDE = {"sharpness": 0.10}
+LOW_SIDE_ALERT = 0.35
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+THUMBS_DOWN_ALERT = 0.4  # alert when 40% of the last rated requests are 👎 (see REPORT.md)
+REVIEW_ALERT = 0.35      # alert when over 35% of the last requests go to a person: 3x the rate on our test set
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -51,9 +63,10 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
-    expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
+    # Laplace smoothing (+0.5 per bin) instead of clipping at 1e-4: with 20-30 photos, one value
+    # never seen in the reference (one label in French, one grade A) would otherwise make PSI explode.
+    expected = (np.bincount(ref_bins, minlength=n_bins) + 0.5) / (len(reference) + 0.5 * n_bins)
+    actual = (np.bincount(cur_bins, minlength=n_bins) + 0.5) / (len(current) + 0.5 * n_bins)
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 
@@ -78,12 +91,21 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
     chance alone would give with these sample sizes.
     """
     rows = []
-    for feature in reference.columns:
+    for feature, q in LOW_SIDE.items():
+        if feature in reference.columns and feature in current.columns and current[feature].notna().any():
+            cut = float(pd.to_numeric(reference[feature], errors="coerce").quantile(q))
+            share = float((pd.to_numeric(current[feature], errors="coerce").dropna() < cut).mean())
+            rows.append({"feature": f"{feature} (share below ref. p{int(q * 100)})", "psi": round(share, 3),
+                         "threshold": LOW_SIDE_ALERT, "alert": bool(share > LOW_SIDE_ALERT)})
+    for feature in [f for f in PSI_FEATURES if f in reference.columns]:
         if feature in current.columns:
-            value = psi(reference[feature], current[feature])
-            noise = psi_noise(reference[feature].notna().sum(), max(current[feature].notna().sum(), 1))
+            ref_col = pd.to_numeric(reference[feature], errors="coerce")
+            cur_col = pd.to_numeric(current[feature], errors="coerce")
+            value = psi(ref_col, cur_col)
+            noise = psi_noise(ref_col.notna().sum(), max(cur_col.notna().sum(), 1))
             threshold = max(PSI_ALERT, NOISE_MULTIPLE * noise)
             rows.append({"feature": feature, "psi": round(value, 3), "threshold": round(threshold, 3), "alert": bool(value > threshold)})
+    rows = [rows[i] for i in range(len(LOW_SIDE), len(rows))] + rows[:len(LOW_SIDE)]
     return pd.DataFrame(rows, columns=["feature", "psi", "threshold", "alert"])
 
 
@@ -98,13 +120,18 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
     if logs.empty:
         return pd.DataFrame(columns=["time", "signal", "value"])
     df = logs.set_index("timestamp")
+    span = df.index.max() - df.index.min()
+    if span < pd.Timedelta(hours=6):   # a demo or a quiet day: 5-minute points so the lines show
+        freq = "5min"
     rated = df["feedback"].dropna().astype(float)
     signals = pd.DataFrame({
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
         "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
+    status = df["outputs"].map(lambda o: (o or {}).get("status") if isinstance(o, dict) else None)
+    signals["share out of scope"] = (status == "out_of_scope").astype(float).resample(freq).mean()
     if "f_confidence" in df:
-        signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+        signals["mean model confidence"] = pd.to_numeric(df["f_confidence"], errors="coerce").resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 
@@ -133,7 +160,24 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
         report = drift(reference, live_features(window))
         for row in report[report["alert"]].itertuples():
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
+    if len(window) >= MIN_WINDOW and window["review"].mean() > REVIEW_ALERT:
+        fired.append(f"{window['review'].mean():.0%} of the last {len(window)} requests went to a person (> {REVIEW_ALERT:.0%}).")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
     return fired
+
+
+def grades(logs: pd.DataFrame) -> pd.DataFrame:
+    """Share of each predicted Nutri-Score in the reference set and in the last WINDOW requests."""
+    ref = load_reference()
+    rows = {}
+    if ref is not None and "predicted_grade" in ref:
+        rows["reference"] = pd.to_numeric(ref["predicted_grade"], errors="coerce").dropna()
+    if not logs.empty and "f_predicted_grade" in logs:
+        rows["live"] = pd.to_numeric(logs["f_predicted_grade"].tail(WINDOW), errors="coerce").dropna()
+    table = pd.DataFrame({"grade": list("ABCDE")})
+    for name, values in rows.items():
+        share = values.round().astype(int).value_counts(normalize=True)
+        table[name] = [f"{share.get(i, 0):.0%}" for i in range(1, 6)]
+    return table

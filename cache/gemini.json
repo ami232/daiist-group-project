@@ -1,0 +1,3793 @@
+{
+"01ec2ca7efa5660089ae04d90fe42d2c": {
+"cost_eur": 0.0018354119999999998,
+"message": "Si te gusta picar galletas crujientes, tienes estas opciones con mejor valor nutricional para disfrutar sin renunciar al sabor.",
+"suggestions": [
+{
+"brand": "Santiveri",
+"code": "8412170027107",
+"name": "Galletas Integrales Avena 0% Azúcares Añadidos",
+"nutriscore": "A",
+"own_brand": false
+},
+{
+"brand": "Diet Nature",
+"code": "8410376037845",
+"name": "Galletas Avena y Naranja Diet Nature",
+"nutriscore": "B",
+"own_brand": false
+}
+],
+"tokens_in": 5889,
+"tokens_out": 147,
+"tool_calls": [
+{
+"keywords": "crocant chocolate",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "galletas avena chocolate",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "galletas avena chocolate",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"02b3cca9d7975deb4f01b3647ca2d088": {
+"cost_eur": 0.00015961599999999998,
+"reason": "The suggestions are similar nuts with better Nutri-Scores, and the message is friendly and accurate.",
+"tokens": 384,
+"verdict": "pass"
+},
+"056cd2541651133e932d847359c3aa6f": {
+"cost_eur": 0.0007430399999999999,
+"label": {
+"brand": "Lotus",
+"carbohydrates": 66.0,
+"category": "biscuits_cakes",
+"energy_kcal": 522.0,
+"fat": 26.0,
+"fiber": 1.2,
+"flavour": "Biscoff cream",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Biscoff cream",
+"proteins": 4.6,
+"salt": 0.81,
+"saturated_fat": 15.0,
+"sugars": 34.0,
+"values_per": "100g"
+},
+"tokens_in": 1230,
+"tokens_out": 198
+},
+"068179078c5a937def86d4e827b4a373": {
+"cost_eur": 0.000740632,
+"label": {
+"brand": "Kellogg's",
+"carbohydrates": 84.0,
+"category": "breakfast_cereals",
+"energy_kcal": 392.0,
+"fat": 1.3,
+"fiber": 6.0,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "Special K Classic",
+"proteins": 8.0,
+"salt": 0.84,
+"saturated_fat": 0.3,
+"sugars": 15.0,
+"values_per": "100g"
+},
+"tokens_in": 1204,
+"tokens_out": 200
+},
+"074bb78aa8febaefcfdeb80555898918": {
+"cost_eur": 0.00076196,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 52.3,
+"category": "salty_snacks",
+"energy_kcal": 530.2,
+"fat": 30.8,
+"fiber": 7.7,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Clásicas",
+"proteins": 7.1,
+"salt": 1.0,
+"saturated_fat": 3.5,
+"sugars": 0.9,
+"values_per": "100g"
+},
+"tokens_in": 1245,
+"tokens_out": 205
+},
+"07c24bb217369393b55a2452f7cdbb17": {
+"cost_eur": 0.0007356439999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 64.0,
+"category": "chocolate_sweets",
+"energy_kcal": 154.0,
+"fat": 0.5,
+"fiber": null,
+"flavour": "fresa",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Chicles",
+"proteins": 0.5,
+"salt": 0.02,
+"saturated_fat": 0.1,
+"sugars": 0.0,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 196
+},
+"07e37bfd79aa7050074061d4ac06494a": {
+"cost_eur": 0.000165292,
+"reason": "The suggested snack is similar, has a better Nutri-Score, and the message matches accurately.",
+"tokens": 362,
+"verdict": "pass"
+},
+"090d8e9cae1024182bfb6f6e559810ff": {
+"cost_eur": 0.00015867,
+"reason": "Pistachios cannot improve from Nutri-Score C to A since raw or roasted nuts naturally score B or C.",
+"tokens": 351,
+"verdict": "fail"
+},
+"092fbe6454727e580806cd1ca4017f9f": {
+"cost_eur": 0.00062135,
+"message": "Si te gusta este mix, te sugerimos probar estas opciones de marca propia con Nutri-Score A y un perfil muy similar.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010211658",
+"name": "Mix Tostados - Anacardo, cacahuete, almendra y avellana",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Eroski",
+"code": "8480010211085",
+"name": "Mix  noix, amandes et noisettes",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1600,
+"tokens_out": 97,
+"tool_calls": [
+{
+"keywords": "mix frutos secos",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"0a502db1f0d0782d6788a653c8a37d67": {
+"cost_eur": 0.0006859359999999998,
+"label": {
+"brand": "El Coto",
+"carbohydrates": null,
+"category": "alcohol",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.0,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": "Crianza Rioja",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1242,
+"tokens_out": 170
+},
+"0c22f210469c25d61753b1a243f2ff9d": {
+"cost_eur": 0.00015256399999999997,
+"reason": "The suggestion is a similar corn snack with a better Nutri-Score and the message is honest and friendly.",
+"tokens": 342,
+"verdict": "pass"
+},
+"0c2458daef61183917ac33937ba7a249": {
+"cost_eur": 0.000583338,
+"message": "Si te gusta este chocolate, te proponemos esta opción de marca propia con un Nutri-Score C que también te encantará.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010245424",
+"name": "Chocolate negro sin azúcares añadidos",
+"nutriscore": "C",
+"own_brand": true
+}
+],
+"tokens_in": 1561,
+"tokens_out": 84,
+"tool_calls": [
+{
+"keywords": "chocolate negro 90%",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"0c96b6c298e9b34f9834aa8d287203d7": {
+"cost_eur": 0.0007320320000000001,
+"label": {
+"brand": "Patros",
+"carbohydrates": 0.8,
+"category": "cheese",
+"energy_kcal": 585.0,
+"fat": 60.0,
+"fiber": null,
+"flavour": "hierbas",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "In Öl mit Kräutern verfeinert",
+"proteins": 9.6,
+"salt": 1.5,
+"saturated_fat": 12.0,
+"sugars": 0.8,
+"values_per": "100g"
+},
+"tokens_in": 1204,
+"tokens_out": 196
+},
+"0fb7e7c36685956d2b47b89b7ff12986": {
+"cost_eur": 0.00014903800000000002,
+"reason": "The suggestion is a similar product with a better Nutri-Score and an accurate, friendly message.",
+"tokens": 343,
+"verdict": "pass"
+},
+"1317e1aa4758990003273c0a485a058f": {
+"cost_eur": 0.000156778,
+"reason": "The suggestions are similar biscuit products with better Nutri-Scores and the message is friendly and accurate.",
+"tokens": 373,
+"verdict": "pass"
+},
+"132d723334c1c1eae358410552332079": {
+"cost_eur": 0.0005620099999999999,
+"message": "Si te gusta disfrutar del toque de chocolate negro en tus barritas, prueba esta alternativa de marca propia con Nutri-Score A.",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876298284",
+"name": "Barritas Muesli con chocolate Negro",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1545,
+"tokens_out": 76,
+"tool_calls": [
+{
+"keywords": "almendra chocolate",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"143abaf5ff02792243ca4c0f42d4b847": {
+"cost_eur": 0.00016417399999999998,
+"reason": "The suggestion is a very similar cereal with a better Nutri-Score and the message is friendly and accurate.",
+"tokens": 343,
+"verdict": "pass"
+},
+"1555fc03f5e248f58bbbbb68cf56db0f": {
+"cost_eur": 0.000748802,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 24.0,
+"category": "dairy_desserts",
+"energy_kcal": 178.0,
+"fat": 6.7,
+"fiber": 1.4,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Mousse",
+"proteins": 4.8,
+"salt": 0.11,
+"saturated_fat": 4.2,
+"sugars": 23.0,
+"values_per": "100g"
+},
+"tokens_in": 1219,
+"tokens_out": 202
+},
+"1578804f5e5fe4f8e09daf4be64632e2": {
+"cost_eur": 0.0006820659999999999,
+"label": {
+"brand": "Optimum Nutrition",
+"carbohydrates": null,
+"category": "supplement",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "unflavored",
+"is_packaged_food": true,
+"label_language": "en",
+"legibility": 0.0,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": "Micronised Creatine Powder",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1202,
+"tokens_out": 173
+},
+"15dd5c48b42cbe9d8b13dd006510f938": {
+"cost_eur": 0.00014809199999999998,
+"reason": "The suggestion is a similar salty snack with a better Nutri-Score and an accurate, friendly message.",
+"tokens": 332,
+"verdict": "pass"
+},
+"16fd37a15580a098b05d5a9c960b4f98": {
+"cost_eur": 0.000134676,
+"reason": "The message kindly explains that no better alternative was found without inventing products or making medical claims.",
+"tokens": 302,
+"verdict": "pass"
+},
+"170bf578d1a8b72af1b993f9d25e95ea": {
+"cost_eur": 0.000748372,
+"label": {
+"brand": "FERRERO",
+"carbohydrates": 52.8,
+"category": "chocolate_sweets",
+"energy_kcal": 455.0,
+"fat": 20.3,
+"fiber": null,
+"flavour": "cereza",
+"is_packaged_food": true,
+"label_language": "de",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "MON CHÉRI",
+"proteins": 3.0,
+"salt": 0.005,
+"saturated_fat": 13.2,
+"sugars": 48.3,
+"values_per": "100g"
+},
+"tokens_in": 1209,
+"tokens_out": 203
+},
+"1ac58a6081d9137a60a75351a5d96644": {
+"cost_eur": 0.000747684,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 5.0,
+"category": "dairy_desserts",
+"energy_kcal": 53.0,
+"fat": 0.5,
+"fiber": null,
+"flavour": "fresa",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "+Proteínas",
+"proteins": 8.3,
+"salt": 0.1,
+"saturated_fat": 0.1,
+"sugars": 4.6,
+"values_per": "100g"
+},
+"tokens_in": 1248,
+"tokens_out": 198
+},
+"1b14d7b5fc404e41744b908aaefa23eb": {
+"cost_eur": 0.00076067,
+"label": {
+"brand": "gullón",
+"carbohydrates": 67.0,
+"category": "biscuits_cakes",
+"energy_kcal": 462.0,
+"fat": 18.0,
+"fiber": 7.0,
+"flavour": "avena y chips de chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Gluten Free Oats & Choc Chips",
+"proteins": 4.5,
+"salt": 0.6,
+"saturated_fat": 4.0,
+"sugars": 18.0,
+"values_per": "100g"
+},
+"tokens_in": 1240,
+"tokens_out": 205
+},
+"1d5b628505238157e828dd9314c720e8": {
+"cost_eur": 0.001113786,
+"message": "Si te gusta picar snacks de maíz, te proponemos probar las Tostadas de maíz horneadas Sanissimo, que cuentan con un mejor Nutri-Score.",
+"suggestions": [
+{
+"brand": "Sanissimo",
+"code": "0658480001347",
+"name": "Tostadas de maíz horneadas",
+"nutriscore": "A",
+"own_brand": false
+}
+],
+"tokens_in": 3367,
+"tokens_out": 114,
+"tool_calls": [
+{
+"keywords": "nachos maiz triangulos",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "nachos maiz",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"1e135f85f345dd98180125fb8f2daeaa": {
+"cost_eur": 0.0007766659999999999,
+"label": {
+"brand": "Auchan",
+"carbohydrates": 12.0,
+"category": "nuts",
+"energy_kcal": 651.0,
+"fat": 57.0,
+"fiber": null,
+"flavour": "mix de frutos secos",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 0.8,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "MIX NATURE NOISETTES NOIX, AMANDES NOIX DE CAJOU",
+"proteins": 18.0,
+"salt": 0.03,
+"saturated_fat": 5.4,
+"sugars": 4.9,
+"values_per": "100g"
+},
+"tokens_in": 1227,
+"tokens_out": 214
+},
+"274369000ac2785aa60a9dca49702946": {
+"cost_eur": 0.00017389199999999998,
+"reason": "Cacahuetes fritos y salados have a high fat content and typically do not have a Nutri-Score of A.",
+"tokens": 388,
+"verdict": "fail"
+},
+"2a30ac7f67610cfdfe3a1df784e74a15": {
+"cost_eur": 0.00015953,
+"reason": "The suggested product is similar, has a better Nutri-Score, and the message accurately reflects this without making medical claims.",
+"tokens": 347,
+"verdict": "pass"
+},
+"2b5b681d815f96800830a231b9a3188e": {
+"cost_eur": 0.0007637659999999999,
+"label": {
+"brand": "DIET Radisson",
+"carbohydrates": 56.0,
+"category": "biscuits_cakes",
+"energy_kcal": 426.0,
+"fat": 16.5,
+"fiber": 12.0,
+"flavour": "salvado de avena",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "GALLETAS DE SALVADO DE AVENA",
+"proteins": 10.9,
+"salt": 0.85,
+"saturated_fat": 1.9,
+"sugars": 0.9,
+"values_per": "100g"
+},
+"tokens_in": 1202,
+"tokens_out": 211
+},
+"2bf7b9ad72621e873c381e86fba922d7": {
+"cost_eur": 0.0007506079999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 11.4,
+"category": "dairy_desserts",
+"energy_kcal": 158.0,
+"fat": 11.2,
+"fiber": null,
+"flavour": "caña",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.5,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "GRIEGO",
+"proteins": 3.4,
+"salt": 0.12,
+"saturated_fat": 7.5,
+"sugars": 10.9,
+"values_per": "100g"
+},
+"tokens_in": 1226,
+"tokens_out": 202
+},
+"2cc4d8d6d7fbe681b0e7bdbd9f7de92e": {
+"cost_eur": 0.0007445879999999999,
+"label": {
+"brand": "Nestle",
+"carbohydrates": 72.7,
+"category": "breakfast_cereals",
+"energy_kcal": 403.0,
+"fat": 7.6,
+"fiber": 7.2,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "CRUNCH",
+"proteins": 7.4,
+"salt": 0.04,
+"saturated_fat": 2.0,
+"sugars": 24.9,
+"values_per": "100g"
+},
+"tokens_in": 1211,
+"tokens_out": 201
+},
+"2f176e6277c652ff96517a249271d8ee": {
+"cost_eur": 0.0005855740000000001,
+"message": "Si te gusta este snack, prueba el pistacho tostado salado de marca propia con Nutri-Score A para disfrutar del mismo sabor con mejor nota.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010133394",
+"name": "Pistacho tostado salado",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1578,
+"tokens_out": 83,
+"tool_calls": [
+{
+"keywords": "pistacho tostado sal",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"30cb20780c15de6b8879c245cfc4dcfd": {
+"cost_eur": 0.0011537759999999998,
+"message": "Si te gusta este mix de frutos secos con chocolate y arándanos, prueba esta opción de marca propia con Nutri-Score D.",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876326000",
+"name": "Mix and cook, frutos secos, semillas, frutas deshidratadas y chocolate negro",
+"nutriscore": "D",
+"own_brand": true
+}
+],
+"tokens_in": 3447,
+"tokens_out": 123,
+"tool_calls": [
+{
+"keywords": "mix frutos secos arandanos cacao almendras",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "mix arándanos almendras chocolate cacao",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"32d9078502d4c3c7e7268b84729df4a3": {
+"cost_eur": 0.000739084,
+"label": {
+"brand": "Lindt",
+"carbohydrates": 14.0,
+"category": "chocolate_sweets",
+"energy_kcal": 592.0,
+"fat": 55.0,
+"fiber": null,
+"flavour": "chocolate negro",
+"is_packaged_food": true,
+"label_language": "en",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "EXCELLENCE 90% COCOA",
+"proteins": 10.0,
+"salt": 0.03,
+"saturated_fat": 30.0,
+"sugars": 7.0,
+"values_per": "100g"
+},
+"tokens_in": 1198,
+"tokens_out": 200
+},
+"3631c028a7cd799dd2f5981978c126ca": {
+"cost_eur": 0.00086086,
+"message": "Si te gusta esta bebida de almendra, actualmente no disponemos en el catálogo de otra alternativa exacta con una nota mejor que B.",
+"suggestions": [],
+"tokens_in": 2595,
+"tokens_out": 89,
+"tool_calls": [
+{
+"keywords": "bebida de almendra",
+"n_results": 5,
+"own_brand_only": true
+},
+{
+"keywords": "almendra",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"36b33658f384d69c7a7119e22e7174b1": {
+"cost_eur": 0.000748544,
+"label": {
+"brand": "Real Bites",
+"carbohydrates": 55.0,
+"category": "salty_snacks",
+"energy_kcal": 420.0,
+"fat": 10.0,
+"fiber": 5.8,
+"flavour": "lentejas",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Chips de Lentejas Horneadas",
+"proteins": 25.0,
+"salt": 0.52,
+"saturated_fat": 1.9,
+"sugars": 2.5,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 202
+},
+"373c52b268578808e026519672ab3870": {
+"cost_eur": 0.001051092,
+"message": "Si te gusta el chocolate, prueba estas opciones con Nutri-Score A para tus desayunos.",
+"suggestions": [
+{
+"brand": "Crownfield",
+"code": "4056489562979",
+"name": "High Protein Porridge Chocolate",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Weetabix",
+"code": "5010029212655",
+"name": "Weetabix chocolate",
+"nutriscore": "A",
+"own_brand": false
+}
+],
+"tokens_in": 3224,
+"tokens_out": 102,
+"tool_calls": [
+{
+"keywords": "cereales chocolate",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "porridge chocolate",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"39a94a95b2f3c93d6191002715dfec3c": {
+"cost_eur": 0.0007654859999999999,
+"label": {
+"brand": "Alesto",
+"carbohydrates": 13.5,
+"category": "nuts",
+"energy_kcal": 622.0,
+"fat": 50.3,
+"fiber": null,
+"flavour": "tostados y salados",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Cacahuetes/Amendoins",
+"proteins": 25.0,
+"salt": 1.0,
+"saturated_fat": 9.1,
+"sugars": 5.4,
+"values_per": "100g"
+},
+"tokens_in": 1242,
+"tokens_out": 207
+},
+"3d3d6d1521a4bbdbdacb6ec66ebf2921": {
+"cost_eur": 0.001058918,
+"message": "Lo sentimos, actualmente no disponemos de ninguna alternativa parecida a esta bebida energética con un mejor Nutri-Score.",
+"suggestions": [],
+"tokens_in": 3371,
+"tokens_out": 88,
+"tool_calls": [
+{
+"keywords": "bebida energetica original",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "bebida energetica",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"3eea1152badce8afe2c8f76ffecd8d97": {
+"cost_eur": 0.000777354,
+"label": {
+"brand": "Lindt",
+"carbohydrates": 22.0,
+"category": "chocolate_sweets",
+"energy_kcal": 578.39,
+"fat": 46.0,
+"fiber": null,
+"flavour": "rich dark",
+"is_packaged_food": true,
+"label_language": "en",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "EXCELLENCE 85% CACAO",
+"proteins": 12.5,
+"salt": 0.0125,
+"saturated_fat": 27.0,
+"sugars": 15.0,
+"values_per": "100g"
+},
+"tokens_in": 1238,
+"tokens_out": 213
+},
+"3fa53943ee66157678d763050347b1aa": {
+"cost_eur": 0.000754134,
+"label": {
+"brand": null,
+"carbohydrates": 57.1,
+"category": "salty_snacks",
+"energy_kcal": 480.0,
+"fat": 22.2,
+"fiber": 4.1,
+"flavour": "frutos secos",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Palitos Frutos Secos",
+"proteins": 11.0,
+"salt": 2.5,
+"saturated_fat": 2.2,
+"sugars": 2.1,
+"values_per": "100g"
+},
+"tokens_in": 1248,
+"tokens_out": 201
+},
+"3fd867d208cd02f12b68c3ba1d55aa3e": {
+"cost_eur": 0.0006302079999999999,
+"message": "Si te gusta el muesli con frutos secos, prueba este muesli ecológico de marca propia con Nutri-Score A. ¡Una alternativa estupenda!",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010201079",
+"name": "Muesli ecológico frutas y frutos",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1576,
+"tokens_out": 104,
+"tool_calls": [
+{
+"keywords": "muesli frutos secos",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"43fefbbe2d8fcc16c08c431d9eca4f52": {
+"cost_eur": 0.000742954,
+"label": {
+"brand": "HACENDADO",
+"carbohydrates": 2.5,
+"category": "cheese",
+"energy_kcal": 283.0,
+"fat": 21.0,
+"fiber": null,
+"flavour": "mozzarella",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "MOZZARELLA PIZZA-ROMA",
+"proteins": 21.0,
+"salt": 1.0,
+"saturated_fat": 13.0,
+"sugars": 0.8,
+"values_per": "100g"
+},
+"tokens_in": 1213,
+"tokens_out": 200
+},
+"446e6c0e235c535ec714ef0c2c0ebf7d": {
+"cost_eur": 0.000162368,
+"reason": "The suggestions are similar dairy desserts with better Nutri-Scores, and the Spanish message is friendly and accurate.",
+"tokens": 380,
+"verdict": "pass"
+},
+"45181d4e184abd01e9885ff2ab50c827": {
+"cost_eur": 0.00074691,
+"label": {
+"brand": "Quaker",
+"carbohydrates": 57.0,
+"category": "breakfast_cereals",
+"energy_kcal": 462.0,
+"fat": 19.0,
+"fiber": 10.0,
+"flavour": "mélange de noix",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Cruesli Mélange de noix",
+"proteins": 8.5,
+"salt": 0.0,
+"saturated_fat": 2.0,
+"sugars": 12.0,
+"values_per": "100g"
+},
+"tokens_in": 1245,
+"tokens_out": 198
+},
+"454cd6bd93d24cafb9521f27099335e8": {
+"cost_eur": 0.000741836,
+"label": {
+"brand": "gullon",
+"carbohydrates": 61.0,
+"category": "biscuits_cakes",
+"energy_kcal": 454.0,
+"fat": 17.0,
+"fiber": 8.4,
+"flavour": "crocant chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.7,
+"nutrition_table_visible": true,
+"printed_nutriscore": "C",
+"product_name": "Vitalday Crocant Chocolate",
+"proteins": 7.5,
+"salt": 0.65,
+"saturated_fat": 2.2,
+"sugars": 22.0,
+"values_per": "100g"
+},
+"tokens_in": 1192,
+"tokens_out": 202
+},
+"481112cd74febe0f1134cfd5409c2e96": {
+"cost_eur": 0.000684044,
+"label": {
+"brand": "PROZIS",
+"carbohydrates": null,
+"category": "nuts",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "smooth",
+"is_packaged_food": true,
+"label_language": "en",
+"legibility": 0.3,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Almond Butter",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 172
+},
+"4b0f425bc4719c5246254c9cf7f7f8f4": {
+"cost_eur": 0.00015557399999999998,
+"reason": "The suggested chocolate is a similar product with a better Nutri-Score, and the Spanish message is friendly and accurate.",
+"tokens": 339,
+"verdict": "pass"
+},
+"4b9e12adbce3b5956f99300102f57dde": {
+"cost_eur": 0.00013974999999999998,
+"reason": "The original product has Nutri-Score B and the message kindly states there are no better alternatives.",
+"tokens": 307,
+"verdict": "pass"
+},
+"4fc8baad43238a45443ed48ebe3b502e": {
+"cost_eur": 0.0007721939999999999,
+"label": {
+"brand": "Ethiquable",
+"carbohydrates": 23.5,
+"category": "chocolate_sweets",
+"energy_kcal": 619.0,
+"fat": 51.2,
+"fiber": 10.9,
+"flavour": "85% cacao",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Madagascar Gran Reserva Región Sambirano 85%",
+"proteins": 10.6,
+"salt": 0.0,
+"saturated_fat": 30.7,
+"sugars": 14.4,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 213
+},
+"5159ce96a083fe5a16af2c619b620f6a": {
+"cost_eur": 0.0007547359999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 20.0,
+"category": "chocolate_sweets",
+"energy_kcal": 597.0,
+"fat": 49.0,
+"fiber": 14.0,
+"flavour": "chocolate negro 85%",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Negro 85%",
+"proteins": 12.0,
+"salt": 0.03,
+"saturated_fat": 30.0,
+"sugars": 14.0,
+"values_per": "100g"
+},
+"tokens_in": 1242,
+"tokens_out": 202
+},
+"51ad2dfd7341a26644ba1d803621806a": {
+"cost_eur": 0.00059168,
+"message": "Si te gusta este sabor, prueba estos copos crujientes de marca propia con Nutri-Score B. ¡Ideales para tus desayunos!",
+"suggestions": [
+{
+"brand": "LIDL",
+"code": "4056489848868",
+"name": "Special Flakes - Crownfield",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 1535,
+"tokens_out": 91,
+"tool_calls": [
+{
+"keywords": "cereales Special K original",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"51ba2d0632dc776c68254ea1378a8e94": {
+"cost_eur": 0.0011266,
+"message": "Si te gusta el chocolate, prueba estas opciones con Nutri-Score D que mantienen todo el sabor a galleta y chocolate.",
+"suggestions": [
+{
+"brand": "Carrefour BIO",
+"code": "3560071191979",
+"name": "Galletas integrales avena trigo Recubiertas de Chocolate Negro",
+"nutriscore": "D",
+"own_brand": true
+},
+{
+"brand": "MERCADONA",
+"code": "8480000158444",
+"name": "Galletas chocolate 0%",
+"nutriscore": "D",
+"own_brand": true
+}
+],
+"tokens_in": 3375,
+"tokens_out": 119,
+"tool_calls": [
+{
+"keywords": "galletas chocolate",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "galletas chocolate negro avena",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"52e97e658d37297e7c274aeae30ee0dd": {
+"cost_eur": 0.000749318,
+"label": {
+"brand": "Crownfield",
+"carbohydrates": 69.5,
+"category": "breakfast_cereals",
+"energy_kcal": 363.0,
+"fat": 2.5,
+"fiber": 9.9,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "Choco Buddies",
+"proteins": 10.7,
+"salt": 0.34,
+"saturated_fat": 0.6,
+"sugars": 12.4,
+"values_per": "100g"
+},
+"tokens_in": 1196,
+"tokens_out": 205
+},
+"53c2488fcd81a35401b4381efd521ab4": {
+"cost_eur": 0.0011043259999999999,
+"message": "Si te gusta este chocolate negro, prueba el chocolate negro sin azúcares añadidos Eroski, con un Nutri-Score C más favorable.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010245424",
+"name": "Chocolate negro sin azúcares añadidos",
+"nutriscore": "C",
+"own_brand": true
+}
+],
+"tokens_in": 3347,
+"tokens_out": 112,
+"tool_calls": [
+{
+"keywords": "chocolate negro 85%",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "chocolate negro",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"53f24496468db95ed682d1b1c19b9473": {
+"cost_eur": 0.00046353999999999997,
+"message": "Si te gusta el sabor a avena, prueba estas galletas de marca propia con Nutri-Score A y sin azúcares añadidos. ¡Ideales para tus desayunos!",
+"suggestions": [
+{
+"brand": "Consum",
+"code": "8414807513571",
+"name": "Galletas 0% sal y azúcares añadidos",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1005,
+"tokens_out": 95,
+"tool_calls": [
+{
+"keywords": "avena salvado galletas",
+"n_results": 1,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"54a11dee117bd155adec78a6f053ae26": {
+"cost_eur": 0.00015411199999999998,
+"reason": "The suggested classic or wavy potato chips are not a similar flavour profile to sour cream and onion.",
+"tokens": 370,
+"verdict": "fail"
+},
+"56f1e5e519a32a4cac7377e51884ab2c": {
+"cost_eur": 0.00073874,
+"label": {
+"brand": "Danone",
+"carbohydrates": 4.4,
+"category": "dairy_desserts",
+"energy_kcal": 94.0,
+"fat": 7.0,
+"fiber": null,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "OIKOS",
+"proteins": 3.4,
+"salt": 0.11,
+"saturated_fat": 4.4,
+"sugars": 4.4,
+"values_per": "100g"
+},
+"tokens_in": 1230,
+"tokens_out": 196
+},
+"57b0594ed646cb86d6a66433069a4e27": {
+"cost_eur": 0.000590992,
+"message": "Si te gusta este yogur, prueba el Yogur Griego Fidias de marca propia: tiene un sabor delicioso y un mejor Nutri-Score A.",
+"suggestions": [
+{
+"brand": "Dia",
+"code": "8480017312921",
+"name": "Yogur Griego Fidias",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1574,
+"tokens_out": 86,
+"tool_calls": [
+{
+"keywords": "yogur griego caña de azucar",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"592ce6e3d364097e7a726ecc1f2bb83d": {
+"cost_eur": 0.0007558539999999999,
+"label": {
+"brand": "Alesto",
+"carbohydrates": 3.5,
+"category": "nuts",
+"energy_kcal": 722.0,
+"fat": 70.5,
+"fiber": null,
+"flavour": "tostada 0% sal añadida",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Avellana tostada",
+"proteins": 14.3,
+"salt": 0.03,
+"saturated_fat": 6.8,
+"sugars": 3.5,
+"values_per": "100g"
+},
+"tokens_in": 1213,
+"tokens_out": 206
+},
+"5ab24a8795ed010b1377afc465dd50f9": {
+"cost_eur": 0.0007547359999999999,
+"label": {
+"brand": "Doritos",
+"carbohydrates": 59.9,
+"category": "salty_snacks",
+"energy_kcal": 494.0,
+"fat": 24.2,
+"fiber": 4.4,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Dippas Original",
+"proteins": 7.0,
+"salt": 0.72,
+"saturated_fat": 3.0,
+"sugars": 1.1,
+"values_per": "100g"
+},
+"tokens_in": 1242,
+"tokens_out": 202
+},
+"5cd828e53a0b7a748b01769c48cca8ad": {
+"cost_eur": 0.00016469,
+"reason": "The swap is a similar chocolate product with a better Nutri-Score and the message is honest and friendly.",
+"tokens": 345,
+"verdict": "pass"
+},
+"5de148a4d3d669b1fcc8ddbf4da8d065": {
+"cost_eur": 0.0006893759999999999,
+"message": "Si te gusta este snack, te sugerimos estas avellanas tostadas sin sal añadida de marca propia con Nutri-Score A. ¡Ideales para disfrutar cuidándote un poco más!",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876151886",
+"name": "Avellanas tostadas sin sal añadida",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "LIDL",
+"code": "4056489033042",
+"name": "Avellana Tostada 0% Sal",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1572,
+"tokens_out": 132,
+"tool_calls": [
+{
+"keywords": "avellana tostada sin sal",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"5e70f1c68f7d11d65abe7d10199ef8f9": {
+"cost_eur": 0.0006820659999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": null,
+"category": "dairy_desserts",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.9,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": "+Proteínas Natural",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1202,
+"tokens_out": 173
+},
+"6147d8740efdf69364c90967667b7036": {
+"cost_eur": 0.001046706,
+"message": "Lo sentimos, no hemos encontrado una alternativa de sabor similar con mejor Nutri-Score en este momento.",
+"suggestions": [],
+"tokens_in": 3357,
+"tokens_out": 84,
+"tool_calls": [
+{
+"keywords": "dulce de leche",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "postre lacteo",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"61ebb09f83d3217b095d5e113bdc921d": {
+"cost_eur": 0.000162368,
+"reason": "The suggestions are similar biscuit products with better Nutri-Scores, and the Spanish message is friendly and accurate.",
+"tokens": 380,
+"verdict": "pass"
+},
+"6342a8246eb227e0c8b9b8ab6b6435b2": {
+"cost_eur": 0.000762648,
+"label": {
+"brand": "APIVITA",
+"carbohydrates": 97.0,
+"category": "supplement",
+"energy_kcal": 239.0,
+"fat": 0.5,
+"fiber": 0.0,
+"flavour": "eucalipto y propóleos",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "PASTILLES FOR SORE THROAT & COUGH RELIEF",
+"proteins": 0.5,
+"salt": 0.0,
+"saturated_fat": 0.4,
+"sugars": 0.5,
+"values_per": "100g"
+},
+"tokens_in": 1206,
+"tokens_out": 210
+},
+"643372f7569d07e9be5afca91337be1b": {
+"cost_eur": 0.00014482399999999997,
+"reason": "Chocolate cannot achieve a Nutri-Score B under standard grading, making the suggestion implausible.",
+"tokens": 334,
+"verdict": "fail"
+},
+"64d324e4d507596d359730d77cec6580": {
+"cost_eur": 0.000765744,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 38.6,
+"category": "dairy_desserts",
+"energy_kcal": 377.0,
+"fat": 22.1,
+"fiber": null,
+"flavour": "dulce de leche",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Postre con Dulce de Leche",
+"proteins": 4.3,
+"salt": 0.45,
+"saturated_fat": 12.5,
+"sugars": 31.7,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 210
+},
+"659a3937c527fbcded742e201ab91bc9": {
+"cost_eur": 0.00012977399999999998,
+"reason": "The response correctly states that no better alternative was found without inventing any products.",
+"tokens": 305,
+"verdict": "pass"
+},
+"6648728863dce197e3191afcfea00709": {
+"cost_eur": 0.000666328,
+"label": {
+"brand": null,
+"carbohydrates": null,
+"category": "other_food",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.0,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": null,
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1216,
+"tokens_out": 164
+},
+"6b082e82adfa2f6b33106e6ddccef975": {
+"cost_eur": 0.0007508659999999999,
+"label": {
+"brand": "Wasa",
+"carbohydrates": 62.0,
+"category": "salty_snacks",
+"energy_kcal": 336.0,
+"fat": 1.5,
+"fiber": 19.0,
+"flavour": "seigle",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Authentique Tartine croustillante au seigle",
+"proteins": 9.0,
+"salt": 1.0,
+"saturated_fat": 0.4,
+"sugars": 1.0,
+"values_per": "100g"
+},
+"tokens_in": 1202,
+"tokens_out": 205
+},
+"70df4a18dd0b2b12e3cf096abfdac93e": {
+"cost_eur": 0.000627198,
+"message": "Si te gusta el sabor a chocolate y avellana, prueba estos mini rolls o brownies. Tienen un toque dulce similar y un Nutri-Score D mejor que el original.",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "3560071465629",
+"name": "Mini rolls relleno sabor chocolateavellana",
+"nutriscore": "D",
+"own_brand": true
+},
+{
+"brand": "Carrefour",
+"code": "3560070649778",
+"name": "Brownie pocket chocolate y avellanas",
+"nutriscore": "D",
+"own_brand": true
+}
+],
+"tokens_in": 1556,
+"tokens_out": 105,
+"tool_calls": [
+{
+"keywords": "barquitas chocolate avellana",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"71470aab5f408189d6947510757b6a24": {
+"cost_eur": 0.00015557399999999998,
+"reason": "The suggestion is a similar biscuit with a better Nutri-Score and the message is friendly and accurate.",
+"tokens": 361,
+"verdict": "pass"
+},
+"751de2e7a440dfa06ce8b8a95114e3af": {
+"cost_eur": 0.00077744,
+"label": {
+"brand": "Alesto",
+"carbohydrates": 7.8,
+"category": "nuts",
+"energy_kcal": 614.0,
+"fat": 51.6,
+"fiber": 12.1,
+"flavour": "sal",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": "C",
+"product_name": "PISTACHO/PISTÁCIO TOSTADO/TORRADO SAL",
+"proteins": 23.6,
+"salt": 1.5,
+"saturated_fat": 6.2,
+"sugars": 7.7,
+"values_per": "100g"
+},
+"tokens_in": 1230,
+"tokens_out": 214
+},
+"770a941584947c9c8621ce7ecb54da7f": {
+"cost_eur": 0.000692988,
+"label": {
+"brand": "La Serenísima",
+"carbohydrates": null,
+"category": "dairy_desserts",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.9,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Yogurísimo Griego",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "serving_only"
+},
+"tokens_in": 1211,
+"tokens_out": 177
+},
+"78b47fe8abd1fea393be16a8fefa58d4": {
+"cost_eur": 0.000663232,
+"message": "Si te gusta este bífidus, prueba esta opción de marca propia con Nutri-Score A, que mantiene toda la cremosidad y el sabor natural que tanto disfrutas.",
+"suggestions": [
+{
+"brand": "MERCADONA",
+"code": "8480000213778",
+"name": "Bífidus Natural Edulcorado Cremoso",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Hacendado",
+"code": "8480000211965",
+"name": "Bifidus natural edulcorado",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1579,
+"tokens_out": 119,
+"tool_calls": [
+{
+"keywords": "bifidus natural",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"7bfb112c876fb55c869295b102b4b6b4": {
+"cost_eur": 0.000587122,
+"message": "Si te gusta este chocolate, te proponemos esta alternativa de marca propia con Nutri-Score C para disfrutar de un sabor intenso y similar.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010245424",
+"name": "Chocolate negro sin azúcares añadidos",
+"nutriscore": "C",
+"own_brand": true
+}
+],
+"tokens_in": 1559,
+"tokens_out": 86,
+"tool_calls": [
+{
+"keywords": "chocolate negro 85%",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"7c70396147f3ee2c9a8511a9308d26ee": {
+"cost_eur": 0.0007795899999999999,
+"label": {
+"brand": "Jordans",
+"carbohydrates": 59.6,
+"category": "breakfast_cereals",
+"energy_kcal": 362.0,
+"fat": 7.2,
+"fiber": 8.8,
+"flavour": "fruits y frutos secos",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Special Muesli 30% fruits & noix",
+"proteins": 10.2,
+"salt": 0.03,
+"saturated_fat": 2.0,
+"sugars": 17.2,
+"values_per": "100g"
+},
+"tokens_in": 1230,
+"tokens_out": 215
+},
+"7cc0b28f282c264095cd37b644c80651": {
+"cost_eur": 0.0006006239999999999,
+"message": "Si te gusta ese sabor, prueba estas barritas de cereales con avellanas de marca propia con mejor Nutri-Score.",
+"suggestions": [
+{
+"brand": "Crownfield",
+"code": "03331822",
+"name": "Barritas de cereales con avellanas",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Eliges",
+"code": "8480012021989",
+"name": "Barrita de cereales con avellanas",
+"nutriscore": "C",
+"own_brand": true
+}
+],
+"tokens_in": 1553,
+"tokens_out": 93,
+"tool_calls": [
+{
+"keywords": "avellanas caramelizadas",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"7dd627317affb0cf9320305d3d49394a": {
+"cost_eur": 0.000744932,
+"label": {
+"brand": "Lindt",
+"carbohydrates": 10.0,
+"category": "chocolate_sweets",
+"energy_kcal": 573.0,
+"fat": 49.0,
+"fiber": null,
+"flavour": "chocolate negro",
+"is_packaged_food": true,
+"label_language": "en",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "EXCELLENCE 99% COCOA/CACAO",
+"proteins": 14.0,
+"salt": 0.7,
+"saturated_fat": 30.0,
+"sugars": 1.0,
+"values_per": "100g"
+},
+"tokens_in": 1204,
+"tokens_out": 202
+},
+"83b0f24624cace3e8a8b2de3b4c23c49": {
+"cost_eur": 0.0007549939999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 65.0,
+"category": "biscuits_cakes",
+"energy_kcal": 483.0,
+"fat": 20.0,
+"fiber": 5.9,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Digestive 0% azúcares añadidos",
+"proteins": 7.1,
+"salt": 0.9,
+"saturated_fat": 1.8,
+"sugars": 0.42,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 205
+},
+"85ef887107f8439f96243ba32bfc7515": {
+"cost_eur": 0.00075809,
+"label": {
+"brand": "APIVITA",
+"carbohydrates": 47.0,
+"category": "supplement",
+"energy_kcal": 201.0,
+"fat": 0.5,
+"fiber": 38.0,
+"flavour": "mora y propóleo",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "PASTILLES",
+"proteins": 1.2,
+"salt": 0.0,
+"saturated_fat": 0.1,
+"sugars": 0.5,
+"values_per": "100g"
+},
+"tokens_in": 1230,
+"tokens_out": 205
+},
+"875a4f5a714e8703b022574a6f051356": {
+"cost_eur": 0.00074906,
+"label": {
+"brand": "Takis",
+"carbohydrates": 53.0,
+"category": "salty_snacks",
+"energy_kcal": 492.0,
+"fat": 27.0,
+"fiber": 8.6,
+"flavour": "fuego",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Takis Fuego",
+"proteins": 5.6,
+"salt": 1.6,
+"saturated_fat": 9.9,
+"sugars": 1.7,
+"values_per": "100g"
+},
+"tokens_in": 1245,
+"tokens_out": 199
+},
+"87da9278ed49e41d026430ee7b71ecca": {
+"cost_eur": 0.00012289399999999997,
+"reason": "The message correctly states there are no alternatives and invents nothing.",
+"tokens": 293,
+"verdict": "pass"
+},
+"8b4c2b324849e0dd3cbbbe56969cb329": {
+"cost_eur": 0.000931724,
+"message": "Si te gusta este sabor, prueba estas galletas integrales sin azúcares añadidos. Tienen un perfil nutricional mejor y un sabor delicioso para tus desayunos.",
+"suggestions": [
+{
+"brand": "Santiveri",
+"code": "8412170027107",
+"name": "Galletas Integrales Avena 0% Azúcares Añadidos",
+"nutriscore": "A",
+"own_brand": false
+},
+{
+"brand": "GALLETAS GULLON S.A.",
+"code": "8410376001952",
+"name": "Galletas Diet Fibra sin azucares",
+"nutriscore": "A",
+"own_brand": false
+}
+],
+"tokens_in": 2453,
+"tokens_out": 139,
+"tool_calls": [
+{
+"keywords": "digestive cereales avena galletas",
+"n_results": 2,
+"own_brand_only": true
+},
+{
+"keywords": "galletas avena integral cereales",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"8cf32711deb1207df35c7d619e19ada3": {
+"cost_eur": 0.0006753579999999999,
+"label": {
+"brand": null,
+"carbohydrates": null,
+"category": "other_food",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": null,
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "100g"
+},
+"tokens_in": 1226,
+"tokens_out": 167
+},
+"8ef1e71a25819ee917d98937be613c7a": {
+"cost_eur": 0.000735902,
+"label": {
+"brand": "Coca-Cola",
+"carbohydrates": 0.0,
+"category": "beverages",
+"energy_kcal": 0.2,
+"fat": 0.0,
+"fiber": null,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Coca-Cola Zero Azúcar",
+"proteins": 0.0,
+"salt": 0.02,
+"saturated_fat": 0.0,
+"sugars": 0.0,
+"values_per": "100ml"
+},
+"tokens_in": 1194,
+"tokens_out": 199
+},
+"90c567d15cc48484950a120d7a98cc97": {
+"cost_eur": 0.000154456,
+"reason": "The suggestion is a similar chocolate dessert with a better Nutri-Score, and the message is friendly and accurate.",
+"tokens": 342,
+"verdict": "pass"
+},
+"94230830c58f9c03166352b0678f9c7c": {
+"cost_eur": 0.000588756,
+"message": "Si te gusta este postre, puedes probar el High Protein Mousse Chocolate de marca propia, que mantiene ese delicioso toque a chocolate con un Nutri-Score A mejorado.",
+"suggestions": [
+{
+"brand": "LIDL",
+"code": "4056489724070",
+"name": "High Protein Mousse Chocolate",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1532,
+"tokens_out": 90,
+"tool_calls": [
+{
+"keywords": "mousse chocolate",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"94ff8fd1d1254f51338a3bfa7f7980e4": {
+"cost_eur": 0.00013166599999999998,
+"reason": "The message kindly informs the user that no better alternative is available without inventing products.",
+"tokens": 305,
+"verdict": "pass"
+},
+"959f08be18d90f5344f46499247f9dd8": {
+"cost_eur": 0.000156864,
+"reason": "One of the suggested products does not have a better Nutri-Score letter than the original E grade.",
+"tokens": 366,
+"verdict": "fail"
+},
+"97d28094139192534a7824cd725401d7": {
+"cost_eur": 0.0007537039999999999,
+"label": {
+"brand": "Lidl",
+"carbohydrates": 21.4,
+"category": "chocolate_sweets",
+"energy_kcal": 579.0,
+"fat": 46.8,
+"fiber": 14.5,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.85,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "ARRIBA",
+"proteins": 10.8,
+"salt": 0.02,
+"saturated_fat": 28.2,
+"sugars": 12.9,
+"values_per": "100g"
+},
+"tokens_in": 1213,
+"tokens_out": 205
+},
+"98700fe38cf952620a7b645fe936163c": {
+"cost_eur": 0.000747082,
+"label": {
+"brand": "Carrefour BIO",
+"carbohydrates": 61.0,
+"category": "breakfast_cereals",
+"energy_kcal": 376.0,
+"fat": 7.9,
+"fiber": 8.9,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 0.9,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "MUESLI Avoine chocolat",
+"proteins": 11.0,
+"salt": 0.03,
+"saturated_fat": 2.8,
+"sugars": 8.0,
+"values_per": "100g"
+},
+"tokens_in": 1204,
+"tokens_out": 203
+},
+"989599df4788043ee548b4fb0401c747": {
+"cost_eur": 0.00074734,
+"label": {
+"brand": "Kellogg's",
+"carbohydrates": 61.0,
+"category": "breakfast_cereals",
+"energy_kcal": 490.0,
+"fat": 23.0,
+"fiber": 4.5,
+"flavour": "avellanas caramelizadas",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "EXTRA",
+"proteins": 7.5,
+"salt": 0.84,
+"saturated_fat": 9.0,
+"sugars": 22.0,
+"values_per": "100g"
+},
+"tokens_in": 1230,
+"tokens_out": 200
+},
+"9b9a82df655686818b7e5ae8a85ab62b": {
+"cost_eur": 0.0007654859999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 11.8,
+"category": "dairy_desserts",
+"energy_kcal": 87.0,
+"fat": 3.1,
+"fiber": 0.0,
+"flavour": "natural azucarado",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Yogur Natural con azúcar de caña",
+"proteins": 3.1,
+"salt": 0.13,
+"saturated_fat": 2.0,
+"sugars": 11.8,
+"values_per": "100g"
+},
+"tokens_in": 1242,
+"tokens_out": 207
+},
+"9f9d599c94fa318b6da97439e17f7751": {
+"cost_eur": 0.000166496,
+"reason": "The suggestion is a similar biscuit with a better Nutri-Score, and the message is friendly and accurate.",
+"tokens": 352,
+"verdict": "pass"
+},
+"a0647b6def08316fe61ec2d25a269426": {
+"cost_eur": 0.000598904,
+"message": "Si te gusta este capricho, prueba estos cacahuetes tostados de marca propia con Nutri-Score A y menos sal.",
+"suggestions": [
+{
+"brand": "Consum",
+"code": "8414807555960",
+"name": "Cacahuetes tostados sin sal",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Aldi",
+"code": "24045209",
+"name": "Cacahuetes con cáscara tostados sin sal",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1563,
+"tokens_out": 91,
+"tool_calls": [
+{
+"keywords": "cacahuetes tostados sin sal",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"a14f401b8fb0a38a63525b28eddb7e64": {
+"cost_eur": 0.001739608,
+"message": "Lo sentimos, no hemos encontrado ninguna alternativa parecida a este chocolate con cereza en el catálogo actual.",
+"suggestions": [],
+"tokens_in": 5851,
+"tokens_out": 107,
+"tool_calls": [
+{
+"keywords": "chocolate cereza",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "chocolate cereza",
+"n_results": 8,
+"own_brand_only": false
+},
+{
+"keywords": "cereza",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"a1f7e1af83746be204a7fa22a788b665": {
+"cost_eur": 0.000741234,
+"label": {
+"brand": "gullón",
+"carbohydrates": 72.0,
+"category": "biscuits_cakes",
+"energy_kcal": 454.0,
+"fat": 16.0,
+"fiber": 6.2,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Pastas Sin Gluten",
+"proteins": 2.4,
+"salt": 0.83,
+"saturated_fat": 1.4,
+"sugars": 15.0,
+"values_per": "100g"
+},
+"tokens_in": 1223,
+"tokens_out": 198
+},
+"a4f1b79b104272c4a28f72285a48cf7f": {
+"cost_eur": 0.0006949659999999999,
+"label": {
+"brand": "HACENDADO",
+"carbohydrates": null,
+"category": "breakfast_cereals",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "Frutos secos",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.0,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": "Muesli CRUNCHY",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1202,
+"tokens_out": 179
+},
+"a597dba69f36204a8baa85b39e6b8fc4": {
+"cost_eur": 0.00075551,
+"label": {
+"brand": "SANTIVERI",
+"carbohydrates": 50.0,
+"category": "biscuits_cakes",
+"energy_kcal": 410.0,
+"fat": 14.0,
+"fiber": 24.0,
+"flavour": "cacao",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Triple Zero Jungla Cacao",
+"proteins": 7.7,
+"salt": 0.46,
+"saturated_fat": 1.3,
+"sugars": 1.6,
+"values_per": "100g"
+},
+"tokens_in": 1245,
+"tokens_out": 202
+},
+"a7ea618d5de749c507d55cf7f26af6dd": {
+"cost_eur": 0.0007549939999999999,
+"label": {
+"brand": "Carrefour",
+"carbohydrates": 44.0,
+"category": "chocolate_sweets",
+"energy_kcal": 473.0,
+"fat": 31.0,
+"fiber": 6.5,
+"flavour": "turron",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Turrón Imperial Sin Azúcares Añadidos",
+"proteins": 16.0,
+"salt": 0.04,
+"saturated_fat": 2.4,
+"sugars": 3.1,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 205
+},
+"a8165e2d940214c2c3f1084a2091b4a9": {
+"cost_eur": 0.0005635579999999999,
+"message": "Si te gusta el chocolate negro intenso, prueba esta opción de marca propia con Nutri-Score C.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010245424",
+"name": "Chocolate negro sin azúcares añadidos",
+"nutriscore": "C",
+"own_brand": true
+}
+],
+"tokens_in": 1576,
+"tokens_out": 73,
+"tool_calls": [
+{
+"keywords": "chocolate negro 99 cacao",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"a951b89f80385dc36213781cbbae303a": {
+"cost_eur": 0.000735386,
+"message": "No he encontrado una alternativa con un sabor y tipo muy parecido que mejore el Nutri-Score actual de este producto.",
+"suggestions": [],
+"tokens_in": 2117,
+"tokens_out": 88,
+"tool_calls": [
+{
+"keywords": "chicles fresa",
+"n_results": 1,
+"own_brand_only": true
+},
+{
+"keywords": "chicles fresa",
+"n_results": 7,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"aa7b40f61aea793604b51673752f4226": {
+"cost_eur": 0.0007499200000000001,
+"label": {
+"brand": "Alesto",
+"carbohydrates": 19.8,
+"category": "nuts",
+"energy_kcal": 600.0,
+"fat": 47.6,
+"fiber": 5.2,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "et",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": "C",
+"product_name": "Cashew Nuts",
+"proteins": 20.5,
+"salt": 0.02,
+"saturated_fat": 9.0,
+"sugars": 6.5,
+"values_per": "100g"
+},
+"tokens_in": 1240,
+"tokens_out": 200
+},
+"ab8e7c673083a36f7e8070090d86633d": {
+"cost_eur": 0.0006115459999999999,
+"message": "Si te gusta este capricho, prueba estas patatas fritas clásicas de marca propia con mejor Nutri-Score.",
+"suggestions": [
+{
+"brand": "Hacendado",
+"code": "8402001001567",
+"name": "Patatas fritas clásicas",
+"nutriscore": "B",
+"own_brand": true
+},
+{
+"brand": "Hacendado",
+"code": "8402001013485",
+"name": "Patatas corte grueso tradicional",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1562,
+"tokens_out": 97,
+"tool_calls": [
+{
+"keywords": "patatas fritas naturales",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"adbde2b9d79775569ad7077731f548df": {
+"cost_eur": 0.00074476,
+"label": {
+"brand": "alpro",
+"carbohydrates": 6.0,
+"category": "dairy_desserts",
+"energy_kcal": 62.0,
+"fat": 2.1,
+"fiber": 1.0,
+"flavour": "mango",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "MANGO",
+"proteins": 3.7,
+"salt": 0.2,
+"saturated_fat": 0.4,
+"sugars": 5.4,
+"values_per": "100g"
+},
+"tokens_in": 1245,
+"tokens_out": 197
+},
+"b15d6c4221b071cfde963b9bfdceae07": {
+"cost_eur": 0.000739514,
+"label": {
+"brand": "Snickers",
+"carbohydrates": 60.0,
+"category": "chocolate_sweets",
+"energy_kcal": 490.0,
+"fat": 23.0,
+"fiber": null,
+"flavour": "cacahuete",
+"is_packaged_food": true,
+"label_language": "pt",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Snickers",
+"proteins": 8.7,
+"salt": 0.52,
+"saturated_fat": 7.6,
+"sugars": 51.0,
+"values_per": "100g"
+},
+"tokens_in": 1233,
+"tokens_out": 196
+},
+"b58e7e01f3dbe078750ddcf17b4f5a0b": {
+"cost_eur": 0.000583338,
+"message": "Si te gusta el Petit Chocolate, prueba estas natillas de chocolate de Hacendado. Tienen un sabor delicioso y un Nutri-Score A mucho mejor.",
+"suggestions": [
+{
+"brand": "Hacendado",
+"code": "8480000681393",
+"name": "Natillas chocolate 0,9%",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1536,
+"tokens_out": 87,
+"tool_calls": [
+{
+"keywords": "petit chocolate",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"b73c3046cef87268ec926e229e5b643b": {
+"cost_eur": 0.000757144,
+"label": {
+"brand": "el Almendro",
+"carbohydrates": 28.0,
+"category": "breakfast_cereals",
+"energy_kcal": 568.0,
+"fat": 42.0,
+"fiber": 8.9,
+"flavour": "chocolate negro",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "BARRITAS DE ALMENDRA chocolate 70%",
+"proteins": 16.0,
+"salt": 0.01,
+"saturated_fat": 10.0,
+"sugars": 20.1,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 206
+},
+"bac58ac7534046da81a45aa85b9fee80": {
+"cost_eur": 0.0007315159999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 24.0,
+"category": "dairy_desserts",
+"energy_kcal": 165.0,
+"fat": 6.2,
+"fiber": null,
+"flavour": "chocolate con leche",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Petit Chocolate",
+"proteins": 3.3,
+"salt": 0.3,
+"saturated_fat": 4.0,
+"sugars": 21.0,
+"values_per": "100g"
+},
+"tokens_in": 1202,
+"tokens_out": 196
+},
+"bb28ff6567e1b18ca8dc350450ab6c24": {
+"cost_eur": 0.000751554,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 68.0,
+"category": "chocolate_sweets",
+"energy_kcal": 168.0,
+"fat": 0.5,
+"fiber": null,
+"flavour": "jengibre lemon y própolis",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Chicles",
+"proteins": 0.5,
+"salt": 0.02,
+"saturated_fat": 0.1,
+"sugars": 0.0,
+"values_per": "100g"
+},
+"tokens_in": 1238,
+"tokens_out": 201
+},
+"bc3b7ae6152f798afd393b2ca931a931": {
+"cost_eur": 0.000613696,
+"message": "Si te gusta disfrutar de cereales crujientes por la mañana, te sugerimos probar estas opciones de marca propia con Nutri-Score A para tus desayunos.",
+"suggestions": [
+{
+"brand": "MERCADONA",
+"code": "8480000094742",
+"name": "Granola baja en azúcares",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Crownfield",
+"code": "4335619323193",
+"name": "Avena Crunchy",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1537,
+"tokens_out": 101,
+"tool_calls": [
+{
+"keywords": "cereales avena granola miel",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"bd9b127a3010551833fbbd6fccf18227": {
+"cost_eur": 0.000157466,
+"reason": "The suggested potato chips have a better Nutri-Score than the original, which is not nutritionally plausible.",
+"tokens": 361,
+"verdict": "fail"
+},
+"c02720fad9c2a289f7d92aa11cbd04dd": {
+"cost_eur": 0.000586692,
+"message": "Si te gusta este sabor, prueba estos tortilla chips de marca propia con Nutri-Score C, una alternativa similar para disfrutar de tu capricho.",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "3560070822997",
+"name": "Tortilla chips",
+"nutriscore": "C",
+"own_brand": true
+}
+],
+"tokens_in": 1549,
+"tokens_out": 87,
+"tool_calls": [
+{
+"keywords": "tortilla chips picantes",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"c3f9d662210ced4aa09ca964fc87f6ab": {
+"cost_eur": 0.00015557399999999998,
+"reason": "The suggestions are similar dairy yogurts with better Nutri-Scores and the message is friendly and accurate.",
+"tokens": 361,
+"verdict": "pass"
+},
+"cb4f0fc7908c90f65a336d83a77f2281": {
+"cost_eur": 0.0007721939999999999,
+"label": {
+"brand": "Santiveri",
+"carbohydrates": 78.8,
+"category": "salty_snacks",
+"energy_kcal": 374.4,
+"fat": 2.8,
+"fiber": 3.4,
+"flavour": "sin sal",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Tortitas de Arroz integral sin sal añadida",
+"proteins": 8.5,
+"salt": 0.025,
+"saturated_fat": 0.5,
+"sugars": 0.8,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 213
+},
+"cbcdc1cb34357a29d200161ea5e89e66": {
+"cost_eur": 0.000752672,
+"label": {
+"brand": "Milbona",
+"carbohydrates": 3.2,
+"category": "dairy_desserts",
+"energy_kcal": 67.0,
+"fat": 0.5,
+"fiber": null,
+"flavour": "vainilla",
+"is_packaged_food": true,
+"label_language": "de",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "High Protein Vanilla Flavour Quark-Based",
+"proteins": 12.4,
+"salt": 0.14,
+"saturated_fat": 0.4,
+"sugars": 2.6,
+"values_per": "100g"
+},
+"tokens_in": 1209,
+"tokens_out": 205
+},
+"cc7e19dd5993aa24c9d29b72ba3853f7": {
+"cost_eur": 0.001777448,
+"message": "Si te gusta el chocolate con leche, puedes probar esta opción de marca propia con mejor Nutri-Score.",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876003888",
+"name": "Chocolate CON LECHE",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 5856,
+"tokens_out": 124,
+"tool_calls": [
+{
+"keywords": "chocolate cacahuete",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "cacahuete",
+"n_results": 8,
+"own_brand_only": false
+},
+{
+"keywords": "chocolate con leche",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"d02cd8a4384bd50fc21d501d2055d425": {
+"cost_eur": 0.000738654,
+"label": {
+"brand": "Arla",
+"carbohydrates": 2.1,
+"category": "cheese",
+"energy_kcal": 76.0,
+"fat": 1.5,
+"fiber": null,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "PROTEIN COTTAGE CHEESE",
+"proteins": 14.0,
+"salt": 0.82,
+"saturated_fat": 1.0,
+"sugars": 2.0,
+"values_per": "100g"
+},
+"tokens_in": 1238,
+"tokens_out": 195
+},
+"d0edf4d8138ae30901dc257c3dbc9557": {
+"cost_eur": 0.0007329779999999999,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 99.0,
+"category": "chocolate_sweets",
+"energy_kcal": 242.0,
+"fat": 0.0,
+"fiber": 0.0,
+"flavour": "frutas",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "MIX Fruits 0% azúcares",
+"proteins": 0.0,
+"salt": 0.12,
+"saturated_fat": 0.0,
+"sugars": 0.0,
+"values_per": "100g"
+},
+"tokens_in": 1216,
+"tokens_out": 195
+},
+"d21e665356c99c187afc78e9b690ad0e": {
+"cost_eur": 0.000163056,
+"reason": "The suggestions are similar nut mixes with better Nutri-Scores, and the message is friendly and accurate.",
+"tokens": 390,
+"verdict": "pass"
+},
+"d3a5f257979a3435e83efa1493fb9e9b": {
+"cost_eur": 0.0007764079999999999,
+"label": {
+"brand": "NATURE VALLEY",
+"carbohydrates": 61.5,
+"category": "breakfast_cereals",
+"energy_kcal": 473.0,
+"fat": 19.8,
+"fiber": 7.0,
+"flavour": "chocolate negro y avena",
+"is_packaged_food": true,
+"label_language": "fi",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "CRUNCHY OATS & DARK CHOCOLATE",
+"proteins": 8.7,
+"salt": 0.65,
+"saturated_fat": 3.4,
+"sugars": 26.8,
+"values_per": "100g"
+},
+"tokens_in": 1226,
+"tokens_out": 214
+},
+"d448ae8d4c904469ab6c3a6d30072be0": {
+"cost_eur": 0.0007665179999999999,
+"label": {
+"brand": "Crownfield",
+"carbohydrates": 58.7,
+"category": "breakfast_cereals",
+"energy_kcal": 372.0,
+"fat": 7.0,
+"fiber": null,
+"flavour": "grof / gros",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "Havervlokken Flocons D'avoine",
+"proteins": 13.5,
+"salt": 0.03,
+"saturated_fat": 1.3,
+"sugars": 0.7,
+"values_per": "100g"
+},
+"tokens_in": 1196,
+"tokens_out": 213
+},
+"d4f53af28f5e39068e74da269a58be6a": {
+"cost_eur": 0.000742094,
+"label": {
+"brand": "Príncipe",
+"carbohydrates": 71.0,
+"category": "biscuits_cakes",
+"energy_kcal": 468.0,
+"fat": 17.0,
+"fiber": 3.1,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Príncipe Crema de Chocolate",
+"proteins": 6.2,
+"salt": 0.49,
+"saturated_fat": 5.6,
+"sugars": 32.0,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 199
+},
+"d7d27bc26d7353d63b12f31d4833f36b": {
+"cost_eur": 0.0007021039999999999,
+"label": {
+"brand": "LEIVA",
+"carbohydrates": null,
+"category": "salty_snacks",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "sin sal",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "TOSTADAS de ARROZ",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "serving_only"
+},
+"tokens_in": 1238,
+"tokens_out": 178
+},
+"d8314213f16a3e4f9bde17dca961c08f": {
+"cost_eur": 0.000672434,
+"label": {
+"brand": "Estrella Galicia",
+"carbohydrates": null,
+"category": "alcohol",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.0,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": "Cerveza Especial",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1198,
+"tokens_out": 169
+},
+"d84646dfce251e8617d252c9fc97fca1": {
+"cost_eur": 0.0006806039999999999,
+"label": {
+"brand": null,
+"carbohydrates": null,
+"category": "salty_snacks",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": null,
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "100g"
+},
+"tokens_in": 1238,
+"tokens_out": 168
+},
+"d936e7df389e32da8d1133969927a039": {
+"cost_eur": 0.00014129800000000001,
+"reason": "The message correctly states there are no better alternatives and invents nothing.",
+"tokens": 313,
+"verdict": "pass"
+},
+"da83e6741f9ee3f2419fc8ecd0a1e518": {
+"cost_eur": 0.0008753939999999999,
+"message": "Si te gusta este tipo de pastas, prueba estas galletas de marca propia con Nutri-Score A para disfrutar de tu capricho con una opción más equilibrada.",
+"suggestions": [
+{
+"brand": "Consum",
+"code": "8414807513571",
+"name": "Galletas 0% sal y azúcares añadidos",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 2418,
+"tokens_out": 117,
+"tool_calls": [
+{
+"keywords": "pastas sin gluten",
+"n_results": 2,
+"own_brand_only": true
+},
+{
+"keywords": "galletas sin gluten",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"dbc53c769148278880b1d83aa444af8a": {
+"cost_eur": 0.001827328,
+"message": "Si te gusta la avena, prueba estas opciones con mejor Nutri-Score.",
+"suggestions": [
+{
+"brand": "Carrefour BIO",
+"code": "3560071564902",
+"name": "Galletas de avena integral",
+"nutriscore": "C",
+"own_brand": true
+},
+{
+"brand": "Santiveri",
+"code": "8412170027107",
+"name": "Galletas Integrales Avena 0% Azúcares Añadidos",
+"nutriscore": "A",
+"own_brand": false
+}
+],
+"tokens_in": 5941,
+"tokens_out": 137,
+"tool_calls": [
+{
+"keywords": "avena chocolate sin gluten",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "avena chocolate",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "galletas avena integral",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"dc4c7d854fed3f562d101079570db9c6": {
+"cost_eur": 0.00078131,
+"label": {
+"brand": "NATURMUNDO",
+"carbohydrates": 39.0,
+"category": "nuts",
+"energy_kcal": 517.0,
+"fat": 33.0,
+"fiber": null,
+"flavour": "almendras, pepitas de cacao, arándanos, cacahuetes",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "MIX ENJOY",
+"proteins": 13.0,
+"salt": 0.05,
+"saturated_fat": 9.5,
+"sugars": 35.0,
+"values_per": "100g"
+},
+"tokens_in": 1245,
+"tokens_out": 214
+},
+"dd4e7e46462a5769f0e91ed9631a0173": {
+"cost_eur": 0.000750694,
+"label": {
+"brand": "Nestlé",
+"carbohydrates": 79.8,
+"category": "breakfast_cereals",
+"energy_kcal": 396.0,
+"fat": 3.3,
+"fiber": 6.5,
+"flavour": null,
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 0.8,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Golden Grahams",
+"proteins": 6.9,
+"salt": 0.97,
+"saturated_fat": 0.4,
+"sugars": 24.5,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 203
+},
+"de5a0ef2bb8ac3a94415eb9f12ebbcec": {
+"cost_eur": 0.0007466520000000001,
+"label": {
+"brand": "Hacendado Fresh",
+"carbohydrates": 2.0,
+"category": "other_food",
+"energy_kcal": 149.0,
+"fat": 13.7,
+"fiber": 5.0,
+"flavour": "aguacate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Guacamole",
+"proteins": 1.9,
+"salt": 1.5,
+"saturated_fat": 3.8,
+"sugars": 1.4,
+"values_per": "100g"
+},
+"tokens_in": 1219,
+"tokens_out": 201
+},
+"ded01ca9ca98f2b78bfc898e87006b7b": {
+"cost_eur": 0.0006149859999999999,
+"message": "Si te gusta este yogur, tienes estas opciones de marca propia con Nutri-Score A y un sabor delicioso para disfrutar cada día.",
+"suggestions": [
+{
+"brand": "Hacendado",
+"code": "8480000202215",
+"name": "Yogur natural edulcorado",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "MERCADONA",
+"code": "8480000208309",
+"name": "Yogur cremoso natural edulcorado",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1592,
+"tokens_out": 95,
+"tool_calls": [
+{
+"keywords": "yogur natural azucarado",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"df1f267df977edbfebc3cec1ca9fd2cd": {
+"cost_eur": 0.000617738,
+"message": "Si te gusta este yogur cremoso, prueba estas opciones con Nutri-Score A que mantienen toda la textura y sabor natural que buscas.",
+"suggestions": [
+{
+"brand": "MERCADONA",
+"code": "8480000213587",
+"name": "Griego Ligero Natural",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Carrefour",
+"code": "8431876351750",
+"name": "GRIEGO NATURAL LIGERO*",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1561,
+"tokens_out": 100,
+"tool_calls": [
+{
+"keywords": "yogur griego natural",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"dfce8ba5829e185545ca244e97626349": {
+"cost_eur": 0.000768754,
+"label": {
+"brand": "CROWNFIELD",
+"carbohydrates": 58.7,
+"category": "breakfast_cereals",
+"energy_kcal": 372.0,
+"fat": 7.0,
+"fiber": 10.0,
+"flavour": "avena",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "COPOS DE AVENA Suaves",
+"proteins": 13.5,
+"salt": 0.03,
+"saturated_fat": 1.3,
+"sugars": 0.7,
+"values_per": "100g"
+},
+"tokens_in": 1238,
+"tokens_out": 209
+},
+"e149471af51ddc8948ec8d8eabadf6dc": {
+"cost_eur": 0.000747684,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 4.4,
+"category": "dairy_desserts",
+"energy_kcal": 70.0,
+"fat": 4.2,
+"fiber": null,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Bifidus Probióticos",
+"proteins": 3.8,
+"salt": 0.14,
+"saturated_fat": 2.8,
+"sugars": 4.4,
+"values_per": "100g"
+},
+"tokens_in": 1223,
+"tokens_out": 201
+},
+"e16420360886c6dfb000b95fe8927d7a": {
+"cost_eur": 0.000759294,
+"label": {
+"brand": "Hacendado",
+"carbohydrates": 0.0,
+"category": "beverages",
+"energy_kcal": 16.0,
+"fat": 1.5,
+"fiber": 0.0,
+"flavour": "almendra",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Bebida de almendra 0% azucar",
+"proteins": 0.5,
+"salt": 0.08,
+"saturated_fat": 0.3,
+"sugars": 0.0,
+"values_per": "100ml"
+},
+"tokens_in": 1218,
+"tokens_out": 207
+},
+"e1c09cb3dba90757fa3ed5a5fec21838": {
+"cost_eur": 0.0010569400000000001,
+"message": "Lo siento, actualmente no tenemos una alternativa exacta de anacardos con mejor Nutri-Score en marca propia, aunque disponemos de otros frutos secos naturales excelentes.",
+"suggestions": [],
+"tokens_in": 3280,
+"tokens_out": 98,
+"tool_calls": [
+{
+"keywords": "cashew nuts natural",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "anacardo natural",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"e27c584ef03329c905fc9f63187867a1": {
+"cost_eur": 0.00012925800000000002,
+"reason": "The message kindly informs the user that no alternative was found without inventing products.",
+"tokens": 303,
+"verdict": "pass"
+},
+"e286c32d41a8e4c21d469298955f9c2c": {
+"cost_eur": 0.00015523,
+"reason": "The suggestions are similar biscuit products with better Nutri-Scores and the message is friendly and accurate.",
+"tokens": 367,
+"verdict": "pass"
+},
+"e2cdf5cc13d8f371cf9ee7c94dd0db80": {
+"cost_eur": 0.00076153,
+"label": {
+"brand": "Carrefour Classic'",
+"carbohydrates": 59.0,
+"category": "biscuits_cakes",
+"energy_kcal": 488.0,
+"fat": 24.0,
+"fiber": 2.0,
+"flavour": "chocolat noisette",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": "D",
+"product_name": "Les Barquettes",
+"proteins": 7.9,
+"salt": 0.28,
+"saturated_fat": 2.5,
+"sugars": 40.0,
+"values_per": "100g"
+},
+"tokens_in": 1210,
+"tokens_out": 209
+},
+"e6058776395cb08126165fa7617a43d2": {
+"cost_eur": 0.0005822199999999999,
+"message": "Si te gusta el crujiente de la avena, prueba Avena Crunchy de nuestra marca. Tiene Nutri-Score A y conserva ese toque delicioso para tus desayunos.",
+"suggestions": [
+{
+"brand": "Crownfield",
+"code": "4335619323193",
+"name": "Avena Crunchy",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1540,
+"tokens_out": 86,
+"tool_calls": [
+{
+"keywords": "avena y miel",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"e677538fe0c9e22f2f02175212d852bd": {
+"cost_eur": 0.0011394999999999999,
+"message": "Si te gusta este aperitivo, estas patatas fritas de marca propia ofrecen un Nutri-Score B más favorable para tus momentos de picoteo.",
+"suggestions": [
+{
+"brand": "Hacendado",
+"code": "8402001001567",
+"name": "Patatas fritas clásicas",
+"nutriscore": "B",
+"own_brand": true
+},
+{
+"brand": "Eroski",
+"code": "8480010286441",
+"name": "Patatas fritas onduladas",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 3375,
+"tokens_out": 125,
+"tool_calls": [
+{
+"keywords": "patatas sour cream onion",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "patatas fritas",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"e6f858a48e9e618d67ae6178d2b56945": {
+"cost_eur": 0.0006403559999999999,
+"message": "Si te gusta picar algo crujiente de frutos secos, te sugerimos estos cacahuetes con Nutri-Score A, ideales para darte un capricho con mejor puntuación.",
+"suggestions": [
+{
+"brand": "CMI (Carrefour Marchandises Internationa",
+"code": "3560070740529",
+"name": "Cacahuetes",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Carrefour",
+"code": "3560071563158",
+"name": "Cacahuetes fritos y salados",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1557,
+"tokens_out": 111,
+"tool_calls": [
+{
+"keywords": "frutos secos",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"e75eba48652b0959a97c18f74cfeeb3b": {
+"cost_eur": 0.0011041540000000002,
+"message": "Si te gusta este chocolate, prueba esta alternativa de marca propia con Nutri-Score B y un perfil muy similar.",
+"suggestions": [
+{
+"brand": "Eliges",
+"code": "8480012033050",
+"name": "Selección negro",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 3363,
+"tokens_out": 110,
+"tool_calls": [
+{
+"keywords": "chocolate 85% cacao",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "chocolate negro 85%",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"e7c1045deef7bebdfa70a931d4d3af63": {
+"cost_eur": 0.000756284,
+"label": {
+"brand": "Pringles",
+"carbohydrates": 56.0,
+"category": "salty_snacks",
+"energy_kcal": 525.0,
+"fat": 30.0,
+"fiber": 3.4,
+"flavour": "sour cream & onion",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Pringles Sour Cream & Onion",
+"proteins": 6.0,
+"salt": 1.3,
+"saturated_fat": 2.8,
+"sugars": 2.5,
+"values_per": "100g"
+},
+"tokens_in": 1223,
+"tokens_out": 205
+},
+"e806a845fde089afe321bc96c87db91c": {
+"cost_eur": 0.00085441,
+"message": "Lo sentimos, actualmente no disponemos de ninguna alternativa de refresco de cola con un Nutri-Score mejor que B en nuestro catálogo.",
+"suggestions": [],
+"tokens_in": 2570,
+"tokens_out": 89,
+"tool_calls": [
+{
+"keywords": "cola zero",
+"n_results": 5,
+"own_brand_only": true
+},
+{
+"keywords": "refresco cola zero",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"e86cc252c3dbf6caac7bab782b096156": {
+"cost_eur": 0.00115971,
+"message": "Si te gusta la crema de galleta, prueba estas galletas rellenas con Nutri-Score D y C. ¡Una alternativa estupenda para darte un capricho!",
+"suggestions": [
+{
+"brand": "Hacendado",
+"code": "8480000829252",
+"name": "Galleta rellena de crema de chocolate 0%",
+"nutriscore": "D",
+"own_brand": true
+},
+{
+"brand": "elgorriaga",
+"code": "8410255918289",
+"name": "Galletas rellenas de crema de chocolate",
+"nutriscore": "C",
+"own_brand": false
+}
+],
+"tokens_in": 3395,
+"tokens_out": 132,
+"tool_calls": [
+{
+"keywords": "crema galleta especuloos",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "crema galleta",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"e967a36a7c2822bc93c2afd4486ce500": {
+"cost_eur": 0.00017363399999999998,
+"reason": "The suggestions are similar dairy products with better Nutri-Scores, and the message is friendly and accurate.",
+"tokens": 387,
+"verdict": "pass"
+},
+"ea2482fb3c98ade05822fcbd8a839eac": {
+"cost_eur": 0.000761702,
+"label": {
+"brand": "Risi",
+"carbohydrates": 60.0,
+"category": "salty_snacks",
+"energy_kcal": 481.0,
+"fat": 20.6,
+"fiber": 5.5,
+"flavour": "tomillo y limón",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Mios! Horneados",
+"proteins": 11.2,
+"salt": 0.87,
+"saturated_fat": 2.6,
+"sugars": 2.4,
+"values_per": "100g"
+},
+"tokens_in": 1219,
+"tokens_out": 208
+},
+"ea8739c5d1b23cc119972206720a20ca": {
+"cost_eur": 0.000145082,
+"reason": "The message correctly and politely indicates that no better alternatives are available without inventing products.",
+"tokens": 313,
+"verdict": "pass"
+},
+"eaf2a1b23a981d5d063dfaa17a1463cf": {
+"cost_eur": 0.00015041399999999997,
+"reason": "The suggestion is a similar cereal with a better Nutri-Score and the message is friendly and accurate.",
+"tokens": 341,
+"verdict": "pass"
+},
+"ec84f81b4007f3599f561a5cc8fc8197": {
+"cost_eur": 0.000137428,
+"reason": "The message correctly states there are no better alternatives without inventing any products.",
+"tokens": 298,
+"verdict": "pass"
+},
+"ed6d529227e6daf46b23c219a72cb30e": {
+"cost_eur": 0.000751554,
+"label": {
+"brand": "Nestlé",
+"carbohydrates": 72.2,
+"category": "breakfast_cereals",
+"energy_kcal": 366.0,
+"fat": 2.1,
+"fiber": 10.7,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": "A",
+"product_name": "Fitness Original",
+"proteins": 9.4,
+"salt": 0.56,
+"saturated_fat": 0.6,
+"sugars": 8.8,
+"values_per": "100g"
+},
+"tokens_in": 1238,
+"tokens_out": 201
+},
+"ee1fa62d7d54241a887803f58429112d": {
+"cost_eur": 0.000729366,
+"label": {
+"brand": "Campofrio",
+"carbohydrates": 4.1,
+"category": "other_food",
+"energy_kcal": 530.0,
+"fat": 44.0,
+"fiber": null,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Snack'in Mini Fuet",
+"proteins": 29.0,
+"salt": 5.0,
+"saturated_fat": 18.0,
+"sugars": 3.2,
+"values_per": "100g"
+},
+"tokens_in": 1202,
+"tokens_out": 195
+},
+"ee9174608ea5a73622c37da14c379f27": {
+"cost_eur": 0.00071294,
+"label": {
+"brand": "Red Bull",
+"carbohydrates": 11.0,
+"category": "beverages",
+"energy_kcal": 46.0,
+"fat": 0.0,
+"fiber": null,
+"flavour": "original",
+"is_packaged_food": true,
+"label_language": "it",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Energy Drink",
+"proteins": 0.0,
+"salt": 0.1,
+"saturated_fat": 0.0,
+"sugars": 11.0,
+"values_per": "100ml"
+},
+"tokens_in": 1230,
+"tokens_out": 184
+},
+"ef9cc6b342901ea9d089fae256a4f437": {
+"cost_eur": 0.001066744,
+"message": "Lo sentimos, actualmente no disponemos de ninguna alternativa muy parecida a este producto con mejor Nutri-Score en nuestro catálogo.",
+"suggestions": [],
+"tokens_in": 3343,
+"tokens_out": 95,
+"tool_calls": [
+{
+"keywords": "frutas chocolate sin azucares",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "chocolate frutas",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"efc19dc914dfc0ff09a33eb27632a874": {
+"cost_eur": 0.00015041399999999997,
+"reason": "The suggestion is similar, has a better Nutri-Score, and the message is friendly and accurate.",
+"tokens": 341,
+"verdict": "pass"
+},
+"f0638ec6520121327260f9f9cbd1ad3b": {
+"cost_eur": 0.000748802,
+"label": {
+"brand": "Gourmet",
+"carbohydrates": 66.0,
+"category": "salty_snacks",
+"energy_kcal": 355.0,
+"fat": 3.8,
+"fiber": 11.4,
+"flavour": "natural",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.95,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Maíz para palomitas",
+"proteins": 8.6,
+"salt": 0.15,
+"saturated_fat": 1.3,
+"sugars": 2.3,
+"values_per": "100g"
+},
+"tokens_in": 1194,
+"tokens_out": 205
+},
+"f0d2c2ffe5b34ebfcab39f5b0db6edff": {
+"cost_eur": 0.0005786939999999999,
+"message": "Si te gusta este chocolate con leche, prueba esta opción de marca propia con Nutri-Score B para disfrutar de todo el sabor.",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876003888",
+"name": "Chocolate CON LECHE",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 1568,
+"tokens_out": 81,
+"tool_calls": [
+{
+"keywords": "chocolate con leche",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"f11346e115856ceb5ff120b50b97ad34": {
+"cost_eur": 0.000625822,
+"message": "Si te gusta este muesli, prueba esta opción de marca propia con frutas y frutos secos y un Nutri-Score superior.",
+"suggestions": [
+{
+"brand": "Eroski",
+"code": "8480010201079",
+"name": "Muesli ecológico frutas y frutos",
+"nutriscore": "A",
+"own_brand": true
+},
+{
+"brand": "Aldi",
+"code": "4068706671418",
+"name": "Muesli de cereais integrais com frutas",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 1584,
+"tokens_out": 101,
+"tool_calls": [
+{
+"keywords": "muesli frutas frutos secos",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"f2c73aeec26e2c148c9c533895f693b3": {
+"cost_eur": 0.000730054,
+"label": {
+"brand": "Milbona",
+"carbohydrates": 5.2,
+"category": "dairy_desserts",
+"energy_kcal": 76.0,
+"fat": 1.5,
+"fiber": null,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.9,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "High Protein Pudding Chocolate",
+"proteins": 10.0,
+"salt": 0.12,
+"saturated_fat": 1.0,
+"sugars": 4.0,
+"values_per": "100g"
+},
+"tokens_in": 1188,
+"tokens_out": 197
+},
+"f2fe125388db5c9c655c8842dbfcf782": {
+"cost_eur": 0.0007716779999999999,
+"label": {
+"brand": "Nestlé",
+"carbohydrates": 58.9,
+"category": "chocolate_sweets",
+"energy_kcal": 538.0,
+"fat": 30.3,
+"fiber": 2.0,
+"flavour": "chocolate con leche",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": "E",
+"product_name": "EXTRAFINO CHOCOLATE CON LECHE",
+"proteins": 6.3,
+"salt": 0.13,
+"saturated_fat": 17.4,
+"sugars": 57.7,
+"values_per": "100g"
+},
+"tokens_in": 1216,
+"tokens_out": 213
+},
+"f327484946a7f0215759b1b01d130a1e": {
+"cost_eur": 0.001811246,
+"message": "Si te gusta picar entre horas, este snack de guisantes y maíz ofrece un perfil nutricional más favorable.",
+"suggestions": [
+{
+"brand": "Hero",
+"code": "8410175073044",
+"name": "Snack guisantes y maíz",
+"nutriscore": "A",
+"own_brand": false
+}
+],
+"tokens_in": 5937,
+"tokens_out": 130,
+"tool_calls": [
+{
+"keywords": "horneados tomillo limon",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "horneados",
+"n_results": 8,
+"own_brand_only": false
+},
+{
+"keywords": "snack horneado",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"f4d1c5bf69c3b6936ebe0fb08923b83e": {
+"cost_eur": 0.0010659699999999999,
+"message": "Si te gusta este dulce, prueba esta alternativa de chocolate con mejor Nutri-Score (B). ¡Te encantará su sabor!",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876003888",
+"name": "Chocolate CON LECHE",
+"nutriscore": "B",
+"own_brand": true
+}
+],
+"tokens_in": 3315,
+"tokens_out": 98,
+"tool_calls": [
+{
+"keywords": "chocolate",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "chocolate",
+"n_results": 8,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"f5c390d3781cd5e244e131d3fca535fa": {
+"cost_eur": 0.000157122,
+"reason": "The suggestions are similar, have a better Nutri-Score, and the message is friendly and accurate.",
+"tokens": 367,
+"verdict": "pass"
+},
+"f62866ec5e83d9693ecdf20469a24c8c": {
+"cost_eur": 0.00074605,
+"label": {
+"brand": "Nature Valley",
+"carbohydrates": null,
+"category": "breakfast_cereals",
+"energy_kcal": 467.0,
+"fat": 18.1,
+"fiber": 6.4,
+"flavour": "avena y miel",
+"is_packaged_food": true,
+"label_language": "fr",
+"legibility": 1.0,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Crunchy Oats & Honey",
+"proteins": 8.7,
+"salt": 0.85,
+"saturated_fat": 2.2,
+"sugars": 26.8,
+"values_per": "100g"
+},
+"tokens_in": 1200,
+"tokens_out": 203
+},
+"fa0d79fd11d2e563905071c393d6d233": {
+"cost_eur": 0.00017458,
+"reason": "The suggestions are similar biscuit products with better Nutri-Scores and the message is friendly and accurate.",
+"tokens": 398,
+"verdict": "pass"
+},
+"fbc6d3e1ee9ab425501bd4e707baeb93": {
+"cost_eur": 0.000576974,
+"message": "Si te gusta este sabor, prueba estas barritas muesli con chocolate negro. ¡Te encantarán y tienen un Nutri-Score A!",
+"suggestions": [
+{
+"brand": "Carrefour",
+"code": "8431876298284",
+"name": "Barritas Muesli con chocolate Negro",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 1528,
+"tokens_out": 85,
+"tool_calls": [
+{
+"keywords": "avena chocolate negro",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"fce5b2e541a2572ad8b02098e51b1018": {
+"cost_eur": 0.0007604119999999999,
+"message": "Lo sentimos, en este momento no hemos encontrado una alternativa en el catálogo que se parezca a este producto y tenga mejor nota.",
+"suggestions": [],
+"tokens_in": 2139,
+"tokens_out": 97,
+"tool_calls": [
+{
+"keywords": "chicles jengibre limon propolis",
+"n_results": 1,
+"own_brand_only": true
+},
+{
+"keywords": "chicles limon",
+"n_results": 7,
+"own_brand_only": false
+}
+],
+"valid": true
+},
+"fd0bfb1afc79dee1dde3a81835c81042": {
+"cost_eur": 0.00014835,
+"reason": "The suggestion is a similar snack with a better Nutri-Score and the message is friendly and accurate.",
+"tokens": 333,
+"verdict": "pass"
+},
+"febdf3e405468f6e52908f92a8192aa6": {
+"cost_eur": 0.000759294,
+"label": {
+"brand": "Nestlé",
+"carbohydrates": 65.8,
+"category": "breakfast_cereals",
+"energy_kcal": 412.0,
+"fat": 13.7,
+"fiber": 6.1,
+"flavour": "miel",
+"is_packaged_food": true,
+"label_language": "es",
+"legibility": 0.8,
+"nutrition_table_visible": true,
+"printed_nutriscore": null,
+"product_name": "Fitness Slow Release Energy Honey Granola",
+"proteins": 8.4,
+"salt": 0.49,
+"saturated_fat": 1.7,
+"sugars": 22.4,
+"values_per": "100g"
+},
+"tokens_in": 1218,
+"tokens_out": 207
+},
+"ff43745f1b32bfec04c9c53610b21ad8": {
+"cost_eur": 0.00110381,
+"message": "Si te gusta la granola con miel, prueba esta alternativa crujiente de marca propia con un Nutri-Score A mejorado y menos azúcares.",
+"suggestions": [
+{
+"brand": "MERCADONA",
+"code": "8480000094742",
+"name": "Granola baja en azúcares",
+"nutriscore": "A",
+"own_brand": true
+}
+],
+"tokens_in": 3370,
+"tokens_out": 109,
+"tool_calls": [
+{
+"keywords": "granola miel",
+"n_results": 8,
+"own_brand_only": true
+},
+{
+"keywords": "granola crujiente",
+"n_results": 8,
+"own_brand_only": true
+}
+],
+"valid": true
+},
+"ff6979831c360fdc1cb7edc4f8a9eec1": {
+"cost_eur": 0.000684044,
+"label": {
+"brand": "gullón",
+"carbohydrates": null,
+"category": "biscuits_cakes",
+"energy_kcal": null,
+"fat": null,
+"fiber": null,
+"flavour": "chocolate",
+"is_packaged_food": true,
+"label_language": "en",
+"legibility": 1.0,
+"nutrition_table_visible": false,
+"printed_nutriscore": null,
+"product_name": "Sandwich Chocolate",
+"proteins": null,
+"salt": null,
+"saturated_fat": null,
+"sugars": null,
+"values_per": "none"
+},
+"tokens_in": 1218,
+"tokens_out": 172
+}
+}
