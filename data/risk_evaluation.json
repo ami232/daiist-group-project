@@ -1,0 +1,132 @@
+{
+  "model_version": "ai4i-tree-v2",
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "split_order": "original UCI CSV row order",
+  "train": {
+    "rows": 5500,
+    "faults": 247,
+    "fault_share": 0.04490909090909091
+  },
+  "validation": {
+    "rows": 1500,
+    "faults": 31,
+    "fault_share": 0.020666666666666667
+  },
+  "validation_candidates": {
+    "raw_tree": {
+      "average_precision": 0.3617193889480146,
+      "features": [
+        "air_k",
+        "process_k",
+        "speed_rpm",
+        "torque_nm",
+        "wear_min",
+        "type_m",
+        "type_h"
+      ],
+      "max_depth": 7,
+      "min_samples_leaf": 12
+    },
+    "derived_shallow_tree": {
+      "average_precision": 0.6627046173308033,
+      "features": [
+        "air_k",
+        "process_k",
+        "speed_rpm",
+        "torque_nm",
+        "wear_min",
+        "type_m",
+        "type_h",
+        "temperature_gap_k",
+        "mechanical_power_w",
+        "torque_times_wear"
+      ],
+      "max_depth": 4,
+      "min_samples_leaf": 24
+    },
+    "derived_tree": {
+      "average_precision": 0.7392292672424767,
+      "features": [
+        "air_k",
+        "process_k",
+        "speed_rpm",
+        "torque_nm",
+        "wear_min",
+        "type_m",
+        "type_h",
+        "temperature_gap_k",
+        "mechanical_power_w",
+        "torque_times_wear"
+      ],
+      "max_depth": 7,
+      "min_samples_leaf": 12
+    }
+  },
+  "selected_candidate": "derived_tree",
+  "final_fit": {
+    "rows": 7000,
+    "faults": 278,
+    "fault_share": 0.039714285714285716
+  },
+  "holdout": {
+    "rows": 3000,
+    "faults": 61,
+    "fault_share": 0.02033333333333333,
+    "model_average_precision": 0.8144797078953864,
+    "wear_only_average_precision": 0.17405875248641214,
+    "brier_loss": 0.006178494692331367,
+    "outside_training_ranges": 1,
+    "thresholds": [
+      {
+        "threshold": 0.08,
+        "true_positives": 47,
+        "false_positives": 14,
+        "false_negatives": 14,
+        "true_negatives": 2925,
+        "precision": 0.7704918032786885,
+        "recall": 0.7704918032786885,
+        "score_at_or_above_threshold_share": 0.02033333333333333
+      },
+      {
+        "threshold": 0.15,
+        "true_positives": 47,
+        "false_positives": 14,
+        "false_negatives": 14,
+        "true_negatives": 2925,
+        "precision": 0.7704918032786885,
+        "recall": 0.7704918032786885,
+        "score_at_or_above_threshold_share": 0.02033333333333333
+      },
+      {
+        "threshold": 0.25,
+        "true_positives": 47,
+        "false_positives": 14,
+        "false_negatives": 14,
+        "true_negatives": 2925,
+        "precision": 0.7704918032786885,
+        "recall": 0.7704918032786885,
+        "score_at_or_above_threshold_share": 0.02033333333333333
+      },
+      {
+        "threshold": 0.35,
+        "true_positives": 45,
+        "false_positives": 9,
+        "false_negatives": 16,
+        "true_negatives": 2930,
+        "precision": 0.8333333333333334,
+        "recall": 0.7377049180327869,
+        "score_at_or_above_threshold_share": 0.018
+      },
+      {
+        "threshold": 0.5,
+        "true_positives": 41,
+        "false_positives": 1,
+        "false_negatives": 20,
+        "true_negatives": 2938,
+        "precision": 0.9761904761904762,
+        "recall": 0.6721311475409836,
+        "score_at_or_above_threshold_share": 0.014
+      }
+    ]
+  }
+}

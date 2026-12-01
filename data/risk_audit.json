@@ -1,0 +1,431 @@
+{
+  "model_version": "ai4i-tree-v2",
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "export_sha256": "2d4eb08db072fd5b9ba8da128494e09a83662d4537ed5147e1ae3bce6c16214d",
+  "holdout": {
+    "rows": 3000,
+    "faults": 61,
+    "fault_share": 0.02033333333333333
+  },
+  "diagnostic_score_threshold": 0.25,
+  "average_precision": {
+    "model": 0.8144797078953864,
+    "wear_only": 0.17405875248641214,
+    "sensor_rule": 0.6967863453286072
+  },
+  "matched_review_capacity": [
+    {
+      "target_review_share": 0.01,
+      "flagged_by_each_method": 30,
+      "model": {
+        "faults_caught": 30,
+        "nonfaults_flagged": 0,
+        "recall": 0.4918032786885246,
+        "cutoff_tie_fault_bounds": [
+          30,
+          30
+        ]
+      },
+      "wear_only": {
+        "faults_caught": 9,
+        "nonfaults_flagged": 21,
+        "recall": 0.14754098360655737,
+        "cutoff_tie_fault_bounds": [
+          9,
+          9
+        ]
+      },
+      "sensor_rule": {
+        "faults_caught": 27,
+        "nonfaults_flagged": 3,
+        "recall": 0.4426229508196721,
+        "cutoff_tie_fault_bounds": [
+          27,
+          29
+        ]
+      }
+    },
+    {
+      "target_review_share": 0.02,
+      "flagged_by_each_method": 60,
+      "model": {
+        "faults_caught": 47,
+        "nonfaults_flagged": 13,
+        "recall": 0.7704918032786885,
+        "cutoff_tie_fault_bounds": [
+          46,
+          47
+        ]
+      },
+      "wear_only": {
+        "faults_caught": 16,
+        "nonfaults_flagged": 44,
+        "recall": 0.26229508196721313,
+        "cutoff_tie_fault_bounds": [
+          15,
+          16
+        ]
+      },
+      "sensor_rule": {
+        "faults_caught": 41,
+        "nonfaults_flagged": 19,
+        "recall": 0.6721311475409836,
+        "cutoff_tie_fault_bounds": [
+          39,
+          41
+        ]
+      }
+    },
+    {
+      "target_review_share": 0.05,
+      "flagged_by_each_method": 150,
+      "model": {
+        "faults_caught": 54,
+        "nonfaults_flagged": 96,
+        "recall": 0.8852459016393442,
+        "cutoff_tie_fault_bounds": [
+          51,
+          54
+        ]
+      },
+      "wear_only": {
+        "faults_caught": 31,
+        "nonfaults_flagged": 119,
+        "recall": 0.5081967213114754,
+        "cutoff_tie_fault_bounds": [
+          31,
+          31
+        ]
+      },
+      "sensor_rule": {
+        "faults_caught": 50,
+        "nonfaults_flagged": 100,
+        "recall": 0.819672131147541,
+        "cutoff_tie_fault_bounds": [
+          50,
+          50
+        ]
+      }
+    }
+  ],
+  "paired_average_precision_intervals": {
+    "block_rows": 100,
+    "replicates_used": 1000,
+    "central_95_percent": {
+      "model_ap": [
+        0.7262206220358783,
+        0.8876980713682064
+      ],
+      "wear_ap": [
+        0.12803247267534626,
+        0.24911978414531585
+      ],
+      "paired_ap_difference": [
+        0.49661340427408934,
+        0.7234503550326398
+      ],
+      "sensor_rule_ap": [
+        0.6182415057060504,
+        0.7807795601072052
+      ],
+      "model_minus_sensor_rule_ap": [
+        0.04179730126836743,
+        0.19990956958300887
+      ]
+    }
+  },
+  "by_reported_failure_mode": {
+    "categories_can_overlap": true,
+    "labeled_faults_with_multiple_modes": 5,
+    "categories": {
+      "TWF": {
+        "description": "tool wear",
+        "labeled_faults": 15,
+        "caught_by_score_threshold": 3,
+        "missed_by_score_threshold": 12,
+        "mode_flag_without_machine_failure_label": 0
+      },
+      "HDF": {
+        "description": "heat dissipation",
+        "labeled_faults": 0,
+        "caught_by_score_threshold": 0,
+        "missed_by_score_threshold": 0,
+        "mode_flag_without_machine_failure_label": 0
+      },
+      "PWF": {
+        "description": "power",
+        "labeled_faults": 19,
+        "caught_by_score_threshold": 19,
+        "missed_by_score_threshold": 0,
+        "mode_flag_without_machine_failure_label": 0
+      },
+      "OSF": {
+        "description": "overstrain",
+        "labeled_faults": 30,
+        "caught_by_score_threshold": 30,
+        "missed_by_score_threshold": 0,
+        "mode_flag_without_machine_failure_label": 0
+      },
+      "RNF": {
+        "description": "random",
+        "labeled_faults": 0,
+        "caught_by_score_threshold": 0,
+        "missed_by_score_threshold": 0,
+        "mode_flag_without_machine_failure_label": 2
+      },
+      "no_mode_flag": {
+        "labeled_faults": 2,
+        "caught_by_score_threshold": 0,
+        "missed_by_score_threshold": 2
+      }
+    }
+  },
+  "earlier_expanding_window_replay": {
+    "windows": [
+      {
+        "training_rows": 3000,
+        "rows": 1000,
+        "faults": 27,
+        "fault_share": 0.027,
+        "threshold": 0.25,
+        "true_positives": 16,
+        "false_positives": 14,
+        "false_negatives": 11,
+        "true_negatives": 959,
+        "precision": 0.5333333333333333,
+        "recall": 0.5925925925925926,
+        "score_at_or_above_threshold_share": 0.03
+      },
+      {
+        "training_rows": 4000,
+        "rows": 1000,
+        "faults": 134,
+        "fault_share": 0.134,
+        "threshold": 0.25,
+        "true_positives": 106,
+        "false_positives": 73,
+        "false_negatives": 28,
+        "true_negatives": 793,
+        "precision": 0.5921787709497207,
+        "recall": 0.7910447761194029,
+        "score_at_or_above_threshold_share": 0.179
+      },
+      {
+        "training_rows": 5000,
+        "rows": 1000,
+        "faults": 20,
+        "fault_share": 0.02,
+        "threshold": 0.25,
+        "true_positives": 15,
+        "false_positives": 11,
+        "false_negatives": 5,
+        "true_negatives": 969,
+        "precision": 0.5769230769230769,
+        "recall": 0.75,
+        "score_at_or_above_threshold_share": 0.026
+      },
+      {
+        "training_rows": 6000,
+        "rows": 1000,
+        "faults": 23,
+        "fault_share": 0.023,
+        "threshold": 0.25,
+        "true_positives": 16,
+        "false_positives": 1,
+        "false_negatives": 7,
+        "true_negatives": 976,
+        "precision": 0.9411764705882353,
+        "recall": 0.6956521739130435,
+        "score_at_or_above_threshold_share": 0.017
+      }
+    ],
+    "by_reported_failure_mode": {
+      "categories_can_overlap": true,
+      "labeled_faults_with_multiple_modes": 16,
+      "categories": {
+        "TWF": {
+          "description": "tool wear",
+          "labeled_faults": 20,
+          "caught_by_score_threshold": 4,
+          "missed_by_score_threshold": 16,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "HDF": {
+          "description": "heat dissipation",
+          "labeled_faults": 115,
+          "caught_by_score_threshold": 87,
+          "missed_by_score_threshold": 28,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "PWF": {
+          "description": "power",
+          "labeled_faults": 42,
+          "caught_by_score_threshold": 42,
+          "missed_by_score_threshold": 0,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "OSF": {
+          "description": "overstrain",
+          "labeled_faults": 38,
+          "caught_by_score_threshold": 36,
+          "missed_by_score_threshold": 2,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "RNF": {
+          "description": "random",
+          "labeled_faults": 1,
+          "caught_by_score_threshold": 0,
+          "missed_by_score_threshold": 1,
+          "mode_flag_without_machine_failure_label": 11
+        },
+        "no_mode_flag": {
+          "labeled_faults": 5,
+          "caught_by_score_threshold": 0,
+          "missed_by_score_threshold": 5
+        }
+      }
+    }
+  },
+  "experimental_wear_override": {
+    "wear_minutes_at_or_above": 200,
+    "additional_reviews": 178,
+    "additional_faults_caught": 13,
+    "additional_nonfaults_flagged": 165,
+    "by_reported_failure_mode": {
+      "categories_can_overlap": true,
+      "labeled_faults_with_multiple_modes": 5,
+      "categories": {
+        "TWF": {
+          "description": "tool wear",
+          "labeled_faults": 15,
+          "caught_by_score_threshold": 15,
+          "missed_by_score_threshold": 0,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "HDF": {
+          "description": "heat dissipation",
+          "labeled_faults": 0,
+          "caught_by_score_threshold": 0,
+          "missed_by_score_threshold": 0,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "PWF": {
+          "description": "power",
+          "labeled_faults": 19,
+          "caught_by_score_threshold": 19,
+          "missed_by_score_threshold": 0,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "OSF": {
+          "description": "overstrain",
+          "labeled_faults": 30,
+          "caught_by_score_threshold": 30,
+          "missed_by_score_threshold": 0,
+          "mode_flag_without_machine_failure_label": 0
+        },
+        "RNF": {
+          "description": "random",
+          "labeled_faults": 0,
+          "caught_by_score_threshold": 0,
+          "missed_by_score_threshold": 0,
+          "mode_flag_without_machine_failure_label": 2
+        },
+        "no_mode_flag": {
+          "labeled_faults": 2,
+          "caught_by_score_threshold": 1,
+          "missed_by_score_threshold": 1
+        }
+      }
+    }
+  },
+  "by_product_variant": {
+    "H": {
+      "rows": 313,
+      "faults": 0,
+      "fault_share": 0.0,
+      "threshold": 0.25,
+      "true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "true_negatives": 312,
+      "precision": 0.0,
+      "recall": null,
+      "score_at_or_above_threshold_share": 0.003194888178913738
+    },
+    "L": {
+      "rows": 1797,
+      "faults": 48,
+      "fault_share": 0.02671118530884808,
+      "threshold": 0.25,
+      "true_positives": 37,
+      "false_positives": 4,
+      "false_negatives": 11,
+      "true_negatives": 1745,
+      "precision": 0.9024390243902439,
+      "recall": 0.7708333333333334,
+      "score_at_or_above_threshold_share": 0.022815804117974403
+    },
+    "M": {
+      "rows": 890,
+      "faults": 13,
+      "fault_share": 0.014606741573033709,
+      "threshold": 0.25,
+      "true_positives": 10,
+      "false_positives": 9,
+      "false_negatives": 3,
+      "true_negatives": 868,
+      "precision": 0.5263157894736842,
+      "recall": 0.7692307692307693,
+      "score_at_or_above_threshold_share": 0.021348314606741574
+    }
+  },
+  "by_holdout_period": [
+    {
+      "slice": 1,
+      "rows": 1000,
+      "faults": 22,
+      "fault_share": 0.022,
+      "threshold": 0.25,
+      "true_positives": 18,
+      "false_positives": 0,
+      "false_negatives": 4,
+      "true_negatives": 978,
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "score_at_or_above_threshold_share": 0.018
+    },
+    {
+      "slice": 2,
+      "rows": 1000,
+      "faults": 17,
+      "fault_share": 0.017,
+      "threshold": 0.25,
+      "true_positives": 12,
+      "false_positives": 4,
+      "false_negatives": 5,
+      "true_negatives": 979,
+      "precision": 0.75,
+      "recall": 0.7058823529411765,
+      "score_at_or_above_threshold_share": 0.016
+    },
+    {
+      "slice": 3,
+      "rows": 1000,
+      "faults": 22,
+      "fault_share": 0.022,
+      "threshold": 0.25,
+      "true_positives": 17,
+      "false_positives": 10,
+      "false_negatives": 5,
+      "true_negatives": 968,
+      "precision": 0.6296296296296297,
+      "recall": 0.7727272727272727,
+      "score_at_or_above_threshold_share": 0.027
+    }
+  ],
+  "outside_training_range": {
+    "readings": 1,
+    "faults": 1,
+    "additional_reviews_if_all_outside_are_reviewed": 0
+  }
+}
