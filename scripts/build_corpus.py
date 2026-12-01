@@ -14,7 +14,12 @@ The corpus has three parts (data/corpus/sources.csv lists every document):
   at most 4,000 words per report, so no single report dominates.
 
 All of these are works of the US federal government and therefore in the public domain (17 U.S.C. 105).
-Military sites block most cloud servers, which is why the fact sheets are downloaded on your own computer.
+
+af.mil and navy.mil refuse scripts (HTTP 403), even from a home connection. The fact sheets in
+data/corpus/ were therefore read in a real browser (the article text from "Mission" to "Point of
+Contact", photo captions removed: the same extraction as fact_sheet_text() below) on 1 Dec 2026 and
+saved; this script skips sheets already saved unless run with --refetch. Five sheets (F-22, KC-10,
+KC-135, P-3C, F/A-18) could not be read before the deadline; those types are covered by the CRS reports.
 """
 
 import csv
@@ -129,6 +134,8 @@ def main() -> None:
     rows = read_sources()
     failed = []
     for doc_id, aircraft, publisher, title, url in FACT_SHEETS:
+        if (CORPUS / f"{doc_id}.txt").is_file() and "--refetch" not in sys.argv:
+            continue  # already saved
         try:
             page = fetch(url)
         except Exception as error:  # noqa: BLE001
