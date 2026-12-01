@@ -287,7 +287,9 @@ def on_refresh():
         drift_table = monitor.drift(reference, monitor.live_features(logs))
     else:
         drift_table = monitor.drift(reference, reference.head(0)) if reference is not None else None
-    return alert_text, monitor.summary(logs), monitor.quality(logs), drift_table, monitor.recent(logs)
+    # Use per-request granularity when few logs, hourly when enough
+    freq = None if len(logs) < 20 else "h"
+    return alert_text, monitor.summary(logs), monitor.quality(logs, freq=freq), drift_table, monitor.recent(logs)
 
 
 # --- Custom CSS (Vauban dark military theme) ---------------------------------
@@ -773,8 +775,9 @@ with gr.Blocks(title=TITLE) as demo:
         refresh = gr.Button("Refresh", variant="secondary")
         alert_box = gr.Markdown(elem_id="alert-box")
         summary_table = gr.Dataframe(label="Summary", interactive=False)
-        quality_plot = gr.LinePlot(
+        quality_plot = gr.BarPlot(
             x="time", y="value", color="signal",
+            x_title="Request time", y_title="Value",
             label="Quality over time", height=300
         )
         drift_table = gr.Dataframe(

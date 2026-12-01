@@ -103,15 +103,34 @@ def live_features(logs: pd.DataFrame) -> pd.DataFrame:
     return logs[columns].tail(WINDOW).rename(columns=lambda c: c[2:])
 
 
-def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
-    """Quality signals per period, in long format (time, signal, value) for a line plot."""
+def quality(logs: pd.DataFrame, freq: str | None = "h") -> pd.DataFrame:
+    """Quality signals per period, in long format (time, signal, value) for a line plot.
+
+    With freq=None, each request is one data point (useful with few logs).
+    """
     if logs.empty:
         return pd.DataFrame(columns=["time", "signal", "value"])
     df = logs.set_index("timestamp")
     rated = df["feedback"].dropna().astype(float)
+
+    if freq is None:
+        # Per-request: each request as its own data point
+        rows = []
+        for _, row in df.iterrows():
+            t = row.name.strftime("%H:%M:%S")
+            rows.append({"time": t, "signal": "sent to review", "value": float(row["review"])})
+            if "f_confidence" in row and pd.notna(row.get("f_confidence")):
+                rows.append({"time": t, "signal": "detector confidence", "value": float(row["f_confidence"])})
+            if pd.notna(row.get("feedback")):
+                rows.append({"time": t, "signal": "thumbs down", "value": 1.0 if float(row["feedback"]) < 0 else 0.0})
+            status = _status(row.get("outputs"))
+            if status == "out_of_scope":
+                rows.append({"time": t, "signal": "refused (out of scope)", "value": 1.0})
+        return pd.DataFrame(rows).dropna()
+
     signals = pd.DataFrame({
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
-        "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
+        "share \U0001f44e (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
     if "f_confidence" in df:
         signals["mean detector confidence"] = df["f_confidence"].resample(freq).mean()
