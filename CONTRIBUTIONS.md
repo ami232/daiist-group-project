@@ -6,12 +6,12 @@
 
 | First name | GitHub username | Main areas |
 |---|---|---|
-|Ainhoa |Ainhoa-Olaechea | Business case and decision |
+|Ainhoa | Ainhoa-Olaechea | Business case and decision |
 | Jaime | user28273828292388 | Image dataset, Component A (Gemini vision classifier), review rule, evaluation cases |
 | Marcela | mthieu2022-sys | Integration and deployment (app, Render, keys, check.py) |
 | Maria | mariaroman04 | Component B (agentic LLM), synthetic policy, LLM judge and human labels |
 | Javier | JavierComin | Monitoring: drift check, alert thresholds, quality signal |
-| | | |
+| Ignacio | ignaciofierrob | End-to-end evaluation: correctness measure, baseline comparison, failures |
 
 ## Log
 
@@ -50,4 +50,8 @@
 | 2026-12-01 | Javier | Added false-alarm and detection simulations to monitor.py and main.py drift-demo, with Claude's help |
 | 2026-12-01 | Javier | Chose the drift alert (PSI above 0.25 and 3 times the chance PSI, over 100 requests, at least 50) and the 👎 alert (40% of at least 20 rated) from those simulations |
 | 2026-12-01 | Javier | Wrote the Operations part of REPORT.md and condition 5 of the Decision, with Claude's help |
+| 2026-12-01 | Nacho | Defined what a correct end-to-end outcome is and wrote 'is_correct', the baseline comparison and the failure causes in 'evaluate.py', with Claude's help |
+| 2026-12-01 | Nacho | Ran 'main.py evaluate' on the 38 cases (eval/results.csv, eval/baseline_comparison.csv): 33 of 38 correct against the baseline, 5 failures grouped by cause |
+| 2026-12-01 | Nacho | Wrote the cases, baseline-comparison and Failures parts of REPORT.md |
+| 2026-12-01 | Nacho | Checked that 'main.py evaluate' reproduces the committed results on a clean copy of the repo from the cache, with no API key |
 | | | |
