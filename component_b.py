@@ -139,7 +139,7 @@ def generate(body: dict, model: str | None = None, retries: int = 4) -> dict:
         r = httpx.post(url, json=body, headers={"x-goog-api-key": key}, timeout=60)
         if r.status_code == 200:
             return r.json()
-        last = f"{r.status_code}: {r.text[:200]}"
+        last = f"{r.status_code}: {r.text[:1500]}"  # a 429 says in its body if the limit is per minute or per day
         if r.status_code in (429, 500, 503):
             time.sleep(2 ** attempt * 2)
             continue

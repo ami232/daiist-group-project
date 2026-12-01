@@ -42,4 +42,7 @@
 | 2026-12-01 | Maria | Connected B to pipeline.py; confidence below 0.6 sends the case to a person (agreed with Jaime and Ainhoa) |
 | 2026-12-01 | Maria | Built the LLM judge and the judge-vs-human agreement computation (judge.py) |
 | 2026-12-01 | Maria | Tested B with the real Gemini API on a Dusty, an Electrical-damage and a low-confidence case |
+| 2026-12-01 | Maria | Ran the end-to-end evaluation with the real Component B (eval/results.csv); the Component A and B caches (cache/) were filled in that run |
+| 2026-12-01 | Maria | Labelled the 38 replies by hand (eval/human_labels.csv: 35 pass, 3 fail) and measured the agreement with the LLM judge: raw agreement 0.92, kappa 0.00 |
+| 2026-12-01 | Maria | Fixed the judge after the free tier's quota stopped it: other model than B, one call per distinct prompt, verdicts saved as they arrive |
 | | | |
