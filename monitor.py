@@ -126,7 +126,7 @@ def quality(logs: pd.DataFrame) -> pd.DataFrame:
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     rated = df["feedback"].dropna()
     if len(rated):
-        thumbs = roll(rated.astype(float) < 0).rename("value").reset_index(names="time")
+        thumbs = roll(rated.astype(float) < 0).rename("value").rename_axis("time").reset_index()
         long = pd.concat([long, thumbs.assign(signal="share 👎 (of rated)")], ignore_index=True)
     return long.dropna()
 
