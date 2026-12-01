@@ -37,11 +37,11 @@ c27 review   review             0.855 careful   False
 ## 3. LLM judge (gemini-3.5-flash-lite)
 Judge passes 82% of 34 answers (verdict ok 88%, faithful 91%, no made-up facts 94%)
 
-Judge vs our labels on 34 answers: agreement 88%, Cohen's kappa 0.53
+Judge vs our labels on 34 answers: agreement 94%, Cohen's kappa 0.77
   we pass 88% of answers, the judge passes 82%
 
 ## 4. Cost and latency per request (component A is local and free; all tokens are component B)
 Tokens: mean 1810; cost: mean EUR 0.00090 (over the 34 cases)
-Latency on 5 live requests: component A median 0.04 s; whole request median 2.0 s, max 3.1 s
+Latency on 5 live requests: component A median 0.04 s; whole request median 1.8 s, max 3.1 s
 At 200 requests/day: EUR 5.39 per month
 Review rate on normal cases 7% -> about 14 cases/day sent to a person
