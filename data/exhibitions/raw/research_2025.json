@@ -1,0 +1,1988 @@
+{
+ "period": "Exhibitions opened 2025-01-01 to 2025-12-31 (Museo del Prado, Madrid)",
+ "exhibitions": [
+  {
+   "id": "el-greco-santo-domingo-el-antiguo",
+   "title_es": "El Greco. Santo Domingo el Antiguo",
+   "title_en": "El Greco. Santo Domingo el Antiguo",
+   "start_date": "2025-02-18",
+   "end_date": "2025-06-15",
+   "planned_end_date": "2025-06-15",
+   "extended": false,
+   "building": "Villanueva",
+   "room": "Galería Central",
+   "format": "medium",
+   "curators": [
+    "Leticia Ruiz"
+   ],
+   "description": "Reunited, for the first time since the ensemble was dispersed in 1830, eight of the nine canvases El Greco painted in 1577-1579 for the high altar and two side altars of the Cistercian convent church of Santo Domingo el Antiguo in Toledo, his first major Spanish commission. The centrepiece was the Assumption of the Virgin, back from the Art Institute of Chicago for the first time in over a century. Shown as a focused display in the Galería Central rather than in the temporary-exhibition rooms.",
+   "themes": [
+    "altarpiece reconstruction",
+    "Toledo",
+    "El Greco",
+    "religious commission"
+   ],
+   "main_artists": [
+    "El Greco"
+   ],
+   "schools": [
+    "Spanish",
+    "Greek/Venetian-trained"
+   ],
+   "period_start_year": 1577,
+   "period_end_year": 1579,
+   "genres": [
+    "religious"
+   ],
+   "n_works_total": 8,
+   "n_paintings": 8,
+   "n_prado_works": 2,
+   "lenders": [
+    "Art Institute of Chicago",
+    "Monasterio de Santo Domingo el Antiguo (Toledo)",
+    "Colección Fundación Botín",
+    "Private collection"
+   ],
+   "sponsors": [
+    "Fundación Amigos del Museo del Prado"
+   ],
+   "works": [
+    {
+     "title": "La Asunción de la Virgen",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Art Institute of Chicago",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Trinidad",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000824"
+    },
+    {
+     "title": "San Benito",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000817"
+    },
+    {
+     "title": "San Juan Bautista",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Monasterio de Santo Domingo el Antiguo, Toledo",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Juan Evangelista",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Monasterio de Santo Domingo el Antiguo, Toledo",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Resurrección",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Monasterio de Santo Domingo el Antiguo, Toledo",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Adoración de los pastores",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Colección Fundación Botín",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Santa Faz",
+     "artist": "El Greco",
+     "date": "1577-79",
+     "owner": "Private collection",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Displayed in the permanent-collection Galería Central, so seen with the general museum ticket (no separate exhibition ticket reported).",
+   "sources": [
+    "https://www.eldebate.com/cultura/arte/20250116/museo-prado-presenta-programa-exposiciones-2025-sorpresa-incluida_261511.html",
+    "https://www.hoyesarte.com/evento/2025/02/el-greco-santo-domingo-el-antiguo-cuando-un-greco-recien-llegado-asombro-a-sus-coetaneos/",
+    "https://www.infobae.com/america/agencias/2025/02/17/el-prado-reune-obras-que-el-greco-pinto-para-el-monasterio-de-santo-domingo-el-antiguo-toledo-tras-195-anos-separadas/",
+    "https://www.lacerca.com/noticias/toledo/santo-domingo-antiguo-ocho-cuadros-greco-museo-prado-773401-1.html",
+    "https://enfilade18thc.com/2025/01/21/exhibitions-at-the-prado-in-2025/",
+    "https://masdearte.com/el-greco-verones-mengs-o-juan-munoz-exposiciones-2025-en-el-museo-del-prado/"
+   ],
+   "notes": "Which eight of the nine works were shown is not fully consistent across sources: Hoyesarte/La Cerca say the absent ninth canvas is San Bernardo (Hermitage, St Petersburg) and list La Santa Faz (private collection, sold 1964) among the holdings; Infobae's list of eight includes San Bernardo and omits La Santa Faz. The works list above follows the 'San Bernardo absent' version (most consistent with the Hermitage loan being unlikely in 2025) - verify. No numeric visitor figure found; La Cerca (3 Jul 2025) says only that the works were 'visitadas por cientos de miles de personas' in the Galería Central (which every collection visitor passes through). After closing, the monastery's canvases returned to Toledo (presentation 'Los Grecos de Santo Domingo vuelven a casa', July 2025)."
+  },
+  {
+   "id": "jose-de-madrazo-cambio-de-forma",
+   "title_es": "Cambio de forma. Mito y metamorfosis en los dibujos romanos de José de Madrazo",
+   "title_en": "Changing Form. Myth and Metamorphosis in José de Madrazo's Roman Drawings",
+   "start_date": "2025-03-10",
+   "end_date": "2025-06-22",
+   "planned_end_date": "2025-06-22",
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 60",
+   "format": "works_on_paper",
+   "curators": [],
+   "description": "Small drawings display in Room 60 devoted to the drawings José de Madrazo (1781-1859), later the Prado's first artist-director, made during his Roman years, when he coincided with the exiled court of Charles IV. It focused on mythological transformation themes, in dialogue with the tradition of Raphael and Mengs, and included the portrait of Josefa Tudó with her children as Aphrodite, Eros and Anteros adoring a bust of Godoy. Second in a sequence of Madrazo drawing shows drawn from the Daza-Madrazo holdings acquired in 2006 (after 'Juramentos de papel', 2024-25).",
+   "themes": [
+    "drawings",
+    "mythology",
+    "Neoclassicism",
+    "Rome",
+    "Madrazo"
+   ],
+   "main_artists": [
+    "José de Madrazo"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1803,
+   "period_end_year": 1818,
+   "genres": [
+    "drawing",
+    "mythology",
+    "portrait"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Retrato de Josefa Tudó con sus hijos como Afrodita, Eros y Anteros adorando un busto de Manuel Godoy",
+     "artist": "José de Madrazo",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Collection room display; general admission.",
+   "sources": [
+    "https://www.eldiariodemadrid.es/articulo/cultura/exposicion-madrazo-prado-madrid/20250310161534093401.html"
+   ],
+   "notes": "Only one press source with full details was found; a Prado press note of 2 April 2025 (seen only as a search snippet) called it recently opened. Period span is approximate (Madrazo was in Rome c.1803-1818). Number of works not reported."
+  },
+  {
+   "id": "rubens-martirio-de-san-andres",
+   "title_es": "El martirio de San Andrés, de Rubens",
+   "title_en": "The Martyrdom of Saint Andrew, by Rubens",
+   "start_date": "2025-03-03",
+   "end_date": "2026-06-30",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 16B",
+   "format": "single_work",
+   "curators": [],
+   "description": "Long-term temporary display of Rubens's late altarpiece The Martyrdom of Saint Andrew (1639), lent by the Fundación Carlos de Amberes while its Madrid headquarters (the former chapel of the Hospital de San Andrés de los Flamencos, for whose high altar it was painted) is renovated. Shown in its original frame among the Prado's Rubens holdings.",
+   "themes": [
+    "loan",
+    "Rubens",
+    "martyrdom",
+    "altarpiece"
+   ],
+   "main_artists": [
+    "Peter Paul Rubens"
+   ],
+   "schools": [
+    "Flemish"
+   ],
+   "period_start_year": 1639,
+   "period_end_year": 1639,
+   "genres": [
+    "religious"
+   ],
+   "n_works_total": 1,
+   "n_paintings": 1,
+   "n_prado_works": 0,
+   "lenders": [
+    "Fundación Carlos de Amberes"
+   ],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "El martirio de San Andrés",
+     "artist": "Peter Paul Rubens",
+     "date": "1639",
+     "owner": "Fundación Carlos de Amberes, Madrid",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Shown in a collection room; general admission.",
+   "sources": [
+    "https://guiadelocio.es/madrid/?p=39214",
+    "https://www.boe.es/boe/dias/2025/01/21/pdfs/BOE-A-2025-986.pdf",
+    "https://www.museodelprado.es/en/whats-on/new/the-museo-del-prado-enriches-its-rubens/b658752e-f39f-f8a5-a2c0-68b2338f5b4a"
+   ],
+   "notes": "Dates conflict: the State-guarantee order (BOE, Jan 2025) covers 1 Feb 2025-31 Jan 2026; Guía del Ocio and the Prado exhibition finder (snippet) give 3 Mar 2025-30 Jun 2026; the Fundación said it would return in summer 2026. Still listed in the Prado's weekly agenda for 6-12 April 2026. End date taken as 30 Jun 2026 (planned, not confirmed). Museodelprado.es URL cited from search snippet only (not fetched)."
+  },
+  {
+   "id": "reencuentro-cinco-anos-despues",
+   "title_es": "Reencuentro, cinco años después",
+   "title_en": "Reunited, Five Years Later",
+   "start_date": "2025-06-05",
+   "end_date": "2025-07-06",
+   "planned_end_date": "2025-07-06",
+   "extended": null,
+   "building": "Villanueva",
+   "room": null,
+   "format": "collection_display",
+   "curators": [],
+   "description": "Commemorative installation marking five years since the Prado reopened on 6 June 2020, after the Covid-19 closure, with the 'Reencuentro' hang of about 235 masterpieces in 18 rooms around the Galería Central. It brought some highlights together again, notably Rubens's and Goya's Saturn paintings sharing a room as they did in 2020, plus a screen in the vestibule and an online microsite recalling the 2020 hang.",
+   "themes": [
+    "museum history",
+    "Covid-19 reopening",
+    "anniversary",
+    "collection highlights"
+   ],
+   "main_artists": [
+    "Peter Paul Rubens",
+    "Francisco de Goya"
+   ],
+   "schools": [
+    "Flemish",
+    "Spanish"
+   ],
+   "period_start_year": null,
+   "period_end_year": null,
+   "genres": [
+    "mythology"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Saturno",
+     "artist": "Peter Paul Rubens",
+     "date": "1636-38",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001678"
+    },
+    {
+     "title": "Saturno devorando a un hijo",
+     "artist": "Francisco de Goya",
+     "date": "1820-23",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000763"
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Collection display; general admission.",
+   "sources": [
+    "https://www.65ymas.com/ocio/exposicion-reencuentro-regresa-museo-prado-covid_71555_102.html",
+    "https://www.museodelprado.es/actualidad/noticia/el-museo-del-prado-rememora-reencuentro-su-gran/5f3dc772-2ca1-6ff8-a4a3-bfd8ec620806"
+   ],
+   "notes": "Dates 5 Jun-6 Jul 2025 from the Prado press release (search snippet) and 65ymas (14 Jun 2025, 'hasta el 6 de julio'). A search-engine summary of the Prado exhibition-finder page gave 6 May-7 Jun 2025; treated as unreliable. Prado catalogue numbers matched from a Wikidata-derived catalogue by title/size. Museodelprado.es URL cited from search snippet only."
+  },
+  {
+   "id": "paolo-veronese-1528-1588",
+   "title_es": "Paolo Veronese (1528-1588)",
+   "title_en": "Paolo Veronese (1528-1588)",
+   "start_date": "2025-05-27",
+   "end_date": "2025-09-21",
+   "planned_end_date": "2025-09-21",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Salas A y B",
+   "format": "major",
+   "curators": [
+    "Miguel Falomir",
+    "Enrico Maria dal Pozzolo"
+   ],
+   "description": "First major monographic exhibition on Veronese in Spain and the close of the Prado's decades-long Venetian Renaissance cycle (Bassano 2001, Titian 2003, Tintoretto 2007, Lotto 2018). Six sections traced his Veronese training, his theatrical and architectural staging (the great Feasts), his workshop and creative process, allegory and mythology, the darker late works, and his heirs and admirers (El Greco, the Carracci, Rubens). It combined the Prado's strong Veronese holdings with loans from the Louvre, the Met, the National Gallery London, the Uffizi, the KHM Vienna and others.",
+   "themes": [
+    "Venetian Renaissance",
+    "monographic",
+    "workshop practice",
+    "mythology",
+    "allegory",
+    "legacy"
+   ],
+   "main_artists": [
+    "Paolo Veronese",
+    "Titian",
+    "Jacopo Tintoretto",
+    "El Greco",
+    "Annibale Carracci",
+    "Peter Paul Rubens",
+    "Raphael",
+    "Parmigianino"
+   ],
+   "schools": [
+    "Italian",
+    "Venetian",
+    "Spanish",
+    "Flemish"
+   ],
+   "period_start_year": 1517,
+   "period_end_year": 1652,
+   "genres": [
+    "religious",
+    "mythology",
+    "portrait",
+    "drawing",
+    "decorative arts"
+   ],
+   "n_works_total": 103,
+   "n_paintings": 71,
+   "n_prado_works": 26,
+   "lenders": [
+    "Musée du Louvre",
+    "The Metropolitan Museum of Art",
+    "The National Gallery, London",
+    "Gallerie degli Uffizi",
+    "Kunsthistorisches Museum, Vienna",
+    "Staatliche Kunstsammlungen Dresden",
+    "Galleria Borghese",
+    "National Gallery of Art, Washington",
+    "J. Paul Getty Museum",
+    "Rijksmuseum",
+    "Albertina",
+    "Gallerie dell'Accademia, Venice",
+    "Palazzo Ducale, Venice",
+    "Musei Reali di Torino",
+    "Musei Civici di Padova",
+    "Museo di Castelvecchio",
+    "Musei Vaticani",
+    "Pinacoteca di Brera",
+    "Biblioteca Nacional de España",
+    "Patrimonio Nacional",
+    "Victoria and Albert Museum",
+    "Museo Nacional de Artes Decorativas",
+    "Museo Lázaro Galdiano",
+    "Real Academia de Bellas Artes de San Fernando",
+    "others (see works)"
+   ],
+   "sponsors": [
+    "Fundación AXA"
+   ],
+   "works": [
+    {
+     "title": "Gian Matteo Giberti",
+     "artist": "Bernardino India",
+     "date": "1550-90",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P003259"
+    },
+    {
+     "title": "Valerio Belli",
+     "artist": "Rafael",
+     "date": "h. 1517-20",
+     "owner": "Colección Abelló",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Sagrada Familia, conocida como La Perla",
+     "artist": "Rafael",
+     "date": "h. 1518",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000301"
+    },
+    {
+     "title": "La Virgen y el Niño con santa Isabel, san Juan Bautista niño y santa Catalina",
+     "artist": "Paolo Veronese",
+     "date": "h. 1560",
+     "owner": "San Diego, Putnam Foundation, Timken Museum of Art, inv. 1956:001",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Sagrada Familia con Santos",
+     "artist": "Atribuido a Battista Angolo del Moro (grab.), a partir de Parmigianino",
+     "date": "1524-75",
+     "owner": "Ámsterdam, Rijksmuseum, RP-P-2002-206",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Virgen con el Niño, san Pedro y una santa mártir",
+     "artist": "Paolo Veronese",
+     "date": "1555",
+     "owner": "Vicenza, Museo Civico di Palazzo Chiericati, A 77",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Camilla Gonzaga, condesa de San Segundo, y sus hijos",
+     "artist": "Parmigianino y taller",
+     "date": "1535-37",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000280"
+    },
+    {
+     "title": "Retrato de mujer con un niño y un perro",
+     "artist": "Paolo Veronese",
+     "date": "h. 1546-48",
+     "owner": "París, Musée du Louvre, Département des Peintures",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Lamentación sobre Cristo muerto",
+     "artist": "Paolo Veronese",
+     "date": "1546-49",
+     "owner": "Verona, Museo di Castelvecchio",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La conversión de María Magdalena",
+     "artist": "Paolo Veronese",
+     "date": "h. 1548",
+     "owner": "Londres, The National Gallery, Wynn Ellis Bequest, 1876",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La unción de David",
+     "artist": "Paolo Veronese",
+     "date": "h. 1550",
+     "owner": "Viena, Kunsthistorisches Museum, Gemäldegalerie",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La basílica de Vicenza, en I quattro libri dell’architettura, Venecia, Dominico de’ Franceschi, h. 1549], libro III, p. 42v",
+     "artist": "Andrea Palladio",
+     "date": "1570",
+     "owner": "Madrid, Museo Nacional del Prado, Biblioteca, Cerv/618",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La basílica de Majencio",
+     "artist": "Andrea Palladio",
+     "date": "1540-50",
+     "owner": "Londres, RIBA Collections",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato de hombre",
+     "artist": "Paolo Veronese",
+     "date": "h. 1555",
+     "owner": "Budapest, Szépművészeti Múzeum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La tentación de san Antonio",
+     "artist": "Paolo Veronese",
+     "date": "1552-53",
+     "owner": "Caen, Musée des Beaux-Arts de Caen, inv. 6",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El martirio de santa Justina",
+     "artist": "Paolo Veronese",
+     "date": "1556",
+     "owner": "Padua, Musei Civici di Padova, Museo d’Arte Medioevale e Moderna, inv. 466",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Virgen con el Niño, los santos Juan Bautista y Luis de Tolosa y los donantes Giovanni Bevilacqua Lazise y Lucrezia Malaspina (modello para la Pala Bevilacqua-Lazise)",
+     "artist": "Paolo Veronese",
+     "date": "h. 1546-48",
+     "owner": "Chatsworth, The Devonshire Collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Virgen con el Niño, los santos Juan Bautista y Luis de Tolosa y los donantes Giovanni Bevilacqua Lazise y Lucrezia Malaspina (modello para la Pala Bevilacqua-Lazise)",
+     "artist": "Paolo Veronese",
+     "date": "h. 1546-48",
+     "owner": "Florencia, Gallerie degli Uffizi",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Virgen con el Niño, los santos Juan Bautista y Luis de Tolosa y los donantes Giovanni Bevilacqua Lazise y Lucrezia Malaspina (Pala Bevilacqua-Lazise)",
+     "artist": "Paolo Veronese",
+     "date": "h. 1546-48",
+     "owner": "Verona, Museo di Castelvecchio",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La resurrección de la hija de Jairo",
+     "artist": "Paolo Veronese",
+     "date": "h. 1546",
+     "owner": "París, Musée du Louvre, Département des Peintures",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Estudios para El martirio de san Jorge",
+     "artist": "Paolo Veronese",
+     "date": "1563",
+     "owner": "Los Ángeles, The J. Paul Getty Museum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Lucas Evangelista sentado en un paisaje y otros estudios Paolo Veronese",
+     "artist": "Paolo Veronese",
+     "date": "1580-81",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Virgen y el Niño con seis ángeles músicos",
+     "artist": "Paolo Veronese",
+     "date": "1583-84",
+     "owner": "París, Musée du Louvre, Département des Arts graphiques",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El triunfo de la Virtud sobre el Vicio",
+     "artist": "Paolo Veronese",
+     "date": "h. 1582",
+     "owner": "Viena, The Albertina Museum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El triunfo de la Trinidad, conocido como La Gloria",
+     "artist": "Cornelis Cort, a partir de Tiziano",
+     "date": "1566",
+     "owner": "Madrid, Biblioteca Nacional de España",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría de la Redención del mundo",
+     "artist": "Paolo Veronese",
+     "date": "h. 1575",
+     "owner": "Nueva York, The Metropolitan Museum of Art",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Mena",
+     "artist": "Paolo Veronese",
+     "date": "1558-61",
+     "owner": "Módena, Galleria Estense",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Magdalena y un ángel",
+     "artist": "Paolo Veronese",
+     "date": "h. 1570",
+     "owner": "Padua, Musei Civici di Padova, Museo d’Arte Medioevale e Moderna, legado Emo Capodilista (1864)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Magdalena penitente",
+     "artist": "Paolo Veronese",
+     "date": "1583",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000498"
+    },
+    {
+     "title": "El martirio de san Mena",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000497"
+    },
+    {
+     "title": "El sacrificio de Isaac",
+     "artist": "Paolo Veronese",
+     "date": "1585-88",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000500"
+    },
+    {
+     "title": "Susana y los viejos",
+     "artist": "Paolo Veronese y taller",
+     "date": "h. 1580",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000483"
+    },
+    {
+     "title": "La Justicia",
+     "artist": "Paolo Veronese",
+     "date": "1551",
+     "owner": "Castelfranco Véneto (Treviso), Parrocchia di Santa Maria Assunta e San Liberale",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Templanza",
+     "artist": "Paolo Veronese",
+     "date": "1551",
+     "owner": "Castelfranco Véneto (Treviso), Parrocchia di Santa Maria Assunta e San Liberale",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La disputa con los doctores en el Templo",
+     "artist": "Paolo Veronese",
+     "date": "h. 1550-56",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000491"
+    },
+    {
+     "title": "Cristo predicando en el Templo",
+     "artist": "Paolo Veronese",
+     "date": "década de 1550",
+     "owner": "Los Ángeles, The J. Paul Getty Museum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El Lavatorio",
+     "artist": "Jacopo Tintoretto",
+     "date": "1548-49",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P002824"
+    },
+    {
+     "title": "La cena en casa de Simón",
+     "artist": "Paolo Veronese",
+     "date": "h. 1556-60",
+     "owner": "Turín, Musei Reali di Torino, Galleria Sabauda",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Los peregrinos de Emaús",
+     "artist": "Paolo Veronese",
+     "date": "1555",
+     "owner": "París, Musée du Louvre, Département des Peintures",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Anfiteatro del foro Boario, en Torello Saraina, De origine et amplitudine civitatis Veronæ…, Verona, Antonio Putelleti, libro II, p. 18",
+     "artist": "Giovanni Battista Caroto",
+     "date": "1540",
+     "owner": "Madrid, Biblioteca Nacional de España",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La cena en Emaús",
+     "artist": "Paolo Veronese",
+     "date": "1565-70",
+     "owner": "Róterdam, Collection Museum Boijmans Van Beuningen. Acquired with the collection of D.G. Van Beuningen, 1958",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Jesús y el centurión",
+     "artist": "Paolo Veronese",
+     "date": "h. 1571",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000492"
+    },
+    {
+     "title": "La predicación de san Juan Bautista",
+     "artist": "Paolo Veronese",
+     "date": "h. 1562",
+     "owner": "Roma, Galleria Borghese",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Daniele Barbaro, patriarca de Aquilea",
+     "artist": "Tiziano",
+     "date": "h. 1545",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000414"
+    },
+    {
+     "title": "Daniele Barbaro",
+     "artist": "Paolo Veronese",
+     "date": "1556-60",
+     "owner": "Ámsterdam, Rijksmuseum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Portada de I dieci libri dell’architettura, de Marco Vitruvio Polión, traducidos por Daniele Barbaro (Venecia, Francesco Marcolini)",
+     "artist": "Edición impresa (entalladura)",
+     "date": "1556",
+     "owner": "Madrid, Museo Nacional del Prado, Biblioteca, Cerv/742",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Portada de I quattro libri dell’architettura, de Andrea Palladio. Venecia,",
+     "artist": "Dominico de’ Franceschi (ed.)",
+     "date": "1570",
+     "owner": "Madrid, Museo Nacional del Prado, Biblioteca, Cerv/618",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Anunciación",
+     "artist": "Giovanni Jacopo Caraglio, a partir de Tiziano",
+     "date": "1537-39",
+     "owner": "Madrid, Biblioteca Nacional de España, INVENT/41043",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Anunciación",
+     "artist": "Paolo Veronese",
+     "date": "h. 1555-56",
+     "owner": "Florencia, Gallerie degli Uffizi",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Anunciación",
+     "artist": "Alessandro Vittoria",
+     "date": "h. 1583",
+     "owner": "Chicago, The Art Institute of Chicago, Edward E. Ayer Endowment in memory of Charles L. Hutchinson",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Anunciación",
+     "artist": "Paolo Veronese",
+     "date": "1583",
+     "owner": "Patrimonio Nacional, Colecciones Reales, Real Monasterio de San Lorenzo de El Escorial",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alessandro Vittoria",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Nueva York, The Metropolitan Museum of Art, Gwynne Andrews Fund, 1946 (46.31)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Bernabé curando al enfermo",
+     "artist": "Paolo Veronese",
+     "date": "h. 1565-70",
+     "owner": "Ruan, Musée des Beaux-Arts",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Adoración de los Magos",
+     "artist": "Paolo Veronese",
+     "date": "h. 1573-74",
+     "owner": "Vicenza, Musei Civici, iglesia de Santa Corona, capilla de San Giuseppe",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Aguamanil y jofaina",
+     "artist": "Taller veneciano",
+     "date": "h. 1580",
+     "owner": "Londres, Victoria and Albert Museum, Dr. W. L. Hildburgh Bequest",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Copa",
+     "artist": "Taller veneciano (?)",
+     "date": "1550-1600",
+     "owner": "Londres, Victoria and Albert Museum, Wilfred Buckley Collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Cuchillo, tenedor y cuchara",
+     "artist": "Taller veneciano",
+     "date": "siglo XVI",
+     "owner": "Venecia, Fondazione Musei Civici di Venezia",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Plato",
+     "artist": "Maestro Ludovico",
+     "date": "1526-50",
+     "owner": "Madrid, Museo Nacional de Artes Decorativas",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Platos",
+     "artist": "Taller veneciano",
+     "date": "h. 1560",
+     "owner": "Madrid, Museo Nacional de Artes Decorativas",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Orza con san Jerónimo",
+     "artist": "Taller veneciano",
+     "date": "siglo XVI",
+     "owner": "Madrid, Museo Lázaro Galdiano",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Damasco rojo con decoración de granadas",
+     "artist": "Taller italiano",
+     "date": "siglo XVI",
+     "owner": "Lyon, Musée des Tissus et des Arts décoratifs",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Damasco con decoración de arabescos, follaje y granadas",
+     "artist": "Taller italiano",
+     "date": "siglo XVI",
+     "owner": "Lyon, Musée des Tissus et des Arts décoratifs",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Digestorum seu Pandectarum libri quinquaginta (Pandectas de Justiniano), vol. III, Núremberg, Gregor Haloander y Johann Petreius Encuadernación veneciana atribuida a Andrea di Lorenzo",
+     "artist": "Encuadernación veneciana atribuida a Andrea di Lorenzo",
+     "date": "1529",
+     "owner": "Patrimonio Nacional, Real Biblioteca del Monasterio de San Lorenzo de El Escorial",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría con esfera armilar",
+     "artist": "Paolo Veronese",
+     "date": "h. 1555-60",
+     "owner": "Regione Piemonte, en depósito en el Museo del Paesaggio di Verbania, inv. 40297",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría de la Escultura",
+     "artist": "Paolo Veronese",
+     "date": "h. 1555-60",
+     "owner": "Regione Piemonte, en depósito en el Museo del Paesaggio di Verbania, inv. 40296",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Un joven de la familia Sanuto elige la Virtud frente al Vicio",
+     "artist": "Paolo Veronese",
+     "date": "h. 1560",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000499"
+    },
+    {
+     "title": "Marte y Venus con Cupido",
+     "artist": "Paolo Veronese",
+     "date": "h. 1565-70",
+     "owner": "Turín, Musei Reali di Torino, Galleria Sabauda, inv. 461",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El rapto de Europa",
+     "artist": "Paolo Veronese",
+     "date": "1575-80",
+     "owner": "Venecia, Palazzo Ducale",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Torso del Belvedere",
+     "artist": "Vaciado del original de Apolonio de Atenas (siglo II-I a. C.)",
+     "date": "h. 1900",
+     "owner": "Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Marte y Venus unidos por Amor",
+     "artist": "Paolo Veronese",
+     "date": "década de 1570",
+     "owner": "Nueva York, The Metropolitan Museum of Art, John Stewart Kennedy Fund, 1910 (10.189)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus, Cupido y Marte",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Edimburgo, National Galleries of Scotland. Transferred from the Royal Institution,",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Cupido con dos perros",
+     "artist": "Paolo Veronese",
+     "date": "1575-80",
+     "owner": "Múnich, Bayerische Staatsgemäldesammlungen München - Alte Pinakothek",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus y Adonis",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000482"
+    },
+    {
+     "title": "El niño de la oca",
+     "artist": "Vaciado del original de Boeto de Calcedonia (200-150 a. C.)",
+     "date": "finales del siglo XIX",
+     "owner": "Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Céfalo y Procris",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Estrasburgo, Musée des Beaux-Arts",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría de la batalla de Lepanto",
+     "artist": "Paolo Veronese",
+     "date": "h. 1572",
+     "owner": "Venecia, Gallerie dell’Accademia",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Moisés y la zarza ardiente",
+     "artist": "Paolo Veronese",
+     "date": "1560-65",
+     "owner": "Toscana, Ville e Residenze monumentali Fiorentine, Villa Medicea di Poggio a Caiano",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Resurrección",
+     "artist": "Paolo Veronese",
+     "date": "h. 1570 (?)",
+     "owner": "Dresde, Staatliche Kunstsammlungen Dresden, Gemäldegalerie Alte Meister",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Crucifixión",
+     "artist": "Paolo Veronese",
+     "date": "h. 1575",
+     "owner": "París, Musée du Louvre, Département des Peintures",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Crucifixión con los dos ladrones y las Marías",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Padua, Musei Civici di Padova, Museo d’Arte Medioevale e Moderna",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Antonio predicando a los peces",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Roma, Galleria Borghese",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Estudios para Judith y Holofernes, David y Goliat, Moisés salvado de las aguas y otros (recto) / Estudios para la Resurrección de Lázaro y otras composiciones (verso)",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Washington, D.C., National Gallery of Art, The Armand Hammer Collection 1987",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Judith y Holofernes",
+     "artist": "Paolo Veronese",
+     "date": "h. 1575-80",
+     "owner": "Génova, Musei di Strada Nuova",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Martirio y última comunión de santa Lucía",
+     "artist": "Paolo Veronese",
+     "date": "h. 1585",
+     "owner": "Washington, D.C., National Gallery of Art, Gift of The Morris and Gwendolyn Cafritz Foundation and Ailsa Mellon Bruce Fund, 1984.28.1",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El buen samaritano",
+     "artist": "Paolo Veronese",
+     "date": "1582-86",
+     "owner": "Dresde, Staatliche Kunstsammlungen Dresden, Gemäldegalerie Alte Meister",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Moisés salvado de las aguas",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000502"
+    },
+    {
+     "title": "Hércules, Deyanira y el centauro Neso",
+     "artist": "Paolo Veronese",
+     "date": "h. 1586",
+     "owner": "Viena, Kunsthistorisches Museum, Gemäldegalerie",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus y Adonis",
+     "artist": "Paolo Veronese",
+     "date": "h. 1586",
+     "owner": "Viena, Kunsthistorisches Museum, Gemäldegalerie",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Cristo en el huerto de los Olivos",
+     "artist": "Paolo Veronese",
+     "date": "h. 1582-83",
+     "owner": "Milán, Pinacoteca di Brera",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La visión de santa Elena",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Ciudad del Vaticano, Musei Vaticani",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El milagro de san Pantaleón",
+     "artist": "Paolo Veronese",
+     "date": "1588",
+     "owner": "Venecia, iglesia de San Pantalon",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría del nacimiento del infante don Fernando",
+     "artist": "Parrasio Micheli y Paolo Fiammingo",
+     "date": "h. 1575",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000479"
+    },
+    {
+     "title": "La Virgen y el Niño con santa Lucía y un santo mártir",
+     "artist": "Benedetto Veronese",
+     "date": "ant. 1596",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000490"
+    },
+    {
+     "title": "Santa Águeda",
+     "artist": "Carletto Veronese",
+     "date": "1590-93",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000480"
+    },
+    {
+     "title": "Las bodas de Caná",
+     "artist": "Taller de Paolo Veronese",
+     "date": "después de 1588",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000494"
+    },
+    {
+     "title": "La Anunciación",
+     "artist": "El Greco",
+     "date": "1570-72",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000827"
+    },
+    {
+     "title": "La cena en casa de Leví",
+     "artist": "Jan Saenredam, a partir de Paolo Veronese",
+     "date": "1575-1607",
+     "owner": "Ámsterdam, Rijksmuseum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Sagrada Familia con san Juan, santa Catalina y san Antonio",
+     "artist": "Agostino Carracci, a partir de Paolo Veronese",
+     "date": "h. 1582",
+     "owner": "Madrid, Biblioteca Nacional de España, INVENT/4657",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Asunción de la Virgen Annibale Carracci",
+     "artist": "Annibale Carracci",
+     "date": "1588-90",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P000075"
+    },
+    {
+     "title": "Cristo muerto sostenido por dos ángeles",
+     "artist": "Paolo Veronese",
+     "date": "h. 1580",
+     "owner": "Berlín, Staatliche Museen zu Berlin, Gemäldegalerie",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Lamentación sobre Cristo muerto",
+     "artist": "Pedro Pablo Rubens",
+     "date": "1601-2",
+     "owner": "Roma, Galleria Borghese",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Cristo muerto sostenido por un ángel",
+     "artist": "Alonso Cano",
+     "date": "1646-52",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El archiduque Leopoldo Guillermo en su galería de pinturas en Bruselas",
+     "artist": "David Teniers II",
+     "date": "1647-51",
+     "owner": "Madrid, Museo Nacional del Prado",
+     "prado_catalogue": "P001813"
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": 225026,
+   "visitors_is_final": true,
+   "visitors_as_of": "2025-09-21",
+   "visitors_source": "https://calcular-seguro.axa.es/documents/d/axa/np-veronese-clausura",
+   "ticketing_notes": "Press dossier 'Régimen de acceso': individual visit with timed slot (pase horario); groups by reservation (max 14 + guide). Price = museum general ticket 15 EUR / reduced 7.50 EUR; 'Horario de precio reducido (50%) durante las dos últimas horas de apertura' (i.e. not free during the collection's free hours). Audioguide 5 EUR covering Veronese, the Collection and concurrent temporary shows.",
+   "sources": [
+    "https://calcular-seguro.axa.es/documents/d/axa/np-veronese",
+    "https://calcular-seguro.axa.es/documents/d/axa/np-veronese-clausura",
+    "https://www.madridactual.es/ocio-y-cultura/cultura/madrid-paolo-veronese-exposicion-visitada-museo-prado-20250922-8056507.html",
+    "https://boe.es/boe/dias/2025/03/04/pdfs/BOE-A-2025-4307.pdf",
+    "https://masdearte.com/el-greco-verones-mengs-o-juan-munoz-exposiciones-2025-en-el-museo-del-prado/",
+    "https://www.finestresullarte.info/es/exposiciones/en-el-museo-del-prado-la-primera-gran-exposicion-monografica-en-espana-dedicada-a-paolo-veronese-con-mas-de-100-obras"
+   ],
+   "notes": "Visitors: 225,026 in 17 weeks, daily average 1,891; Prado/AXA closing release (22 Sep 2025) calls it the most visited Prado temporary exhibition since the 2019 Bicentenary ('desde 2020' in another passage) and the most visited of 2025. 46% international visitors (USA, Mexico prominent); women majority; largest age group 50-64. Full 103-item checklist parsed from the opening press dossier (AXA-hosted copy, 26 May 2025): 71 oil paintings, plus drawings, prints, books, textiles, glass/metalwork, maiolica and plaster casts. Prado-owned: 26 items (22 paintings + 1 drawing + 3 library books); 21 matched to P numbers via a Wikidata-derived Prado catalogue (title+dimensions). P000491 matched by subject although listed dimensions differ (223x434 vs 236x430). P000490 is catalogued under Carlo Caliari, exhibited as Benedetto Veronese (dimensions match). Alonso Cano's Cristo muerto sostenido por un ángel (178.3x119.8) left without P number (two Prado versions). Early 2025 announcements gave 27 May-21 Jun (probably a typo); the BOE State-guarantee order (Mar 2025, 44 loans, return by 20 Oct 2025) already implies the September close. Room 'Sala A-B, edificio Jerónimos' from the Prado exhibition page snippet."
+  },
+  {
+   "id": "tan-lejos-tan-cerca-guadalupe",
+   "title_es": "Tan lejos, tan cerca. Guadalupe de México en España",
+   "title_en": "So Far, So Close. Guadalupe of Mexico in Spain",
+   "start_date": "2025-06-10",
+   "end_date": "2025-09-14",
+   "planned_end_date": "2025-09-14",
+   "extended": null,
+   "building": "Jerónimos",
+   "room": null,
+   "format": "medium",
+   "curators": [
+    "Jaime Cuadriello",
+    "Paula Mues"
+   ],
+   "description": "About 70 works, mostly from Spanish and Mexican collections, tracing how the image of the Virgin of Guadalupe of Mexico travelled to Spain and spread there between c.1650 and 1790: the promotion of her cult, the relationship with the Extremaduran Guadalupe, and the artists (and Madrid/Seville printmakers) who multiplied her image. Continues the Prado's line on Spanish-American artistic exchange begun with 'Tornaviaje' (2021).",
+   "themes": [
+    "viceregal art",
+    "New Spain",
+    "devotional image",
+    "transatlantic exchange",
+    "Virgin of Guadalupe"
+   ],
+   "main_artists": [
+    "José Juárez"
+   ],
+   "schools": [
+    "Mexican (New Spain)",
+    "Spanish"
+   ],
+   "period_start_year": 1650,
+   "period_end_year": 1790,
+   "genres": [
+    "religious",
+    "print"
+   ],
+   "n_works_total": 70,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "Monasterio de Concepcionistas Franciscanas de Ágreda (Soria)"
+   ],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Nuestra Señora de Guadalupe con cuatro apariciones",
+     "artist": "José Juárez",
+     "date": null,
+     "owner": "Monasterio de Concepcionistas Franciscanas, Ágreda (Soria)",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in the Museo del Prado general admission (15 EUR; reduced 7.50 EUR); no separate exhibition ticket. During the last two opening hours (the museum's free hours for the collection) the 2024-2025 press notes state a 50% reduced price ('Horario de precio reducido (50%) durante las dos últimas horas de apertura').",
+   "sources": [
+    "https://www.eldebate.com/cultura/arte/20250116/museo-prado-presenta-programa-exposiciones-2025-sorpresa-incluida_261511.html",
+    "https://www.vidademadrid.com/es/58643/exposiciones-temporales-museo-del-prado-2025-fechas-entradas/",
+    "https://masdearte.com/el-greco-verones-mengs-o-juan-munoz-exposiciones-2025-en-el-museo-del-prado/",
+    "https://www.exibart.es/exposiciones/el-museo-del-prado-madrid-presenta-su-programacion-2025/"
+   ],
+   "notes": "'About 70' / 'more than 70' works (announcement figures). The Juárez painting is the announcement's illustration; its inclusion in the show is likely but not confirmed. Room in the Jerónimos building not confirmed (Salas A-B were occupied by Veronese; probably Sala C or D). No visitor figure found. El Debate (Dec 2025) cites it as programming of the Urtasun era at the Ministry."
+  },
+  {
+   "id": "antonio-munoz-degrain",
+   "title_es": "El pintor Antonio Muñoz Degrain (1840-1924)",
+   "title_en": "The Painter Antonio Muñoz Degrain (1840-1924)",
+   "start_date": "2025-06-30",
+   "end_date": "2026-01-11",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 60",
+   "format": "cabinet",
+   "curators": [
+    "Javier Barón"
+   ],
+   "description": "Cabinet exhibition on the Valencian landscape and history painter Antonio Muñoz Degrain, built from the Prado's own holdings (about half of its works by him), five of them recently restored. It ran from early landscapes such as the medal-winning Paisaje del Pardo al disiparse la niebla (1866) to late Granada views and visionary religious scenes, with his 1899 Academy discourse, a donated drawing, a preparatory drawing for Los amantes de Teruel (whose large canvas hangs in nearby Room 75) and a photograph of Miguel Blay's bust of him.",
+   "themes": [
+    "19th-century painting",
+    "landscape",
+    "restoration",
+    "Valencia",
+    "collection research"
+   ],
+   "main_artists": [
+    "Antonio Muñoz Degrain",
+    "Francisco Domingo Marqués"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1866,
+   "period_end_year": 1915,
+   "genres": [
+    "landscape",
+    "history",
+    "genre scene",
+    "religious",
+    "drawing"
+   ],
+   "n_works_total": null,
+   "n_paintings": 10,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Paisaje del Pardo al disiparse la niebla",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1866",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004518"
+    },
+    {
+     "title": "Recuerdos de Granada",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1881",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004520"
+    },
+    {
+     "title": "Vista de Granada y Sierra Nevada",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "h. 1915",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004519"
+    },
+    {
+     "title": "Antes de la boda",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1882",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P003779"
+    },
+    {
+     "title": "Los escuchas marroquíes",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1879",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P005621"
+    },
+    {
+     "title": "Jesús en el Tiberíades",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1909",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007153"
+    },
+    {
+     "title": "Rincón de un patio toledano",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1904",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P006754"
+    },
+    {
+     "title": "Interior del estudio de Muñoz Degrain en Valencia",
+     "artist": "Francisco Domingo Marqués",
+     "date": "1867",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004484"
+    },
+    {
+     "title": "Estudio para Los amantes de Teruel (dibujo a lápiz)",
+     "artist": "Antonio Muñoz Degrain",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Discurso de ingreso en la Real Academia de Bellas Artes de San Fernando",
+     "artist": "Antonio Muñoz Degrain",
+     "date": "1899",
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Collection room (Sala 60); general admission. The Prado's free night opening of Saturday 4 Oct 2025 kept this exhibition open (Prado news snippet).",
+   "sources": [
+    "https://www.hoyesarte.com/evento/2025/07/museo-del-prado-la-originalidad-de-antonio-munoz-degrain/",
+    "https://cualia.es/antonio-munoz-degrain-prado-exposicion/",
+    "https://www.museodelprado.es/en/whats-on/exhibition/the-painter-antonio-muoz-degrain-1840---1924/f55650bd-c397-4266-f8b2-22e4bd9c3a93"
+   ],
+   "notes": "End date conflict: 11 Jan 2026 (Cualia, Vida de Madrid, most sources) vs 25 Jan 2026 (Hoyesarte and the Prado English page per snippet). 'Una decena' (about ten) paintings. Prado ownership of the listed paintings inferred from the show being drawn from the museum's own holdings plus catalogue matches (title+date) in a Wikidata-derived Prado catalogue; Domingo Marqués's painting (P004484) is likewise a Prado work. Five recently restored works (only Paisaje del Pardo named)."
+  },
+  {
+   "id": "ecce-homo-caravaggio-2025",
+   "title_es": "El Caravaggio perdido. Ecce Homo (segundo préstamo)",
+   "title_en": "The Lost Caravaggio. Ecce Homo (renewed loan)",
+   "start_date": null,
+   "end_date": null,
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 7",
+   "format": "single_work",
+   "curators": [],
+   "description": "Return of the privately owned Ecce Homo attributed to Caravaggio, first shown at the Prado from 28 May 2024 to 23 February 2025 and then lent to Capodimonte (Naples, Jul-Nov 2025). From November 2025 it was again on view, now in Room 7 of the Villanueva building near the Prado's own David with the Head of Goliath, on a loan planned to run into 2027.",
+   "themes": [
+    "Caravaggio",
+    "rediscovery",
+    "private loan",
+    "Passion of Christ"
+   ],
+   "main_artists": [
+    "Caravaggio"
+   ],
+   "schools": [
+    "Italian"
+   ],
+   "period_start_year": 1605,
+   "period_end_year": 1609,
+   "genres": [
+    "religious"
+   ],
+   "n_works_total": 1,
+   "n_paintings": 1,
+   "n_prado_works": 0,
+   "lenders": [
+    "Private collection (loan arranged through Colnaghi)"
+   ],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Ecce Homo",
+     "artist": "Caravaggio (attributed)",
+     "date": "h. 1605-09",
+     "owner": "Private collection",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Shown in a collection room; general admission.",
+   "sources": [
+    "https://www.timeout.es/madrid/es/noticias/el-caravaggio-perdido-regresa-al-museo-del-prado-como-ver-la-obra-maestra-del-artista-italiano-por-tiempo-limitado-111125",
+    "https://colnaghi.com/exhibitions/the-lost-caravaggio-the-ecce-homo-unveiled",
+    "https://www.finestresullarte.info/es/exposiciones/napoles-llega-la-obra-mas-polemica-de-los-ultimos-anos-ecce-homo-atribuida-a-caravaggio"
+   ],
+   "notes": "Exact reopening date not found; the Time Out article URL is dated 11 Nov 2025 and other coverage says the return was announced in November 2025 (so start ~2025-11-11, unverified). Planned end: 'until April 2027' (Time Out, via search snippet; article itself returned 403) - exact day unknown, so planned_end_date left null. Dating 1605-09 is the commonly cited range, not from a 2025 source. The first loan (2024-25) belongs to the 2024 period."
+  },
+  {
+   "id": "juan-munoz-historias-del-arte",
+   "title_es": "Juan Muñoz. Historias del arte",
+   "title_en": "Juan Muñoz. Histories of Art",
+   "start_date": "2025-11-18",
+   "end_date": "2026-03-08",
+   "planned_end_date": "2026-03-08",
+   "extended": null,
+   "building": "Jerónimos",
+   "room": "Salas C y D (plus Villanueva collection rooms, Galería Central, Escalera de Murillo and Explanada de Goya)",
+   "format": "major",
+   "curators": [
+    "Vicente Todolí"
+   ],
+   "description": "Exhibition on the Madrid sculptor Juan Muñoz (1953-2001) and his dialogue with the art of the past, especially Velázquez and Goya, part of the Prado's series confronting late-20th-century artists with the Old Masters. Room C held a conversation piece, dwarf figures and seated figures, Room D his drawings; further works were placed in the collection (a conversation piece in the Galería Central, Après Degas (jaune) and a hanging figure on the Murillo staircase, a laughing group on the Goya esplanade), exploring theatricality, illusion and architecture.",
+   "themes": [
+    "contemporary art",
+    "sculpture",
+    "dialogue with Old Masters",
+    "theatricality",
+    "illusion"
+   ],
+   "main_artists": [
+    "Juan Muñoz"
+   ],
+   "schools": [
+    "Spanish",
+    "Contemporary"
+   ],
+   "period_start_year": 1980,
+   "period_end_year": 2001,
+   "genres": [
+    "sculpture",
+    "drawing",
+    "installation"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "The Prompter",
+     "artist": "Juan Muñoz",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Staring at the Sea I",
+     "artist": "Juan Muñoz",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Die Winterreise",
+     "artist": "Juan Muñoz",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Après Degas (jaune)",
+     "artist": "Juan Muñoz",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "The Nature of Visual Illusion",
+     "artist": "Juan Muñoz",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Thirteen Laughing at Each Other (Trece riéndose unos de otros)",
+     "artist": "Juan Muñoz",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in the Museo del Prado general admission (15 EUR; reduced 7.50 EUR); no separate exhibition ticket. During the last two opening hours (the museum's free hours for the collection) the 2024-2025 press notes state a 50% reduced price ('Horario de precio reducido (50%) durante las dos últimas horas de apertura').",
+   "sources": [
+    "https://masdearte.com/juan-munoz-historias-del-arte-museo-del-prado/",
+    "https://enfilade18thc.com/2025/01/21/exhibitions-at-the-prado-in-2025/",
+    "https://www.eldebate.com/cultura/arte/20250116/museo-prado-presenta-programa-exposiciones-2025-sorpresa-incluida_261511.html"
+   ],
+   "notes": "Start date: 18 Nov 2025 per the January programme announcement; Masdearte lists 17 Nov 2025 (probably press day). Title 'Historias del arte' from Masdearte. Number of works, lenders and sponsor not found. No visitor figure found."
+  },
+  {
+   "id": "anton-raphael-mengs-1728-1779",
+   "title_es": "Antonio Raphael Mengs (1728-1779)",
+   "title_en": "Anton Raphael Mengs (1728-1779)",
+   "start_date": "2025-11-25",
+   "end_date": "2026-03-01",
+   "planned_end_date": "2026-03-01",
+   "extended": null,
+   "building": "Jerónimos",
+   "room": null,
+   "format": "major",
+   "curators": [
+    "Andrés Úbeda",
+    "Javier Jordán de Urríes"
+   ],
+   "description": "Billed as the most complete exhibition ever devoted to the Bohemian-born Neoclassical painter, court painter to Charles III, in ten sections from his training in Dresden and Rome and his rivalry with Raphael, through antiquity, the friendship and break with Winckelmann (the forged Jupiter and Ganymede fresco), portraiture and the Madrid court, mural painting and 'enlightened devotion', to his legacy. 159 works from 25 international and 9 Spanish institutions and 10 private collections, alongside the Prado's own large Mengs holdings.",
+   "themes": [
+    "Neoclassicism",
+    "court painting",
+    "portraiture",
+    "antiquity",
+    "Winckelmann",
+    "monographic"
+   ],
+   "main_artists": [
+    "Anton Raphael Mengs",
+    "Pompeo Batoni",
+    "Raphael"
+   ],
+   "schools": [
+    "German",
+    "Italian",
+    "Spanish"
+   ],
+   "period_start_year": 1740,
+   "period_end_year": 1779,
+   "genres": [
+    "portrait",
+    "religious",
+    "mythology",
+    "drawing",
+    "decorative arts"
+   ],
+   "n_works_total": 159,
+   "n_paintings": 64,
+   "n_prado_works": null,
+   "lenders": [
+    "Accademia Ligustica di Belle Arti",
+    "Accademia di Belle Arti di Brera",
+    "Albertina Museum",
+    "Art Institute of Chicago",
+    "Ashmolean Museum of Art and Archaeology",
+    "Buccleuch Living Heritage Trust",
+    "Colección privada",
+    "English Heritage",
+    "Fundación Casa de Alba",
+    "Gallerie Nazionali di Arte Antica (Palazzo Barberini)",
+    "Gallerie degli Uffizi",
+    "J. Paul Getty Museum",
+    "KHM-Museumsverband",
+    "Museu Nacional d’Art de Catalunya",
+    "Patrimonio Nacional (Galería de las Colecciones Reales)",
+    "Staatliche Kunsthalle Karlsruhe",
+    "Statens Museum for Kunst",
+    "The National Trust",
+    "Universidad Complutense de Madrid"
+   ],
+   "sponsors": [
+    "Fundación BBVA"
+   ],
+   "works": [
+    {
+     "title": "Desnudo masculino",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1772",
+     "owner": "Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Desnudo masculino",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1772",
+     "owner": "Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Desnudo masculino",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1772",
+     "owner": "Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Epícteto",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1754-56",
+     "owner": "Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Teresa Concordia Mengs",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1743",
+     "owner": "Albertina Museum, Viena, (Austria)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Pascual Baylón adorando la Eucaristía",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1774-75",
+     "owner": "Albertina Museum, Viena, (Austria)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Hércules Farnesio",
+     "artist": "Antonio Raphael Mengs",
+     "date": "principios de la década de 1740",
+     "owner": "Albertina Museum, Viena, (Austria)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La infanta María Teresa de Nápoles",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1773",
+     "owner": "KHM-Museumsverband, Viena, (Austria)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Estudio para «La apoteosis de Trajano»",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1769",
+     "owner": "Statens Museum for Kunst, Copenhague, (Dinamarca)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato del rey Carlos III de España",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1765-66",
+     "owner": "Statens Museum for Kunst, Copenhague, (Dinamarca)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Estudio preparatorio para el cuadro \"El Parnaso\" de Villa Albani-Torlonia, Roma",
+     "artist": "Antonio Raphael Mengs",
+     "date": "Rome, h. 1761",
+     "owner": "Museu Nacional d’Art de Catalunya, Barcelona, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1760",
+     "owner": "Fundación Casa de Alba, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Don Fernando de Silva Álvarez de Toledo, XII duque de Alba",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1774-76",
+     "owner": "Fundación Casa de Alba, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Doña Mariana de Silva y Sarmiento, duquesa de Huéscar",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1774-76",
+     "owner": "Fundación Casa de Alba, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Cartón de «Las tres Gracias»",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1763",
+     "owner": "Fundación Casa de Alba, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Cristo con la cruz a cuestas",
+     "artist": "Antonio Raphael Mengs",
+     "date": "s. XVIII",
+     "owner": "Colección privada, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Antínoo como Osiris (busto)",
+     "artist": "Formador romano",
+     "date": "segunda mitad del s. XVIII",
+     "owner": "Universidad Complutense de Madrid, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Antínoo como Osiris (torso)",
+     "artist": "Formador romano",
+     "date": "segunda mitad del s. XVIII",
+     "owner": "Universidad Complutense de Madrid, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Antínoo como Osiris (piernas)",
+     "artist": "Formador romano",
+     "date": "segunda mitad del s. XVIII",
+     "owner": "Universidad Complutense de Madrid, Madrid, (España)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato del cardenal Zelada",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1773",
+     "owner": "Art Institute of Chicago, Chicago, (Estados Unidos)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Federico Cristian, príncipe de Sajonia",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1751",
+     "owner": "J. Paul Getty Museum, Los Ángeles, (Estados Unidos)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato del papa Clemente XIII",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1759",
+     "owner": "Colección privada, Espoleto, (Italia)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1773",
+     "owner": "Gallerie degli Uffizi, Florencia, (Italia)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Fernando y María Ana de Habsburgo-Lorena, archiduques de Austria",
+     "artist": "Antonio Raphael Mengs",
+     "date": "s. XVIII",
+     "owner": "Gallerie degli Uffizi, Florencia, (Italia)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1776",
+     "owner": "Accademia Ligustica di Belle Arti, Génova, (Italia)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Estudio de desnudo para un Telamón",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1776",
+     "owner": "Accademia di Belle Arti di Brera, Milán, (Italia)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Estudio de desnudo para un Telamón",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1776",
+     "owner": "Accademia di Belle Arti di Brera, Milán, (Italia)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Aparición del Niño Jesús a san Antonio de Padua",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1765",
+     "owner": "English Heritage, Londres, (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "John Montagu, Lord Brudenell, futuro marqués de Monthermer",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1758",
+     "owner": "Buccleuch Living Heritage Trust, Northamptonshire, (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "John Montagu, Lord Brudenell, futuro marqués de Monthermer",
+     "artist": "Pompeo Batoni",
+     "date": "1758",
+     "owner": "Buccleuch Living Heritage Trust, Northamptonshire, (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Giuseppe Franchi con busto de Homero",
+     "artist": "Antonio Raphael Mengs",
+     "date": "h. 1772-73",
+     "owner": "Ashmolean Museum of Art and Archaeology, University of Oxford, Oxford (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Juan Bautista en el Desierto",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1761",
+     "owner": "Colección privada, Reading, (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Santa María Magdalena penitente",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1768-71",
+     "owner": "Colección privada, Reading, (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Octavio y Cleopatra",
+     "artist": "Antonio Raphael Mengs",
+     "date": "1759-60",
+     "owner": "The National Trust, Wiltshire, (Reino Unido)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Júpiter y Ganímedes (fresco)",
+     "artist": "Anton Raphael Mengs",
+     "date": null,
+     "owner": "Gallerie Nazionali di Arte Antica, Palazzo Barberini, Roma",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Lamentación sobre Cristo muerto",
+     "artist": "Anton Raphael Mengs",
+     "date": null,
+     "owner": "Patrimonio Nacional, Galería de las Colecciones Reales, Madrid",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in the Museo del Prado general admission (15 EUR; reduced 7.50 EUR); no separate exhibition ticket. During the last two opening hours (the museum's free hours for the collection) the 2024-2025 press notes state a 50% reduced price ('Horario de precio reducido (50%) durante las dos últimas horas de apertura').",
+   "sources": [
+    "https://www.boe.es/boe/dias/2025/09/05/pdfs/BOE-A-2025-17699.pdf",
+    "https://www.diariosigloxxi.com/texto-ep/mostrar/20251124142940/museo-prado-reivindica-exposicion-antonio-raphael-mengs-artista-influyente-como-olvidado",
+    "https://www.finestresullarte.info/es/exposiciones/el-museo-del-prado-dedica-una-exposicion-a-anton-raphael-mengs-uno-de-los-protagonistas-del-neoclasicismo",
+    "https://www.elimparcial.es/noticia/290488/cultura/el-museo-del-prado-expone-la-obra-de-mengs-pintor-de-camara-de-carlos-iii.html",
+    "https://artlovers.travel/en/exhibitions/anton-raphael-mengs-1728-1779"
+   ],
+   "notes": "159 works = 64 paintings + 14 decorative arts + 81 drawings/prints/works on paper (Europa Press also mentions 40 books, apparently counted separately). Works list = 34 of the 35 loans covered by the State guarantee (Orden CLT/984/2025, total value 46.08 M EUR; one entry not parsed) plus the Barberini fresco and the Patrimonio Nacional Lamentation named in the press; the Prado's own Mengs works in the show were not itemised in sources found. Room not confirmed (Jerónimos temporary-exhibition building assumed; Salas A-B were free after Veronese). Announced title 'Anton Raphael Mengs. «El más grande pintor del siglo XVIII»'. No visitor figure found."
+  },
+  {
+   "id": "el-prado-en-femenino-iii-isabel-de-farnesio",
+   "title_es": "El Prado en femenino III. La reina Isabel de Farnesio (1692-1766)",
+   "title_en": "The Prado in Feminine III. Queen Isabel de Farnesio (1692-1766)",
+   "start_date": "2025-12-01",
+   "end_date": "2026-05-24",
+   "planned_end_date": "2026-05-24",
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Itinerary through collection rooms (e.g. Sala 17, Galería Central)",
+   "format": "collection_display",
+   "curators": [
+    "Noelia García Pérez"
+   ],
+   "description": "Third edition of the 'El Prado en femenino' itinerary through the permanent collection, now centred on Queen Isabel de Farnesio, one of the great patrons and collectors of her time, with nods to María Luisa Gabriela de Saboya and María Luisa de Parma. A route of 45 works in three sections (the queen's image, painting, sculpture) highlights pieces she acquired or commissioned, from Murillo and Ribera to Rubens's Apostolado and Queen Christina of Sweden's antique sculptures, and includes a Murillo sketch recently identified at the Musée de Pau.",
+   "themes": [
+    "women patrons",
+    "royal collecting",
+    "18th century",
+    "itinerary"
+   ],
+   "main_artists": [
+    "Bartolomé Esteban Murillo",
+    "José de Ribera",
+    "Peter Paul Rubens",
+    "Guido Reni",
+    "Jean Ranc",
+    "Louis-Michel van Loo",
+    "David Teniers",
+    "Anthony van Dyck"
+   ],
+   "schools": [
+    "Spanish",
+    "Flemish",
+    "Italian",
+    "French"
+   ],
+   "period_start_year": null,
+   "period_end_year": null,
+   "genres": [
+    "portrait",
+    "religious",
+    "sculpture"
+   ],
+   "n_works_total": 45,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "Musée de Pau (Murillo sketch, per press)"
+   ],
+   "sponsors": [
+    "Instituto de las Mujeres (collaboration)",
+    "Iryo"
+   ],
+   "works": [
+    {
+     "title": "Santa Ana dando una lección a la Virgen (boceto)",
+     "artist": "Bartolomé Esteban Murillo",
+     "date": null,
+     "owner": "Musée des Beaux-Arts de Pau",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato de Isabel de Farnesio",
+     "artist": "Louis-Michel van Loo / Jean Ranc (source unclear)",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Apostolado",
+     "artist": "Peter Paul Rubens",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Sebastián",
+     "artist": "Guido Reni",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000211"
+    },
+    {
+     "title": "El sueño de Jacob",
+     "artist": "José de Ribera",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001117"
+    },
+    {
+     "title": "Grupo de San Ildefonso",
+     "artist": "Anonymous (Roman)",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Fauno del cabrito",
+     "artist": "Anonymous (Roman)",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Itinerary within the collection; covered by the general ticket (Guadared: admission includes the permanent collection, temporary exhibitions and the itinerary; guided itinerary free with ticket and prior registration).",
+   "sources": [
+    "https://guadared.com/el-prado-en-femenino-iii-el-legado-artistico-de-isabel-de-farnesio-en-el-museo-del-prado/",
+    "https://www.vidademadrid.com/es/60673/prado-en-femenino-isabel-de-farnesio-2025/",
+    "https://www.timeout.es/madrid/es/arte/el-prado-en-femenino-iii-promotoras-artisticas-de-las-colecciones-del-museo-1701-1819",
+    "https://www.exibart.es/exposiciones/el-museo-del-prado-madrid-presenta-su-programacion-2025/"
+   ],
+   "notes": "Start date conflict: 1 Dec 2025 (Guadared, Time Out, several listings) vs 4 Nov 2025 (Vida de Madrid January preview). Announced subtitle 'Promotoras artísticas de las colecciones del Museo (1701-1819)'. Guadared names a Van Loo portrait in Sala 17 and separately a 1723 portrait of 144x115 cm, which matches Jean Ranc's Isabel Farnesio (P002330) - not assigned. Ribera's Sueño de Jacob P001117 (catalogue lists a Murillo co-attribution in Wikidata). Collection itinerary, not a room exhibition: probably not a visitor driver."
+  }
+ ],
+ "excluded": [
+  "Rubens y los artistas del Barroco flamenco - CaixaForum Barcelona (Prado/Fundación la Caixa travelling show, 130,188 visitors in 2025) - travelling show outside Madrid.",
+  "XIX. El siglo del retrato - Palma (Prado/Fundación la Caixa travelling show, 10,148 visitors in 2025) - travelling show outside Madrid.",
+  "El Prado en las calles (Fundación Iberdrola) - Alicante, 14 Feb-16 Mar 2025 - outdoor reproductions.",
+  "Retrato ecuestre de Isabel de Borbón (Velázquez), restoration presented 27 Feb 2025 and rehung in its usual place, Sala 12 - restoration return, not a temporary exhibition.",
+  "Felipe IV a caballo (Velázquez), restoration presented 9 Oct 2025 (Fundación Iberdrola España) and rehung - restoration return, not a temporary exhibition.",
+  "Juramentos de papel. El pacto ciudadano en los dibujos de José de Madrazo - Sala 60, 6 Nov 2024-2 Mar 2025 - opened in 2024 (other period).",
+  "Darse la mano. Escultura y color en el Siglo de Oro (Nov 2024-Mar 2025) and El taller de Rubens (15 Oct 2024-16 Feb 2025) - opened in 2024.",
+  "Ecce Homo, Caravaggio, first loan 28 May 2024-23 Feb 2025 - opened in 2024 (the Nov 2025 return is included above).",
+  "La Visitación, Pontormo (La obra invitada, Sala 49, until 18 Jun 2026) - announced/covered May 2026; opened in 2026.",
+  "El Prado multiplicado. La fotografía como memoria compartida - Sala 60, 2 Feb-5 Apr 2026 - opened in 2026.",
+  "El cuadro del hambre (Una obra, una historia) - 27 Apr-13 Sep 2026; Prado. Siglo XXI - Jun-Sep 2026; Hans Baldung Grien - Nov 2026 - all 2026.",
+  "Claustro de los Jerónimos: relocation of Neoclassical sculpture and new polychrome sculpture acquisitions announced Jan 2025 - permanent-collection reinstallation, no exhibition dates found.",
+  "'Nuevas masculinidades' - named by El Debate (29 Dec 2025) alongside El Prado en femenino as recent Prado programming; could not verify whether it was a 2025 itinerary/exhibition (search budget exhausted).",
+  "'En un lugar de... la memoria' and 'Evocaciones simbólicas. Una mirada contemporánea sobre el Museo del Prado' - listed as 2025 projects by the Fundación Amigos del Museo del Prado; venue/dates not verified (may not be at the Prado)."
+ ],
+ "yearly_notes": "2025 attendance (Prado press release, 2 Jan 2026, via EFE/Infobae and El Cultural): record 3,513,402 visitors at the Madrid site (Villanueva collection + Jerónimos temporary exhibitions), first time above 3.5 million; plus 140,336 at two travelling shows with Fundación la Caixa (Rubens y los artistas del Barroco flamenco, Barcelona, 130,188; XIX. El siglo del retrato, Palma, 10,148) = 3,653,738 total. 3,533 opening hours, daily average 9,705; peak day 3 May 2025 with 17,484 visitors (busiest month May, 339,062, per provisional data of 29-30 Dec 2025, when the provisional year total was 3,479,838). H1 2025: 1,847,710 visitors (+3.43% vs 1,786,419 in H1 2024); monthly (Europa Press, 1 Jul 2025): March 334,407, April 325,795, May 339,062, June 314,947 (so Jan+Feb = 533,499 by difference); December 2025 had 230,158 by 29 Dec (provisional). Visitor profile: ~50% aged 14-34, 53% women, 65.9% from abroad (USA 14%, Mexico 10% - record share, Italy 5%, Argentina 4%). The January press release as reported does not rank 2025 exhibitions by attendance; the only per-exhibition figure published was Paolo Veronese (225,026, 27 May-21 Sep 2025), which the Prado/AXA closing release called the most visited exhibition of the year and the most visited since the 2019 Bicentenary. The Art Newspaper (Visitor Figures 2025, Apr 2026) ranks the Prado 13th worldwide with 3,513,402 (+2% vs 2024) and quotes director Miguel Falomir: the Prado does not need more visitors and is comfortable at 3.5 million. Reference ratios from earlier Memorias (useful for the model): in 2021 temporary exhibitions in Madrid counted 375,295 visits (33.3% of 1,126,897); 16.42% of visitors entered during free hours. In 2022, 48.42% paid (general, reduced or 'otros precios') and 51.58% entered free (free ticket, free hours, or Amigos members). Sources: https://www.infobae.com/espana/agencias/2026/01/02/el-museo-del-prado-supera-por-primera-vez-los-35-millones-de-visitantes-en-2025/; https://www.elespanol.com/el-cultural/arte/20260102/prado-bate-record-millones-visitas-ano-crecimiento-museos-espanoles/1003744076425_0.html; https://www.diariosigloxxi.com/texto-ep/mostrar/20250701170017/museos-espanoles-acumulan-45-millones-visitantes-primer-semestre-2025-prado-primer-lugar; https://www.eldebate.com/cultura/20251229/prado-vuelve-romper-records-asistencia-2025-pese-intentos-wokizacion_369800.html; https://www.diariolasamericas.com/cultura/el-prado-supera-su-record-visitantes-tercer-ano-consecutivo-n5387968; https://calcular-seguro.axa.es/documents/d/axa/np-veronese-clausura; The Art Newspaper, Visitor Figures 2025 special report (April 2026, PDF)",
+ "ticketing_policy": {
+  "summary": "Through 2020-2026 the Prado sells a single museum ticket (general 15 EUR, reduced 7.50 EUR) that gives access to the permanent collection and the temporary exhibitions; there is no separate exhibition supplement. The daily 'free hours' (Mon-Sat 18-20h, Sun/holidays 17-19h, i.e. the last two opening hours) are free for the collection only; for temporary exhibitions the press dossiers state a 50% reduced price in those hours, with occasional exceptions decreed by resolution for small shows.",
+  "a_general_ticket_includes_temporary_exhibitions": {
+   "answer": "Yes. Exhibition press dossiers give the exhibition price simply as 'Entrada general: 15 EUR / Entrada reducida: 7,50 EUR' (the museum ticket), the audioguide is sold as covering 'the Collection and the concurrent temporary exhibitions', and a Dec 2025 listing states admission includes the permanent collection, temporary exhibitions and the itinerary. Since 2020 access is by timed slot ('pase horario') for both collection and exhibitions.",
+   "sources": [
+    "https://calcular-seguro.axa.es/documents/d/axa/np-veronese",
+    "https://guadared.com/el-prado-en-femenino-iii-el-legado-artistico-de-isabel-de-farnesio-en-el-museo-del-prado/",
+    "Museo del Prado, Memoria de Actividades 2021 (PDF, 'Gestión de Públicos': timed control kept 'tanto para la visita a la Colección como a las exposiciones temporales')"
+   ]
+  },
+  "b_free_hours_and_temporary_exhibitions": {
+   "answer": "Not free by default. The 'Régimen de acceso' of the 2024-2025 exhibition dossiers (Darse la mano, Arte y transformaciones sociales, Paolo Veronese) reads: 'Horario de precio reducido (50%) durante las dos últimas horas de apertura' - i.e. during the collection's free hours visitors pay half price (7.50 EUR) to enter the temporary exhibition. That this is the default is confirmed by exceptions: the Memoria 2022 lists a Resolución of 11 Nov 2022 'por la que se establece el acceso con entrada gratuita durante las dos últimas horas de apertura' specifically to the temporary exhibitions 'Otro Renacimiento' and 'Zóbel. El futuro del pasado' (smaller shows). No evidence found of a change in 2025; whether the same rule applied in 2020-2021 (Covid capacity regime) was not verified.",
+   "sources": [
+    "https://calcular-seguro.axa.es/documents/d/axa/np-veronese",
+    "Museo del Prado, Memoria de Actividades 2022 (PDF), list of 2022 resolutions on free access",
+    "Press dossiers 'Darse la mano' (2024) and 'Arte y transformaciones sociales en España' (2024), Régimen de acceso (copies fetched by sibling agents; URLs not recorded)"
+   ]
+  },
+  "c_monthly_statistics_categories": {
+   "answer": "The Prado's visitor statistics (Memoria table AV 02 '2.6 Visitantes e ingresos por tipos de entrada') split visitors into: Entrada general; Entrada reducida; Entrada otros precios; Entrada gratuita; Entrada Fundación Amigos; Horario de gratuidad. 2021 values: general 418,771 (37.16%, 15.03 EUR/visitor); reducida 70,661 (6.27%, 7.50 EUR); otros precios 42,687 (3.79%, avg 5.55 EUR/visitor); gratuita 333,587 (29.60%); Fundación Amigos 76,100 (6.75%); horario de gratuidad 185,091 (16.42%); total 1,126,897. The monthly open-data series presumably collapse some of these (e.g. Amigos and free hours into 'gratuita'). What 'otros precios' contains is not defined in the sources found; the low average yield (5.55 EUR) and context suggest discounted/special tickets such as the Abono Paseo del Arte (re-sold from 1 Oct 2021 under a Prado-Reina Sofía-Thyssen agreement), the 50% exhibition price during the last two hours, the Programa para Escolares/group tickets (50% discount in 2021) and other special rates - this composition is an inference, not a documented definition.",
+   "sources": [
+    "Museo del Prado, Memoria de Actividades 2021 (PDF), Tablas AV 02 and 'Gestión de Públicos'",
+    "Museo del Prado, Memoria de Actividades 2022 (PDF), 'Puerta Digital' data"
+   ]
+  },
+  "d_exhibitions_with_own_or_timed_tickets": {
+   "answer": "All 2024-2025 major exhibitions (Darse la mano, Paolo Veronese) required an individual timed slot ('Visita individual con pase horario') and group booking (max 14 + guide; max 10 in 2024 for Arte y transformaciones sociales), but within the general ticket rather than a separate exhibition ticket. Exceptions to the half-price rule (free entry in the last two hours) were granted by resolution for 'Otro Renacimiento' and 'Zóbel' (Nov 2022). 2025 collection-room displays (El Greco Santo Domingo, Muñoz Degrain, Madrazo, single loans) were part of the normal collection visit. No 2025 exhibition with a fully separate ticket was found.",
+   "sources": [
+    "https://calcular-seguro.axa.es/documents/d/axa/np-veronese",
+    "Museo del Prado, Memoria de Actividades 2022 (PDF)"
+   ]
+  },
+  "caveats": "museodelprado.es (prices page, monthly statistics) could not be consulted (Cloudflare); some sources are PDF copies fetched by sibling agents whose original URLs were not recorded. Web search budget ran out before the official price page or a 'precios públicos' BOE resolution could be located."
+ },
+ "search_log": "Searches: 2025 programme announcements (El Debate, Enfilade, Exibart, Masdearte, Vida de Madrid, Galería Bernat); per-exhibition searches for Veronese, El Greco, Guadalupe, Mengs, Juan Muñoz, Muñoz Degrain, Madrazo, Prado en femenino III, Reencuentro, Rubens Martirio de San Andrés, Ecce Homo, Pontormo, El Prado multiplicado, El cuadro del hambre, restorations; visitor searches (Veronese closing, El Greco closing, first semester, 2025 annual release, El Debate Dec 2025). Fetched AXA-hosted Veronese press dossier and closing release (full 103-item checklist, ticketing), BOE Orden CLT/984/2025 (Mengs loans), news pages listed in sources. Prado catalogue numbers matched against a local Wikidata-derived Prado paintings catalogue (title + dimensions). Ticketing evidence drawn from press dossiers and Prado Memorias 2021/2022 PDFs already downloaded by sibling agents. Not fetched: any museodelprado.es page (Cloudflare; snippets only). The shared web-search budget (200/turn) was exhausted mid-task, so gaps remain: Guadalupe room/checklist, Juan Muñoz work count, Mengs room and Prado works, visitor figures for every show except Veronese, exact Ecce Homo reopening date, 'Nuevas masculinidades', La obra invitada items in 2025 (none found before budget ran out)."
+}

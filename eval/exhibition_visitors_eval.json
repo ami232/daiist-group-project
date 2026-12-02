@@ -1,0 +1,266 @@
+{
+ "ground_truth_n": 23,
+ "chosen": "M4_hybrid",
+ "loo_resid_sd_log": 0.37,
+ "scores_on_log_visitors": {
+  "M0_constant": {
+   "n": 23,
+   "mean_abs_log_error": 0.401,
+   "median_abs_log_error": 0.311,
+   "p90_abs_log_error": 0.929,
+   "typical_factor_off": 1.36,
+   "share_within_x1_5": 0.696,
+   "spearman_visitors": 0.588,
+   "rmse_log": 0.517
+  },
+  "M1_capture_by_space": {
+   "n": 23,
+   "mean_abs_log_error": 0.384,
+   "median_abs_log_error": 0.355,
+   "p90_abs_log_error": 0.978,
+   "typical_factor_off": 1.43,
+   "share_within_x1_5": 0.609,
+   "spearman_visitors": 0.607,
+   "rmse_log": 0.511
+  },
+  "M2_otros_spike": {
+   "n": 23,
+   "mean_abs_log_error": 0.472,
+   "median_abs_log_error": 0.306,
+   "p90_abs_log_error": 0.931,
+   "typical_factor_off": 1.36,
+   "share_within_x1_5": 0.609,
+   "spearman_visitors": 0.576,
+   "rmse_log": 0.698
+  },
+  "M3_seasonal_lift": {
+   "n": 23,
+   "mean_abs_log_error": 0.686,
+   "median_abs_log_error": 0.53,
+   "p90_abs_log_error": 1.626,
+   "typical_factor_off": 1.7,
+   "share_within_x1_5": 0.391,
+   "spearman_visitors": -0.007,
+   "rmse_log": 0.888
+  },
+  "M4_hybrid": {
+   "n": 23,
+   "mean_abs_log_error": 0.329,
+   "median_abs_log_error": 0.322,
+   "p90_abs_log_error": 0.525,
+   "typical_factor_off": 1.38,
+   "share_within_x1_5": 0.652,
+   "spearman_visitors": 0.602,
+   "rmse_log": 0.364
+  }
+ },
+ "ground_truth": [
+  {
+   "id": "invitadas-2020",
+   "reported": 74802,
+   "M0_constant": 22300,
+   "M1_capture_by_space": 25300,
+   "M2_otros_spike": 6300,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 41100
+  },
+  {
+   "id": "pasiones-mitologicas-2021",
+   "reported": 96528,
+   "M0_constant": 30400,
+   "M1_capture_by_space": 27700,
+   "M2_otros_spike": 31100,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 59800
+  },
+  {
+   "id": "marinus-reymerswale-2021",
+   "reported": 61160,
+   "M0_constant": 22600,
+   "M1_capture_by_space": 20500,
+   "M2_otros_spike": 23200,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 79300
+  },
+  {
+   "id": "hijo-prodigo-murillo-2021",
+   "reported": 83329,
+   "M0_constant": 64200,
+   "M1_capture_by_space": 58400,
+   "M2_otros_spike": 66800,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 59600
+  },
+  {
+   "id": "leonardo-copia-mona-lisa-2021",
+   "reported": 86012,
+   "M0_constant": 61400,
+   "M1_capture_by_space": 55900,
+   "M2_otros_spike": 62200,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 58100
+  },
+  {
+   "id": "tornaviaje-2021",
+   "reported": 67996,
+   "M0_constant": 73400,
+   "M1_capture_by_space": 82700,
+   "M2_otros_spike": 74100,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 113100
+  },
+  {
+   "id": "annibale-carracci-capilla-herrera-2022",
+   "reported": 65690,
+   "M0_constant": 79200,
+   "M1_capture_by_space": 71800,
+   "M2_otros_spike": 85800,
+   "M3_seasonal_lift": 44000,
+   "M4_hybrid": 89000
+  },
+  {
+   "id": "paret-2022",
+   "reported": 51124,
+   "M0_constant": 72900,
+   "M1_capture_by_space": 82100,
+   "M2_otros_spike": 77800,
+   "M3_seasonal_lift": 273700,
+   "M4_hybrid": 86700
+  },
+  {
+   "id": "otro-renacimiento-napoles-2022",
+   "reported": 68376,
+   "M0_constant": 87200,
+   "M1_capture_by_space": 98200,
+   "M2_otros_spike": 95700,
+   "M3_seasonal_lift": 63000,
+   "M4_hybrid": 94300
+  },
+  {
+   "id": "zobel-futuro-del-pasado-2022",
+   "reported": 84702,
+   "M0_constant": 97100,
+   "M1_capture_by_space": 85900,
+   "M2_otros_spike": 107700,
+   "M3_seasonal_lift": 91900,
+   "M4_hybrid": 73200
+  },
+  {
+   "id": "guido-reni-2023",
+   "reported": 164019,
+   "M0_constant": 112900,
+   "M1_capture_by_space": 128100,
+   "M2_otros_spike": 127700,
+   "M3_seasonal_lift": 295300,
+   "M4_hybrid": 114300
+  },
+  {
+   "id": "herrera-el-mozo-2023",
+   "reported": 78297,
+   "M0_constant": 106800,
+   "M1_capture_by_space": 96900,
+   "M2_otros_spike": 117500,
+   "M3_seasonal_lift": 100000,
+   "M4_hybrid": 86900
+  },
+  {
+   "id": "sanchez-perrier-dibujos-2023",
+   "reported": 43827,
+   "M0_constant": 82300,
+   "M1_capture_by_space": 74700,
+   "M2_otros_spike": 92500,
+   "M3_seasonal_lift": 73100,
+   "M4_hybrid": 67900
+  },
+  {
+   "id": "espejo-perdido-2023",
+   "reported": 90313,
+   "M0_constant": 94900,
+   "M1_capture_by_space": 81500,
+   "M2_otros_spike": 104000,
+   "M3_seasonal_lift": 45000,
+   "M4_hybrid": 79300
+  },
+  {
+   "id": "del-lapicero-al-buril-2023",
+   "reported": 45722,
+   "M0_constant": 88100,
+   "M1_capture_by_space": 79900,
+   "M2_otros_spike": 98600,
+   "M3_seasonal_lift": 35000,
+   "M4_hybrid": 77700
+  },
+  {
+   "id": "reversos-2023",
+   "reported": 103058,
+   "M0_constant": 115000,
+   "M1_capture_by_space": 129500,
+   "M2_otros_spike": 127600,
+   "M3_seasonal_lift": 24900,
+   "M4_hybrid": 115500
+  },
+  {
+   "id": "arte-y-transformaciones-sociales-1885-1910",
+   "reported": 156685,
+   "M0_constant": 126400,
+   "M1_capture_by_space": 143400,
+   "M2_otros_spike": 144700,
+   "M3_seasonal_lift": 144100,
+   "M4_hybrid": 140300
+  },
+  {
+   "id": "darse-la-mano-escultura-y-color",
+   "reported": 120768,
+   "M0_constant": 100200,
+   "M1_capture_by_space": 113700,
+   "M2_otros_spike": 117500,
+   "M3_seasonal_lift": 94400,
+   "M4_hybrid": 100700
+  },
+  {
+   "id": "sigmar-polke-afinidades-desveladas",
+   "reported": 72593,
+   "M0_constant": 117000,
+   "M1_capture_by_space": 106200,
+   "M2_otros_spike": 133200,
+   "M3_seasonal_lift": 83600,
+   "M4_hybrid": 98400
+  },
+  {
+   "id": "paolo-veronese-1528-1588",
+   "reported": 225026,
+   "M0_constant": 120200,
+   "M1_capture_by_space": 136400,
+   "M2_otros_spike": 129900,
+   "M3_seasonal_lift": 83400,
+   "M4_hybrid": 141400
+  },
+  {
+   "id": "tan-lejos-tan-cerca-guadalupe",
+   "reported": 133578,
+   "M0_constant": 96700,
+   "M1_capture_by_space": 88000,
+   "M2_otros_spike": 106200,
+   "M3_seasonal_lift": 46900,
+   "M4_hybrid": 99400
+  },
+  {
+   "id": "juan-munoz-historias-del-arte",
+   "reported": 36884,
+   "M0_constant": 44500,
+   "M1_capture_by_space": 40400,
+   "M2_otros_spike": 50100,
+   "M3_seasonal_lift": 287700,
+   "M4_hybrid": 31300
+  },
+  {
+   "id": "anton-raphael-mengs-1728-1779",
+   "reported": 39235,
+   "M0_constant": 34600,
+   "M1_capture_by_space": 41700,
+   "M2_otros_spike": 41600,
+   "M3_seasonal_lift": 252500,
+   "M4_hybrid": 23700
+  }
+ ]
+}

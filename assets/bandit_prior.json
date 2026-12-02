@@ -1,0 +1,24 @@
+{
+  "source": "simulated curator (build/simulate_bandit.py)",
+  "n_queries": 112,
+  "thumbs_up_rate": {
+    "style": 0.652,
+    "iconography": 0.741,
+    "serendipity": 0.429
+  },
+  "prior_weight": 10,
+  "pseudo_counts": {
+    "style": {
+      "s": 6.52,
+      "f": 3.48
+    },
+    "iconography": {
+      "s": 7.41,
+      "f": 2.59
+    },
+    "serendipity": {
+      "s": 4.29,
+      "f": 5.71
+    }
+  }
+}

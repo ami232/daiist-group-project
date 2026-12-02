@@ -1,0 +1,688 @@
+{
+"gemini-3.1-flash-lite|motifs-v1|03271257b6d17d74aa9a0eafeff669a9330c70c980d1b6ba9a9abb58c797da09": {
+"is_painting": true,
+"tags": {
+"bread_food": 1.0,
+"table": 0.9,
+"wine_vessel": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|04b9d7fd588142411f4501b88a5e179eb40a3658fbd2626779cb13c8ab03e74f": {
+"is_painting": true,
+"tags": {
+"architecture": 0.7,
+"jewellery": 0.95,
+"nude": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|0559515ef6d5242943c759a4e4fd0b71a2f54a24741a0c1f32e030fb2b7788f7": {
+"is_painting": true,
+"tags": {
+"architecture": 0.8,
+"crown": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|062bda8ddee7e84a56404fb8d6bc7ce06ea871f0f01d842e869de6216230538d": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"christ": 0.95,
+"christ_child": 0.95,
+"nude": 0.9,
+"virgin_mary": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|0783c483375e28d89b6a8f742179643bf4dc1ed565d83f07fe91bfd07fa1aabf": {
+"is_painting": true,
+"tags": {
+"order_insignia": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|0beb75dc897f380ff81981bd36cf37b5cb0a5a409d3d0aa475163b6eb6719647": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"bread_food": 0.95,
+"hat": 0.95,
+"landscape_trees": 0.8,
+"musical_instrument": 0.98,
+"wine_vessel": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|0e385a498dc9c779ac9ee41d36582c647aa628204f1e5fed189e0dae5fc73093": {
+"is_painting": true,
+"tags": {
+"armour": 1.0,
+"christ": 1.0,
+"cross": 1.0,
+"hat": 0.9,
+"lance_spear": 1.0,
+"landscape_trees": 1.0,
+"nude": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|1c4f65d6361395403aee06d9294df826c96909ec7dc365cbd6952a8595bd2e20": {
+"is_painting": true,
+"tags": {
+"angel": 0.9,
+"armour": 0.7,
+"book": 0.95,
+"bread_food": 0.5,
+"christ": 1.0,
+"cross": 0.9,
+"crown": 1.0,
+"hat": 0.8,
+"lance_spear": 0.6,
+"musical_instrument": 0.6,
+"sword": 0.8,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|1cf0e6a83eeea7b18297897fa201a16edbc1cd3f0acbe68438419c093db9bed4": {
+"is_painting": true,
+"tags": {
+"coat_of_arms_flag": 0.85,
+"cross": 0.98,
+"crown": 0.95,
+"hat": 0.9,
+"jewellery": 0.8
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|1e02410ed019f9804d728b82724f7aad311d4673e45f7ecb5c36515700e5437e": {
+"is_painting": true,
+"tags": {
+"fan": 0.95,
+"jewellery": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|221c311ac0a9a38aeb410c881368dd3f710039fabf8147e3387f8442b20aa902": {
+"is_painting": true,
+"tags": {
+"lance_spear": 0.7,
+"landscape_trees": 0.9,
+"nude": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|22d567511257ab93144e99d86428fb1933e6f49d2939fc43500113e8d627c3b8": {
+"is_painting": true,
+"tags": {
+"dog": 1.0,
+"hat": 0.95,
+"horse": 1.0,
+"landscape_trees": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|238d34f03faf699cb955a15b0ef4cda10657cc8c3b0b5976a656508d397931e7": {
+"is_painting": true,
+"tags": {
+"architecture": 0.7,
+"landscape_trees": 1.0,
+"nude": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|24f66e5e27f19548f23c9efa6d88c2d5d2b8d14451fb699b2fa7661a0c812b0f": {
+"is_painting": true,
+"tags": {
+"book": 1.0,
+"table": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|26d549f3f10776584fffa379c6e2b4b2e3c4d4533f41ca218f057cd8fcc27d50": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"landscape_trees": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|2828ccde136bcde29b7a60cab002908074610dab5321c0e68b8f28d45cf6e957": {
+"is_painting": true,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|2c2dacfee97339c1c1f2606d96881ebc67e8a488f85f16b9e9202a46c53cb707": {
+"is_painting": false,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|2c85ea6a1a7bc6d889c150c24e97074630e810f6391924c985bdaa23c9175cad": {
+"is_painting": true,
+"tags": {
+"flowers": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|2c9067df747addd5e0c303d98a5cf30a9e6977e8d73506387fbf18f9a0443360": {
+"is_painting": true,
+"tags": {
+"bread_food": 0.95,
+"lance_spear": 0.7,
+"landscape_trees": 0.98
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|2e75a8cc55703bbac020924055db8dd25db2ff9503734b6fccf3aac6c30b613e": {
+"is_painting": true,
+"tags": {
+"lance_spear": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|319ef9722d80b98870121d269995174a97f262257ef9c765307ab3e1b0916cbe": {
+"is_painting": true,
+"tags": {
+"bread_food": 1.0,
+"table": 0.95,
+"wine_vessel": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|338564094dd9528a282872d568fa349b3f0dbf4e09c22e42a68c5bf6691271e7": {
+"is_painting": true,
+"tags": {
+"landscape_trees": 0.8,
+"nude": 0.95,
+"skull": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|3806ce4afa363a6e024de688c8b6ba75faa175412a4613c80ed42579b5d7e66a": {
+"is_painting": true,
+"tags": {
+"flowers": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|3e0e2e58d4fd3eb5d4c80384f5a64d46b4ef273a850cb983637059d92ce3fe83": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"horse": 0.98,
+"landscape_trees": 0.85,
+"sword": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|40958f0e9dcb11b379581b8f769b1573f036abbffff8d9dd666cc7ace8f5e699": {
+"is_painting": true,
+"tags": {
+"bread_food": 1.0,
+"table": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|43bcf612eb3524627c79c9dfa6e68fd7133ce3b15112b00869466608d1aabd6d": {
+"is_painting": true,
+"tags": {
+"sceptre_orb": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|446062bfe85f8b8976ec03d69a85a7fbc8e03f89d7c5d9526a6ccdc0772001cc": {
+"is_painting": true,
+"tags": {
+"armour": 0.98,
+"coat_of_arms_flag": 0.6,
+"horse": 0.99,
+"lance_spear": 0.85,
+"sword": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|4515d593984244e613d5e80c5a365a45748de73c4750d0811569408babd27403": {
+"is_painting": true,
+"tags": {
+"bread_food": 0.95,
+"table": 0.9,
+"wine_vessel": 0.98
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|4625f5867257e66cd92b7a9cc5b84918db026ea2ac585b1b83acaf608b8ad078": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"book": 0.95,
+"christ_child": 1.0,
+"crown": 0.95,
+"flowers": 0.7,
+"jewellery": 0.8,
+"landscape_trees": 0.9,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|4d49472e2b51459122feaf74a013b86011ef0ca10bdf5f31f18d06a28162344b": {
+"is_painting": true,
+"tags": {
+"book": 0.8,
+"bread_food": 1.0,
+"christ": 1.0,
+"dog": 1.0,
+"table": 1.0,
+"wine_vessel": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|513e11d5eacf12144293e09c58fdcaf17bce89eaa3fe9f3abdf006c33125b337": {
+"is_painting": true,
+"tags": {
+"armour": 0.98,
+"lance_spear": 0.95,
+"landscape_trees": 0.99,
+"nude": 0.85,
+"sword": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|553d39b03519326f7419a043aa4d32da331172f935ac21980c918175b22442d3": {
+"is_painting": true,
+"tags": {
+"angel": 0.98,
+"nude": 0.9,
+"sword": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|560fbc3619a0fd710c3115fa6021185413589220ecb4c502ca443d269558d198": {
+"is_painting": true,
+"tags": {
+"cross": 0.85,
+"nude": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|59d3a00143459399eb9fe255244f7aaa6f2ad77e7430e43bef1b4a7c61ac9428": {
+"is_painting": true,
+"tags": {
+"flowers": 0.98,
+"jewellery": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|5a40a33b67f098b9103f906278a7909dc27eed3b89a866040cd96df9668e0a3a": {
+"is_painting": true,
+"tags": {
+"architecture": 0.9,
+"armour": 0.8,
+"christ": 1.0,
+"lance_spear": 0.9,
+"landscape_trees": 0.9,
+"wine_vessel": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|5cdc322d1f4bf9921354a9387ac72d6b73b804e060f359113737970c338cc1ac": {
+"is_painting": true,
+"tags": {
+"architecture": 0.8,
+"christ_child": 1.0,
+"virgin_mary": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|6c0f981f091a4b3f7c300138b83bebd4a52ebc0ed61e62e721b7c6f508c7d036": {
+"is_painting": true,
+"tags": {
+"architecture": 0.98,
+"landscape_trees": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|70f3d3777cafc544513dc147876ce234650bc7dd651253ced372f700b621d020": {
+"is_painting": true,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|72dfbbc88c5c37fd536cf52bef7a7217e4ef7f1b417ed143d8e131e164fad7ba": {
+"is_painting": true,
+"tags": {
+"christ": 1.0,
+"nude": 0.95,
+"skull": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|7b0f8ace04dd079a9493b086f9c3e8a78e3705e68a0f30c2a2ceb72c72afb3d4": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"bread_food": 0.8,
+"dog": 0.95,
+"hat": 0.95,
+"landscape_trees": 0.95,
+"musical_instrument": 0.85,
+"table": 0.95,
+"wine_vessel": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|7c64dbd4dcdd57256e6783d2b5a634f6ac6863b10a1e0548c0d48b0495d5ecf3": {
+"is_painting": false,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|7f2076a3693d53ceac466ab30be8ca44a3e309359599af45a32739328f143f2e": {
+"is_painting": true,
+"tags": {
+"architecture": 1.0,
+"flowers": 0.95,
+"landscape_trees": 1.0,
+"ship": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|8107c59634c32b7f2baa3e10855967921347e9b0fffcc8c5df90a5a0afc45da5": {
+"is_painting": true,
+"tags": {
+"order_insignia": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|85ff92342c7957d435056b1dc2c46c23877efc939932d1003a1811f99219b53a": {
+"is_painting": true,
+"tags": {
+"architecture": 0.98,
+"coat_of_arms_flag": 0.85,
+"cross": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|8891291df7ba78dafd5f29bcd6595f4f30f52146889b32db0b497afde5fa7645": {
+"is_painting": true,
+"tags": {
+"architecture": 0.8,
+"horse": 1.0,
+"landscape_trees": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|8a75953c6bd08c62a235b4675363d873169451436666f14f701e5a6b5ebc4dfe": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"book": 0.95,
+"cross": 0.9,
+"hat": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|8b404b0688c5d0f54575bec6382dfc751e2a278996de4336e79bf186b5b42508": {
+"is_painting": true,
+"tags": {
+"architecture": 1.0,
+"ship": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|959f1e38da0e3857891cd9f45d4732b7c02746b724ce14038ee04e4363d7c130": {
+"is_painting": true,
+"tags": {
+"flowers": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|95b924110066265dc2081b3ba123a4dcc4cd9bb906097f61ddef7bfdca4bccf2": {
+"is_painting": true,
+"tags": {
+"flowers": 1.0,
+"virgin_mary": 0.98
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|99e57d35c71dfb33653ff9c3d4c3088af11bf3bc78cde41bb79e4b403cdc8e5a": {
+"is_painting": true,
+"tags": {
+"angel": 0.99,
+"armour": 0.95,
+"landscape_trees": 0.85,
+"skull": 0.98
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|9a7efbe451d848d3851b0b1ddbfcbf55b36c8597da596eaa7c6a0666919b23dd": {
+"is_painting": true,
+"tags": {
+"cross": 1.0,
+"landscape_trees": 0.7
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|9d23ca91c3293d48977e38a594e49b80fb701d3dd5ac3e9c002636381480e0a3": {
+"is_painting": true,
+"tags": {
+"landscape_trees": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|9e19bb005503aa64a368b408eac4e3de2125f38458bbd7abe41778ac7b4fec77": {
+"is_painting": true,
+"tags": {
+"jewellery": 0.9,
+"sword": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|9f21b50d58495b860e8e251a9b2982a3569542cc572a3bb8252fa932c05fc2a1": {
+"is_painting": true,
+"tags": {
+"architecture": 1.0,
+"candle": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|a6fc841c6f7d560ae5853a5c80220a7b7699ccf5a2d37733a7fe175015d73b12": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"christ_child": 1.0,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|a9899d372d9f2ccdad0b1306253120e4a30a8508c68b525122d17c1fee3056be": {
+"is_painting": true,
+"tags": {
+"angel": 1.0,
+"christ": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|a9e9ca98177bb3dcd7c8e252cf85ab417b66efcb2f5058ac7e8499afc448a09a": {
+"is_painting": true,
+"tags": {
+"architecture": 0.9,
+"candle": 0.95,
+"christ": 1.0,
+"cross": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|b1411c3794dadceb09b944a7af78e3d618d83c5b2dbdbe7273f8b7400fe6995c": {
+"is_painting": true,
+"tags": {
+"architecture": 0.8,
+"bread_food": 0.95,
+"dog": 1.0,
+"landscape_trees": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|b2a27fe5d19ed3938d778902e8fc08b48e0ceb3421dff684bd255abeb9064ae2": {
+"is_painting": true,
+"tags": {
+"architecture": 0.7,
+"jewellery": 0.8,
+"sword": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|b313fdb48878c9fc96d434b37e18d29d4174d04bf2de6299df2921e71a40fdc7": {
+"is_painting": true,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|bb276a4467a50a165ad7ef5e70ce69fd9f296aef9a7db30ecf0851066fa82dc7": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"jewellery": 0.9,
+"landscape_trees": 0.6
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|bb3ab26b2156f57b7b320a57c73c4798a445dd170872fb8f79116588b74880e1": {
+"is_painting": true,
+"tags": {
+"jewellery": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|bec9e30f6eedeb57c6d509a62ecadc9fb67d9e493adc6e581f517feff0316116": {
+"is_painting": true,
+"tags": {
+"architecture": 0.85,
+"dog": 0.95,
+"hat": 0.9,
+"horse": 1.0,
+"landscape_trees": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|bf8c3000faeec76803aea689557af217b7c173180c33aac732748a971750b765": {
+"is_painting": true,
+"tags": {
+"architecture": 0.6,
+"armour": 0.8,
+"dog": 0.95,
+"horse": 1.0,
+"lance_spear": 0.9,
+"landscape_trees": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|c2f6af1a7780aed32c22864194417b7a766e2fd3f3f7b27109e32e79b38fd1fd": {
+"is_painting": true,
+"tags": {
+"architecture": 0.95,
+"dog": 0.95,
+"jewellery": 0.85,
+"landscape_trees": 0.7,
+"mirror": 0.9,
+"order_insignia": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|c4fe92d56d93a2ccc27dfb3439c97e62d0a41cbd740d18bac3a2a412fd35b4cd": {
+"is_painting": true,
+"tags": {
+"architecture": 0.8,
+"christ_child": 1.0,
+"jewellery": 0.95,
+"landscape_trees": 0.9,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|c5e4fe5af927c02b372b27ae4af22c537ec534882a7d10bae84b40cca19a2a54": {
+"is_painting": true,
+"tags": {
+"dog": 1.0,
+"landscape_trees": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|cbfff9ebf529abc1c32be4b9c90047ed57165967d3c39a3786fc89dc8da2a1cc": {
+"is_painting": true,
+"tags": {
+"angel": 0.95,
+"christ": 1.0,
+"nude": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|d2d6ac9f89c9408263b2245ed73e552ae35d4254b8a01c413f9c34f02d6baa46": {
+"is_painting": true,
+"tags": {
+"angel": 0.95,
+"christ": 1.0,
+"cross": 1.0,
+"landscape_trees": 0.8,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|d2e961aa559eb7cb13c2ae1da6f130af06c7e22ff10ca2a0ecc9a2d63f2752fa": {
+"is_painting": true,
+"tags": {
+"architecture": 0.7,
+"armour": 1.0,
+"order_insignia": 1.0,
+"sword": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|d912c83dbf486b6625d8c5833f4cdb4faa2a3405a36a2a3bdf91e04ba5c77d0c": {
+"is_painting": true,
+"tags": {
+"bread_food": 0.98,
+"table": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|decd3024053db05a3d0e57a1e662059ae93659b2dce90bb8b3f50c1469ea935c": {
+"is_painting": true,
+"tags": {
+"hat": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|df8886e550cf79f7fd083db01db6b35348b0e391410054344d5616331d2d7500": {
+"is_painting": true,
+"tags": {
+"architecture": 0.9,
+"book": 0.95,
+"coat_of_arms_flag": 1.0,
+"crown": 1.0,
+"sword": 1.0,
+"table": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|e1268d119ee218f1a1c4bb4c9a233eb3d9af8c4f69044f5d7e710712adb44db3": {
+"is_painting": true,
+"tags": {
+"bread_food": 0.95,
+"flowers": 0.8,
+"table": 0.9,
+"wine_vessel": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|e23398c4d93c433bcf432ed7722b8f666d1c382631273b0c66ee5f58424d613e": {
+"is_painting": true,
+"tags": {
+"dog": 1.0,
+"nude": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|e5f7eae015bc8fcbc5b59d50f3de5a4da87ddc936e3e47a799e1bef71092840e": {
+"is_painting": false,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|e60db2a3aea21722cd053764212c6bce57e0a60ade6df3da871e7c28038a7ad7": {
+"is_painting": true,
+"tags": {
+"architecture": 0.85,
+"bread_food": 0.9,
+"table": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|e669802cb52400ed9f6254aff81fc2344f06e578c49f9f46980257b4e7454d16": {
+"is_painting": true,
+"tags": {
+"hat": 0.95,
+"landscape_trees": 0.98
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|ec8c18c3dbc486a4e557882e683f04fcdb7ddfe12d823ea17a80847b4a45f095": {
+"is_painting": true,
+"tags": {
+"firearm": 0.9,
+"hat": 0.95,
+"landscape_trees": 0.9,
+"musical_instrument": 0.9
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|ed7943623af09ab33e3f938597633ab9010cf262be459cba16a1211622c495bc": {
+"is_painting": true,
+"tags": {
+"architecture": 0.7,
+"landscape_trees": 0.98,
+"nude": 0.95
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|eded8e4bae297209c13380892eceab4db9cdef2ec5e9b5817b5d2b8c1e237c99": {
+"is_painting": true,
+"tags": {
+"christ_child": 1.0,
+"cross": 0.7,
+"landscape_trees": 0.8,
+"nude": 0.95,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|eef2876efb981713cbd5007cddc2d7632bf269a3914ddf81dffaa3b9274c7a63": {
+"is_painting": true,
+"tags": {
+"angel": 1.0,
+"book": 0.95,
+"christ_child": 1.0,
+"cross": 0.9,
+"flowers": 0.9,
+"landscape_trees": 0.7,
+"nude": 0.9,
+"skull": 0.95,
+"virgin_mary": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|f1d82dee115ead76e34da586cccc9d2051b1ebce611f7619d82e1afaef06e746": {
+"is_painting": true,
+"tags": {
+"book": 1.0,
+"flowers": 0.95,
+"skull": 1.0
+}
+},
+"gemini-3.1-flash-lite|motifs-v1|fe362bb0ba344bf157e48302a1749a6f95ec713de21664a4ecc8a2ce70cd71b4": {
+"is_painting": false,
+"tags": {}
+},
+"gemini-3.1-flash-lite|motifs-v1|ff8b2f16680b95bec47a82866fe2889de49966a98abe4b7874ad03a458e0db15": {
+"is_painting": true,
+"tags": {
+"architecture": 0.9,
+"hat": 0.95
+}
+}
+}

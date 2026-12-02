@@ -1,0 +1,167 @@
+{
+ "about": "Visitor counts per exhibition from the Museo del Prado's own annual reports (Memoria de Actividades), hosted on the museum's file server https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-YYYY.pdf. The Prado counts visitors only in the temporary-exhibition rooms of the Jerónimos building; for exhibitions hung in the Villanueva building it states that no count is given ('De las exposiciones instaladas en salas del edificio Villanueva no se incluye recuento de visitantes'). These figures take precedence over press figures when compiling exhibitions.json.",
+ "counts": [
+  {
+   "exhibition_id": "pasiones-mitologicas-2021",
+   "visitors": 96528,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2021.pdf"
+  },
+  {
+   "exhibition_id": "invitadas-2020",
+   "visitors": 74802,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2021.pdf"
+  },
+  {
+   "exhibition_id": "marinus-reymerswale-2021",
+   "visitors": 61160,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2021.pdf"
+  },
+  {
+   "exhibition_id": "leonardo-copia-mona-lisa-2021",
+   "visitors": 86012,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2022.pdf"
+  },
+  {
+   "exhibition_id": "hijo-prodigo-murillo-2021",
+   "visitors": 83329,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2022.pdf"
+  },
+  {
+   "exhibition_id": "tornaviaje-2021",
+   "visitors": 67996,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2022.pdf"
+  },
+  {
+   "exhibition_id": "annibale-carracci-capilla-herrera-2022",
+   "visitors": 65690,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2022.pdf"
+  },
+  {
+   "exhibition_id": "paret-2022",
+   "visitors": 51124,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2022.pdf"
+  },
+  {
+   "exhibition_id": "otro-renacimiento-napoles-2022",
+   "visitors": 68376,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2023.pdf"
+  },
+  {
+   "exhibition_id": "zobel-futuro-del-pasado-2022",
+   "visitors": 84702,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2023.pdf"
+  },
+  {
+   "exhibition_id": "guido-reni-2023",
+   "visitors": 164019,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2023.pdf"
+  },
+  {
+   "exhibition_id": "herrera-el-mozo-2023",
+   "visitors": 78297,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2023.pdf"
+  },
+  {
+   "exhibition_id": "sanchez-perrier-dibujos-2023",
+   "visitors": 43827,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2023.pdf"
+  },
+  {
+   "exhibition_id": "espejo-perdido-2023",
+   "visitors": 90313,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2024.pdf"
+  },
+  {
+   "exhibition_id": "del-lapicero-al-buril-2023",
+   "visitors": 45722,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2024.pdf"
+  },
+  {
+   "exhibition_id": "reversos-2023",
+   "visitors": 103058,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2024.pdf",
+   "note": "A Prado/Fundación AXA press release of 4 Mar 2024 reported 151,348; the Memoria's 103,058 is used."
+  },
+  {
+   "exhibition_id": "arte-y-transformaciones-sociales-1885-1910",
+   "visitors": 156685,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2024.pdf"
+  },
+  {
+   "exhibition_id": "darse-la-mano-escultura-y-color",
+   "visitors": 120768,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2025.pdf"
+  },
+  {
+   "exhibition_id": "sigmar-polke-afinidades-desveladas",
+   "visitors": 72593,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2025.pdf"
+  },
+  {
+   "exhibition_id": "paolo-veronese-1528-1588",
+   "visitors": 225026,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2025.pdf"
+  },
+  {
+   "exhibition_id": "tan-lejos-tan-cerca-guadalupe",
+   "visitors": 133578,
+   "final": true,
+   "as_of": null,
+   "source": "memoria-2025.pdf"
+  },
+  {
+   "exhibition_id": "juan-munoz-historias-del-arte",
+   "visitors": 36884,
+   "final": false,
+   "as_of": "2025-12-31",
+   "source": "memoria-2025.pdf"
+  },
+  {
+   "exhibition_id": "anton-raphael-mengs-1728-1779",
+   "visitors": 39235,
+   "final": false,
+   "as_of": "2025-12-31",
+   "source": "memoria-2025.pdf"
+  }
+ ]
+}

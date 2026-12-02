@@ -1,9 +1,10 @@
 """
 Monitoring: quality signals over time, drift against the reference set, alerts.
 
-The thresholds below are PLACEHOLDERS. Choose yours and justify them in
-REPORT.md: how many false alarms on normal inputs you accept, and how big a
-shift has to be before it matters for your product.
+Thresholds are justified in REPORT.md (Operations). In short: PSI 0.25 is the
+usual "significant shift" level, raised to 2x the PSI expected from sampling
+noise alone so small windows do not cry wolf; the 👎 and review-share alerts
+fire when the live rate is clearly above what the evaluation set showed.
 """
 
 from pathlib import Path
@@ -15,11 +16,14 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE_FILE = ROOT / "monitoring" / "reference_features.csv"
 
 PSI_BINS = 5           # quantile bins of the reference; few, because samples are small
-PSI_ALERT = 0.25       # PLACEHOLDER: alert when a feature's PSI exceeds this...
+PSI_SMOOTHING = 0.5    # pseudo-count per bin (see psi)
+PSI_ALERT = 0.25       # alert when a feature's PSI exceeds this (usual "large shift" level)...
 NOISE_MULTIPLE = 2     # ...and this many times the PSI expected by chance (psi_noise)
 WINDOW = 100           # the drift check looks at the last WINDOW requests...
 MIN_WINDOW = 20        # ...and stays silent with fewer than this
-THUMBS_DOWN_ALERT = 0.4  # PLACEHOLDER: alert when this share of rated requests is 👎
+THUMBS_DOWN_ALERT = 0.4  # alert when this share of rated requests is 👎 (see REPORT.md)
+REVIEW_SHARE_ALERT = 0.6  # alert when this share of the window goes to review (eval rate + margin)
+DRIFT_FEATURES = ["mean_L", "mean_chroma", "contrast_rms", "log_sharpness", "top_similarity"]
 
 
 def _bin(values: np.ndarray, reference: np.ndarray, bins: int) -> np.ndarray:
@@ -51,9 +55,11 @@ def psi(reference, current, bins: int = PSI_BINS) -> float:
         return float("nan")
     ref_bins, cur_bins = _bin(reference, reference, bins), _bin(current, reference, bins)
     n_bins = max(ref_bins.max(), cur_bins.max()) + 1
-    expected = np.bincount(ref_bins, minlength=n_bins) / len(reference)
-    actual = np.bincount(cur_bins, minlength=n_bins) / len(current)
-    expected, actual = np.clip(expected, 1e-4, None), np.clip(actual, 1e-4, None)
+    # Additive (Laplace) smoothing: half a count per bin. Without it, one empty bin
+    # in a 20-request window is read as a probability of 1e-4 and alone adds ~2 to
+    # the PSI (seen on our normal cases: no request in the top-confidence quintile).
+    expected = (np.bincount(ref_bins, minlength=n_bins) + PSI_SMOOTHING) / (len(reference) + PSI_SMOOTHING * n_bins)
+    actual = (np.bincount(cur_bins, minlength=n_bins) + PSI_SMOOTHING) / (len(current) + PSI_SMOOTHING * n_bins)
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 
@@ -103,8 +109,9 @@ def quality(logs: pd.DataFrame, freq: str = "h") -> pd.DataFrame:
         "share sent to review": df["review"].astype(float).resample(freq).mean(),
         "share 👎 (of rated)": (rated < 0).astype(float).resample(freq).mean(),
     })
-    if "f_confidence" in df:
-        signals["mean confidence"] = df["f_confidence"].resample(freq).mean()
+    if "outputs" in df:
+        conf = df["outputs"].map(lambda o: (o or {}).get("decision", {}).get("confidence"))
+        signals["mean confidence"] = pd.to_numeric(conf, errors="coerce").resample(freq).mean()
     long = signals.reset_index(names="time").melt("time", var_name="signal", value_name="value")
     return long.dropna()
 
@@ -133,7 +140,36 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
         report = drift(reference, live_features(window))
         for row in report[report["alert"]].itertuples():
             fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
+    if len(window) >= MIN_WINDOW and window["review"].astype(float).mean() > REVIEW_SHARE_ALERT:
+        fired.append(f"{window['review'].astype(float).mean():.0%} of the last {len(window)} requests went to "
+                     f"review (> {REVIEW_SHARE_ALERT:.0%}): check the inputs and the Drift table.")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")
     return fired
+
+
+def feature_over_time(logs: pd.DataFrame) -> pd.DataFrame:
+    """Each request's input features (long format) so a shift is visible at a glance."""
+    cols = [f"f_{c}" for c in DRIFT_FEATURES if f"f_{c}" in logs]
+    if logs.empty or not cols:
+        return pd.DataFrame(columns=["time", "feature", "value"])
+    df = logs.tail(WINDOW)[["timestamp"] + cols].rename(columns=lambda c: c[2:] if c.startswith("f_") else c)
+    df = df.rename(columns={"timestamp": "time"})
+    long = df.melt("time", var_name="feature", value_name="value").dropna()
+    # sharpness is on a log scale (about -3 to 0); keep it on the same axis as the 0..1 features
+    long.loc[long["feature"] == "log_sharpness", "value"] = (long.loc[long["feature"] == "log_sharpness", "value"] + 3) / 3
+    return long
+
+
+def prediction_mix(logs: pd.DataFrame) -> pd.DataFrame:
+    """Share of each predicted school in the live window: a shift in the output, not the input."""
+    if logs.empty or "outputs" not in logs:
+        return pd.DataFrame(columns=["predicted school", "share (last requests)", "requests"])
+    school = logs.tail(WINDOW)["outputs"].map(
+        lambda o: (o or {}).get("component_b", {}).get("context", {}).get("school", {}).get("label"))
+    oos = logs.tail(WINDOW)["outputs"].map(lambda o: (o or {}).get("decision", {}).get("out_of_scope", False))
+    school = school.where(~oos.astype(bool), "out of scope")
+    counts = school.value_counts()
+    return pd.DataFrame({"predicted school": counts.index, "share (last requests)":
+                         (counts / counts.sum()).round(3).to_numpy(), "requests": counts.to_numpy()})

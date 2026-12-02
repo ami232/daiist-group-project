@@ -1,0 +1,28 @@
+{
+ "n_drafts": 22,
+ "n_labelled_by_team": 22,
+ "judge_model": "gemini-3.5-flash-lite",
+ "judge_version": "walltext-judge-v1",
+ "draft_model": "gemini-3.1-flash-lite",
+ "draft_prompt": "pitch-v1",
+ "team_pass_rate": 0.909,
+ "judge_pass_rate_on_labelled": 0.818,
+ "judge_pass_rate_all": 0.818,
+ "accuracy_vs_team": 0.727,
+ "cohen_kappa": -0.138,
+ "confusion_team_x_judge": {
+  "team_PASS_judge_PASS": 16,
+  "team_PASS_judge_FAIL": 4,
+  "team_FAIL_judge_PASS": 2,
+  "team_FAIL_judge_FAIL": 0
+ },
+ "judge_recall_on_team_fails": 0.0,
+ "disagreements": [
+  "w01",
+  "w02",
+  "w03",
+  "w06",
+  "w13",
+  "w20"
+ ]
+}

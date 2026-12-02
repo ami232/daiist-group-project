@@ -11,3 +11,8 @@ logs/
 # Never commit your API keys
 .env
 
+build/.vision_cache.pkl
+assets/dinov2s.onnx
+
+# Local copy of the Prado source data for build/ (1.2 GB), never in git
+data/source/

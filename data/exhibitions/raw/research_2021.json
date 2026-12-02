@@ -1,0 +1,1914 @@
+{
+ "period": "Openings 2020-01-01 to 2021-12-31 that were still open on or after 2020-12-01 (all 2021 openings + 2020 openings running into Dec 2020 or later)",
+ "exhibitions": [
+  {
+   "id": "reencuentro-2020",
+   "title_es": "Reencuentro",
+   "title_en": "Reunited",
+   "start_date": "2020-06-06",
+   "end_date": "2021-07-25",
+   "planned_end_date": "2020-09-13",
+   "extended": true,
+   "building": "Villanueva",
+   "room": "Galería Central and adjoining rooms",
+   "format": "collection_display",
+   "curators": [],
+   "description": "Post-lockdown reopening display that concentrated more than 190 masterpieces of the permanent collection in the Central Gallery and adjacent rooms, mixing schools and periods in a hang that recalled the museum's 1819 museography. It allowed a safe, capacity-limited visit while more than twenty rooms stayed closed. It was extended several times and dismantled progressively during the first half of 2021, finishing on 25 July 2021.",
+   "themes": [
+    "collection highlights",
+    "reopening after COVID-19",
+    "museum history",
+    "dialogues between schools"
+   ],
+   "main_artists": [
+    "Velázquez",
+    "Goya",
+    "Tiziano",
+    "Rubens",
+    "El Greco",
+    "Rogier van der Weyden",
+    "Fra Angelico",
+    "Durero",
+    "Pieter Bruegel el Viejo",
+    "Rafael",
+    "Tintoretto",
+    "Caravaggio",
+    "Murillo",
+    "Van Dyck",
+    "Claudio de Lorena"
+   ],
+   "schools": [
+    "Spanish",
+    "Italian",
+    "Flemish",
+    "German",
+    "French"
+   ],
+   "period_start_year": 1400,
+   "period_end_year": 1828,
+   "genres": [
+    "religious",
+    "portrait",
+    "mythology",
+    "history",
+    "landscape"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "El Descendimiento",
+     "artist": "Rogier van der Weyden",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Anunciación",
+     "artist": "Fra Angelico",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Adán y Eva",
+     "artist": "Alberto Durero",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Carlos V y el Furor",
+     "artist": "Leone y Pompeo Leoni",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Carlos V en la batalla de Mühlberg",
+     "artist": "Tiziano",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La rendición de Breda",
+     "artist": "Velázquez",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Gloria",
+     "artist": "Tiziano",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El triunfo de la muerte",
+     "artist": "Pieter Bruegel el Viejo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Saturno devorando a un hijo",
+     "artist": "Rubens",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Saturno devorando a un hijo",
+     "artist": "Goya",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Jorge y el dragón",
+     "artist": "Rubens",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Reopening capacity capped at 1,800 visitors per day (one third of capacity); timed tickets; included in general admission.",
+   "sources": [
+    "https://xn--archivoespaoldearte-53b.revistas.csic.es/index.php/aea/article/download/1157/1180/1203",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://www.moncloa.com/2020/06/08/prado-thyssen-agotan-entradas-reapertura-201475/",
+    "https://www.timeout.es/madrid/es/noticias/el-museo-del-prado-prorroga-su-impresionante-y-efimero-montaje-de-obras-maestras-090720"
+   ],
+   "notes": "All works are from the Prado's own collection (catalogue numbers not looked up). Sources say 'more than 190 pieces' were relocated; the exact checklist size was not found. Original end date 13 Sep 2020; Time Out (Jul 2020) reported a first extension; CSIC review and Memoria 2021 give final dismantling on 25 Jul 2021 (it shrank progressively from early 2021 as rooms reopened). No exhibition-specific visitor figure was found; it was effectively the whole museum visit in Jun-Dec 2020, so museum totals (852,161 for 2020) are the best proxy. Opened 2020 - possibly also covered by the 2020 researcher."
+  },
+  {
+   "id": "invitadas-2020",
+   "title_es": "Invitadas. Fragmentos sobre mujeres, ideología y artes plásticas en España (1833-1931)",
+   "title_en": "Uninvited Guests. Episodes of Women, Ideology and the Visual Arts in Spain (1833-1931)",
+   "start_date": "2020-10-06",
+   "end_date": "2021-03-14",
+   "planned_end_date": "2021-03-14",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Salas A y B",
+   "format": "major",
+   "curators": [
+    "Carlos G. Navarro"
+   ],
+   "description": "The Prado's first temporary exhibition after the pandemic shutdown, built largely from its own 19th-century holdings and stores. In 17 sections it first examined how official art of 1833-1931 constructed a patriarchal, often misogynist image of women, then turned to the women who worked as painters, miniaturists, copyists and photographers. It drew strong criticism from feminist art historians and one painting was withdrawn days after opening when its attribution to a woman proved wrong.",
+   "themes": [
+    "women artists",
+    "gender",
+    "19th-century art",
+    "ideology",
+    "censorship",
+    "nude"
+   ],
+   "main_artists": [
+    "Rosa Bonheur",
+    "Rosario Weiss",
+    "Elena Brockmann",
+    "Lluïsa Vidal",
+    "Aurelia Navarro",
+    "María Roësset (MaRo)",
+    "Helena Sorolla",
+    "Antonio Fillol",
+    "Carlos Verger Fioretti",
+    "Antonio Fabrés",
+    "Isabel II"
+   ],
+   "schools": [
+    "Spanish",
+    "French"
+   ],
+   "period_start_year": 1833,
+   "period_end_year": 1931,
+   "genres": [
+    "genre scene",
+    "portrait",
+    "history",
+    "religious",
+    "still life",
+    "photography",
+    "drawing"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "Patrimonio Nacional",
+    "Museo Nacional Thyssen-Bornemisza",
+    "Museo Nacional Centro de Arte Reina Sofía",
+    "other public and private collections"
+   ],
+   "sponsors": [
+    "Fundación AXA"
+   ],
+   "works": [
+    {
+     "title": "Autorretrato",
+     "artist": "Aurelia Navarro",
+     "date": "1908",
+     "owner": "Colección Dr. Pablo Navarro Holgado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato",
+     "artist": "María Roësset Mosquera (MaRo)",
+     "date": "1912",
+     "owner": "Museo Nacional Centro de Arte Reina Sofía",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La bestia humana",
+     "artist": "Antonio Fillol",
+     "date": "1897",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La esclava",
+     "artist": "Antonio María Fabrés y Costa",
+     "date": "1886",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Crisálida",
+     "artist": "Pedro Sáenz Sáenz",
+     "date": "1897",
+     "owner": "Museo Nacional del Prado (formerly on deposit with the Army, Seville)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El sátiro",
+     "artist": "Antonio Fillol",
+     "date": "1906",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Falenas",
+     "artist": "Carlos Verger Fioretti",
+     "date": "1920",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Escena de familia (withdrawn; attributed to Concepción Mejía, actually by Adolfo Sánchez Megías)",
+     "artist": "Adolfo Sánchez Megías",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 74802,
+   "visitors_is_final": true,
+   "visitors_as_of": "2021-03-14",
+   "visitors_source": "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+   "ticketing_notes": "Included in general museum admission (15 EUR general / 7.50 EUR reduced in 2021); during the pandemic the Prado kept timed-entry control for both the collection and the temporary exhibitions (Memoria 2021).",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Invitadas._Fragmentos_sobre_mujeres,_ideolog%C3%ADa_y_artes_pl%C3%A1sticas_en_Espa%C3%B1a_(1833-1931)",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://www.eldiario.es/cultura/invitadas-abandonaran-almacenes-prado_130_7327023.html",
+    "https://www.que.es/2020/10/05/museo-prado-viaja-epicentro-misoginia-siglo-xix/"
+   ],
+   "notes": "Originally planned to open 31 Mar 2020; postponed six months by the pandemic. Final visitors 74,802 (Memoria 2021). Total number of works not confirmed in sources read. Wikipedia lists about 38 women artists/patrons; 17 of them with works from the Prado. After closing, four works (Navarro and MaRo self-portraits, Fillol La bestia humana, Fabrés La esclava) were added to the 19th-century rooms. Opened 2020 - may overlap with 2020 researcher."
+  },
+  {
+   "id": "greco-illescas-2020",
+   "title_es": "El Greco en Illescas",
+   "title_en": "El Greco in Illescas",
+   "start_date": "2020-10-20",
+   "end_date": "2021-06-27",
+   "planned_end_date": "2021-02-28",
+   "extended": true,
+   "building": "Villanueva",
+   "room": "Sala 9B",
+   "format": "cabinet",
+   "curators": [
+    "Leticia Ruiz Gómez"
+   ],
+   "description": "Five late canvases by El Greco painted c.1600-1605 for the Santuario/Hospital de Nuestra Señora de la Caridad in Illescas (Toledo), lent while the sanctuary was under refurbishment. They hung beside the Prado's own canvases from the Doña María de Aragón altarpiece, letting visitors compare two late commissions.",
+   "themes": [
+    "El Greco",
+    "altarpiece",
+    "Marian iconography",
+    "loan from church"
+   ],
+   "main_artists": [
+    "El Greco",
+    "Jorge Manuel Theotocópuli"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1597,
+   "period_end_year": 1605,
+   "genres": [
+    "religious"
+   ],
+   "n_works_total": 5,
+   "n_paintings": 5,
+   "n_prado_works": 0,
+   "lenders": [
+    "Fundación Hospital Nuestra Señora de la Caridad - Memoria Benéfica de Vega (FUNCAVE), Illescas"
+   ],
+   "sponsors": [
+    "Fundación Amigos del Museo del Prado",
+    "Comunidad de Madrid (collaboration)",
+    "FUNCAVE (agreement)"
+   ],
+   "works": [
+    {
+     "title": "San Ildefonso",
+     "artist": "El Greco",
+     "date": "c. 1600",
+     "owner": "Santuario de Nuestra Señora de la Caridad, Illescas",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Four Marian canvases for the chapel (titles not confirmed in sources read)",
+     "artist": "El Greco and Jorge Manuel",
+     "date": "c. 1603",
+     "owner": "Santuario de Nuestra Señora de la Caridad, Illescas",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Shown within the permanent collection route; no separate count ('sin número de visitantes por la ubicación' applies to Sala 9 displays).",
+   "sources": [
+    "https://www.elindependiente.com/tendencias/cultura/2020/10/19/el-greco-en-illescas-la-nueva-exposicion-del-museo-del-prado/amp/",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://toledodiario.es/el-greco-e-illescas-protagonistas-en-una-exposicion-en-el-museo-del-prado"
+   ],
+   "notes": "Press at opening announced closing 28 Feb 2021; Memoria 2021 says closing initially planned 30 May was extended to 27 Jun 2021 (so two extensions). Leticia Ruiz (Head of Spanish Renaissance Painting) presented it; formal curator credit not confirmed. The Prado's Doña María de Aragón canvases (Prado-owned) were shown alongside but are part of the permanent hang."
+  },
+  {
+   "id": "condesa-chinchon-restaurada-2020",
+   "title_es": "La condesa de Chinchón (presentación tras su restauración)",
+   "title_en": "The Countess of Chinchón (presentation after restoration)",
+   "start_date": "2020-12-23",
+   "end_date": null,
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 54 (probable; Memoria 2021 wording is ambiguous)",
+   "format": "single_work",
+   "curators": [],
+   "description": "Presentation of Goya's portrait of the Countess of Chinchón after a restoration by Elisa Mora funded through the Fundación Iberdrola España restoration programme. The special presentation was dismantled during 2021.",
+   "themes": [
+    "restoration",
+    "portraiture",
+    "Goya"
+   ],
+   "main_artists": [
+    "Goya"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1800,
+   "period_end_year": 1800,
+   "genres": [
+    "portrait"
+   ],
+   "n_works_total": 1,
+   "n_paintings": 1,
+   "n_prado_works": 1,
+   "lenders": [],
+   "sponsors": [
+    "Fundación Iberdrola España"
+   ],
+   "works": [
+    {
+     "title": "La condesa de Chinchón",
+     "artist": "Francisco de Goya",
+     "date": "1800",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007767"
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Within the permanent collection; no separate count.",
+   "sources": [
+    "https://www.que.es/2020/12/23/museo-prado-chinchon-goya/",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://query.wikidata.org/ (SPARQL on P217 inventory numbers, Prado collection Q160112)"
+   ],
+   "notes": "Start date = press presentation date (Wednesday 23 Dec 2020). End date unknown (2021). Restoration-presentation rather than a true exhibition; low visitor-model relevance."
+  },
+  {
+   "id": "dosso-dossi-nueva-adquisicion-2021",
+   "title_es": "Nueva Adquisición. \"Llegada de los troyanos a las islas Estrófades y ataque de las arpías\", de Dosso Dossi",
+   "title_en": "New Acquisition: Dosso Dossi, Arrival of the Trojans at the Strophades",
+   "start_date": "2021-02-17",
+   "end_date": "2021-07-06",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 42",
+   "format": "single_work",
+   "curators": [
+    "David García Cueto"
+   ],
+   "description": "Temporary presentation of a newly acquired Dosso Dossi canvas from the Aeneid frieze painted for Alfonso I d'Este's private rooms in Ferrara, hung next to Titian's Bacchanal of the Andrians and Offering to Venus from the same camerino. Two panels explained the technical study (including a hidden urinating child) and a virtual reconstruction of the room.",
+   "themes": [
+    "new acquisition",
+    "Ferrara camerino",
+    "technical study",
+    "mythology"
+   ],
+   "main_artists": [
+    "Dosso Dossi",
+    "Tiziano"
+   ],
+   "schools": [
+    "Italian"
+   ],
+   "period_start_year": 1518,
+   "period_end_year": 1526,
+   "genres": [
+    "mythology",
+    "history"
+   ],
+   "n_works_total": 3,
+   "n_paintings": 3,
+   "n_prado_works": 3,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Llegada de los troyanos a las islas Estrófades y ataque de las arpías",
+     "artist": "Dosso Dossi",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008310"
+    },
+    {
+     "title": "La bacanal de los andrios",
+     "artist": "Tiziano",
+     "date": "1523-1526",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000418"
+    },
+    {
+     "title": "Ofrenda a Venus",
+     "artist": "Tiziano",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000419"
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Within the permanent collection; no separate count.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf"
+   ],
+   "notes": "Memoria 2021 'presentación singular de colecciones'."
+  },
+  {
+   "id": "pasiones-mitologicas-2021",
+   "title_es": "Pasiones mitológicas: Tiziano, Veronese, Allori, Rubens, Ribera, Poussin, Van Dyck, Velázquez",
+   "title_en": "Mythological Passions: Titian, Veronese, Allori, Rubens, Ribera, Poussin, Van Dyck, Velázquez",
+   "start_date": "2021-03-02",
+   "end_date": "2021-07-04",
+   "planned_end_date": "2021-07-04",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Sala C",
+   "format": "major",
+   "curators": [
+    "Miguel Falomir",
+    "Alejandro Vergara"
+   ],
+   "description": "The six 'poesías' Titian painted for Philip II (1553-1562) were reunited in Spain for the first time since the 17th century, framed by a wider survey of mythological painting about love and desire. Four sections moved from Renaissance reclining nudes, to Titian's legacy in Rubens, to the poesías room (with Las hilanderas), and finally to Poussin, Ribera and Van Dyck. Co-organised with the National Gallery (London) and the Isabella Stewart Gardner Museum (Boston); it was the first temporary exhibition of 2021 and the most visited since the 2020 reopening.",
+   "themes": [
+    "mythology",
+    "love and desire",
+    "Titian poesías",
+    "female nude",
+    "royal collection",
+    "Ovid"
+   ],
+   "main_artists": [
+    "Tiziano",
+    "Veronese",
+    "Alessandro Allori",
+    "Rubens",
+    "Ribera",
+    "Poussin",
+    "Van Dyck",
+    "Velázquez"
+   ],
+   "schools": [
+    "Italian",
+    "Flemish",
+    "Spanish",
+    "French"
+   ],
+   "period_start_year": 1523,
+   "period_end_year": 1660,
+   "genres": [
+    "mythology",
+    "sculpture"
+   ],
+   "n_works_total": 29,
+   "n_paintings": null,
+   "n_prado_works": 17,
+   "lenders": [
+    "National Gallery, London",
+    "National Galleries of Scotland, Edinburgh",
+    "Isabella Stewart Gardner Museum, Boston",
+    "Wallace Collection, London",
+    "Wellington Collection (Apsley House), London",
+    "Museo e Real Bosco di Capodimonte, Naples",
+    "Musée Fabre, Montpellier",
+    "Städel Museum, Frankfurt",
+    "Gallerie Nazionali d'Arte Antica, Rome",
+    "Musée du Louvre, Paris",
+    "Musée des Beaux-Arts, Rennes"
+   ],
+   "sponsors": [
+    "Fundación BBVA"
+   ],
+   "works": [
+    {
+     "title": "Diana y Acteón",
+     "artist": "Tiziano",
+     "date": "1556-1559",
+     "owner": "National Gallery, London & National Galleries of Scotland",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Diana y Calisto",
+     "artist": "Tiziano",
+     "date": "1556-1559",
+     "owner": "National Gallery, London & National Galleries of Scotland",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El rapto de Europa",
+     "artist": "Tiziano",
+     "date": "1559-1562",
+     "owner": "Isabella Stewart Gardner Museum, Boston",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Perseo y Andrómeda",
+     "artist": "Tiziano",
+     "date": null,
+     "owner": "Wallace Collection, London",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Dánae",
+     "artist": "Tiziano",
+     "date": null,
+     "owner": "Wellington Collection, Apsley House, London",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus y Adonis",
+     "artist": "Tiziano",
+     "date": "1554",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000422"
+    },
+    {
+     "title": "La bacanal de los andrios",
+     "artist": "Tiziano",
+     "date": "1523-1526",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000418"
+    },
+    {
+     "title": "Venus besada por Cupido",
+     "artist": "Hendrick van den Broeck after Michelangelo",
+     "date": "1550-1570",
+     "owner": "Museo e Real Bosco di Capodimonte, Naples",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus y Cupido",
+     "artist": "Alessandro Allori",
+     "date": null,
+     "owner": "Musée Fabre, Montpellier",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Ninfas y sátiros",
+     "artist": "Rubens",
+     "date": "c. 1615 / 1638-1640",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001666"
+    },
+    {
+     "title": "Las tres Gracias",
+     "artist": "Rubens",
+     "date": "1630-1635",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001670"
+    },
+    {
+     "title": "Venus y Adonis",
+     "artist": "Paolo Veronese",
+     "date": "c. 1580",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000482"
+    },
+    {
+     "title": "Perseo y Andrómeda",
+     "artist": "Paolo Veronese",
+     "date": "1575-1580",
+     "owner": "Musée des Beaux-Arts, Rennes",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Las hilanderas (La fábula de Aracne)",
+     "artist": "Velázquez",
+     "date": "c. 1655-1660",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001173"
+    },
+    {
+     "title": "La caza de Meleagro",
+     "artist": "Nicolas Poussin",
+     "date": "1634-1639",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002320"
+    },
+    {
+     "title": "Paisaje durante una tormenta con Píramo y Tisbe",
+     "artist": "Nicolas Poussin",
+     "date": null,
+     "owner": "Städel Museum, Frankfurt",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus y Adonis",
+     "artist": "José de Ribera",
+     "date": "1637",
+     "owner": "Gallerie Nazionali d'Arte Antica, Rome",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus en la fragua de Vulcano",
+     "artist": "Anton van Dyck",
+     "date": "1630-1632",
+     "owner": "Musée du Louvre, Paris",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Venus del delfín (antique marble)",
+     "artist": "Anonymous Roman",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 96528,
+   "visitors_is_final": true,
+   "visitors_as_of": "2021-07-04",
+   "visitors_source": "https://www.museodelprado.es/actualidad/noticia/el-museo-nacional-del-prado-clausura-pasiones/2aa9b1cc-ce5a-7df2-1a2b-3317a054b925",
+   "ticketing_notes": "Included in general museum admission (15 EUR general / 7.50 EUR reduced in 2021); during the pandemic the Prado kept timed-entry control for both the collection and the temporary exhibitions (Memoria 2021). A paid mobile audioguide for this show went on sale on 2 Mar 2021; daily ticket supply rose from 3,000 to 4,800 in March 2021 for the reopening of temporary exhibitions.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://masinteresmadrid.com/el-museo-del-prado-clausura-la-exposicion-pasiones-mitologicas-con-casi-100-000-visitantes",
+    "https://www.fbbva.es/noticias/pasiones-mitologicas/",
+    "https://www.vozpopuli.com/altavoz/cultura/prado-reordenara-coleccion-permanente_0_1430257744.html",
+    "https://www.hoyesarte.com/evento/el-museo-del-prado-reune-las-seis-poesias-de-tiziano-por-primera-vez-desde-el-siglo-xvii/"
+   ],
+   "notes": "Visitors 96,528 = 34.10% of all museum visitors during its run (Prado closing press release, via search snippet); described as the most visited temporary exhibition since the June 2020 reopening. Split of the 29 works: Memoria 2021 says 17 Prado + 12 loans; the closing press release (masinteresmadrid) says 16 Prado + 13 loans. Included a book and a sculpture for context. Previous venue National Gallery London (16 Mar 2020 - 7 Jan 2021, interrupted by lockdown); next venue Gardner Museum (12 Aug 2021 - 2 Jan 2022). Originally planned for 2020; postponed by COVID."
+  },
+  {
+   "id": "marinus-reymerswale-2021",
+   "title_es": "Marinus. Pintor de Reymerswale",
+   "title_en": "Marinus: Painter from Reymerswale",
+   "start_date": "2021-03-09",
+   "end_date": "2021-06-13",
+   "planned_end_date": "2021-06-13",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Sala D",
+   "format": "medium",
+   "curators": [
+    "Christine Seidel"
+   ],
+   "description": "The first monographic exhibition on Marinus van Reymerswale (c.1489-after 1546), the Zeeland painter known for his money-changers, tax collectors and St Jerome images. Built on the Prado's holding (the largest anywhere), restored for the occasion, plus loans of Marinus works and contextual books, prints and coins, it reconsidered his scenes as commentary on the new financial administration rather than simple satires of usury.",
+   "themes": [
+    "money and finance",
+    "genre scene",
+    "St Jerome",
+    "Antwerp market",
+    "monographic",
+    "restoration"
+   ],
+   "main_artists": [
+    "Marinus van Reymerswale"
+   ],
+   "schools": [
+    "Flemish",
+    "Dutch"
+   ],
+   "period_start_year": 1530,
+   "period_end_year": 1546,
+   "genres": [
+    "genre scene",
+    "religious"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": 5,
+   "lenders": [
+    "Musée du Louvre",
+    "State Hermitage Museum",
+    "Museum voor Schone Kunsten, Ghent",
+    "Real Academia de Bellas Artes de San Fernando",
+    "Museo Nacional Thyssen-Bornemisza"
+   ],
+   "sponsors": [
+    "Mitsubishi Corporation",
+    "Fundación Amigos del Museo del Prado"
+   ],
+   "works": [
+    {
+     "title": "El cambista y su mujer",
+     "artist": "Marinus van Reymerswale",
+     "date": "1539",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002567"
+    },
+    {
+     "title": "San Jerónimo en su estudio",
+     "artist": "Marinus van Reymerswale",
+     "date": "1533",
+     "owner": "Real Academia de Bellas Artes de San Fernando",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La vocación de san Mateo",
+     "artist": "Marinus van Reymerswale",
+     "date": "c. 1530",
+     "owner": "Museo Nacional Thyssen-Bornemisza",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Los recaudadores de impuestos",
+     "artist": "Marinus van Reymerswale",
+     "date": "c. 1530",
+     "owner": "State Hermitage Museum, St Petersburg",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 61160,
+   "visitors_is_final": true,
+   "visitors_as_of": "2021-06-13",
+   "visitors_source": "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+   "ticketing_notes": "Included in general museum admission (15 EUR general / 7.50 EUR reduced in 2021); during the pandemic the Prado kept timed-entry control for both the collection and the temporary exhibitions (Memoria 2021).",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://hnanews.org/marinus-painter-from-reymerswale/",
+    "https://www.codart.nl/guide/agenda/marinus-painter-from-reymerswale/",
+    "https://www.nationalreview.com/2021/05/in-madrid-when-money-counting-goes-artistic/amp/",
+    "https://dia.ugr.es/print/pdf/node/393"
+   ],
+   "notes": "HNA News: 10 paintings by Marinus, 5 from the Prado (restored), 3 never before shown in Spain (Louvre, Hermitage, Ghent); plus books, prints and coins. Memoria 2021 mentions loans of Marinus and of other authors, so total object count is higher than 10 (exact total not found). The Prado owns two versions of El cambista y su mujer (P002567 dated 1539 and P002102); which were shown is not confirmed except the 1539 one. Lenders RABASF and Thyssen come from search-result summaries of press coverage."
+  },
+  {
+   "id": "poesias-tiziano-copias-homenajes-2021",
+   "title_es": "Las poesías de Tiziano: copias y homenajes",
+   "title_en": "Titian's Poesie: Copies and Homages",
+   "start_date": "2021-03-01",
+   "end_date": "2021-07-31",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 15A",
+   "format": "collection_display",
+   "curators": [
+    "Javier Portús"
+   ],
+   "description": "While Las hilanderas was lent to Pasiones mitológicas, its usual room displayed a full-size photographic reproduction plus works by Rubens, Velázquez and Mazo that copy or quote Titian's poesías, showing how the series seeded a pictorial tradition at the Spanish court under Philip IV.",
+   "themes": [
+    "copies",
+    "Titian poesías",
+    "royal collection",
+    "companion display"
+   ],
+   "main_artists": [
+    "Juan Bautista Martínez del Mazo",
+    "Rubens",
+    "Velázquez"
+   ],
+   "schools": [
+    "Spanish",
+    "Flemish"
+   ],
+   "period_start_year": 1628,
+   "period_end_year": 1667,
+   "genres": [
+    "mythology"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Diana y Acteón (copy after Titian)",
+     "artist": "Juan Bautista Martínez del Mazo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000423"
+    },
+    {
+     "title": "Diana y Calisto (copy after Titian)",
+     "artist": "Juan Bautista Martínez del Mazo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000424"
+    },
+    {
+     "title": "El rapto de Europa (copy after Titian)",
+     "artist": "Rubens",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Life-size photographic reproduction of Las hilanderas",
+     "artist": "(reproduction of Velázquez)",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Within the permanent collection; no separate count.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf"
+   ],
+   "notes": "Memoria gives only 'marzo - julio 2021'; start/end dates set to month bounds as approximations (likely 2 Mar - early Jul 2021, matching Pasiones). Velázquez's Mercurio y Argos, normally in this room, was hanging in Sala 9 at the time, freeing the long wall for the two Mazo copies."
+  },
+  {
+   "id": "legado-carmen-sanchez-2021",
+   "title_es": "El legado de Carmen Sánchez. La última lección",
+   "title_en": "The Carmen Sánchez Bequest. The Ultimate Lesson",
+   "start_date": "2021-03-23",
+   "end_date": "2021-10-24",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Salas 60 y 60A",
+   "format": "cabinet",
+   "curators": [
+    "Pedro J. Martínez Plaza"
+   ],
+   "description": "Presentation of the fifteen paintings bought in 2017-2021 with the bequest of retired teacher Carmen Sánchez García (1929-2016), who made the Prado her main heir. The first room held 16th-18th-century works led by Alonso Berruguete's Allegory of Temperance; the second showed 19th- and 20th-century acquisitions. Several artists (Mariana de la Cueva, Corvoysier) entered the collection for the first time.",
+   "themes": [
+    "bequest",
+    "acquisitions",
+    "women artists",
+    "philanthropy"
+   ],
+   "main_artists": [
+    "Alonso Berruguete",
+    "Mariana de la Cueva",
+    "Gabriel Antonio Corvoysier",
+    "Adriaen Thomasz Key",
+    "Pedro de Campaña",
+    "José del Castillo",
+    "Eduardo Rosales",
+    "Antonio Gisbert",
+    "José Aparicio",
+    "Luis Eusebi",
+    "María Blanchard",
+    "Mariano Fortuny"
+   ],
+   "schools": [
+    "Spanish",
+    "Flemish",
+    "French",
+    "Italian"
+   ],
+   "period_start_year": 1500,
+   "period_end_year": 1925,
+   "genres": [
+    "religious",
+    "portrait",
+    "history",
+    "landscape",
+    "allegory"
+   ],
+   "n_works_total": 15,
+   "n_paintings": 15,
+   "n_prado_works": 15,
+   "lenders": [],
+   "sponsors": [
+    "Ayuntamiento de Madrid (street banners)"
+   ],
+   "works": [
+    {
+     "title": "Alegoría de la Templanza",
+     "artist": "Alonso Berruguete",
+     "date": "Italian period (c. 1510s)",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Francisco arrodillado en meditación",
+     "artist": "Mariana de la Cueva y Barradas",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008274"
+    },
+    {
+     "title": "Virgen del Carmen imponiendo el escapulario a san Simón Stock",
+     "artist": "Gabriel Antonio Corvoysier",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato de caballero",
+     "artist": "Adriaen Thomasz Key",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato",
+     "artist": "Pedro de Campaña",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La estigmatización de san Francisco",
+     "artist": "José del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008276"
+    },
+    {
+     "title": "Obra del taller de François Clouet",
+     "artist": "Taller de François Clouet",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Los comuneros Padilla, Bravo y Maldonado en el patíbulo (replica)",
+     "artist": "Antonio Gisbert",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Doña Blanca de Navarra entregada al captal de Buch",
+     "artist": "Eduardo Rosales",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La reina doña Juana en los adarves del castillo de la Mota",
+     "artist": "Eduardo Rosales",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Giuseppe Maria Ferdinando Dal Pozzo",
+     "artist": "José Aparicio",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Sagrada Familia del roble (copy after the Prado painting)",
+     "artist": "Luis Eusebi",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Paisaje napolitano",
+     "artist": "Mariano Fortuny",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008265"
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Collection rotation room; 'sin número de visitantes por la ubicación'. Included in general admission.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://www.elindependiente.com/tendencias/cultura/2021/03/22/el-prado-expone-15-pinturas-adquiridas-euros-gracias-al-legado-de-la-profesora-carmen-sanchez/amp/",
+    "https://www.museodelprado.es/en/whats-on/exhibition/the-carmen-sanchez-bequest-the-ultimate-lesson/b441809d-2323-e515-420e-f05f5cfe3b39"
+   ],
+   "notes": "Announced in Jan 2021 for May; actually opened 23 Mar 2021 (press presentation 22 Mar). Memoria 2021 data sheet says fifteen works; its collection overview says sixteen. Memoria lists the 19th/20th-c. works as by Eusebi, Aparicio, Rosales (3), Gisbert and María Blanchard, whereas El Independiente names a Fortuny Paisaje napolitano and not Blanchard - discrepancy kept. Purchases totalled 779,177 EUR."
+  },
+  {
+   "id": "obra-invitada-biombo-conquista-mexico-2021",
+   "title_es": "La Obra Invitada: Biombo de la Conquista de México y La muy noble y leal ciudad de México",
+   "title_en": "The Guest Work: Folding Screen with the Conquest of Mexico and View of Mexico City",
+   "start_date": "2021-04-20",
+   "end_date": "2021-09-26",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 16A",
+   "format": "single_work",
+   "curators": [],
+   "description": "A restored late-17th-century New Spain folding screen showing the conquest of Tenochtitlan on one side and a view of Mexico City on the other, integrated temporarily into the collection rooms. It anticipated the autumn Tornaviaje exhibition on Ibero-American art.",
+   "themes": [
+    "viceregal art",
+    "New Spain",
+    "conquest of Mexico",
+    "guest work",
+    "restoration"
+   ],
+   "main_artists": [
+    "Anonymous (New Spain)"
+   ],
+   "schools": [
+    "Spanish colonial (New Spain)"
+   ],
+   "period_start_year": 1675,
+   "period_end_year": 1700,
+   "genres": [
+    "history",
+    "landscape",
+    "decorative arts"
+   ],
+   "n_works_total": 1,
+   "n_paintings": null,
+   "n_prado_works": 0,
+   "lenders": [
+    "Private collection (heirs of Ramón Díez de Rivera)"
+   ],
+   "sponsors": [
+    "Fundación Amigos del Museo del Prado (Comisión Virreinal)"
+   ],
+   "works": [
+    {
+     "title": "Biombo de la Conquista de México y La muy noble y leal ciudad de México",
+     "artist": "Anonymous, New Spain",
+     "date": "late 17th century",
+     "owner": "Private collection (Herederos de Ramón Díez de Rivera)",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Within the permanent collection; no separate count.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://www.razon.com.mx/uploads/files/2021/04/21/20LR3697.pdf"
+   ],
+   "notes": "Owner named in Memoria 2021 restoration appendix as 'Herederos de Ramón Díez de Rivera'."
+  },
+  {
+   "id": "alonso-cano-diosa-juno-2021",
+   "title_es": "Nueva Adquisición. \"La diosa Juno\", de Alonso Cano",
+   "title_en": "New Acquisition: Alonso Cano, The Goddess Juno",
+   "start_date": "2021-06-08",
+   "end_date": null,
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 17A",
+   "format": "single_work",
+   "curators": [
+    "Javier Portús"
+   ],
+   "description": "Individual presentation of Alonso Cano's only known mythological painting, acquired in 2021, paired with the Prado's Cano drawing of a reclining female nude to underline his classical treatment of anatomy and sensuality.",
+   "themes": [
+    "new acquisition",
+    "mythology",
+    "female nude"
+   ],
+   "main_artists": [
+    "Alonso Cano"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1638,
+   "period_end_year": 1667,
+   "genres": [
+    "mythology",
+    "drawing"
+   ],
+   "n_works_total": 2,
+   "n_paintings": 1,
+   "n_prado_works": 2,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "La diosa Juno",
+     "artist": "Alonso Cano",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008370"
+    },
+    {
+     "title": "Desnudo femenino (drawing, D006320)",
+     "artist": "Alonso Cano",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Within the permanent collection; no separate count.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf"
+   ],
+   "notes": "End date not given ('durante unos meses')."
+  },
+  {
+   "id": "cuarenta-anos-amistad-famp-2021",
+   "title_es": "Cuarenta años de amistad. Donaciones de la Fundación Amigos del Museo del Prado",
+   "title_en": "Forty Years of Friendship. Donations from the Fundación Amigos del Museo del Prado",
+   "start_date": "2021-09-14",
+   "end_date": "2022-01-16",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 9",
+   "format": "medium",
+   "curators": [
+    "Alberto Pancorbo",
+    "Javier Portús (institutional adviser)"
+   ],
+   "description": "Celebrated the 40th anniversary of the Friends of the Prado Foundation by gathering, for the first time, the works it has donated or helped acquire. Four sections: core donations (from Fra Angelico's Virgin of the Pomegranate to Goya's Hannibal), twelve contemporary works commissioned to dialogue with the collection, drawings and prints from the Drawings Commission, and gifts linked to the International Board and American Friends.",
+   "themes": [
+    "donations",
+    "philanthropy",
+    "friends of the museum",
+    "contemporary dialogue",
+    "acquisitions"
+   ],
+   "main_artists": [
+    "Fra Angelico",
+    "Goya",
+    "Velázquez",
+    "Juan van der Hamen",
+    "Murillo",
+    "Eduardo Rosales",
+    "Antonio Joli",
+    "Miquel Barceló",
+    "Carmen Calvo",
+    "Cristina Iglesias",
+    "Blanca Muñoz"
+   ],
+   "schools": [
+    "Spanish",
+    "Italian",
+    "contemporary"
+   ],
+   "period_start_year": 1420,
+   "period_end_year": 2021,
+   "genres": [
+    "religious",
+    "portrait",
+    "history",
+    "drawing",
+    "landscape"
+   ],
+   "n_works_total": 36,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "American Friends of the Prado Museum (deposit)"
+   ],
+   "sponsors": [
+    "Fundación Amigos del Museo del Prado"
+   ],
+   "works": [
+    {
+     "title": "Virgen de la granada",
+     "artist": "Fra Angelico",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008233"
+    },
+    {
+     "title": "Aníbal vencedor contempla por primera vez Italia desde los Alpes",
+     "artist": "Francisco de Goya",
+     "date": "1771",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008313"
+    },
+    {
+     "title": "Retrato de un enano",
+     "artist": "Juan van der Hamen",
+     "date": "c. 1626",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007065"
+    },
+    {
+     "title": "Felipe III",
+     "artist": "Diego Velázquez",
+     "date": "c. 1627",
+     "owner": "Museo Nacional del Prado (donated by American Friends of the Prado Museum, 2021)",
+     "prado_catalogue": "P008374"
+    },
+    {
+     "title": "Visita de la reina María Amalia de Sajonia al Arco de Trajano en Benevento",
+     "artist": "Antonio Joli",
+     "date": "c. 1759",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Concepción Serrano, después condesa de Santovenia",
+     "artist": "Eduardo Rosales",
+     "date": "1871",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Inmaculada Concepción / Fragmento de carta (drawing)",
+     "artist": "Bartolomé Esteban Murillo",
+     "date": "c. 1662-1664",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Carta a Martín Zapater con dibujos de un corazón ardiente y dos pequeñas figuras",
+     "artist": "Francisco de Goya",
+     "date": "1790",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Gorguera I",
+     "artist": "Blanca Muñoz",
+     "date": "2007",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Drawing (donated 1984)",
+     "artist": "José del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Room 9 is on the collection route: 'sin número de visitantes por la ubicación' (Memoria). Included in general admission (15 EUR / 7.50 EUR); free last two hours.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+    "https://www.enredando.info/wp-content/uploads/2021/09/famp_es.pdf",
+    "https://www.hoyesarte.com/evento/fundacion-amigos-40-anos-de-amistad-con-el-museo-del-prado/",
+    "https://www.museodelprado.es/en/whats-on/exhibition/forty-years-of-friendship-donations-from-the/005c79f5-107d-8edd-d3bb-b5cb8e8f433b"
+   ],
+   "notes": "36 works per hoyesarte. The exhibition leaflet says twelve of 96 contemporary commissions were shown; Memoria says twelve of seventy-two - discrepancy. Inaugurated by Queen Letizia on 13 Sep 2021."
+  },
+  {
+   "id": "hijo-prodigo-murillo-2021",
+   "title_es": "El Hijo pródigo de Murillo y el arte de narrar en el Barroco andaluz",
+   "title_en": "Murillo's Prodigal Son and the Art of Narrative in the Andalusian Baroque",
+   "start_date": "2021-09-21",
+   "end_date": "2022-01-23",
+   "planned_end_date": "2022-01-23",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Sala C",
+   "format": "medium",
+   "curators": [
+    "Javier Portús"
+   ],
+   "description": "Built around the loan of Murillo's six-part Prodigal Son series from the National Gallery of Ireland, recently restored with Prado advice, the show examined narrative picture series made for private patrons in 17th-century Andalusia. It set Murillo beside Antonio del Castillo's complete Joseph series and Valdés Leal's St Ambrose series, plus the Prado's four small Murillo reductions, Callot prints and works grouped under 'Around the Well' and 'The Banquet'.",
+   "themes": [
+    "narrative series",
+    "parable",
+    "Andalusian Baroque",
+    "Seville",
+    "restoration"
+   ],
+   "main_artists": [
+    "Murillo",
+    "Antonio del Castillo",
+    "Juan de Valdés Leal",
+    "Jacques Callot"
+   ],
+   "schools": [
+    "Spanish",
+    "French"
+   ],
+   "period_start_year": 1635,
+   "period_end_year": 1675,
+   "genres": [
+    "religious",
+    "genre scene",
+    "landscape",
+    "drawing"
+   ],
+   "n_works_total": 33,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "National Gallery of Ireland, Dublin",
+    "Real Academia de Bellas Artes de San Fernando",
+    "Museo de Bellas Artes de Asturias",
+    "Museo de Bellas Artes de Sevilla",
+    "Biblioteca Nacional de España"
+   ],
+   "sponsors": [
+    "Comunidad de Madrid (collaboration)"
+   ],
+   "works": [
+    {
+     "title": "Parable of the Prodigal Son, series of six paintings",
+     "artist": "Bartolomé Esteban Murillo",
+     "date": "c. 1660s",
+     "owner": "National Gallery of Ireland, Dublin",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El hijo pródigo recoge su legítima (reduction)",
+     "artist": "Murillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000997"
+    },
+    {
+     "title": "La despedida del hijo pródigo (reduction)",
+     "artist": "Murillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000998"
+    },
+    {
+     "title": "La disipación del hijo pródigo (reduction)",
+     "artist": "Murillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000999"
+    },
+    {
+     "title": "El hijo pródigo abandonado (reduction)",
+     "artist": "Murillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001000"
+    },
+    {
+     "title": "José y sus hermanos",
+     "artist": "Antonio del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000951"
+    },
+    {
+     "title": "José vendido por sus hermanos",
+     "artist": "Antonio del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000952"
+    },
+    {
+     "title": "La castidad de José",
+     "artist": "Antonio del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000953"
+    },
+    {
+     "title": "José explica los sueños del Faraón",
+     "artist": "Antonio del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000954"
+    },
+    {
+     "title": "El triunfo de José en Egipto",
+     "artist": "Antonio del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000955"
+    },
+    {
+     "title": "José ordena la prisión de Simeón",
+     "artist": "Antonio del Castillo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000956"
+    },
+    {
+     "title": "Nombramiento de san Ambrosio como gobernador de Liguria y Emilia",
+     "artist": "Juan de Valdés Leal",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007819"
+    },
+    {
+     "title": "La consagración de san Ambrosio como arzobispo",
+     "artist": "Juan de Valdés Leal",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007820"
+    },
+    {
+     "title": "San Ambrosio negando al emperador Teodosio la entrada en el templo",
+     "artist": "Juan de Valdés Leal",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007821"
+    },
+    {
+     "title": "San Ambrosio absuelve al emperador Teodosio",
+     "artist": "Juan de Valdés Leal",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007822"
+    },
+    {
+     "title": "Scene from the life of St Ambrose",
+     "artist": "Juan de Valdés Leal",
+     "date": null,
+     "owner": "Museo de Bellas Artes de Sevilla",
+     "prado_catalogue": null
+    },
+    {
+     "title": "The Prodigal Son (print series)",
+     "artist": "Jacques Callot",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 83329,
+   "visitors_is_final": true,
+   "visitors_as_of": "2022-01-23",
+   "visitors_source": "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+   "ticketing_notes": "Included in general museum admission (15 EUR general / 7.50 EUR reduced in 2021); during the pandemic the Prado kept timed-entry control for both the collection and the temporary exhibitions (Memoria 2021).",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+    "https://sanvicenteferrer.archimadrid.es/2021/10/13/exposicion-de-el-hijo-prodigo-en-el-museo-del-prado-hasta-23-enero-2022/",
+    "https://query.wikidata.org/ (SPARQL on P217 inventory numbers, Prado collection Q160112)"
+   ],
+   "notes": "Interim: 69,459 visitors by 31 Dec 2021 (Memoria 2021 data sheet; the narrative text misprints it as '69.3459'). Final 83,329 (Memoria 2022). Castillo and Valdés Leal catalogue numbers taken from Wikidata for the Prado-owned series that the Memoria says were the core of the show; whether all six Castillo canvases were hung is implied ('custodia entera') but not individually confirmed. Catalogue by Aoife Brady, Elena Cenalmor and Javier Portús."
+  },
+  {
+   "id": "leonardo-copia-mona-lisa-2021",
+   "title_es": "Leonardo y la copia de Mona Lisa. Nuevos planteamientos sobre la práctica del taller vinciano",
+   "title_en": "Leonardo and the Copy of the Mona Lisa. New Approaches to the Practices of Leonardo's Studio",
+   "start_date": "2021-09-28",
+   "end_date": "2022-01-23",
+   "planned_end_date": "2022-01-30",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Sala D",
+   "format": "cabinet",
+   "curators": [
+    "Ana González Mozo"
+   ],
+   "description": "The first Spanish exhibition on the copies and derivative works made in Leonardo's workshop with his authorisation, centred on the Prado's Mona Lisa copy. New infrared reflectography and macro-XRF scanning linked it, the Hammer Museum's St Anne and the Ganay Salvator Mundi to the same studio hand; the show combined these with other workshop pictures and technical documentation.",
+   "themes": [
+    "Leonardo workshop",
+    "copies",
+    "technical study",
+    "infrared reflectography",
+    "Renaissance"
+   ],
+   "main_artists": [
+    "Leonardo da Vinci",
+    "Leonardo's workshop"
+   ],
+   "schools": [
+    "Italian"
+   ],
+   "period_start_year": 1500,
+   "period_end_year": 1520,
+   "genres": [
+    "portrait",
+    "religious"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "Hammer Museum, Los Angeles",
+    "Museo Lázaro Galdiano",
+    "Fundación Casa de Alba",
+    "Private collection (Ganay Salvator Mundi)"
+   ],
+   "sponsors": [
+    "Ayuntamiento de Madrid (collaboration)"
+   ],
+   "works": [
+    {
+     "title": "La Gioconda (copy of the Mona Lisa)",
+     "artist": "Leonardo's workshop",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000504"
+    },
+    {
+     "title": "Santa Ana, la Virgen y el Niño con el cordero (workshop version)",
+     "artist": "Leonardo's workshop",
+     "date": null,
+     "owner": "Hammer Museum, Los Angeles",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Salvator Mundi (Ganay version)",
+     "artist": "Leonardo's workshop",
+     "date": null,
+     "owner": "Private collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El Salvador adolescente",
+     "artist": "Leonardo circle",
+     "date": null,
+     "owner": "Museo Lázaro Galdiano",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El niño abrazando un cordero",
+     "artist": "Leonardo circle",
+     "date": null,
+     "owner": "Fundación Casa de Alba",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 86012,
+   "visitors_is_final": true,
+   "visitors_as_of": "2022-01-23",
+   "visitors_source": "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+   "ticketing_notes": "Included in general museum admission (15 EUR general / 7.50 EUR reduced in 2021); during the pandemic the Prado kept timed-entry control for both the collection and the temporary exhibitions (Memoria 2021).",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+    "https://www.vozpopuli.com/altavoz/cultura/prado-reordenara-coleccion-permanente_0_1430257744.html",
+    "https://query.wikidata.org/ (SPARQL on P217 inventory numbers, Prado collection Q160112)"
+   ],
+   "notes": "Interim 71,488 visitors by 31 Dec 2021 (Memoria 2021); final 86,012 (Memoria 2022). January 2021 programme announced 28 Sep 2021 - 30 Jan 2022; both Memorias give 23 Jan 2022 as the closing date, so planned_end_date reflects the original announcement. On 12 Oct 2021 (Fiesta Nacional) access to the collection and to Tornaviaje, Hijo pródigo and Leonardo was free all day: 6,010 visitors (Memoria 2021)."
+  },
+  {
+   "id": "tornaviaje-2021",
+   "title_es": "Tornaviaje. Arte iberoamericano en España",
+   "title_en": "Return Journey. Ibero-American Art in Spain",
+   "start_date": "2021-10-05",
+   "end_date": "2022-02-13",
+   "planned_end_date": "2022-02-13",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Salas A y B",
+   "format": "major",
+   "curators": [
+    "Rafael López Guzmán",
+    "Jaime Cuadriello (assistant)",
+    "Pablo F. Amador (assistant)"
+   ],
+   "description": "Over one hundred works sent to Spain from the American viceroyalties between the 16th and 19th centuries, now mostly in Spanish churches, convents and museums, many restored for the show. Four sections covered geography, conquest and society; devotions travelling both ways; the transatlantic circulation of art; and the 'Indiano' imprint on Spanish towns. Inaugurated by King Felipe VI, it was the Prado's first large show on viceregal art.",
+   "themes": [
+    "viceregal art",
+    "Ibero-American art",
+    "conquest",
+    "devotion",
+    "featherwork",
+    "restoration",
+    "transatlantic exchange"
+   ],
+   "main_artists": [
+    "Miguel Cabrera",
+    "Cristóbal de Villalpando",
+    "Juan Patricio Morlete Ruiz",
+    "Sebastián López de Arteaga",
+    "Juan Rodríguez Juárez",
+    "José de Alcíbar",
+    "Antonio de Torres"
+   ],
+   "schools": [
+    "Spanish colonial (New Spain)",
+    "Spanish colonial (Peru)",
+    "Spanish"
+   ],
+   "period_start_year": 1520,
+   "period_end_year": 1820,
+   "genres": [
+    "religious",
+    "portrait",
+    "decorative arts",
+    "sculpture",
+    "history"
+   ],
+   "n_works_total": 107,
+   "n_paintings": null,
+   "n_prado_works": 12,
+   "lenders": [
+    "66 lenders (63 Spanish, 3 international), mainly churches, convents, cathedrals and museums"
+   ],
+   "sponsors": [
+    "Fundación AXA",
+    "Comisión Arte Virreinal, Fundación Amigos del Museo del Prado (collaboration)"
+   ],
+   "works": [
+    {
+     "title": "Santísima Trinidad",
+     "artist": "Miguel Cabrera",
+     "date": null,
+     "owner": "Franciscanas Clarisas, Monasterio de Santa Engracia, Olite",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Santa Leocadia",
+     "artist": "Cristóbal de Villalpando",
+     "date": null,
+     "owner": "Catedral de Jaén",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Los Desposorios de la Virgen",
+     "artist": "Cristóbal de Villalpando",
+     "date": null,
+     "owner": "Catedral de Jaén",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San José",
+     "artist": "Juan Patricio Morlete Ruiz",
+     "date": null,
+     "owner": "Parroquia de Santa María la Real, Badajoz",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Adoración de los pastores",
+     "artist": "Sebastián López de Arteaga",
+     "date": null,
+     "owner": "Monasterio de Concepcionistas Franciscanas Sor María Jesús de Ágreda, Soria",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato del arzobispo José de Pérez Lanciego y Eguiluz",
+     "artist": "Juan Rodríguez Juárez",
+     "date": null,
+     "owner": "Iglesia de Santa María de la Asunción, Viana (Arzobispado de Pamplona)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría de la Inmaculada Concepción, la Orden de Carlos III y las Cuatro Partes del Mundo",
+     "artist": "José de Alcíbar",
+     "date": null,
+     "owner": "Catedral de Cádiz",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Divino Indiano (Cristo del Hospital de Jesús)",
+     "artist": "Antonio de Torres",
+     "date": null,
+     "owner": "Carmelitas Descalzas, Monasterio de San José, Antequera",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Nuestra Señora Santa María la Redonda",
+     "artist": "Antonio de Torres",
+     "date": null,
+     "owner": "Carmelitas Descalzas, Monasterio de San José, Antequera",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Patrocinio de la Inmaculada sobre los hijos del virrey conde de Lemos",
+     "artist": "Anonymous, Lima",
+     "date": null,
+     "owner": "Convento de la Purísima Concepción (Clarisas), Monforte de Lemos",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retrato de doña Constanza de Luzán, primera marquesa de Villafuerte",
+     "artist": "Anonymous, Lima",
+     "date": null,
+     "owner": "Iglesia de la Sagrada Familia, Orduña",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Don Gaspar Martín Vicario con su familia",
+     "artist": "Domingo Ortiz",
+     "date": null,
+     "owner": "Convento de Santa Teresa de Jesús, Valladolid",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Virgen de Copacabana",
+     "artist": "Anonymous",
+     "date": null,
+     "owner": "Convento de Santa María de Jesús, Sevilla",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Quadro de Historia natural, civil y geográfica del Reyno del Perú",
+     "artist": "Louis Thiébaut and José Ignacio Lecuanda",
+     "date": "1799",
+     "owner": "Museo Nacional de Ciencias Naturales (CSIC)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Trinidad isomórfica (unspecified)",
+     "artist": "Anonymous",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 67996,
+   "visitors_is_final": true,
+   "visitors_as_of": "2022-02-13",
+   "visitors_source": "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+   "ticketing_notes": "Included in general museum admission (15 EUR general / 7.50 EUR reduced in 2021); during the pandemic the Prado kept timed-entry control for both the collection and the temporary exhibitions (Memoria 2021).",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf",
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2022.pdf",
+    "https://www.hoyesarte.com/evento/tornaviaje-la-vasta-huella-del-arte-iberoamericano-en-espana/",
+    "https://rtvc.es/el-museo-del-prado-se-abre-al-arte-virreinal-conservado-en-espana/"
+   ],
+   "notes": "Interim 47,077 visitors by 31 Dec 2021 (Memoria 2021); final 67,996 (Memoria 2022). hoyesarte: 107 works, 95 lent (so ~12 from the Prado - n_prado_works derived as 107-95), 66 lenders, 26 restored for the show. Works listed (except the Trinidad) are inferred as exhibits from the Memoria 2021 restoration appendix (viceregal works from Spanish churches restored at the Prado in 2020-21); they fit the show's restoration campaign but individual inclusion is not confirmed by a checklist. A virtual tour was produced in 2022. Announced in Jan 2020 for Nov 2020; postponed by COVID."
+  },
+  {
+   "id": "extension-colecciones-siglo-xix-sala60-2021",
+   "title_es": "Extensión de las colecciones del siglo XIX",
+   "title_en": "Extension of the 19th-century collections (Room 60)",
+   "start_date": "2021-10-28",
+   "end_date": null,
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 60",
+   "format": "collection_display",
+   "curators": [
+    "Javier Barón"
+   ],
+   "description": "Temporary presentation in the 19th-century rotation room, following the Carmen Sánchez show, of early-20th-century painting that had no place in the new permanent hang: Spanish Rome pensioners working in Bruges and Brittany, the Bande noire (Cottet, Ménard), László, Catalan landscapists, Zuloaga, Juan de Echevarría and María Blanchard, plus a nude by sculptor Eva Aggerholm.",
+   "themes": [
+    "early 20th century",
+    "modernity",
+    "women artists",
+    "foreign artists",
+    "collection rotation"
+   ],
+   "main_artists": [
+    "Ignacio Zuloaga",
+    "María Blanchard",
+    "Charles Cottet",
+    "René Ménard",
+    "Philip de László",
+    "Fernando Álvarez de Sotomayor",
+    "Manuel Benedito",
+    "Francisco Gimeno",
+    "Joaquín Mir",
+    "Juan de Echevarría",
+    "Eva Aggerholm"
+   ],
+   "schools": [
+    "Spanish",
+    "French",
+    "Hungarian",
+    "Swedish"
+   ],
+   "period_start_year": 1900,
+   "period_end_year": 1930,
+   "genres": [
+    "landscape",
+    "portrait",
+    "genre scene",
+    "sculpture"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Plaza Mayor de Segovia",
+     "artist": "Charles Cottet",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008130"
+    },
+    {
+     "title": "Otoño en el bosque",
+     "artist": "René Ménard",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008057"
+    },
+    {
+     "title": "Elinor Glyn (sketch)",
+     "artist": "Philip de László",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007141"
+    },
+    {
+     "title": "Rincón de Brujas",
+     "artist": "Fernando Álvarez de Sotomayor",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007992"
+    },
+    {
+     "title": "Pescadoras bretonas",
+     "artist": "Manuel Benedito",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007708"
+    },
+    {
+     "title": "Desnudo (sculpture, E001001)",
+     "artist": "Eva Aggerholm",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Collection rotation room; no separate count.",
+   "sources": [
+    "https://content3.cdnprado.net/doclinks/pdf/museo/memorias/memoria-2021.pdf"
+   ],
+   "notes": "End date not stated in Memoria 2021 (probably ran into 2022). All works from the Prado collection."
+  }
+ ],
+ "excluded": [
+  "Historia del Museo del Prado y sus edificios (Salas 100-102, Villanueva; opened 16/17 Mar 2021; 265 items; curator Víctor Cageao; sponsor Samsung) - permanent installation, not a temporary exhibition.",
+  "Reordenación de las colecciones del siglo XIX (Salas 60-75, presented 6 Jul 2021; curator Javier Barón; c.275 works) - permanent re-hang of the collection, not a temporary show.",
+  "Reordenación salas 19-23 (European art around 1700) and Salón de Reinos hanging-height change in Sala 9A (Feb 2021) - permanent re-hangs.",
+  "New masking panel and frame for Las hilanderas (Sala 15A, 12 Jul 2021; 'Enmarcando el Prado', Fundación American Express) - display intervention, not an exhibition.",
+  "Picasso, Busto de mujer (Sala 9B, from 19 Jul 2021) - five-year deposit by American Friends of the Prado Museum (Aramont Art Collection gift) shown with Velázquez's El bufón Calabacillas; long-term deposit presentation rather than a temporary exhibition (could be added as single_work if desired).",
+  "Calvario con santos y familia de donantes (circle of Hugo van der Goes, P008369) - new acquisition hung when six closed rooms reopened in April 2021; no exhibition framing found.",
+  "A la vuelta de la esquina (18 May - 6 Jun 2021) - life-size reproductions of Prado paintings on Madrid streets (with Ayuntamiento, Iberia, Telefónica); outdoor reproductions.",
+  "El Prado en las calles (Fundación Iberdrola) 2020-2021 editions: Toledo (1-25 Dec 2020), Guadalajara, Sigüenza, Cuenca (31 Mar-26 Apr 2021), Salamanca (30 Apr-31 May), Valladolid (4 Jun-5 Jul), León (8 Jul-2 Aug), Segovia (12 Nov-13 Dec), Ávila (17 Dec 2021-17 Jan 2022); Timisoara (5-19 Nov 2020) - outdoor reproductions.",
+  "El Museo del Prado en Ciudad de México (Rejas de Chapultepec, 25 Oct 2021-16 Jan 2022) - outdoor reproductions abroad.",
+  "Pasiones mitológicas / Titian: Love, Desire, Death at the National Gallery London (16 Mar 2020-17 Jan 2021) and Isabella Stewart Gardner Museum (12 Aug 2021-2 Jan 2022) - other venues of the Prado show.",
+  "Goya: Drawings from the Prado Museum (National Gallery of Victoria, Melbourne, 25 Jun-3 Oct 2021) - travelling show abroad.",
+  "Prado Itinerante exhibitions with Fundación 'la Caixa' (e.g., Arte y Mito) and the Palacio de los Águila 'Museo del Prado' room in Ávila - held outside the Madrid site.",
+  "Goya, San Bernardino de Siena: bocetos de la Fundación Tatiana Pérez de Guzmán el Bueno (La Obra Invitada) - announced for Nov 2021 but per Memoria 2022 presented in 2022; outside this period.",
+  "Reflejos del cosmos en el Museo del Prado - thematic itinerary through the permanent collection (curator Montserrat Villa Martín), not an exhibition."
+ ],
+ "yearly_notes": "2020: The Prado received 852,161 visitors (-73% vs 3,203,417 in 2019; The Art Newspaper put it at -76% from 3.5m to 852,000). About 550,000 of them came before the 12 March 2020 lockdown closure. It reopened on 6 June 2020 with the Reencuentro re-hang, capped at 1,800 visitors/day, with tickets selling out on reopening; Madrid residents rose to a large majority of visitors. Temporary programming resumed in October 2020 (Invitadas, El Greco en Illescas). No ranking of 2020 exhibitions by visitors was found; Invitadas' final figure (74,802, closed 14 Mar 2021) is the only exhibition figure for a 2020 opening. 2021: Memoria 2021 gives 1,126,897 visits at the Madrid site (+32.21% vs 2020), 375,295 visits to temporary exhibitions at the site and 48,655 to exhibitions elsewhere in Spain, total 1,175,552. Press (Jan 2022, Ministry of Culture figures) reported 1,175,078 total = 1,126,641 at the site + 48,655 itinerant (small discrepancy with the Memoria). First half of 2021: 332,204 visitors. The museum was closed 9-17 Jan 2021 (storm Filomena); daily ticket supply grew from 3,000 (Jan) to 4,800 (Mar), 5,000 (Jun), 6,000 (Jul), 7,000 (Sep), 8,300 (Oct), 9,300 (Nov) and 12,000 (Dec); the busiest days were 6-7 and 28 Dec 2021 (~8,250-8,460). 47.22% paid; 52.78% free. Visitors were 73.6% Spanish and 52.43% from the Comunidad de Madrid. Most visited: the Prado's closing release called Pasiones mitológicas (96,528, 34.1% of museum visitors during its run) the most visited temporary exhibition since the 2020 reopening. No January 2022 Prado ranking statement was found. Final figures for 2021 openings (Memorias 2021/2022): Pasiones mitológicas 96,528; Leonardo y la copia de Mona Lisa 86,012; El Hijo pródigo de Murillo 83,329; Tornaviaje 67,996; Marinus 61,160 (Invitadas, opened 2020: 74,802). Within calendar 2021 (to 31 Dec): Pasiones 96,528 > Leonardo 71,488 > Murillo 69,459 > Marinus 61,160 > Tornaviaje 47,077. Shows in collection rooms (Cuarenta años de amistad, Carmen Sánchez, El Greco en Illescas, Obra invitada) have no counts ('sin número de visitantes por la ubicación'). The Memoria 2021 says the museum opened seven exhibitions at its site in 2021 (Pasiones, Marinus, Carmen Sánchez, Cuarenta años, Hijo pródigo, Leonardo, Tornaviaje) plus special collection presentations.",
+ "search_log": "Key source: Prado 'Memoria de Actividades 2021' PDF (content3.cdnprado.net, the Prado's CDN; text extracted with pdftotext) - exhibition chapter, data sheets with rooms/curators/visitors, collection-presentation sheets, restoration appendix, visitor statistics. Memoria 2022 PDF gave final visitor figures for exhibitions closing in 2022. Memoria 2020 PDF exceeded the fetch size limit (not used). museodelprado.es: one fetch attempt (exhibition finder) returned 403 and was not retried; only search snippets used. Wikidata SPARQL used to confirm Prado inventory numbers (P217). Other sources: es.wikipedia (Invitadas), CSIC Archivo Español de Arte review (Reencuentro), El Independiente, eldiario.es, que.es, Vozpópuli (Jan 2021 programme), hoyesarte, HNA News, CODART, fbbva.es, masinteresmadrid (Pasiones closing), sanvicenteferrer.archimadrid (Murillo), Cuarenta años leaflet PDF (enredando.info). The shared web-search budget ran out mid-task, so some checks (full checklists for Invitadas/Tornaviaje/Marinus, The Art Newspaper 2021 exhibition survey, Reencuentro work count) could not be run."
+}

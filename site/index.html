@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collection Scout</title>
+<meta name="description" content="Draft an exhibition for the Prado from one painting or from an idea, with research leads and the visitors it could draw.">
+<meta name="theme-color" content="#F4F3F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='4' width='22' height='24' fill='none' stroke='%237A1F2B' stroke-width='3'/%3E%3Crect x='11' y='10' width='10' height='12' fill='%231C1B19'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a gallery visit. A pale wall band holds the paintings; the page walks the
+   pipeline in order (Read → Place → Relate → Exhibit) under a sticky rail that keeps
+   the chosen painting in view. Single light theme by choice. */
+:root {
+  --wall: #F4F3F0;        /* page: limestone white */
+  --hang: #E8E6E1;        /* gallery wall band behind paintings */
+  --surface: #FFFFFF;
+  --ink: #1C1B19;
+  --ink-2: #4B4842;
+  --muted: #7A766F;
+  --rule: #DAD7D0;
+  --accent: #7A1F2B;      /* Velázquez crimson, used sparingly */
+  --accent-soft: #F3E6E7;
+  --ok: #3C6A52;  --ok-soft: #E4EEE8;
+  --warn: #946510; --warn-soft: #F6EDDA;
+  --serif: "Ibarra Real Nova", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --maxw: 1180px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  background: var(--wall); color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--wall); }
+img { max-width: 100%; display: block; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; }
+.label { font: 600 11.5px/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-size: .86em; letter-spacing: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.serif { font-family: var(--serif); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; letter-spacing: -.005em; }
+p { margin: 0; }
+
+/* ---------- top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; text-decoration: none; }
+.brand b { font: 500 22px/1 var(--serif); letter-spacing: .01em; }
+.brand span { font-size: 13px; color: var(--muted); }
+.views { display: flex; gap: 4px; }
+.views a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 999px; color: var(--ink-2); transition: background .2s, color .2s; }
+.views a:hover { background: var(--hang); }
+.views a[aria-current="page"] { background: var(--ink); color: var(--wall); }
+
+/* ---------- choose ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-block: 56px 32px; }
+.intro h1 { font-size: clamp(2.3rem, 2.6vw + 1.3rem, 3.6rem); line-height: 1.04; }
+.intro p { color: var(--ink-2); max-width: 46ch; font-size: 17px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--ink); margin-bottom: 40px; }
+.facts div { padding: 16px 24px 4px 0; display: grid; gap: 6px; align-content: start; }
+.facts div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+.facts b { font: 500 26px/1.1 var(--serif); font-variant-numeric: lining-nums; }
+.facts span { font-size: 13.5px; color: var(--ink-2); max-width: 34ch; }
+.hangband { background: var(--hang); border-radius: 2px; padding: 40px 28px 22px; overflow-x: auto; scrollbar-width: thin; }
+.picker { display: flex; align-items: center; justify-content: center; gap: 36px; min-width: max-content; padding-inline: 4px; }
+.pick { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative; }
+.pick .canvas { position: relative; transition: transform .35s var(--ease), box-shadow .35s var(--ease); box-shadow: 0 1px 2px rgba(28,27,25,.12), 0 14px 28px -16px rgba(28,27,25,.45); background: var(--surface); }
+.pick img { width: 100%; height: 100%; object-fit: cover; }
+.pick:hover .canvas { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(28,27,25,.12), 0 22px 34px -18px rgba(28,27,25,.5); }
+.pick .cap { font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--ink-2); max-width: 150px; }
+.pick .cap i { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink); display: block; }
+.pick::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 0; height: 2px; background: var(--accent); transform: translateX(-50%); transition: width .3s var(--ease); }
+.pick[aria-pressed="true"]::after { width: 36px; }
+.pick:focus-visible { outline: none; }
+.pick:focus-visible .canvas { outline: 2px solid var(--accent); outline-offset: 4px; }
+.upload .canvas { display: grid; place-items: center; text-align: center; background: transparent; box-shadow: none; border: 1.5px dashed #B9B5AD; color: var(--ink-2); font-size: 13px; line-height: 1.35; padding: 10px; transition: border-color .2s, background .2s; }
+.upload:hover .canvas, .upload.drag .canvas { border-color: var(--accent); background: rgba(255,255,255,.5); transform: none; box-shadow: none; }
+.upload svg { width: 22px; height: 22px; margin: 0 auto 6px; stroke: currentColor; }
+.hint { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding-top: 14px; }
+
+/* ---------- two ways in ---------- */
+.modes { display: flex; gap: 26px; border-bottom: 1px solid var(--rule); margin-bottom: 22px; }
+.modes button { all: unset; cursor: pointer; font: 500 15.5px/1 var(--sans); padding: 12px 0 13px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s; }
+.modes button:hover { color: var(--ink); }
+.modes button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.idea { background: var(--hang); border-radius: 2px; padding: 28px 28px 22px; display: grid; gap: 24px; }
+.try { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.try .label { margin-right: 6px; }
+.try button { all: unset; cursor: pointer; font-size: 13.5px; padding: 6px 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); transition: border-color .2s, background .2s; }
+.try button:hover { border-color: var(--ink); }
+.try button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 22px; margin: 0; padding: 0; border: 0; }
+.fld { display: grid; gap: 6px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.fld > label, .fld > legend { font-size: 13.5px; font-weight: 600; padding: 0; }
+.fld small { font-size: 12px; color: var(--muted); }
+.fld input, .fld select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #CFCBC3; border-radius: 3px; background: var(--surface); font-size: 15px; transition: border-color .2s; }
+.fld input:hover, .fld select:hover { border-color: #A9A49B; }
+.fld input:focus-visible, .fld select:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; border-radius: 3px; }
+.fld select { -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%237A766F' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 11px; }
+.years { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.idea-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(28,27,25,.1); padding-top: 18px; }
+.count { font-size: 14.5px; color: var(--ink-2); }
+.count b { font: 500 21px var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.count.low, .count.low b { color: var(--warn); }
+.idea-foot .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.brief-ico { width: 40px; height: 40px; display: grid; place-items: center; background: var(--hang); color: var(--ink-2); flex: none; }
+.brief-ico svg { width: 20px; height: 20px; }
+.steps.brief a:not([data-step="exhibit"]), .steps.brief .sep { display: none; }
+
+/* ---------- rail ---------- */
+.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-top: 40px; background: color-mix(in srgb, var(--wall) 92%, transparent); backdrop-filter: saturate(1.1) blur(8px); -webkit-backdrop-filter: saturate(1.1) blur(8px); border-bottom: 1px solid var(--rule); }
+.rail .wrap { display: flex; align-items: center; gap: 18px; padding-block: 10px; }
+.rail .me { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
+.rail .me img { width: 40px; height: 40px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.rail .me div { min-width: 0; }
+.rail .me i { font: italic 500 16px/1.2 var(--serif); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail .me span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.steps { display: flex; align-items: center; gap: 2px; flex: none; }
+.steps a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--muted); padding: 6px 10px; border-radius: 999px; display: flex; gap: 7px; align-items: center; transition: color .2s, background .2s; }
+.steps a b { font: 500 11px/1 var(--mono); width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; border: 1px solid currentColor; }
+.steps a:hover { color: var(--ink); }
+.steps a.on { color: var(--ink); background: var(--hang); }
+.steps a.on b { background: var(--ink); color: var(--wall); border-color: var(--ink); }
+.steps a.keep span { display: inline !important; }
+.steps .sep { width: 14px; height: 1px; background: var(--rule); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+/* ---------- sections ---------- */
+.sec { padding-block: 72px 8px; }
+.sec-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; margin-bottom: 36px; align-items: baseline; }
+.sec-head .label { padding-top: 6px; }
+.sec-head h2 { font-size: clamp(1.75rem, 1.2vw + 1.3rem, 2.4rem); line-height: 1.1; }
+.sec-head p { color: var(--ink-2); max-width: 62ch; margin-top: 10px; }
+.sec-body { margin-left: 144px; }
+.fade { transition: opacity .28s var(--ease), transform .28s var(--ease); }
+.swapping .fade { opacity: 0; transform: translateY(6px); }
+
+/* the proposal (first section) */
+#exhibit .sec-head h2.pitch-title { font-style: italic; font-size: clamp(2rem, 1.7vw + 1.45rem, 3.1rem); line-height: 1.06; transition: opacity .3s var(--ease); }
+#exhibit .sec-head p { color: var(--muted); font-size: 14.5px; }
+.pitch-title.swap, .wall.swap, .checklist.swap .why { opacity: .35; }
+.lead { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-bottom: 52px; }
+.wall { display: grid; gap: 16px; transition: opacity .3s var(--ease); }
+.wall p { font: 400 19px/1.62 var(--serif); color: var(--ink); max-width: 62ch; }
+.ai-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; max-width: 62ch; }
+.kf { border-top: 1px solid var(--ink); }
+.kf-row { display: grid; grid-template-columns: 128px minmax(0,1fr); gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.kf-row .main { font: 500 22px/1.2 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.kf-row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.sub-sec { margin-top: 72px; }
+.sub-sec > h3 { font-size: clamp(1.35rem, .6vw + 1.15rem, 1.65rem); margin-bottom: 6px; }
+.sub-sec > .sub-lead { font-size: 14.5px; color: var(--ink-2); max-width: 64ch; margin-bottom: 24px; }
+.checklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 44px; }
+.ck { display: grid; grid-template-columns: 28px 84px minmax(0, 1fr); gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--rule); align-items: start; }
+.ck .n { font: 500 13px/1.6 var(--mono); color: var(--muted); }
+.ck.anchor .n { color: var(--accent); }
+.ck .img { display: block; width: 84px; height: 100px; background: var(--hang); box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+.ck .img img { width: 100%; height: 100%; object-fit: cover; }
+.ck.anchor .img { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck .body { display: grid; gap: 8px; min-width: 0; }
+.ck .why { font-size: 14.5px; color: var(--ink-2); transition: opacity .3s var(--ease); }
+.holds { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 44px; margin-top: 28px; }
+.hold { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 16px; padding-block: 18px; border-top: 1px solid var(--rule); align-items: start; }
+.hold .pics { display: flex; gap: 5px; }
+.hold .pics img { width: 56px; height: 64px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+.hold h4 { margin: 0 0 4px; font: 600 15px/1.3 var(--sans); }
+.hold p { font-size: 14px; color: var(--ink-2); }
+.hold p i { font-family: var(--serif); font-size: 15.5px; color: var(--ink); }
+.more { display: inline-flex; gap: 8px; margin-top: 24px; font-size: 14.5px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.more:hover { color: var(--accent); border-color: var(--accent); }
+
+/* read */
+.read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.big { background: var(--hang); padding: 40px; display: grid; place-items: center; border-radius: 2px; }
+.big img { max-height: 460px; width: auto; box-shadow: 0 1px 2px rgba(28,27,25,.14), 0 24px 40px -22px rgba(28,27,25,.55); }
+.blocks { display: grid; gap: 34px; }
+.block h3 { font: 600 11.5px/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; gap: 12px; }
+.block h3 span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.motifs { display: grid; gap: 9px; }
+.mrow { display: grid; grid-template-columns: 150px minmax(0,1fr) 44px; gap: 14px; align-items: center; font-size: 14.5px; }
+.bar { height: 6px; background: var(--hang); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); border-radius: 3px; transform-origin: left; transition: transform .6s var(--ease); }
+.mrow .v { text-align: right; color: var(--muted); font-size: 13px; }
+.empty { color: var(--ink-2); font-size: 14.5px; background: var(--surface); border: 1px solid var(--rule); padding: 14px 16px; border-radius: 3px; }
+.palette { display: flex; height: 44px; border-radius: 2px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.palette i { transition: flex-grow .5s var(--ease); }
+.tones { display: flex; height: 8px; margin-top: 12px; border-radius: 2px; overflow: hidden; }
+.tones i:nth-child(1) { background: #2A2724; } .tones i:nth-child(2) { background: #9A958C; } .tones i:nth-child(3) { background: #EAE6DD; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.tone-legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+.scales { display: grid; gap: 16px; }
+.scale { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 14px; align-items: start; font-size: 14.5px; }
+.track { position: relative; height: 22px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--hang); border-radius: 1px; }
+.track .mid { position: absolute; left: 50%; top: 6px; width: 1px; height: 10px; background: var(--rule); }
+.track .dot { position: absolute; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translateX(-50%); transition: left .6s var(--ease); box-shadow: 0 0 0 3px var(--wall); }
+.track .ends { position: absolute; top: 18px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.scale-note { font-size: 12.5px; color: var(--muted); margin-top: 18px; }
+
+/* place */
+.place { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.period { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 6px; align-items: end; height: 150px; border-bottom: 1px solid var(--ink); }
+.period .col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; position: relative; }
+.period .col i { display: block; background: #C9C5BD; border-radius: 2px 2px 0 0; transition: height .6s var(--ease), background .3s; min-height: 0; }
+.period .col.top i { background: var(--accent); }
+.period .col em { font-style: normal; font-size: 12px; color: var(--muted); text-align: center; position: absolute; left: 0; right: 0; transform: translateY(-20px); }
+.period .col.top em { color: var(--accent); font-weight: 600; }
+.ticks { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 6px; font-size: 11.5px; color: var(--muted); text-align: center; padding-top: 7px; }
+.ticks span { position: relative; }
+.ticks span.cat { color: var(--ink); font-weight: 600; }
+.ticks span.cat::before { content: ""; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); border: 5px solid transparent; border-bottom-color: var(--ink); border-top: 0; }
+.ctx-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 34px; flex-wrap: wrap; }
+.ctx-head .pred { font: 500 26px/1.1 var(--serif); }
+.ctx-head .pred small { font: 400 13px var(--sans); color: var(--muted); margin-left: 6px; }
+.pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; margin-top: 40px; }
+.dist { display: grid; gap: 8px; }
+.drow { display: grid; grid-template-columns: 96px minmax(0,1fr) 40px; gap: 12px; align-items: center; font-size: 14px; color: var(--muted); }
+.drow.top { color: var(--ink); font-weight: 500; }
+.drow .bar i { background: #B8B3AA; }
+.drow.top .bar i { background: var(--ink); }
+.drow .v { text-align: right; font-size: 13px; }
+.verdict { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 24px; display: grid; gap: 22px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 5px 11px 5px 9px; border-radius: 999px; width: fit-content; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill .status-dot { background: currentColor; }
+.verdict .why { font-size: 15px; color: var(--ink-2); }
+.meter { display: grid; gap: 8px; }
+.meter .top-line { display: flex; justify-content: space-between; font-size: 13.5px; gap: 12px; }
+.meter .top-line b { font-weight: 600; }
+.mtrack { position: relative; height: 8px; background: var(--hang); border-radius: 4px; }
+.mtrack .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--ink); transition: width .6s var(--ease); }
+.mtrack .th { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--warn); }
+.mtrack .th.hard { background: var(--accent); }
+.mlegend { font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+.mlegend i { display: inline-block; width: 2px; height: 10px; vertical-align: -1px; margin-right: 6px; background: var(--warn); }
+.mlegend i.hard { background: var(--accent); }
+.check { border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; font-size: 13.5px; }
+.check .row { display: grid; grid-template-columns: 62px minmax(0,1fr) auto; gap: 10px; align-items: baseline; }
+.check .row span:first-child { color: var(--muted); }
+.mark { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.mark.yes { background: var(--ok-soft); color: var(--ok); }
+.mark.near { background: var(--warn-soft); color: var(--warn); }
+.mark.no { background: var(--accent-soft); color: var(--accent); }
+.mark.na { background: var(--hang); color: var(--muted); }
+
+/* relate */
+.banner { display: flex; gap: 12px; align-items: flex-start; background: var(--warn-soft); color: #5E430C; padding: 14px 16px; border-radius: 3px; font-size: 14.5px; margin-bottom: 28px; }
+.banner .status-dot { background: var(--warn); margin-top: 7px; }
+.subhead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.subhead h3 { font-size: 21px; }
+.subhead span { font-size: 13px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 22px; }
+.card { display: grid; gap: 12px; align-content: start; text-decoration: none; }
+.card .img { aspect-ratio: 4/5; background: var(--hang); display: grid; place-items: center; overflow: hidden; }
+.card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.card:hover .img img { transform: scale(1.03); }
+.card .img .norights { font-size: 12px; color: var(--muted); padding: 12px; text-align: center; }
+.cartela { display: grid; gap: 2px; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.cartela b { font-weight: 600; color: var(--ink); font-size: 13.5px; }
+.cartela i { font: italic 400 15px/1.25 var(--serif); color: var(--ink); }
+.cartela .meta { color: var(--muted); font-size: 12.5px; }
+.scores { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; }
+.scores b { color: var(--ink); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--hang); color: var(--ink-2); }
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.hidden-wrap { margin-top: 64px; }
+.timeline { position: relative; height: 250px; min-width: 620px; }
+.tl-scroll { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.tl-axis { position: absolute; left: 0; right: 0; bottom: 34px; height: 1px; background: var(--ink); }
+.tl-tick { position: absolute; bottom: 12px; font-size: 11.5px; color: var(--muted); transform: translateX(-50%); }
+.tl-tick::before { content: ""; position: absolute; left: 50%; top: -9px; width: 1px; height: 6px; background: var(--ink); }
+.tl-band { position: absolute; bottom: 34px; height: 46px; background: var(--accent-soft); border-top: 2px solid var(--accent); display: flex; align-items: flex-start; justify-content: center; transition: left .5s var(--ease), width .5s var(--ease); }
+.tl-band span { font-size: 11.5px; font-weight: 600; color: var(--accent); white-space: nowrap; transform: translateY(-22px); }
+.tl-item { position: absolute; bottom: 35px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; transition: left .5s var(--ease); }
+.tl-item img, .tl-item .ph { width: 64px; height: 64px; object-fit: cover; box-shadow: 0 1px 2px rgba(28,27,25,.15), 0 10px 18px -12px rgba(28,27,25,.5); background: var(--hang); }
+.tl-item .stem { width: 1px; background: var(--ink-2); }
+.tl-item .yr { font: 500 11.5px var(--mono); margin-top: 4px; margin-bottom: 4px; }
+.tl-item .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); margin-bottom: -4px; }
+.hidden-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; margin-top: 26px; }
+.hcard { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 14px; align-items: start; text-decoration: none; background: var(--surface); border: 1px solid var(--rule); padding: 12px; border-radius: 3px; transition: border-color .2s; }
+.hcard:hover { border-color: #B9B5AD; }
+.hcard .img { width: 88px; height: 104px; background: var(--hang); }
+.hcard .img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* exhibit */
+.ex-title { font: italic 500 clamp(1.5rem, 1vw + 1.2rem, 2rem)/1.15 var(--serif); margin-bottom: 6px; text-wrap: balance; }
+.ex-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.controls { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 40px; align-items: end; margin-bottom: 26px; }
+.ctl label, .ctl .lab { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+.ctl label span, .ctl .lab span { color: var(--muted); font-weight: 400; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--ink) var(--p, 40%), var(--rule) var(--p, 40%)); }
+input[type="range"]::-moz-range-track { height: 2px; background: var(--rule); }
+input[type="range"]::-moz-range-progress { height: 2px; background: var(--ink); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); margin-top: -8px; transition: transform .15s; }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
+.range-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--surface); }
+.seg button { all: unset; cursor: pointer; font: 500 13.5px var(--mono); width: 34px; height: 30px; display: grid; place-items: center; border-radius: 999px; color: var(--ink-2); transition: background .2s, color .2s; }
+.seg button:hover { background: var(--hang); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--wall); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.room { background: var(--hang); padding: 56px 24px 30px; border-radius: 2px; overflow: hidden; }
+.hang { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 30px 34px; min-height: 220px; }
+.work { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; position: relative; will-change: transform; }
+.work .canvas { background: var(--surface); box-shadow: 0 1px 2px rgba(28,27,25,.14), 0 16px 28px -18px rgba(28,27,25,.55); position: relative; }
+.work .canvas img { width: 100%; height: 100%; object-fit: cover; }
+.work .canvas .ph { width: 100%; height: 100%; display: grid; place-items: center; font-size: 11px; color: var(--muted); text-align: center; padding: 6px; background: #DEDBD4; }
+.work .n { font: 500 11.5px var(--mono); color: var(--muted); }
+.work.anchor .n { color: var(--accent); font-family: var(--sans); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 10.5px; }
+.work .flag { position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--sans); color: #fff; background: var(--accent); box-shadow: 0 0 0 3px var(--hang); }
+.work.enter { opacity: 0; transform: translateY(10px); }
+.work.leave { opacity: 0; transition: opacity .2s; }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; font-size: 12.5px; color: var(--muted); margin-top: 28px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend .flag-s { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; margin-top: 32px; border-top: 1px solid var(--ink); }
+.stat { padding: 18px 24px 4px 0; display: grid; gap: 6px; align-content: start; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
+.stat .big-n { font: 500 34px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.stat .sub { font-size: 13px; color: var(--muted); }
+.stat .delta { font-size: 13px; }
+.delta.up { color: var(--ok); } .delta.down { color: var(--accent); } .delta.same { color: var(--muted); }
+.range { position: relative; height: 20px; margin-top: 6px; }
+.range .ln { position: absolute; top: 9px; height: 2px; background: var(--ink); transition: left .5s var(--ease), width .5s var(--ease); }
+.range .pt { position: absolute; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translateX(-50%); transition: left .5s var(--ease); }
+.range .c0 { position: absolute; top: 2px; width: 2px; height: 16px; background: var(--muted); transform: translateX(-50%); transition: left .5s var(--ease); }
+.past { margin-top: 40px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 48px; }
+.past h3 { font-size: 21px; margin-bottom: 6px; }
+.past p { font-size: 14px; color: var(--ink-2); }
+.shows { display: grid; }
+.show { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 18px; padding-block: 12px; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 14px; }
+.show i { font: italic 400 16px/1.3 var(--serif); }
+.show .v { text-align: right; white-space: nowrap; }
+.show .d { text-align: right; width: 64px; color: var(--muted); }
+.guard { margin-top: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* feedback + footer */
+.feedback { margin-top: 80px; padding-block: 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.feedback h3 { font-size: 22px; }
+.feedback p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.fb { display: flex; gap: 10px; }
+.btn { all: unset; cursor: pointer; font-size: 14.5px; font-weight: 500; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--ink); display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s; }
+.btn:hover { background: var(--ink); color: var(--wall); }
+.btn.solid { background: var(--ink); color: var(--wall); }
+.btn.solid:hover { background: #000; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--wall); }
+.room.busy .hang { opacity: .4; transition: opacity .2s; }
+.notice { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--warn-soft); color: #5E430C; padding: 12px 16px; border-radius: 3px; font-size: 14.5px; margin-bottom: 20px; }
+.alert-line { background: var(--warn-soft); color: #5E430C; padding: 12px 16px; border-radius: 3px; font-size: 14.5px; margin-bottom: 10px; }
+.thanks { font-size: 14.5px; color: var(--ok); font-weight: 500; }
+footer { padding-block: 32px 48px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* reading (upload) state */
+.reading { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 28px; display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 32px; align-items: center; margin-top: 56px; }
+.reading img { width: 180px; max-height: 220px; object-fit: contain; background: var(--hang); }
+.reading ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.reading li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); transition: color .3s; }
+.reading li .st { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--rule); display: grid; place-items: center; flex: none; }
+.reading li.doing { color: var(--ink); }
+.reading li.doing .st { border-color: var(--ink); border-top-color: transparent; animation: spin .8s linear infinite; }
+.reading li.done { color: var(--ink); }
+.reading li.done .st { background: var(--ink); border-color: var(--ink); }
+.reading li.done .st::after { content: ""; width: 7px; height: 4px; border-left: 1.5px solid var(--wall); border-bottom: 1.5px solid var(--wall); transform: rotate(-45deg) translate(1px, -1px); }
+.reading .note { margin-top: 18px; font-size: 14.5px; color: var(--ink-2); max-width: 58ch; }
+.reading .actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* monitoring */
+.mon-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-block: 56px 28px; flex-wrap: wrap; }
+.mon-head h1 { font-size: clamp(2rem, 2vw + 1.2rem, 3rem); line-height: 1.05; }
+.mon-head p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.tile { padding: 18px 20px 20px 0; display: grid; gap: 6px; }
+.tile + .tile { padding-left: 20px; border-left: 1px solid var(--rule); }
+.tile b { font: 500 30px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.tile span { font-size: 13px; color: var(--muted); }
+.mon-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; margin-top: 56px; }
+.mon-grid h2 { font-size: 24px; margin-bottom: 6px; }
+.mon-grid .lead { font-size: 14px; color: var(--ink-2); margin-bottom: 22px; max-width: 56ch; }
+.rules { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.rule { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 16px; padding-block: 16px; border-bottom: 1px solid var(--rule); align-items: center; }
+.rule .t { font-weight: 500; font-size: 15px; }
+.rule .d { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.rule .mtrack { grid-column: 1 / -1; margin-top: 4px; }
+.arms { display: grid; gap: 4px; }
+.beta svg { width: 100%; height: auto; display: block; overflow: visible; }
+.beta text { font: 11.5px var(--sans); fill: var(--muted); }
+.arm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 14px; }
+.arm-table th { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 8px 0 8px 10px; border-bottom: 1px solid var(--rule); }
+.arm-table th:first-child, .arm-table td:first-child { text-align: left; padding-left: 0; }
+.arm-table td { text-align: right; padding: 10px 0 10px 10px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.arm-table .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+.evalt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.evalt th { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink); }
+.evalt td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.evalt .cmp { display: grid; gap: 5px; min-width: 150px; }
+.evalt .cmp div { display: grid; grid-template-columns: 64px minmax(0,1fr) 40px; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.evalt .cmp div .bar i { background: #B8B3AA; }
+.evalt .cmp div.us { color: var(--ink); }
+.evalt .cmp div.us .bar i { background: var(--ink); }
+.scroll-x { overflow-x: auto; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1020px) {
+  .sec-head { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .sec-body { margin-left: 0; }
+  .cards { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .hidden-cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tiles { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .tile:nth-child(4) { padding-left: 0; border-left: 0; }
+  .mon-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 820px) {
+  .holds, .lead, .checklist { grid-template-columns: minmax(0,1fr); }
+  .lead { gap: 32px; }
+  .fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .facts { grid-template-columns: minmax(0,1fr); }
+  .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .intro { grid-template-columns: minmax(0,1fr); gap: 16px; padding-block: 36px 24px; }
+  .read, .place, .past { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .big { padding: 24px; }
+  .big img { max-height: 360px; }
+  .steps a span { display: none; }
+  .steps .sep { width: 6px; }
+  .controls { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .stats { grid-template-columns: minmax(0,1fr); }
+  .stat + .stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .reading { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 560px) {
+  .brand span { display: none; }
+  .cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  .hidden-cards, .fields { grid-template-columns: minmax(0,1fr); }
+  .kf-row { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .idea { padding: 22px 16px 18px; margin-inline: -16px; border-radius: 0; }
+  .ck { grid-template-columns: 22px 64px minmax(0,1fr); gap: 12px; }
+  .ck .img { width: 64px; height: 78px; }
+  .wall p { font-size: 17.5px; }
+  .pair { grid-template-columns: minmax(0,1fr); }
+  .mrow { grid-template-columns: 118px minmax(0,1fr) 40px; }
+  .scale { grid-template-columns: 92px minmax(0,1fr); }
+  .hangband { padding: 28px 18px 16px; margin-inline: -16px; border-radius: 0; }
+  .picker { justify-content: flex-start; gap: 26px; }
+  .room { padding: 40px 12px 22px; margin-inline: -16px; border-radius: 0; }
+  .hang { gap: 22px 20px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tile:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .tile:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .rail .me span { display: none; }
+  .show { grid-template-columns: minmax(0,1fr) auto; }
+  .show .d { grid-column: 2; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="brand" href="#explore"><b>Collection Scout</b><span>Research leads and exhibition drafts for the Prado collection</span></a>
+  <nav class="views" aria-label="Views">
+    <a href="#explore" id="nav-explore" aria-current="page">Explore</a>
+    <a href="#monitoring" id="nav-monitoring">Monitoring</a>
+  </nav>
+</header>
+
+<main id="view-explore">
+  <section class="wrap" aria-labelledby="h-choose">
+    <div class="intro">
+      <h1 id="h-choose">Draft an exhibition from one painting, or from an idea.</h1>
+      <p>For curators and researchers working with the Prado's 3,976 imaged paintings. Start from a painting and get a small show built around it, with the research leads behind it. Or start from an idea (a subject, a school, an artist, an object) and get a room of works that hang together, with the visitors it could draw.</p>
+    </div>
+    <div class="facts">
+      <div><b class="num">45 min → seconds</b><span>A first list of comparable works takes a curator about 45 minutes by hand.</span></div>
+      <div><b class="num">58%</b><span>of test paintings handled without review. The rest go to a curator, with the reason.</span></div>
+      <div><b class="num">≈ €45k a year</b><span>of expert time saved at 10 queries a day, for under €0.001 per query.</span></div>
+    </div>
+    <div class="modes" role="tablist" aria-label="How to start">
+      <button type="button" role="tab" id="tab-painting" aria-selected="true" aria-controls="panel-painting">Start from a painting</button>
+      <button type="button" role="tab" id="tab-idea" aria-selected="false" aria-controls="panel-idea" tabindex="-1">Start from an idea</button>
+    </div>
+    <div id="panel-painting" role="tabpanel" aria-labelledby="tab-painting">
+      <div class="hangband" id="hangband">
+        <div class="picker" id="picker" role="group" aria-label="Sample paintings"></div>
+      </div>
+      <div class="hint"><span>Samples are public-domain works held out from the engine's training data.</span><span>JPEG or PNG, one painting per photo, no people.</span></div>
+      <input type="file" id="upload" accept="image/jpeg,image/png" hidden>
+    </div>
+    <div id="panel-idea" role="tabpanel" aria-labelledby="tab-idea" hidden>
+      <form class="idea" id="idea" novalidate>
+        <div class="try" id="try"><span class="label">Try</span></div>
+        <div class="fields">
+          <div class="fld"><label for="f-subject">Subject or character</label><input id="f-subject" type="text" autocomplete="off" placeholder="e.g. Magdalene, San Jerónimo, dog"><small>Searched in titles and catalogued subjects, English or Spanish</small></div>
+          <div class="fld"><label for="f-school">School</label><select id="f-school"><option value="">Any school</option></select></div>
+          <div class="fld"><label for="f-genre">Genre</label><select id="f-genre"><option value="">Any genre</option></select></div>
+          <div class="fld"><label for="f-artist">Artist</label><input id="f-artist" type="text" list="artists" autocomplete="off" placeholder="e.g. Ribera"><datalist id="artists"></datalist></div>
+          <div class="fld"><label for="f-motif">Object or motif</label><select id="f-motif"><option value="">Any object</option></select></div>
+          <fieldset class="fld"><legend>Painted between</legend><div class="years"><input id="f-from" type="number" inputmode="numeric" min="1100" max="1950" step="1" placeholder="1400" aria-label="From year"><span>and</span><input id="f-to" type="number" inputmode="numeric" min="1100" max="1950" step="1" placeholder="1900" aria-label="To year"></div></fieldset>
+        </div>
+        <div class="idea-foot">
+          <span class="count" id="idea-count" aria-live="polite"></span>
+          <span class="acts"><button class="btn" type="button" id="idea-clear">Clear</button><button class="btn solid" type="submit">Draft the exhibition</button></span>
+        </div>
+      </form>
+      <div class="hint"><span>Any mix of fields works. The engine picks the works that hang together best and estimates the visitors.</span></div>
+    </div>
+  </section>
+
+  <div class="rail" id="rail" hidden>
+    <div class="wrap">
+      <div class="me" id="rail-me"></div>
+      <nav class="steps" id="steps" aria-label="Steps">
+        <a href="#exhibit" data-step="exhibit" class="keep"><span>Exhibition</span></a><i class="sep"></i>
+        <a href="#read" data-step="read"><b>1</b><span>Read</span></a><i class="sep"></i>
+        <a href="#place" data-step="place"><b>2</b><span>Place</span></a><i class="sep"></i>
+        <a href="#relate" data-step="relate"><b>3</b><span>Relate</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap" id="results" hidden>
+    <section class="sec" id="exhibit" aria-labelledby="ex-title">
+      <div class="sec-head"><span class="label">Proposed exhibition</span><div><h2 id="ex-title" class="pitch-title">An exhibition around it</h2><p id="ex-sub"></p></div></div>
+      <div class="sec-body fade" id="exhibit-body"></div>
+    </section>
+
+    <section class="sec" id="read" aria-labelledby="h-read">
+      <div class="sec-head"><span class="label">1 · Read</span><div><h2 id="h-read">What the engine sees</h2><p>How the proposal above was reached, step by step. A vision model names the motifs in the picture. The colour and light are measured from the pixels and compared with 60 reference paintings from the collection.</p></div></div>
+      <div class="sec-body read fade" id="read-body"></div>
+    </section>
+
+    <section class="sec" id="place" aria-labelledby="h-place">
+      <div class="sec-head"><span class="label">2 · Place</span><div><h2 id="h-place">Where it fits in the collection</h2><p>From what it read, the engine estimates the painting's school, period and genre, and decides whether a curator should check the result.</p></div></div>
+      <div class="sec-body fade" id="place-body"></div>
+    </section>
+
+    <section class="sec" id="relate" aria-labelledby="h-relate">
+      <div class="sec-head"><span class="label">3 · Relate</span><div><h2 id="h-relate">What it relates to</h2><p>The works in the collection that look most alike, and the ones that look close but come from another school or another century.</p></div></div>
+      <div class="sec-body fade" id="relate-body"></div>
+    </section>
+
+    <section class="feedback" id="feedback" aria-labelledby="h-fb">
+      <div><h3 id="h-fb">Were these connections useful?</h3><p>Your answer decides how related works are ranked for the next visitor.</p></div>
+      <div class="fb" id="fb"></div>
+    </section>
+  </div>
+
+  <section class="wrap" id="reading" hidden></section>
+
+  <footer class="wrap">
+    <span>Images: Museo Nacional del Prado, via Wikimedia Commons (public domain).</span>
+    <span>A student project built on the Museo del Prado's public collection data. Not affiliated with the museum.</span>
+    <span><a href="#monitoring">Monitoring</a> · <a href="gradio/">Gradio interface</a></span>
+  </footer>
+</main>
+
+<main id="view-monitoring" hidden>
+  <div class="wrap">
+    <div class="mon-head">
+      <div><h1>Monitoring</h1><p id="mon-sub">Loading the live request log…</p></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="mon-pill"></span><button class="btn" type="button" id="mon-refresh">Refresh</button></div>
+    </div>
+    <div id="mon-alerts"></div>
+    <div class="tiles" id="tiles">
+      <div class="tile"><b class="num">–</b><span>Requests logged</span></div>
+      <div class="tile"><b class="num">–</b><span>Sent to a curator</span></div>
+      <div class="tile"><b class="num">–</b><span>Rated useful or not</span></div>
+      <div class="tile"><b class="num">–</b><span>Median response time</span></div>
+      <div class="tile"><b class="num">–</b><span>Mean cost per request</span></div>
+    </div>
+
+    <div class="mon-grid">
+      <section aria-labelledby="h-rules">
+        <h2 id="h-rules">Alert rules</h2>
+        <p class="lead">Each rule fires on its own. Thresholds are set from the evaluation so that small samples do not raise false alarms.</p>
+        <div class="rules" id="rules"></div>
+      </section>
+      <section aria-labelledby="h-bandit">
+        <h2 id="h-bandit">How related works are ranked</h2>
+        <p class="lead">Each request uses one of three rankings, chosen by Thompson sampling. Every useful or not-useful rating updates its curve; a simulated warm-up stands in until real ratings arrive.</p>
+        <div class="beta" id="beta"></div>
+        <div class="scroll-x"><table class="arm-table" id="arm-table"></table></div>
+      </section>
+    </div>
+
+    <section style="margin-top:64px" aria-labelledby="h-eval">
+      <h2 id="h-eval" style="font-size:24px;margin-bottom:6px">How it was tested</h2>
+      <p class="lead" style="font-size:14px;color:var(--ink-2);margin-bottom:22px;max-width:62ch">Paintings held out from training, hard cases, deliberately ambiguous ones and non-paintings, compared with today's practice: a curator's manual search, with the collection's most common answer as the default guess.</p>
+      <div class="scroll-x"><table class="evalt" id="evalt"></table></div>
+    </section>
+  </div>
+  <footer class="wrap" style="margin-top:56px">
+    <span>Drift is measured on brightness, colour, contrast, sharpness and closest-match similarity.</span>
+    <span>Logs: Postgres on Render · <a href="gradio/">Gradio interface</a></span>
+  </footer>
+</main>
+
+<script id="boot" type="application/json"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (html) e.innerHTML = html; return e; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = p => Math.round(p * 100) + "%";
+  const int = n => n == null ? "–" : Number(n).toLocaleString("en-GB");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const PERIODS = ["before 1500", "1500-1549", "1550-1599", "1600-1649", "1650-1699", "1700-1749", "1750-1799", "1800-1849", "1850 and later"];
+  const PTICK = ["<1500", "1500", "1550", "1600", "1650", "1700", "1750", "1800", "1850+"];
+  const PSPAN = { "before 1500": [1400, 1500], "1850 and later": [1850, 1900] };
+  const periodSpan = p => PSPAN[p] || p.split("-").map(Number).map((y, i) => i ? y + 1 : y);
+  const periodText = p => p === "before 1500" ? "Before 1500" : p.replace("-", "–");
+  const MOTIF = { christ_child: "Christ Child", virgin_mary: "Virgin Mary", bread_food: "Bread and food", wine_vessel: "Wine vessel", landscape_trees: "Landscape, trees", lance_spear: "Lance or spear", coat_of_arms_flag: "Coat of arms", order_insignia: "Order insignia", sceptre_orb: "Sceptre or orb", hourglass_clock: "Hourglass, clock", painter_tools: "Painter's tools", musical_instrument: "Musical instrument" };
+  const motif = m => MOTIF[m] || (m[0].toUpperCase() + m.slice(1).replace(/_/g, " "));
+  const ARM = { style: "likely same hand", iconography: "shared motifs", serendipity: "other schools and centuries" };
+  const LAMS = [0, .1, .2, .3, .4, .5];
+
+  let SAMPLES = [], OPT = null, W = {}, R = {}, cur = null, state = { id: "n02", lam: .2, k: 6, mode: "painting" }, fb = {}, busy = 0;
+  const api = async (path, opts) => {
+    let r;
+    try { r = await fetch(path, opts); } catch { throw Object.assign(new Error("The engine can't be reached. Check your connection and try again."), { status: 0 }); }
+    let body = null; try { body = await r.json(); } catch { /* not JSON */ }
+    if (!r.ok) throw Object.assign(new Error((body && body.detail) || "The engine didn't answer. It may be waking up; try again in a minute."), { status: r.status });
+    return body;
+  };
+  const dims = src => new Promise(res => { const im = new Image(); im.onload = () => res({ src, w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res({ src, w: 4, h: 5 }); im.src = src; });
+
+  /* ---------------- picker ---------------- */
+  function renderPicker() {
+    const p = $("#picker"); p.innerHTML = "";
+    const H = innerWidth < 560 ? 118 : 150;
+    for (const ex of SAMPLES) {
+      const ar = ex.img.w / ex.img.h;
+      const h = ar > 1.6 ? H * 0.62 : H, w = Math.round(h * ar);
+      const b = el("button", { class: "pick", "aria-pressed": String(ex.id === state.id), "data-id": ex.id, type: "button" });
+      b.innerHTML = `<span class="canvas" style="width:${w}px;height:${h}px"><img src="${ex.thumb || ex.img.src}" alt="" width="${w}" height="${h}"></span>
+        <span class="cap"><i>${esc(ex.title)}</i>${esc(ex.creator)}${ex.date ? ", " + esc(ex.date) : ""}</span>`;
+      b.addEventListener("click", () => choose(ex.id, true));
+      p.appendChild(b);
+    }
+    const u = el("label", { class: "pick upload", for: "upload", tabindex: "0", role: "button", "aria-label": "Upload a photo of a painting" });
+    u.innerHTML = `<span class="canvas" style="width:${Math.round(H * .8)}px;height:${H}px"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Upload a photo<br><small style="color:var(--muted)">or drop it here</small></span></span><span class="cap"><i>Your painting</i>&nbsp;</span>`;
+    u.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#upload").click(); } });
+    p.appendChild(u);
+  }
+
+  function markPicked(id) { document.querySelectorAll(".pick[data-id]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id))); }
+  function choose(id, scroll) {
+    state.id = id; markPicked(id);
+    if (R[id]) { show(R[id], scroll); return; }
+    const s = SAMPLES.find(x => x.id === id);
+    run({ sample: id }, s.img.src, s.title, scroll);
+  }
+  function show(result, scroll) {
+    const same = cur === result && !$("#results").hidden;
+    cur = result; Object.assign(W, result.works || {});
+    $("#reading").hidden = true; $("#results").hidden = false; $("#rail").hidden = false;
+    if (same) { if (scroll) jump(); return; }
+    const res = $("#results");
+    if (reduce || !scroll) renderAll(); else {
+      res.classList.add("swapping");
+      setTimeout(() => { renderAll(); requestAnimationFrame(() => res.classList.remove("swapping")); }, 230);
+    }
+    if (scroll) jump();
+    requestAnimationFrame(spy);
+  }
+  async function run(input, imgSrc, title, scroll) {
+    const ticket = ++busy;
+    $("#results").hidden = true; $("#rail").hidden = true;
+    const r = $("#reading"); r.hidden = false;
+    const steps = ["Reading motifs, colour and light", "Placing it in the collection", "Finding related works", "Drafting an exhibition"];
+    r.innerHTML = `<div class="reading"><img src="${imgSrc}" alt=""><div><span class="label">${esc(title)}</span><h2 style="font-size:28px;margin-top:6px">Reading the painting</h2>
+      <ol id="rsteps">${steps.map(t => `<li><span class="st"></span>${t}</li>`).join("")}</ol><div id="rnote"></div></div></div>`;
+    r.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    const lis = [...r.querySelectorAll("li")];
+    const step = n => lis.forEach((li, j) => { li.className = j < n ? "done" : j === n ? "doing" : ""; });
+    let n = 0; step(0);
+    const timer = setInterval(() => { if (n < lis.length - 1) step(++n); }, 900);
+    const slow = setTimeout(() => { if (ticket === busy && $("#rnote")) $("#rnote").innerHTML = `<p class="note">Still working. The first request after a quiet spell wakes the server, which can take up to a minute.</p>`; }, 8000);
+    try {
+      const fd = new FormData();
+      if (input.sample) fd.append("sample", input.sample);
+      if (input.file) fd.append("file", input.file);
+      fd.append("lam", state.lam); fd.append("k", state.k);
+      const res = await api("api/analyze", { method: "POST", body: fd });
+      clearInterval(timer); clearTimeout(slow);
+      if (ticket !== busy) return;
+      step(lis.length);
+      if (input.file) { res.img = await dims(imgSrc); res.file = input.file; res.id = "upload-" + ticket; }
+      R[res.id] = res;
+      setTimeout(() => { if (ticket === busy) show(res, true); }, reduce ? 0 : 280);
+    } catch (err) {
+      clearInterval(timer); clearTimeout(slow);
+      if (ticket !== busy) return;
+      lis.forEach(li => li.className = "");
+      $("#rnote").innerHTML = `<p class="note">${esc(err.message)}</p><div class="actions">${input.sample ? `<button class="btn solid" type="button" id="retry">Try again</button>` : `<button class="btn solid" type="button" id="again">Choose another file</button>`}${cur ? `<button class="btn" type="button" id="back">Back to the last result</button>` : ""}</div>`;
+      $("#retry") && ($("#retry").onclick = () => run(input, imgSrc, title, scroll));
+      $("#again") && ($("#again").onclick = () => $("#upload").click());
+      $("#back") && ($("#back").onclick = () => { if (cur.id && SAMPLES.some(x => x.id === cur.id)) markPicked(cur.id); $("#results").hidden = true; show(cur, true); });
+    }
+  }
+  const jump = () => setTimeout(() => $("#exhibit").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 60);
+  const ex = () => cur;
+
+  function renderAll() {
+    const e = ex();
+    const brief = isBrief(e);
+    ["read", "place", "relate", "feedback"].forEach(id => { $("#" + id).hidden = brief; });
+    $("#steps").classList.toggle("brief", brief);
+    renderRail(e); renderPitch(e, true);
+    if (!brief) { renderRead(e); renderPlace(e); renderRelate(e); renderFeedback(e); }
+  }
+
+  function renderRail(e) {
+    if (isBrief(e)) {
+      $("#rail-me").innerHTML = `<span class="brief-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></span><div><i>${esc(e.label)}</i><span>Your idea · ${int(e.matches)} works in the collection fit it</span></div>`;
+      return;
+    }
+    const d = e.decision;
+    const status = d.out_of_scope ? ["var(--accent)", "Not recognised as a painting"] : d.review ? ["var(--warn)", "Sent to a curator"] : ["var(--ok)", "Ready to use as a research lead"];
+    $("#rail-me").innerHTML = `<img src="${e.thumb || e.img.src}" alt=""><div><i>${esc(e.title)}</i><span><i class="status-dot" style="display:inline-block;background:${status[0]};margin-right:6px;vertical-align:1px"></i>${status[1]}${e.request_id ? "" : " · saved example"}</span></div>`;
+  }
+
+  /* ---------------- the proposed exhibition (first section) ---------------- */
+  const thumb = (key, cls = "") => { const w = W[key]; return w && w.img ? `<img src="${w.img.src}" alt="${esc(w.title)}" class="${cls}" loading="lazy">` : `<span class="ph"></span>`; };
+  const tt = key => `<i>${esc(W[key].title || "Untitled")}</i>`;
+  const by = key => esc(W[key].creator || "an anonymous painter");
+  const isBrief = e => !!e && e.mode === "brief";
+  const vkey = () => `${state.lam.toFixed(1)}_${state.k}`;
+  const andList = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+  const words = n => NUM[n] || String(n);
+  const isSample = e => !!e.id && SAMPLES.some(s => s.id === e.id) && e.creator !== "Not a painting";
+  const anchorName = e => isSample(e) ? `${e.title}, by ${e.creator}` : "your painting";
+  const chrono = v => [...v.works].sort((a, b) => (W[a.key].date ?? 9999) - (W[b.key].date ?? 9999));
+  const centreKey = (e, v) => isBrief(e) && v.central ? v.central[0] : null;
+  const pitchFor = (e, v) => pitchCache[pitchSig(e, v)];
+
+  function facts(e, v) {
+    const ws = v.works.map(w => W[w.key]), n = ws.length;
+    const mode = f => { const m = {}; ws.forEach(w => { if (w[f]) m[w[f]] = (m[w[f]] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1])[0] || ["", 0]; };
+    const yrs = ws.map(w => w.date).filter(Boolean);
+    const schools = Object.entries(ws.reduce((m, w) => (w.school && (m[w.school] = (m[w.school] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    return { n, genre: mode("genre"), school: mode("school"), y0: yrs.length ? Math.min(...yrs) : null, y1: yrs.length ? Math.max(...yrs) : null, schools,
+      motifs: Object.keys(v.motifs || {}).map(m => motif(m).toLowerCase()),
+      disc: v.works.filter(w => w.role.startsWith("discovery")).length };
+  }
+  const spanText = F => F.y0 == null ? "Undated" : F.y0 === F.y1 ? String(F.y0) : `${F.y0}–${F.y1}`;
+
+  // The page's own text: shown at once, and kept when the drafted wall text is unavailable.
+  function plainWall(e, v, F) {
+    const [g, gN] = F.genre, [sc, sN] = F.school, half = Math.ceil(F.n / 2);
+    const p1 = isBrief(e)
+      ? `This room starts from an idea: ${esc(briefProse(e.brief))}. ${int(e.matches)} works in the collection fit it. These ${words(F.n)} were chosen because they hang together best, and because together they can hold a room for ${v.days} days.`
+      : `This room is built around ${esc(anchorName(e))}. The ${words(F.n)} works beside it come from the thirty in the collection most closely connected to it, chosen for how well they answer it and each other.`;
+    const kind = gN >= half ? `${esc(g.toLowerCase())} paintings` : "paintings";
+    const school = sN >= half ? ` of the ${esc(sc)} school` : F.schools.length > 1 ? ` from the ${esc(andList(F.schools))} schools` : "";
+    const when = F.y0 == null ? "" : F.y0 === F.y1 ? `, all from ${F.y0}` : `, painted between ${F.y0} and ${F.y1}`;
+    const p2 = [`${gN >= half || sN >= half ? "Most are" : "They are"} ${kind}${school}${when}.`,
+      F.motifs.length ? `The same motifs come back from picture to picture: ${esc(andList(F.motifs))}.` : "",
+      F.disc ? `${cap(words(F.disc))} ${F.disc === 1 ? "has" : "have"} no Wikipedia article in any language, so for most visitors ${F.disc === 1 ? "it" : "they"} will be a discovery.` : ""].filter(Boolean).join(" ");
+    return [p1, p2];
+  }
+  function plainWhy(e, v, r) {
+    const bits = [];
+    if (!isBrief(e)) bits.push(r.link >= .5 ? `Probably by the same hand as ${isSample(e) ? "the starting painting" : "your painting"} (${pct(r.link)})` : `${r.cos >= .75 ? "Very close" : "Close"} in look to ${isSample(e) ? "the starting painting" : "your painting"} (${r.cos.toFixed(2)} similarity)`);
+    else bits.push(r.key === centreKey(e, v) ? "The most typical work of the set, so it holds the centre of the room" : r.coh >= .62 ? "Squarely within the idea, and close in look to the others" : "A looser fit that widens the idea");
+    if (r.role.startsWith("discovery")) bits.push("a lesser-known work with no Wikipedia article");
+    else if (r.role === "well-known") bits.push("a well-known work that will draw visitors in");
+    if ((v.changed || []).includes(r.key)) bits.push("brought in by the visitor weight");
+    return bits.join("; ") + ".";
+  }
+
+  function renderPitch(e, fresh) {
+    const box = $("#exhibit-body"), brief = isBrief(e);
+    if (!brief && e.decision.out_of_scope) {
+      $("#ex-title").textContent = "No exhibition for this image"; $("#ex-sub").textContent = "";
+      box.innerHTML = `<div class="kf" style="max-width:720px"><div class="kf-row"><span class="label">Why</span><div><div class="sub" style="font-size:15px;color:var(--ink-2)">Nothing in the collection resembles this image (closest match ${e.top_cos.toFixed(2)}), so it can't anchor a show. A curator will look at it.</div></div></div>
+        <div class="kf-row"><span class="label">What to do</span><div><div class="sub" style="font-size:15px;color:var(--ink-2)">Upload a photo of a single painting, taken straight on, with the frame cropped out. Or start from an idea instead.</div></div></div></div>`;
+      return;
+    }
+    const v = e.variants[vkey()];
+    if (!v) {
+      if (!Object.keys(e.variants || {}).length) { box.innerHTML = `<p class="empty" style="max-width:60ch">No exhibition proposed for this result.</p>`; return; }
+      if (e.expired || e.vError) { exhibitError(e); return; }
+      loadVariant(e, vkey());
+      if (fresh || !box.querySelector(".hang")) { box.innerHTML = `<p class="empty" style="max-width:60ch">Arranging the exhibition…</p>`; }
+      else { box.querySelector(".room").classList.add("busy"); syncControls(); }
+      return;
+    }
+    if (fresh || !box.querySelector(".hang")) {
+      box.innerHTML = `
+        <div id="ex-flag"></div>
+        <div class="lead"><div><div class="wall" id="ex-wall"></div><p class="ai-note" id="ex-wnote"></p></div><div id="ex-glance"></div></div>
+        <div class="controls">
+          <div class="ctl"><label for="lam">Weight on expected visitors <span class="num" id="lam-v"></span></label>
+            <input type="range" id="lam" min="0" max="0.5" step="0.1" value="${state.lam}" aria-describedby="lam-ends">
+            <div class="range-ends" id="lam-ends"><span>Curatorial only</span><span>Visitors weigh as much as coherence</span></div></div>
+          <div class="ctl"><span class="lab" id="k-l">Works</span><div class="seg" role="group" aria-labelledby="k-l" id="kseg">${[4, 5, 6, 7, 8].map(k => `<button type="button" data-k="${k}" aria-pressed="${k === state.k}">${k}</button>`).join("")}</div></div>
+        </div>
+        <div id="ex-note"></div>
+        <div class="room"><div class="hang" id="hang"></div>
+          <div class="legend"><span><i class="flag-s"></i>Chosen because of the visitor weight</span><span>Numbers follow the checklist below, earliest first</span></div></div>
+        <div class="sub-sec"><h3>Why these works hang together</h3><p class="sub-lead">What the engine found when it compared the chosen works with each other.</p><div class="holds" id="ex-holds"></div></div>
+        <div class="sub-sec"><h3>Checklist</h3><p class="sub-lead" id="ex-list-lead"></p><ol class="checklist" id="ex-list"></ol></div>
+        <div class="sub-sec"><h3>Will it draw visitors?</h3><p class="sub-lead">The estimate for a ${v.days}-day run in Sala C or D, and what changes when visitors weigh in the choice.</p><div class="stats" id="stats"></div><div class="past" id="past"></div></div>`;
+      const lam = $("#lam");
+      lam.addEventListener("input", () => { state.lam = Math.round(+lam.value * 10) / 10; renderPitch(ex(), false); });
+      $("#kseg").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; state.k = +b.dataset.k; renderPitch(ex(), false); });
+    }
+    box.querySelector(".room").classList.remove("busy"); $("#ex-note").innerHTML = "";
+    syncControls();
+
+    const F = facts(e, v), P = pitchFor(e, v), L = chrono(v), c = centreKey(e, v), changed = new Set(v.changed || []);
+    const num = key => L.findIndex(r => r.key === key) + 1;
+
+    // head + wall text
+    $("#ex-title").textContent = P ? P.title : v.theme.replace(/; shared motifs:.*/, "");
+    $("#ex-sub").textContent = `${F.n} works${brief ? "" : " around your painting"} · Sala C or D, Jerónimos building · ${v.days} days`;
+    $("#ex-flag").innerHTML = !brief && e.decision.review ? `<div class="banner"><i class="status-dot"></i><span>The engine is unsure about this painting (${esc(e.decision.reasons.map(r => r.replace(/\s*\(.*\)/, "")).join("; "))}). Treat this proposal as a starting point and check step 2, Place, before relying on it.</span></div>` : "";
+    const paras = P ? P.wall_text.split(/\n\s*\n/).map(t => esc(t.trim())).filter(Boolean) : plainWall(e, v, F);
+    $("#ex-wall").innerHTML = paras.map(t => `<p>${t}</p>`).join("");
+    $("#ex-wnote").textContent = P ? "Title, wall text and the line under each work: drafted by Gemini from the catalogue records of these works. Edit before use." : "Drafting the wall text…";
+    const c0 = v.capture != null ? `${(v.capture * 100).toFixed(1)}% of museum visitors` : "";
+    $("#ex-glance").innerHTML = `<div class="kf">
+      <div class="kf-row"><span class="label">Works</span><div><div class="main">${brief ? F.n : F.n + " + yours"}</div><div class="sub">${brief ? `chosen from ${int(e.matches)} that fit the idea` : "from the 30 most connected to it"}</div></div></div>
+      <div class="kf-row"><span class="label">Painted</span><div><div class="main">${spanText(F)}</div><div class="sub">${F.schools.length ? esc(andList(F.schools)) + (F.schools.length > 1 ? " schools" : " school") : "School not recorded"}</div></div></div>
+      <div class="kf-row"><span class="label">Expected visitors</span><div><div class="main">${int(v.visitors)}</div><div class="sub num">80% range ${int(v.lo80)}–${int(v.hi80)}${c0 ? " · " + c0 : ""}</div></div></div>
+      <div class="kf-row"><span class="label">Coherence</span><div><div class="main">${v.coherence.toFixed(2)}</div><div class="sub">how closely the works relate, 0 to 1</div></div></div>
+      <div class="kf-row"><span class="label">Lesser-known</span><div><div class="main">${F.disc} of ${F.n}</div><div class="sub">no Wikipedia article in any language</div></div></div>
+    </div>`;
+
+    // hang: earliest on the left, the anchor (your painting, or the centrepiece) in the middle
+    const hang = $("#hang"), A = innerWidth < 560 ? 9000 : 15500;
+    const before = new Map(); hang.querySelectorAll(".work").forEach(n => before.set(n.dataset.key, n.getBoundingClientRect()));
+    const rest = L.map(r => r.key).filter(k => k !== c), mid = Math.ceil(rest.length / 2);
+    const order = [...rest.slice(0, mid), brief ? c : "__anchor", ...rest.slice(mid)].filter(Boolean);
+    const want = new Set(order);
+    hang.querySelectorAll(".work").forEach(n => { if (!want.has(n.dataset.key)) n.remove(); });
+    order.forEach(key => {
+      let n = hang.querySelector(`.work[data-key="${key}"]`);
+      const yours = key === "__anchor", big = yours || key === c, w = yours ? null : W[key], im = yours ? e.img : w.img;
+      const ar = im ? im.w / im.h : .8, area = big ? A * 1.9 : A;
+      const cw = Math.round(Math.sqrt(area * ar)), ch = Math.round(Math.sqrt(area / ar));
+      if (!n) {
+        n = el(yours ? "div" : "a", { class: "work" + (before.size ? " enter" : ""), "data-key": key });
+        if (!yours) { n.href = w.page || "#"; n.target = "_blank"; n.rel = "noopener"; n.title = `${w.title} · ${w.creator || "Anonymous"}`; }
+        n.innerHTML = `<span class="canvas">${im ? `<img src="${im.src}" alt="${esc(yours ? e.title : w.title)}" loading="lazy">` : `<span class="ph">Image not shown</span>`}</span><span class="n"></span>`;
+      }
+      n.classList.toggle("anchor", big);
+      n.querySelector(".canvas").style.cssText = `width:${cw}px;height:${ch}px`;
+      const f = n.querySelector(".flag"); if (f) f.remove();
+      if (!yours && changed.has(key)) n.querySelector(".canvas").appendChild(el("span", { class: "flag", "aria-label": "chosen because of the visitor weight" }, "+"));
+      n.querySelector(".n").textContent = yours ? "Your painting" : key === c ? `Centrepiece · ${num(key)}` : String(num(key));
+      hang.appendChild(n);
+    });
+    if (!reduce && before.size) {
+      hang.querySelectorAll(".work").forEach(n => {
+        const b = before.get(n.dataset.key), a = n.getBoundingClientRect();
+        if (b) n.animate([{ transform: `translate(${b.left - a.left}px, ${b.top - a.top}px)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.7,.2,1)" });
+        else { n.classList.remove("enter"); n.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 120, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); }
+      });
+    } else hang.querySelectorAll(".enter").forEach(n => n.classList.remove("enter"));
+
+    // why it hangs together
+    const [g, gN] = F.genre, [sc, sN] = F.school;
+    const lead = [gN >= 2 ? `${gN} of ${F.n} are ${esc(g.toLowerCase())}` : "", sN >= 2 ? `${sN} of ${F.n} are ${esc(sc)}` : ""].filter(Boolean).join(", ");
+    const mot = Object.entries(v.motifs || {}).map(([m, k]) => `${motif(m).toLowerCase()} (${k})`).join(", ");
+    const thread = `${lead ? lead + "; all" : "All"} painted ${F.y0 == null ? "at unknown dates" : spanText(F)}. ${v.dark} of ${F.n} are darker than the collection's typical painting${mot ? `. Motifs that recur: ${esc(mot)}` : ""}.`;
+    const closest = [...v.works].sort((a, b) => b.cos - a.cos)[0];
+    const second = brief
+      ? `<div class="hold"><div class="pics">${thumb(c)}</div><div><h4>Centrepiece</h4><p>${tt(c)} by ${by(c)} is the most typical work of the set (${v.central[1].toFixed(2)} average similarity to the others). Hang it at the centre and let the rest answer it.</p></div></div>`
+      : `<div class="hold"><div class="pics"><img src="${e.img.src}" alt="">${thumb(closest.key)}</div><div><h4>Closest to your painting</h4><p>${tt(closest.key)} by ${by(closest.key)} (${closest.cos.toFixed(2)} visual similarity). Hang it next to yours.</p></div></div>`;
+    $("#ex-holds").innerHTML = `
+      <div class="hold"><div class="pics">${L.slice(0, 3).map(r => thumb(r.key)).join("")}</div><div><h4>Common thread</h4><p>${thread}</p></div></div>
+      ${second}
+      ${v.pair ? `<div class="hold"><div class="pics">${thumb(v.pair[0])}${thumb(v.pair[1])}</div><div><h4>Most alike pair</h4><p>${tt(v.pair[0])} and ${tt(v.pair[1])} are the two most similar works in the room (${v.pair[2].toFixed(2)}). They read well side by side.</p></div></div>` : ""}
+      <div class="hold"><div class="pics">${thumb(v.outlier[0])}</div><div><h4>Counterpoint</h4><p>${tt(v.outlier[0])} is the least like the rest (${v.outlier[1].toFixed(2)} on average). It widens the argument; leave it out for a tighter room.</p></div></div>`;
+
+    // checklist, earliest first
+    $("#ex-list-lead").textContent = `Every work in the room, earliest first, with what it adds. Titles link to the image record.${brief ? "" : " Your painting hangs at the centre."}`;
+    const yoursRow = brief ? "" : `<li class="ck anchor"><span class="n" aria-hidden="true">◆</span><span class="img"><img src="${e.thumb || e.img.src}" alt=""></span><div class="body"><span class="cartela"><b>${isSample(e) ? esc(e.creator) : "Your painting"}</b><i>${esc(isSample(e) ? e.title : "Uploaded photo")}</i><span class="meta">Predicted ${esc(e.context.school.label)} · ${periodText(e.context.period.label)} · ${esc(e.context.genre.label)}</span></span><p class="why">The starting point. The room is built around it and it hangs at the centre.</p></div></li>`;
+    $("#ex-list").innerHTML = yoursRow + L.map((r, i) => { const w = W[r.key];
+      const role = r.role.startsWith("discovery") ? `<span class="chip ok">Lesser-known</span>` : r.role === "well-known" ? `<span class="chip">Well-known</span>` : "";
+      const chips = (r.key === c ? `<span class="chip accent">Centrepiece</span>` : "") + role + (changed.has(r.key) ? `<span class="chip accent">Chosen for visitors</span>` : "");
+      const why = P && P.why && P.why[r.key] ? esc(P.why[r.key]) : plainWhy(e, v, r);
+      return `<li class="ck" data-key="${r.key}"><span class="n num">${i + 1}</span><a class="img" href="${esc(w.page || "#")}" target="_blank" rel="noopener" aria-label="${esc(w.title || "Untitled")}, image record">${thumb(r.key)}</a>
+        <div class="body"><span class="cartela"><b>${esc(w.creator || "Anonymous")}</b><i>${esc(w.title || "Untitled")}</i><span class="meta num">${w.date || "Undated"}${w.school ? " · " + esc(w.school) : ""}${w.catno ? ` · <span class="mono">${w.catno}</span>` : ""}</span></span>
+        <p class="why">${why}</p>${chips ? `<span class="chips">${chips}</span>` : ""}</div></li>`; }).join("");
+
+    // visitors
+    const dc = v.coherence - v.coherence0, dv = v.visitors - v.visitors0;
+    const lo = Math.min(v.lo80, v.visitors0) * .9, hi = Math.max(v.hi80, v.visitors0) * 1.05, xr = x => ((x - lo) / (hi - lo) * 100).toFixed(2);
+    const delta = (x, f, unit) => state.lam === 0 ? `<span class="delta same">Curatorial-only selection</span>` : Math.abs(x) < (unit ? 50 : .0005) ? `<span class="delta same">Same as curatorial only</span>` : `<span class="delta ${x > 0 ? "up" : "down"}">${x > 0 ? "+" : "−"}${f(Math.abs(x))} vs curatorial only</span>`;
+    $("#stats").innerHTML = `
+      <div class="stat"><span class="label">Coherence</span><span class="big-n">${v.coherence.toFixed(2)}</span><span class="sub">How closely the works relate to ${brief ? "the idea" : "your painting"} and to each other, 0 to 1</span>${delta(dc, x => x.toFixed(3))}</div>
+      <div class="stat"><span class="label">Expected visitors</span><span class="big-n num">${int(v.visitors)}</span>
+        <div class="range" aria-hidden="true"><i class="ln" style="left:${xr(v.lo80)}%;width:${xr(v.hi80) - xr(v.lo80)}%"></i><i class="c0" style="left:${xr(v.visitors0)}%"></i><i class="pt" style="left:${xr(v.visitors)}%"></i></div>
+        <span class="sub num">80% range ${int(v.lo80)}–${int(v.hi80)}. Grey tick: curatorial only, ${int(v.visitors0)}</span>${delta(dv, x => int(Math.round(x)), true)}</div>
+      <div class="stat"><span class="label">Share of museum visitors</span><span class="big-n num">${(v.capture * 100).toFixed(1)}%</span><span class="sub num">of the ${int(v.traffic)} people expected at the Prado over the run</span>${delta((v.capture - v.capture0) * 100, x => x.toFixed(1) + " pts")}</div>`;
+    const past = (v.past || []).map(p => `<div class="show"><i>${esc(p.title)}</i><span class="v num">${int(p.visitors)}</span><span class="d num">${p.vs_expected >= 0 ? "+" : "−"}${Math.abs(Math.round(p.vs_expected * 100))}%</span></div>`).join("");
+    $("#past").innerHTML = `<div><h3>Closest past Prado shows</h3><p>Exhibitions with similar content that the museum counted in the same rooms, 2022–2025. The right column compares each with what its room and run length predicted.</p>
+      <p class="guard">${brief ? "Only works that fit the idea, and the 30 closest to its centre, are eligible" : "Only the 30 works most connected to your painting are eligible"}, so the visitor weight cannot bring in an unrelated famous picture. It is capped at half the score, with at most three works per artist${brief && e.brief.artist ? " (lifted here, since the idea names the artist)" : ""} and at least one lesser-known work. Among those works, rooms that span more than one genre, school or century score a little higher, so the room is not six look-alikes. The visitor estimate comes from 16 counted shows and is typically off by about a quarter: read it as an order of magnitude. Famous names did not draw more visitors within a room, so fame is not rewarded.</p></div>
+      <div><div class="show" style="border-bottom:1px solid var(--ink);padding-block:0 8px"><span class="label">Exhibition</span><span class="label" style="text-align:right">Visitors</span><span class="label" style="text-align:right;width:64px">vs room</span></div><div class="shows">${past}</div></div>`;
+
+    if (!P) loadPitch(e, v);
+  }
+  function syncControls() {
+    const lam = $("#lam"); if (!lam) return;
+    lam.value = state.lam; lam.style.setProperty("--p", (state.lam / .5 * 100) + "%");
+    $("#lam-v").textContent = state.lam === 0 ? "0 · none" : state.lam.toFixed(1);
+    $("#kseg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.k === state.k)));
+  }
+
+  /* ---------------- drafted wall text (Gemini, via /api/pitch) ---------------- */
+  const pitchCache = {}, pitchFailed = {};
+  let pTimer = null;
+  const pitchSig = (e, v) => (isBrief(e) ? "b:" + e.label : "p:" + (e.request_id || e.id)) + "|" + v.works.map(w => w.key).sort().join(",");
+  function loadPitch(e, v) {
+    const sig = pitchSig(e, v);
+    if (pitchFailed[sig]) { $("#ex-wnote").textContent = "Wall text written from the catalogue records."; return; }
+    clearTimeout(pTimer);
+    pTimer = setTimeout(async () => {
+      const brief = isBrief(e), extras = {};
+      v.works.forEach(r => {
+        const x = {};
+        if (r.role.startsWith("discovery")) x.lesser_known = "no Wikipedia article in any language";
+        if (r.role === "well-known") x.well_known = true;
+        if (brief && r.key === centreKey(e, v)) x.centrepiece = true;
+        if (!brief) { x.likely_same_hand_as_starting_painting = r.link >= .5; x.visual_similarity_to_starting_painting = r.cos >= .75 ? "high" : "medium"; }
+        extras[r.key] = x;
+      });
+      const anchor = brief ? null : {
+        title: isSample(e) ? e.title : "unknown (a photo the user uploaded)", artist: isSample(e) ? e.creator : "unknown",
+        predicted_school: e.context.school.label, predicted_period: e.context.period.label, predicted_genre: e.context.genre.label,
+        motifs_seen: Object.keys(e.motifs.tags || {}).map(motif).join(", ") || "none" };
+      let p = null;
+      try { p = await api("api/pitch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keys: v.works.map(w => w.key), extras, anchor, brief: brief ? e.label : null }) }); } catch { p = null; }
+      if (p && (p.status === "ok" || p.status === "cached")) pitchCache[sig] = p; else pitchFailed[sig] = true;
+      if (cur !== e || e.variants[vkey()] !== v) return;
+      if (pitchCache[sig]) {
+        const parts = [$("#ex-title"), $("#ex-wall"), $("#ex-list")];
+        if (reduce) { renderPitch(e, false); return; }
+        parts.forEach(x => x && x.classList.add("swap"));
+        setTimeout(() => { renderPitch(e, false); requestAnimationFrame(() => parts.forEach(x => x && x.classList.remove("swap"))); }, 280);
+      } else $("#ex-wnote").textContent = "Wall text written from the catalogue records.";
+    }, 450);
+  }
+
+  /* ---------------- 1 · read ---------------- */
+  function renderRead(e) {
+    const m = e.measures, mo = e.motifs, tags = Object.entries(mo.tags || {}).sort((a, b) => b[1] - a[1]);
+    let motifs;
+    if (mo.is_painting === false) motifs = `<p class="empty">The vision model says this is not a painting. Nothing to name.</p>`;
+    else if (mo.status === "no_key" || String(mo.status).startsWith("error")) motifs = `<p class="empty">Motif reading is unavailable right now. Related works are ranked on style alone.</p>`;
+    else if (!tags.length) motifs = `<p class="empty">None of the 33 motifs in the vocabulary is clearly visible. Related works are ranked on style and light.</p>`;
+    else motifs = `<div class="motifs">${tags.map(([k, v]) => `<div class="mrow"><span>${motif(k)}</span><span class="bar"><i style="transform:scaleX(${v})"></i></span><span class="v num">${pct(v)}</span></div>`).join("")}</div>`;
+    const P = e.percentiles;
+    const sc = (name, p, lo, hi, cLo, cHi) => {
+      const more = p >= .5, x = Math.round((more ? p : 1 - p) * 100);
+      return `<div class="scale"><span>${name}</span><div><div class="track"><i class="mid"></i><i class="dot" style="left:${Math.min(97, Math.max(3, p * 100))}%"></i><span class="ends"><span>${lo}</span><span>${hi}</span></span></div>
+        <p class="scale-note">${more ? cHi : cLo} than ${x}% of them</p></div></div>`;
+    };
+    const dark = m.dark_share, bright = m.bright_share, mid = Math.max(0, 1 - dark - bright);
+    $("#read-body").innerHTML = `
+      <figure class="big" style="margin:0"><img src="${e.img.src}" alt="${esc(e.title)}" width="${e.img.w}" height="${e.img.h}"></figure>
+      <div class="blocks">
+        <div class="block"><h3>Motifs<span>vision model, confidence</span></h3>${motifs}</div>
+        <div class="block"><h3>Palette<span>main colours by area</span></h3><div class="palette" id="palette"></div>
+          <div class="tones"><i style="flex:${dark}"></i><i style="flex:${mid}"></i><i style="flex:${bright}"></i></div>
+          <div class="tone-legend num"><span>Shadows ${pct(dark)}</span><span>Mid-tones ${pct(mid)}</span><span>Highlights ${pct(bright)}</span></div></div>
+        <div class="block"><h3>Light<span>against 60 Prado paintings</span></h3><div class="scales">
+          ${sc("Brightness", P.light, "dark", "bright", "Darker", "Brighter")}${sc("Colour", P.colour, "muted", "vivid", "More muted", "More vivid")}${sc("Contrast", P.contrast, "low", "high", "Lower contrast", "Higher contrast")}${sc("Detail", P.sharpness, "soft", "crisp", "Softer", "Crisper")}
+        </div></div>
+      </div>`;
+    paletteFrom(e.img.src).then(cols => {
+      const p = $("#palette"); if (!p) return;
+      p.innerHTML = cols.map(c => `<i style="flex-grow:${c.share};background:${c.hex}" title="${c.hex} · ${pct(c.share)}"></i>`).join("");
+    });
+  }
+
+  const palCache = {};
+  function paletteFrom(src) {
+    if (palCache[src]) return Promise.resolve(palCache[src]);
+    return new Promise(res => {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => {
+        try {
+          const s = 56, c = document.createElement("canvas"), r = im.width / im.height;
+          c.width = r >= 1 ? s : Math.round(s * r); c.height = r >= 1 ? Math.round(s / r) : s;
+          const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, c.width, c.height);
+          const d = x.getImageData(0, 0, c.width, c.height).data, px = [];
+          for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+          const K = 6; px.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+          let C = Array.from({ length: K }, (_, i) => px[Math.floor((i + .5) * px.length / K)].slice());
+          let lab = new Array(px.length).fill(0);
+          for (let it = 0; it < 10; it++) {
+            for (let i = 0; i < px.length; i++) { let bd = 1e9, bk = 0; for (let k = 0; k < K; k++) { const dr = px[i][0] - C[k][0], dg = px[i][1] - C[k][1], db = px[i][2] - C[k][2], dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; bk = k; } } lab[i] = bk; }
+            const S = C.map(() => [0, 0, 0, 0]); px.forEach((p, i) => { const s2 = S[lab[i]]; s2[0] += p[0]; s2[1] += p[1]; s2[2] += p[2]; s2[3]++; });
+            C = C.map((c0, k) => S[k][3] ? [S[k][0] / S[k][3], S[k][1] / S[k][3], S[k][2] / S[k][3]] : c0);
+          }
+          const n = C.map((_, k) => lab.filter(l => l === k).length);
+          const out = C.map((c0, k) => ({ hex: "#" + c0.map(v => Math.round(v).toString(16).padStart(2, "0")).join(""), share: n[k] / px.length, l: c0[0] + c0[1] + c0[2] }))
+            .filter(o => o.share > .02).sort((a, b) => a.l - b.l);
+          palCache[src] = out; res(out);
+        } catch (err) { res([{ hex: "var(--hang)", share: 1 }]); }
+      };
+      im.onerror = () => res([{ hex: "var(--hang)", share: 1 }]);
+      im.src = src;
+    });
+  }
+
+  /* ---------------- 2 · place ---------------- */
+  function parseExpected(s) {
+    if (!s || s === "out_of_scope") return { oos: s === "out_of_scope" };
+    const o = {}; s.split(";").forEach(p => { const [k, v] = p.split("=").map(x => x && x.trim()); if (v) o[k] = v; }); return o;
+  }
+  function renderPlace(e) {
+    const c = e.context, d = e.decision, exp = parseExpected(e.expected);
+    const pTop = c.period.top3, top = c.period.label;
+    const catIdx = exp.period ? PERIODS.indexOf(exp.period) : -1;
+    const maxp = Math.max(...Object.values(pTop));
+    const cols = PERIODS.map(p => { const v = pTop[p] || 0; return `<div class="col ${p === top ? "top" : ""}">${v ? `<em class="num" style="bottom:${v / maxp * 100}%">${pct(v)}</em>` : ""}<i style="height:${v / maxp * 100}%"></i></div>`; }).join("");
+    const ticks = PERIODS.map((p, i) => `<span class="${i === catIdx ? "cat" : ""}">${PTICK[i]}</span>`).join("");
+    const dist = t => Object.entries(c[t].top3).map(([k, v], i) => `<div class="drow ${i ? "" : "top"}"><span>${esc(k)}</span><span class="bar"><i style="transform:scaleX(${v})"></i></span><span class="v num">${pct(v)}</span></div>`).join("");
+    const conf = d.confidence, sim = e.top_cos;
+    let pill, why;
+    if (d.out_of_scope) { pill = `<span class="pill warn"><i class="status-dot"></i>Not recognised as a painting</span>`; why = "Nothing in the collection looks like it. A curator will take a look; no predictions are shown."; }
+    else if (d.review) { pill = `<span class="pill warn"><i class="status-dot"></i>Sent to a curator</span>`; why = "Results are shown, but check them before relying on them: " + d.reasons.map(r => r.replace(/\s*\(.*\)/, "")).join("; ") + "."; }
+    else { pill = `<span class="pill ok"><i class="status-dot"></i>Ready to use as a research lead</span>`; why = "Both checks pass. Results are still leads for a curator, not attributions."; }
+    const confPart = d.out_of_scope ? "" : `<div class="meter"><div class="top-line"><span>Confidence</span><b class="num">${conf.toFixed(2)}</b></div>
+        <div class="mtrack"><i class="fill" style="width:${conf * 100}%"></i><i class="th" style="left:50%"></i></div>
+        <div class="mlegend"><span><i></i>0.50 below goes to a curator</span><span>The weaker of school (${pct(c.school.prob)}) and period within ±50 years (${pct(c.period.prob_pm50y)})</span></div></div>`;
+    const simPart = `<div class="meter"><div class="top-line"><span>Closest match in the collection</span><b class="num">${sim.toFixed(2)}</b></div>
+        <div class="mtrack"><i class="fill" style="width:${sim * 100}%"></i><i class="th hard" style="left:40%"></i><i class="th" style="left:65%"></i></div>
+        <div class="mlegend"><span><i class="hard"></i>0.40 not a painting</span><span><i></i>0.65 below goes to a curator</span></div></div>`;
+    const mk = (pred, truth, near) => truth == null ? `<span class="mark na">no record</span>` : pred === truth ? `<span class="mark yes">matches</span>` : near ? `<span class="mark near">within 50 years</span>` : `<span class="mark no">differs</span>`;
+    const pi = PERIODS.indexOf(top);
+    const checkRows = exp.oos || d.out_of_scope ? "" : (exp.school || exp.period) ? `<div class="check"><span class="label" style="margin-bottom:2px">Compared with the catalogue</span>
+        <div class="row"><span>School</span><span>${exp.school && exp.school !== "unknown" ? esc(exp.school) : "Not recorded"}</span>${mk(c.school.label, exp.school && exp.school !== "unknown" ? exp.school : null)}</div>
+        <div class="row"><span>Period</span><span>${exp.period ? periodText(exp.period) : "–"}</span>${mk(top, exp.period, catIdx >= 0 && Math.abs(catIdx - pi) === 1 && pi > 0 && catIdx > 0)}</div>
+        <div class="row"><span>Genre</span><span>${esc(exp.genre || "–")}</span>${mk(c.genre.label, exp.genre)}</div></div>` : "";
+
+    if (d.out_of_scope) {
+      $("#place-body").innerHTML = `<div class="place"><div><p class="empty" style="max-width:52ch">The image does not resemble any of the 3,976 paintings in the collection (closest match ${sim.toFixed(2)}), so the engine does not guess a school, period or genre. A curator will look at it.</p></div><div class="verdict">${pill}<p class="why">${why}</p>${simPart}</div></div>`;
+      return;
+    }
+    $("#place-body").innerHTML = `<div class="place">
+      <div>
+        <div class="ctx-head"><div><span class="label">Period</span><div class="pred">${periodText(top)}<small class="num">${pct(c.period.prob)}</small></div></div>
+          ${catIdx >= 0 ? `<span style="font-size:13px;color:var(--muted)"><b style="color:var(--ink)">▲</b> catalogue date</span>` : ""}</div>
+        <div class="period">${cols}</div><div class="ticks num">${ticks}</div>
+        <div class="pair">
+          <div><span class="label">School</span><div class="pred serif" style="font-size:24px;margin:4px 0 14px">${esc(c.school.label)}</div><div class="dist">${dist("school")}</div></div>
+          <div><span class="label">Genre</span><div class="pred serif" style="font-size:24px;margin:4px 0 14px">${esc(c.genre.label)}</div><div class="dist">${dist("genre")}</div></div>
+        </div>
+      </div>
+      <div class="verdict">${pill}<p class="why">${why}</p>${confPart}${simPart}${checkRows}</div>
+    </div>`;
+  }
+
+  /* ---------------- 3 · relate ---------------- */
+  function workCard(r) {
+    const w = W[r.key];
+    const img = w.img ? `<img src="${w.img.src}" alt="${esc(w.title)}" loading="lazy">` : `<span class="norights">Image not shown for rights reasons</span>`;
+    const chips = (r.shared || []).map(m => `<span class="chip">${motif(m)}</span>`).join("");
+    return `<a class="card" href="${esc(w.page || "#")}" target="_blank" rel="noopener">
+      <span class="img">${img}</span>
+      <span class="cartela"><b>${esc(w.creator || "Anonymous")}</b><i>${esc(w.title || "Untitled")}</i><span class="meta num">${w.date || "Undated"}${w.school ? " · " + esc(w.school) : ""}${w.catno ? ` · <span class="mono">${w.catno}</span>` : ""}</span></span>
+      <span class="scores num"><span><b>${r.cos.toFixed(2)}</b> look alike</span><span><b>${pct(r.link)}</b> same hand</span></span>
+      ${chips ? `<span class="chips">${chips}</span>` : ""}</a>`;
+  }
+  function renderRelate(e) {
+    const d = e.decision;
+    if (d.out_of_scope) {
+      $("#relate-body").innerHTML = `<p class="empty" style="max-width:60ch">No related works: the image was not recognised as a painting. Try a photo of a single painting, straight on, with the frame cropped out.</p>`;
+      return;
+    }
+    const banner = d.review ? `<div class="banner"><i class="status-dot"></i><span>A curator should check these leads. The closest match is weak (${e.top_cos.toFixed(2)}), which happens with details, fragments and works from schools the collection holds little of.</span></div>` : "";
+    const hid = e.hidden;
+    const [s0, s1] = periodSpan(e.context.period.label);
+    const X0 = 1400, X1 = 1900, xp = y => (y - X0) / (X1 - X0) * 100;
+    // timeline lanes
+    const pts = hid.filter(h => W[h.key].date).map(h => ({ h, x: xp(Math.min(X1, Math.max(X0, W[h.key].date))) })).sort((a, b) => a.x - b.x);
+    let lastX = -99, lane = 0; pts.forEach(p => { lane = p.x - lastX < 9 ? lane + 1 : 0; p.lane = lane; lastX = p.x; });
+    const ticks = [1400, 1500, 1600, 1700, 1800, 1900].map(y => `<span class="tl-tick num" style="left:${xp(y)}%">${y}</span>`).join("");
+    const items = pts.map(p => { const w = W[p.h.key]; const stem = 54 + p.lane * 78;
+      return `<a class="tl-item" href="${esc(w.page || "#")}" target="_blank" rel="noopener" style="left:${p.x}%" title="${esc(w.title)} · ${esc(w.creator)}">
+        ${w.img ? `<img src="${w.img.src}" alt="">` : `<span class="ph"></span>`}<span class="yr">${w.date}</span><span class="stem" style="height:${stem - 30}px"></span><span class="dot"></span></a>`; }).join("");
+    const hiddenHtml = hid.length ? `
+      <div class="tl-scroll"><div class="timeline">
+        <div class="tl-band" style="left:${xp(s0)}%;width:${xp(s1) - xp(s0)}%"><span>${esc(e.title.length > 28 ? "Your painting" : e.title)} · predicted</span></div>
+        ${items}<div class="tl-axis"></div>${ticks}
+      </div></div>
+      <div class="hidden-cards">${hid.map(h => { const w = W[h.key]; const why = (h.why || "").split(" · ").map(t => `<span class="chip accent">${t === "other school" ? "Other school" : t.replace("≥100 years apart", "100+ years apart")}</span>`).join("");
+        return `<a class="hcard" href="${esc(w.page || "#")}" target="_blank" rel="noopener"><span class="img">${w.img ? `<img src="${w.img.src}" alt="" loading="lazy">` : ""}</span>
+          <span style="display:grid;gap:8px"><span class="cartela"><b>${esc(w.creator || "Anonymous")}</b><i>${esc(w.title)}</i><span class="meta num">${w.date || "Undated"} · ${esc(w.school || "school unknown")}</span></span>
+          <span class="chips">${why}${(h.shared || []).map(m => `<span class="chip">${motif(m)}</span>`).join("")}</span>
+          <span class="scores num" style="border:0;padding:0"><span><b>${h.cos.toFixed(2)}</b> look alike</span></span></span></a>`; }).join("")}</div>`
+      : `<p class="empty" style="max-width:60ch">No hidden connections for this painting: its closest matches share its school and century.</p>`;
+    $("#relate-body").innerHTML = `${banner}
+      <div class="subhead"><h3>Most related works</h3><span>Ranked by ${ARM[e.style] || "likely same hand"}</span></div>
+      <div class="cards">${e.related.map(workCard).join("")}</div>
+      <div class="hidden-wrap"><div class="subhead"><h3>Hidden connections</h3><span>Close in look, far in school or time</span></div>${hiddenHtml}</div>`;
+  }
+
+  /* ---------------- exhibition variants (live) ---------------- */
+  let vTimer = null;
+  function loadVariant(e, key) {
+    clearTimeout(vTimer);
+    vTimer = setTimeout(async () => {
+      const [lam, k] = key.split("_").map(Number);
+      try {
+        if (isBrief(e)) {
+          const res2 = await api("api/brief", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ brief: e.brief, lam, k }) });
+          e.variants[res2.key] = res2.variants[res2.key]; Object.assign(W, res2.works); e.works = Object.assign(e.works || {}, res2.works);
+        } else {
+          const res = await api("api/exhibition", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query_id: e.query_id, lam, k }) });
+          e.variants[res.key] = res.exhibition; Object.assign(W, res.works); e.works = Object.assign(e.works || {}, res.works);
+        }
+      } catch (err) { if (!isBrief(e) && (err.status === 410 || !e.query_id)) e.expired = true; else e.vError = err.message; }
+      if (cur !== e) return;
+      const now = `${state.lam.toFixed(1)}_${state.k}`;
+      if (e.expired || e.vError) { exhibitError(e); return; }
+      if (e.variants[now]) renderPitch(e, !$("#hang")); else loadVariant(e, now);
+    }, 140);
+  }
+  function exhibitError(e) {
+    const msg = e.expired ? "This result is no longer held on the server, so the exhibition can't be rearranged. Run the painting again to continue." : e.vError;
+    const html = `<div class="notice"><span>${esc(msg)}</span><button class="btn" type="button" id="ex-rerun">Run it again</button></div>`;
+    if ($("#ex-note")) { $("#ex-note").innerHTML = html; $("#exhibit-body .room")?.classList.remove("busy"); } else $("#exhibit-body").innerHTML = html;
+    $("#ex-rerun").onclick = () => {
+      e.vError = null;
+      if (isBrief(e)) runBrief(e.brief);
+      else if (e.file) run({ file: e.file }, e.img.src, "Your painting", true);
+      else { delete R[e.id]; choose(e.id, true); }
+    };
+  }
+
+  /* ---------------- feedback ---------------- */
+  function renderFeedback(e) {
+    const box = $("#fb");
+    if (!e.request_id) { box.innerHTML = `<span style="font-size:14px;color:var(--muted);max-width:38ch">This is a saved example. Choose a painting above or upload one to rate a live result.</span>`; return; }
+    const v = fb[e.request_id];
+    if (v) { box.innerHTML = `<span class="thanks">Thanks. Recorded as ${v > 0 ? "useful" : "not useful"}.</span><button class="btn" type="button" id="fb-undo">Change</button>`; $("#fb-undo").onclick = () => { delete fb[e.request_id]; renderFeedback(e); }; return; }
+    box.innerHTML = `<button class="btn" type="button" data-v="1">Useful</button><button class="btn" type="button" data-v="-1">Not useful</button>`;
+    box.querySelectorAll("button").forEach(b => b.onclick = async () => {
+      box.querySelectorAll("button").forEach(x => x.disabled = true);
+      try {
+        await api("api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request_id: e.request_id, value: +b.dataset.v }) });
+        fb[e.request_id] = +b.dataset.v; renderFeedback(e);
+      } catch (err) {
+        box.innerHTML = `<span style="font-size:14px;color:var(--accent);max-width:36ch">Your rating wasn't saved. ${esc(err.message)}</span><button class="btn" type="button" id="fb-retry">Try again</button>`;
+        $("#fb-retry").onclick = () => renderFeedback(e);
+      }
+    });
+  }
+
+  /* ---------------- start from an idea ---------------- */
+  const PRESETS = [
+    ["The penitent Magdalene", { subject: "Magdalene" }],
+    ["Spanish still lifes", { school: "Spanish", genre: "Still life" }],
+    ["Saints and skulls", { genre: "Religious", motif: "skull" }],
+    ["Goya's portraits", { artist: "Francisco de Goya", genre: "Portrait" }],
+    ["Flemish landscapes", { school: "Flemish", genre: "Landscape" }],
+    ["Music in painting", { motif: "musical_instrument" }],
+    ["Dogs", { subject: "dog" }],
+    ["Court portraits, 1600s", { genre: "Portrait", motif: "order_insignia", year_from: 1600, year_to: 1699 }],
+  ];
+  const FIELDS = { subject: "#f-subject", school: "#f-school", genre: "#f-genre", artist: "#f-artist", motif: "#f-motif", year_from: "#f-from", year_to: "#f-to" };
+  const readBrief = () => Object.fromEntries(Object.entries(FIELDS).map(([k, s]) => [k, $(s).value.trim()]).filter(([, v]) => v));
+  const setBrief = b => Object.entries(FIELDS).forEach(([k, s]) => { $(s).value = b[k] ?? ""; });
+  function briefLabel(b) {
+    const parts = [];
+    if (b.subject) parts.push(`“${b.subject}”`);
+    ["school", "genre"].forEach(f => b[f] && parts.push(b[f]));
+    if (b.artist) parts.push("by " + b.artist);
+    if (b.motif) parts.push("with " + motif(b.motif).toLowerCase());
+    if (b.year_from && b.year_to) parts.push(`${b.year_from}–${b.year_to}`); else if (b.year_from) parts.push("from " + b.year_from); else if (b.year_to) parts.push("up to " + b.year_to);
+    return parts.join(" · ") || "The whole collection";
+  }
+  // The brief as a phrase for running text: "Spanish still life paintings, 1600–1700".
+  const MASS = new Set(["flowers", "bread_food", "landscape_trees", "architecture", "armour", "jewellery", "painter_tools", "nude"]);
+  function briefProse(b) {
+    let t = [b.school, b.genre && b.genre.toLowerCase()].filter(Boolean).join(" ") + " paintings";
+    if (b.subject) t += ` on “${b.subject}”`;
+    if (b.artist) t += ` by ${b.artist}`;
+    if (b.motif) { const m = motif(b.motif).toLowerCase(); t += " with " + (MASS.has(b.motif) ? m : (/^[aeiou]/.test(m) ? "an " : "a ") + m); }
+    if (b.year_from && b.year_to) t += `, ${b.year_from}–${b.year_to}`; else if (b.year_from) t += ` from ${b.year_from} on`; else if (b.year_to) t += ` up to ${b.year_to}`;
+    return t.trim();
+  }
+  function renderIdea() {
+    if (!OPT) { $("#tab-idea").hidden = true; return; }
+    const opts = (sel, list, fmt = x => x) => { const s = $(sel); list.forEach(v => s.appendChild(new Option(fmt(v), v))); };
+    opts("#f-school", OPT.schools); opts("#f-genre", OPT.genres);
+    opts("#f-motif", Object.keys(OPT.motifs), m => `${motif(m)} (${OPT.motifs[m]})`);
+    $("#artists").innerHTML = OPT.artists.map(a => `<option value="${esc(a)}"></option>`).join("");
+    const t = $("#try");
+    PRESETS.forEach(([name, b]) => { const btn = el("button", { type: "button" }); btn.textContent = name; btn.onclick = () => { setBrief(b); countIdea(true); runBrief(b); }; t.appendChild(btn); });
+    countIdea(true);
+  }
+  let cTimer = null, cTicket = 0;
+  function countIdea(now) {
+    clearTimeout(cTimer);
+    cTimer = setTimeout(async () => {
+      const b = readBrief(), mine = ++cTicket, box = $("#idea-count");
+      if (!Object.keys(b).length) { box.className = "count"; box.innerHTML = `<b class="num">${int(OPT.total)}</b> works in the collection. Narrow them down with any of the fields above.`; return; }
+      try {
+        const r = await api("api/brief", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ brief: b, count_only: true }) });
+        if (mine !== cTicket) return;
+        const n = r.matches;
+        box.className = "count" + (n < 4 ? " low" : "");
+        box.innerHTML = n === 0 ? `No work fits this idea yet. Remove a filter or try other words.` : n < 4 ? `<b class="num">${n}</b> ${n === 1 ? "work fits" : "works fit"}. A room needs at least four: remove a filter or widen the years.` : `<b class="num">${int(n)}</b> works fit this idea`;
+      } catch { if (mine === cTicket) box.textContent = ""; }
+    }, now ? 0 : 280);
+  }
+  async function runBrief(brief) {
+    const ticket = ++busy, label = briefLabel(brief);
+    markPicked(null);
+    $("#results").hidden = true; $("#rail").hidden = true;
+    const r = $("#reading"); r.hidden = false;
+    const steps = ["Finding the works that fit the idea", "Choosing the ones that hang together", "Estimating the visitors it could draw"];
+    r.innerHTML = `<div class="reading" style="grid-template-columns:minmax(0,1fr)"><div><span class="label">${esc(label)}</span><h2 style="font-size:28px;margin-top:6px">Drafting the exhibition</h2>
+      <ol>${steps.map(t => `<li><span class="st"></span>${t}</li>`).join("")}</ol><div id="rnote"></div></div></div>`;
+    r.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    const lis = [...r.querySelectorAll("li")];
+    const step = n => lis.forEach((li, j) => { li.className = j < n ? "done" : j === n ? "doing" : ""; });
+    let n = 0; step(0);
+    const timer = setInterval(() => { if (n < lis.length - 1) step(++n); }, 500);
+    const slow = setTimeout(() => { if (ticket === busy && $("#rnote")) $("#rnote").innerHTML = `<p class="note">Still working. The first request after a quiet spell wakes the server, which can take up to a minute.</p>`; }, 8000);
+    try {
+      const res = await api("api/brief", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ brief, lam: state.lam, k: state.k }) });
+      clearInterval(timer); clearTimeout(slow);
+      if (ticket !== busy) return;
+      step(lis.length);
+      res.id = "brief-" + ticket; res.title = res.label;
+      setTimeout(() => { if (ticket === busy) show(res, true); }, reduce ? 0 : 280);
+    } catch (err) {
+      clearInterval(timer); clearTimeout(slow);
+      if (ticket !== busy) return;
+      lis.forEach(li => li.className = "");
+      $("#rnote").innerHTML = `<p class="note">${esc(err.message)}</p><div class="actions"><button class="btn solid" type="button" id="edit-idea">Change the idea</button>${cur ? `<button class="btn" type="button" id="back">Back to the last result</button>` : ""}</div>`;
+      $("#edit-idea").onclick = () => { r.hidden = true; if (cur) { $("#results").hidden = false; $("#rail").hidden = false; } setMode("idea"); $("#panel-idea").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); $("#f-subject").focus({ preventScroll: true }); };
+      $("#back") && ($("#back").onclick = () => { $("#results").hidden = true; show(cur, true); });
+    }
+  }
+  function setMode(m, focus) {
+    state.mode = m;
+    [["painting", "#tab-painting", "#panel-painting"], ["idea", "#tab-idea", "#panel-idea"]].forEach(([k, t, p]) => {
+      const on = k === m; $(t).setAttribute("aria-selected", String(on)); $(t).tabIndex = on ? 0 : -1; $(p).hidden = !on;
+      if (on && focus) $(t).focus();
+    });
+  }
+  $("#tab-painting").addEventListener("click", () => setMode("painting"));
+  $("#tab-idea").addEventListener("click", () => setMode("idea"));
+  document.querySelector(".modes").addEventListener("keydown", ev => {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); setMode(state.mode === "painting" ? "idea" : "painting", true); }
+  });
+  $("#idea").addEventListener("input", () => countIdea(false));
+  $("#idea").addEventListener("change", () => countIdea(false));
+  $("#idea").addEventListener("submit", ev => { ev.preventDefault(); runBrief(readBrief()); });
+  $("#idea-clear").addEventListener("click", () => { setBrief({}); countIdea(true); $("#f-subject").focus(); });
+
+  /* ---------------- upload ---------------- */
+  function startUpload(file) {
+    if (!file || !/^image\/(jpeg|png)$/.test(file.type)) { showUploadError(); return; }
+    if (file.size > 15 * 1024 * 1024) { showUploadError("That photo is larger than 15 MB. Upload a smaller JPEG or PNG."); return; }
+    markPicked(null);
+    run({ file }, URL.createObjectURL(file), "Your painting", true);
+  }
+  function showUploadError(msg) {
+    const r = $("#reading"); r.hidden = false; $("#results").hidden = true; $("#rail").hidden = true;
+    r.innerHTML = `<div class="reading" style="grid-template-columns:1fr"><div><h2 style="font-size:24px">That file can't be read as a photo</h2><p class="note">${esc(msg || "Upload a JPEG or PNG of a single painting. Screenshots of documents and PDFs aren't supported.")}</p><div class="actions"><button class="btn solid" type="button" id="again">Choose another file</button>${cur ? `<button class="btn" type="button" id="back">Back to the last result</button>` : ""}</div></div></div>`;
+    r.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    $("#again").onclick = () => $("#upload").click();
+    $("#back") && ($("#back").onclick = () => show(cur, true));
+  }
+
+  /* ---------------- monitoring ---------------- */
+  const FEAT = { mean_L: "brightness", mean_chroma: "colour", contrast_rms: "contrast", log_sharpness: "detail", top_similarity: "closest match" };
+  let monBusy = false;
+  async function loadMonitoring() {
+    if (monBusy) return; monBusy = true;
+    $("#mon-refresh").disabled = true; $("#mon-sub").textContent = "Loading the live request log…";
+    try { renderMonitoring(await api("api/monitoring")); }
+    catch (err) { $("#mon-sub").textContent = "The log didn't load. " + err.message; }
+    monBusy = false; $("#mon-refresh").disabled = false;
+  }
+  function renderMonitoring(m) {
+    const fmtDate = t => new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    $("#mon-sub").textContent = `From the live request log · ${m.last_request ? "last request " + fmtDate(m.last_request) : "no requests yet"}`;
+    $("#mon-pill").innerHTML = m.alerts.length ? `<span class="pill warn"><i class="status-dot"></i>${m.alerts.length} alert${m.alerts.length > 1 ? "s" : ""}</span>` : `<span class="pill ok"><i class="status-dot"></i>No alerts</span>`;
+    $("#mon-alerts").innerHTML = m.alerts.map(a => `<p class="alert-line">${esc(a.replace(/`/g, "").replace(/👎/g, "not useful"))}</p>`).join("");
+    const t = [[int(m.requests), "Requests logged"], [m.review_share == null ? "–" : pct(m.review_share), "Sent to a curator"], [int(m.rated), "Rated useful or not"],
+      [m.median_latency_s == null ? "–" : m.median_latency_s.toFixed(1) + " s", "Median response time"], [m.mean_cost_eur == null ? "–" : "€" + m.mean_cost_eur.toFixed(5), "Mean cost per request"]];
+    $("#tiles").innerHTML = t.map(([b, s]) => `<div class="tile"><b class="num">${b}</b><span>${s}</span></div>`).join("");
+
+    const R = m.rules, enough = m.window >= R.min_window;
+    const rules = [];
+    if (!m.drift) rules.push({ t: "Inputs drift away from the reference set", s: "Waiting for data", fired: false, v: Math.min(1, m.requests / R.min_window), th: null,
+      d: `Fires when any of five input features shifts by a population stability index above ${R.psi_alert} and ${R.noise_multiple}× what chance alone would produce. Starts after ${R.min_window} requests; ${m.requests} so far.` });
+    else { const worst = Math.max(...m.drift.map(x => x.psi / x.threshold)), fired = m.drift.some(x => x.alert);
+      rules.push({ t: "Inputs drift away from the reference set", s: fired ? "Firing" : "Quiet", fired, v: Math.min(1, worst * .8), th: .8,
+        d: `PSI over the last ${m.window} requests, against each feature's threshold: ` + m.drift.map(x => `${FEAT[x.feature] || x.feature} ${x.psi.toFixed(2)} / ${x.threshold.toFixed(2)}`).join(" · ") + "." }); }
+    const wr = R.window_rated, wd = R.window_thumbs_down;
+    rules.push({ t: "Too many results rated not useful", s: wr ? `${pct(wd)} of ${wr} rated` : "No ratings yet", fired: wr >= R.min_window && wd > R.thumbs_down_alert, v: wd || 0, th: R.thumbs_down_alert,
+      d: `Fires when more than ${pct(R.thumbs_down_alert)} of rated results are marked not useful, once at least ${R.min_window} are rated.` });
+    const rs = m.review_share;
+    const ev = m.eval && m.eval.review_share != null ? `a margin over the ${pct(m.eval.review_share)} the evaluation sent` : "the evaluation's rate plus a margin";
+    rules.push({ t: "Too many cases sent to a curator", s: rs == null ? "No requests yet" : enough ? pct(rs) : `${pct(rs)} · needs ${R.min_window} requests`, fired: enough && rs > R.review_alert, v: rs || 0, th: R.review_alert,
+      d: `Fires above ${pct(R.review_alert)} of recent requests: ${ev}.` });
+    $("#rules").innerHTML = rules.map(r => `<div class="rule"><span class="t">${r.t}</span><span class="pill ${r.fired ? "warn" : "ok"}" style="font-weight:500"><i class="status-dot"></i>${r.s}</span><span class="d">${esc(r.d)}</span>
+      <span class="mtrack"><i class="fill" style="width:${r.v * 100}%;background:${r.th != null && r.v > r.th ? "var(--warn)" : "var(--ink)"}"></i>${r.th != null ? `<i class="th" style="left:${r.th * 100}%"></i>` : ""}</span></div>`).join("");
+
+    const NAMES = { style: ["Likely same hand", "#1C1B19"], iconography: ["Shared motifs", "#7A1F2B"], serendipity: ["Other schools and centuries", "#9A958C"] };
+    const arms = m.bandit.map(x => ({ name: (NAMES[x.arm] || [x.arm])[0], col: (NAMES[x.arm] || [0, "#4B4842"])[1], a: x.a, b: x.b, shown: x.shown, up: x.up, down: x.down, pb: x.p_best }));
+    const lg = x => { // log-gamma (Lanczos)
+      const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+      if (x < .5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lg(1 - x);
+      x -= 1; let a = c[0]; const tt = x + g + .5; for (let i = 1; i < 9; i++) a += c[i] / (x + i);
+      return .5 * Math.log(2 * Math.PI) + (x + .5) * Math.log(tt) - tt + Math.log(a);
+    };
+    const pdf = (x, a, b) => Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) + lg(a + b) - lg(a) - lg(b));
+    const Wd = 560, Hd = 190, pl = 6, pr = 6, pt = 10, pb2 = 28;
+    let ymax = 0; arms.forEach(a => { for (let i = 1; i < 200; i++) ymax = Math.max(ymax, pdf(i / 200, a.a, a.b)); });
+    const X = x => pl + x * (Wd - pl - pr), Y = y => pt + (1 - y / ymax) * (Hd - pt - pb2);
+    const paths = arms.map(a => { let d = ""; for (let i = 1; i < 200; i++) { const x = i / 200; d += (i === 1 ? "M" : "L") + X(x).toFixed(1) + "," + Y(pdf(x, a.a, a.b)).toFixed(1); }
+      const mm = a.a / (a.a + a.b);
+      return `<path d="${d}L${X(.995).toFixed(1)},${Y(0)}L${X(.005).toFixed(1)},${Y(0)}Z" fill="${a.col}" fill-opacity=".07"/><path d="${d}" fill="none" stroke="${a.col}" stroke-width="2"/><line x1="${X(mm)}" x2="${X(mm)}" y1="${Y(0)}" y2="${Y(pdf(mm, a.a, a.b))}" stroke="${a.col}" stroke-dasharray="3 3" stroke-width="1"/>`; }).join("");
+    const ax = [0, .25, .5, .75, 1].map(x => `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0) + 5}" stroke="#1C1B19"/><text x="${X(x)}" y="${Hd - 6}" text-anchor="middle">${x === 0 ? "0" : x === 1 ? "100%" : x * 100 + "%"}</text>`).join("");
+    $("#beta").innerHTML = `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Probability of a useful rating for each ranking"><line x1="${pl}" x2="${Wd - pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#1C1B19"/>${paths}${ax}</svg>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:4px">Probability that a result is rated useful, per ranking. Dashed line: current estimate.</p>`;
+    $("#arm-table").innerHTML = `<thead><tr><th>Ranking</th><th>Shown</th><th>Useful</th><th>Not useful</th><th>Estimate</th><th>Chance it is best</th></tr></thead><tbody>
+      ${arms.map(a => `<tr><td><i class="sw" style="background:${a.col}"></i>${a.name}</td><td>${a.shown}</td><td>${a.up}</td><td>${a.down}</td><td>${pct(a.a / (a.a + a.b))}</td><td>${pct(a.pb)}</td></tr>`).join("")}</tbody>`;
+
+    const E = m.eval || {}, en = E.engine || {}, ba = E.baseline || {};
+    if (E.cases) $("#h-eval").textContent = `Tested on ${E.cases} cases`;
+    const cmp = (us, base) => `<div class="cmp"><div class="us"><span>Engine</span><span class="bar"><i style="transform:scaleX(${us})"></i></span><span class="num">${pct(us)}</span></div>${base == null ? "" : `<div><span>Today</span><span class="bar"><i style="transform:scaleX(${base})"></i></span><span class="num">${pct(base)}</span></div>`}</div>`;
+    const row = (name, us, base, note) => us == null ? "" : `<tr><td>${name}</td><td>${cmp(us, base)}</td><td style="font-size:13.5px;color:var(--ink-2)">${note}</td></tr>`;
+    const oos = E.oos || {};
+    $("#evalt").innerHTML = `<thead><tr><th>Measure, paintings in the test set</th><th>Engine vs today's default</th><th style="width:38%">Reading</th></tr></thead><tbody>
+      ${row("School", en.school_acc, ba.school_acc, en.school_acc > ba.school_acc ? "Better than always answering the collection's most common school." : "No better than the most common school.")}
+      ${row("Period, within 50 years", en.period_pm50y_acc, ba.period_pm50y_acc, en.period_pm50y_acc < ba.period_pm50y_acc ? "Worse than the default guess. Period is the weakest output, which is why low-confidence periods go to a curator." : "Better than the default guess.")}
+      ${row("Genre", en.genre_acc, ba.genre_acc, "The strongest prediction.")}
+      ${row("Same artist among the 5 related works", en["same_artist_hit@5"], ba["same_artist_hit@5"] ?? 0, "The default offers no related works at all.")}
+      <tr><td>Time per painting</td><td><div class="cmp"><div class="us"><span>Engine</span><span></span><span class="num">${E.median_latency_s != null ? E.median_latency_s.toFixed(1) + " s" : "seconds"}</span></div><div><span>Today</span><span></span><span class="num">${ba.minutes_per_case || 45} min</span></div></div></td><td style="font-size:13.5px;color:var(--ink-2)">Median on the test set; the live site is slower when it wakes from sleep.</td></tr>
+      ${oos.cases ? `<tr><td>Non-paintings caught</td><td><div class="cmp"><div class="us"><span>Engine</span><span class="bar"><i style="transform:scaleX(${oos.correct})"></i></span><span class="num">${Math.round(oos.correct * oos.cases)} / ${oos.cases}</span></div></div></td><td style="font-size:13.5px;color:var(--ink-2)">Test images that were not paintings and went to a curator.</td></tr>` : ""}</tbody>`;
+  }
+
+  /* ---------------- routing + scrollspy ---------------- */
+  function route() {
+    const mon = location.hash === "#monitoring";
+    $("#view-explore").hidden = mon; $("#view-monitoring").hidden = !mon;
+    $("#nav-explore").setAttribute("aria-current", mon ? "false" : "page");
+    $("#nav-monitoring").setAttribute("aria-current", mon ? "page" : "false");
+    if (mon) { scrollTo(0, 0); loadMonitoring(); }
+  }
+  addEventListener("hashchange", () => { if (["#monitoring", "#explore", ""].includes(location.hash)) route(); });
+  $("#nav-explore").addEventListener("click", ev => { if (location.hash === "#monitoring" || location.hash === "") { ev.preventDefault(); history.replaceState(null, "", "#explore"); route(); scrollTo(0, 0); } });
+  $("#nav-monitoring").addEventListener("click", ev => { ev.preventDefault(); history.replaceState(null, "", "#monitoring"); route(); });
+  document.querySelector(".brand").addEventListener("click", ev => { ev.preventDefault(); history.replaceState(null, "", "#explore"); route(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+  document.querySelectorAll(".steps a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); $("#" + a.dataset.step).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
+
+  const SECS = ["exhibit", "read", "place", "relate"];
+  let spyQueued = false;
+  const spy = () => {
+    spyQueued = false;
+    if ($("#results").hidden) return;
+    const line = innerHeight * 0.45; let on = SECS[0];
+    for (const id of SECS) if (!$("#" + id).hidden && $("#" + id).getBoundingClientRect().top <= line) on = id;
+    document.querySelectorAll(".steps a").forEach(a => a.classList.toggle("on", a.dataset.step === on));
+  };
+  addEventListener("scroll", () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, { passive: true });
+  $("#mon-refresh").addEventListener("click", loadMonitoring);
+  document.querySelectorAll('footer a[href="#monitoring"]').forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); history.replaceState(null, "", "#monitoring"); route(); }));
+
+  // upload wiring
+  $("#upload").addEventListener("change", ev => { startUpload(ev.target.files[0]); ev.target.value = ""; });
+  const band = $("#hangband");
+  ["dragenter", "dragover"].forEach(t => band.addEventListener(t, ev => { ev.preventDefault(); band.querySelector(".upload")?.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(t => band.addEventListener(t, ev => { ev.preventDefault(); band.querySelector(".upload")?.classList.remove("drag"); }));
+  band.addEventListener("drop", ev => startUpload(ev.dataTransfer.files[0]));
+
+  let rw = innerWidth;
+  addEventListener("resize", () => { if ((rw < 560) !== (innerWidth < 560)) { rw = innerWidth; renderPicker(); markPicked(cur && SAMPLES.some(x => x.id === cur.id) ? cur.id : null); if (cur) renderPitch(cur, true); } });
+
+  const boot = (() => { try { return JSON.parse($("#boot").textContent || "null"); } catch { return null; } })();
+  const start = (samples, saved, options) => {
+    SAMPLES = samples; OPT = options || null; renderPicker(); renderIdea(); markPicked(null);
+    if (saved && saved.example) {
+      const e = saved.example; e.works = saved.works; R[e.id] = e;
+      state.id = e.id; markPicked(e.id); show(e, false);
+    }
+    route();
+  };
+  if (boot && boot.samples) start(boot.samples, boot.example, boot.options);
+  else Promise.all([api("api/samples"), api("example.json").catch(() => null), api("api/brief/options").catch(() => null)]).then(([samples, saved, options]) => start(samples, saved, options)).catch(err => {
+    $("#picker").innerHTML = `<p class="empty">${esc(err.message)} <button class="btn" type="button" onclick="location.reload()">Reload</button></p>`;
+    route();
+  });
+})();
+</script>
+</body>
+</html>

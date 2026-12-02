@@ -1,0 +1,126 @@
+{
+  "n_collection": 3976,
+  "n_train": 3802,
+  "n_holdout": 174,
+  "classifiers": {
+    "school": {
+      "classes": [
+        "Dutch",
+        "Flemish",
+        "French",
+        "Italian",
+        "Other",
+        "Spanish"
+      ],
+      "n": 3491,
+      "cv_grouped_by_artist": {
+        "accuracy": 0.624,
+        "balanced_accuracy": 0.231,
+        "macro_f1": 0.236,
+        "ece_top_class": 0.051,
+        "accuracy_when_prob_ge_0.6": 0.73,
+        "share_prob_ge_0.6": 0.627
+      },
+      "majority_baseline": {
+        "label": "Spanish",
+        "accuracy": 0.62,
+        "balanced_accuracy": 0.167
+      },
+      "holdout": {
+        "n": 154,
+        "accuracy": 0.565,
+        "balanced_accuracy": 0.253
+      }
+    },
+    "period": {
+      "classes": [
+        "1500-1549",
+        "1550-1599",
+        "1600-1649",
+        "1650-1699",
+        "1700-1749",
+        "1750-1799",
+        "1800-1849",
+        "1850 and later",
+        "before 1500"
+      ],
+      "n": 3791,
+      "cv_grouped_by_artist": {
+        "accuracy": 0.454,
+        "balanced_accuracy": 0.376,
+        "macro_f1": 0.388,
+        "ece_top_class": 0.061,
+        "accuracy_when_prob_ge_0.6": 0.676,
+        "share_prob_ge_0.6": 0.275
+      },
+      "majority_baseline": {
+        "label": "1850 and later",
+        "accuracy": 0.232,
+        "balanced_accuracy": 0.111
+      },
+      "holdout": {
+        "n": 154,
+        "accuracy": 0.526,
+        "balanced_accuracy": 0.462
+      }
+    },
+    "genre": {
+      "classes": [
+        "Animal",
+        "Genre scene",
+        "History",
+        "Landscape",
+        "Mythological",
+        "Nude",
+        "Portrait",
+        "Religious",
+        "Still life"
+      ],
+      "n": 2757,
+      "cv_grouped_by_artist": {
+        "accuracy": 0.804,
+        "balanced_accuracy": 0.534,
+        "macro_f1": 0.564,
+        "ece_top_class": 0.018,
+        "accuracy_when_prob_ge_0.6": 0.881,
+        "share_prob_ge_0.6": 0.806
+      },
+      "majority_baseline": {
+        "label": "Religious",
+        "accuracy": 0.502,
+        "balanced_accuracy": 0.111
+      },
+      "holdout": {
+        "n": 154,
+        "accuracy": 0.818,
+        "balanced_accuracy": 0.658
+      }
+    }
+  },
+  "link_model": {
+    "n_pairs": 100000,
+    "n_anchors": 2000,
+    "positive_rate": 0.0406,
+    "roc_auc_oof": 0.67,
+    "pr_auc_oof": 0.092,
+    "pr_auc_cosine_only": 0.065,
+    "same_artist_hit@5_link": 0.604,
+    "same_artist_hit@5_cosine": 0.584,
+    "same_artist_hit@1_link": 0.308,
+    "hidden_min_prob": 0.12,
+    "hidden_precision_oof": 0.169,
+    "hidden_share_of_pairs_flagged": 0.0257,
+    "coefficients": {
+      "cosine": -0.17,
+      "rank_pct": -0.593,
+      "d_mean_L": -0.223,
+      "d_contrast": -0.202,
+      "d_chroma": 0.02,
+      "d_a": -0.293,
+      "d_b": -0.104,
+      "d_log_aspect": -0.259,
+      "motif_jaccard": 0.076,
+      "motif_known": 0.021
+    }
+  }
+}

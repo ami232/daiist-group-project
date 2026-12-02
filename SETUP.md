@@ -80,6 +80,12 @@ Do not change the log fields the template defines. `check.py` and the grading re
 
 `uv add <package>`, then commit `pyproject.toml` and `uv.lock`. Render installs exactly what is in `uv.lock`.
 
+## Art Discovery Engine: what this app needs
+
+- **Keys:** `GEMINI_API_KEY` (Gemini reads motifs in the painting, and drafts the website's exhibition wall text). Optional `GEMINI_MODEL` to change the model (default `gemini-3.1-flash-lite`). Without the key the app still runs, says the motif reading is unavailable, and the website keeps its own plain text.
+- **Files:** everything the app loads is in the repo: `assets/` (ONNX model 24 MB, collection index and embeddings, trained models, the payoff model), `data/visitors/` and `data/exhibitions/` (museum attendance and past exhibitions, for the curator) and `site/` (the website). No download at start-up.
+- **Rebuilding the assets (not needed to run or grade):** the `build/` scripts derive them from a local copy of the author's Prado dataset in `data/source/` (git-ignored, 1.2 GB: `processed/` catalogue, creators and reference embeddings; `interim/` image manifests and `work_1024_full/`, 3,976 painting images). This repo depends on no other folder: `export_onnx.py` (needs torch, run in a throwaway env: `uv run --no-project --with torch==2.8.0 --with transformers==4.56.2 --with onnx --with onnxscript python build/export_onnx.py`), `quantise_onnx.py` (`uv run --with onnx ...`), `make_collection.py`, `train_tabular.py`, `make_eval_inputs.py`, `simulate_bandit.py`.
+
 ## Check your submission
 
 ```bash

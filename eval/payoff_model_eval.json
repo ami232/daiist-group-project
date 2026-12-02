@@ -1,0 +1,58 @@
+{
+ "chosen": "base_plus_similar_shows",
+ "k": 5,
+ "shrink": 0.5,
+ "rows": "counted (Jerónimos) shows, published figures, run mostly outside COVID limits",
+ "n": 16,
+ "leave_one_out_on_log_capture": {
+  "constant": {
+   "mean_abs_log_error": 0.285,
+   "typical_factor_off": 1.33,
+   "spearman": null
+  },
+  "base": {
+   "mean_abs_log_error": 0.248,
+   "typical_factor_off": 1.28,
+   "spearman": 0.406
+  },
+  "base_plus_similar_shows": {
+   "mean_abs_log_error": 0.219,
+   "typical_factor_off": 1.24,
+   "spearman": 0.521
+  },
+  "ridge_all_features": {
+   "mean_abs_log_error": 0.231,
+   "typical_factor_off": 1.26,
+   "spearman": 0.453
+  },
+  "base_plus_star_power_nonneg": {
+   "mean_abs_log_error": 0.247,
+   "typical_factor_off": 1.28,
+   "spearman": 0.406
+  }
+ },
+ "loo_sd": 0.29,
+ "base_coef": {
+  "fmt_major": 0.23558491216052554,
+  "log_open_days": 1.1565838868307918
+ },
+ "base_intercept": -7.734797875456936,
+ "residual_vs_base_by_show": {
+  "paret-2022": -0.216,
+  "otro-renacimiento-napoles-2022": -0.27,
+  "zobel-futuro-del-pasado-2022": -0.005,
+  "guido-reni-2023": 0.277,
+  "herrera-el-mozo-2023": -0.023,
+  "sanchez-perrier-dibujos-2023": -0.061,
+  "espejo-perdido-2023": 0.229,
+  "del-lapicero-al-buril-2023": -0.281,
+  "reversos-2023": -0.284,
+  "arte-y-transformaciones-sociales-1885-1910": -0.094,
+  "darse-la-mano-escultura-y-color": 0.091,
+  "sigmar-polke-afinidades-desveladas": -0.346,
+  "paolo-veronese-1528-1588": 0.385,
+  "tan-lejos-tan-cerca-guadalupe": 0.543,
+  "juan-munoz-historias-del-arte": -0.057,
+  "anton-raphael-mengs-1728-1779": 0.111
+ }
+}

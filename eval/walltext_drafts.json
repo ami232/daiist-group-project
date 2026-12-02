@@ -1,0 +1,2652 @@
+[
+ {
+  "id": "w01",
+  "source": "painting n01",
+  "keys": [
+   "c89e3ff158b89c87f",
+   "ca796781c8e68102d",
+   "c16ab450170d033f7",
+   "ccbb7f3bcfe830f4a",
+   "cccd29c1c15a25688",
+   "c8debe3e2c674945e"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1650-1699",
+     "predicted_genre": "Religious",
+     "motifs_seen": "architecture, horse, landscape trees, sword"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Pedro Núñez del Valle",
+     "title_en": "The Adoration of the Magi",
+     "title_es": "La Adoración de los Magos",
+     "date": 1631,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús; laúd",
+     "motifs": [
+      "christ child",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Girolamo Bonini",
+     "title_es": "El Nacimiento de la Virgen",
+     "date": 1675,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "Virgen María; Ana; San Joaquín",
+     "motifs": [
+      "virgin mary"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Andrea Vaccaro",
+     "title_es": "San Cayetano ante la Sagrada Familia",
+     "date": 1660,
+     "school": "Italian",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Michel-Ange Houasse",
+     "title_es": "Multiplicación del trigo en la ciudad de Puy por san Francisco de Regis",
+     "date": 1750,
+     "school": "French",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Mateo Gilarte",
+     "title_en": "The Marriage of the Virgin",
+     "title_es": "Los Desposorios de la Virgen",
+     "date": 1651,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Mateo Gilarte",
+     "title_es": "Adoración de los Reyes Magos",
+     "date": 1651,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús",
+     "motifs": [
+      "christ child"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Sacred Narratives: Devotion in the Seventeenth Century",
+   "wall_text": "This exhibition examines how artists in the seventeenth century used religious narratives to explore human emotion and divine presence. By grounding these stories in familiar settings, painters invited viewers to experience biblical events as personal, immediate encounters. The works displayed here demonstrate the diverse approaches taken by Spanish and Italian artists to represent faith through light, composition, and symbolic detail, reflecting the shared visual culture of the period.  As you move through the room, notice how each painting balances spiritual themes with earthly elements. Observe the interplay of figures in Gilarte's The Marriage of the Virgin and the focus on the child in Núñez del Valle's The Adoration of the Magi. These compositions reveal the deliberate methods artists employed to guide the viewer toward a contemplative experience of the sacred subjects depicted.",
+   "why": {
+    "w1": "Núñez del Valle presents a classic narrative scene that highlights the central role of the Christ child within a traditional religious composition.",
+    "w2": "Bonini introduces a domestic perspective on sacred history, showing the birth of the Virgin Mary within a structured interior setting.",
+    "w3": "Vaccaro provides a focused interaction between a saint and the Holy Family, illustrating the importance of personal devotion in religious painting.",
+    "w4": "Houasse offers a later perspective on religious narrative, showing how saintly intervention was depicted through complex multi-figure arrangements.",
+    "w5": "Gilarte uses a formal, balanced composition to depict the marriage of the Virgin, emphasizing the solemnity of the event.",
+    "w6": "Gilarte provides a secondary interpretation of the Adoration, allowing for a comparison of how different artists approached the same religious theme."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w02",
+  "source": "painting n02",
+  "keys": [
+   "c6bf77db16174ca2e",
+   "cb06295c2e21b181d",
+   "ca1510a37928ae7ab",
+   "cf600d7e255d014b8",
+   "cfbba17b36de251ed",
+   "ca4586a7bab476ddd"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1600-1649",
+     "predicted_genre": "Religious",
+     "motifs_seen": "cross, nude"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Tiziano",
+     "title_en": "Religion saved by Spain",
+     "title_es": "La Religión socorrida por España",
+     "date": 1573,
+     "school": "Italian",
+     "genre": "History",
+     "catalogued_subjects": "armadura; casco de combate; escudo; espada; lanza; cruz",
+     "motifs": [
+      "sword",
+      "armour",
+      "cross",
+      "coat of arms flag",
+      "lance spear"
+     ],
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w2",
+     "artist": "Antonio Palomino",
+     "title_en": "Saint Joseph’s Dream",
+     "title_es": "El sueño de San José",
+     "date": 1697,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w3",
+     "artist": "Alonso Cano",
+     "title_en": "The penitent Saint Jerome",
+     "title_es": "San Jerónimo penitente",
+     "date": 1660,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Jerónimo; cráneo; natural trumpet; crucifijo",
+     "motifs": [
+      "cross",
+      "skull",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w4",
+     "artist": "Juan de Valdés Leal",
+     "title_en": "Christ on the way to Calvary and Saint Veronica",
+     "title_es": "Jesucristo camino del Calvario y la Verónica",
+     "date": 1660,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w5",
+     "artist": "Bartolomé Carducho",
+     "title_en": "The Descent from the Cross",
+     "title_es": "El Descendimiento",
+     "date": 1595,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Jesús de Nazaret",
+     "motifs": [
+      "christ"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w6",
+     "artist": "Juan Antonio Frías y Escalante",
+     "title_es": "Moisés y el agua de la roca",
+     "date": 1668,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Moisés",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Sacred Devotion: The Spanish Religious Tradition",
+   "wall_text": "This exhibition examines the profound influence of religious themes on Spanish art during the seventeenth century. By bringing together works that focus on spiritual narratives and symbols of faith, the room explores how painters used visual language to convey complex theological concepts. The central anonymous painting serves as a focal point for understanding the period's preoccupation with the human form and the cross as a vessel for devotion and sacrifice.\n\nAs you move through the space, observe how different artists interpret the intersection of physical suffering and spiritual salvation. Consider the stark symbolism found in the skull and crucifix in Cano's The penitent Saint Jerome. Examine the narrative drama in Valdés Leal's Christ on the way to Calvary and Saint Veronica, and contrast these with the formal composition of the central painting and the historical allegory in Tiziano's Religion saved by Spain.",
+   "why": {
+    "w1": "Tiziano provides a historical context for the religious symbols that appear in the central painting through his use of armor and the cross.",
+    "w2": "Palomino adds a layer of visionary religious experience that complements the thematic focus of the central work.",
+    "w3": "Cano highlights the tradition of penitence and personal meditation that often accompanies the religious imagery seen in the central painting.",
+    "w4": "Valdés Leal illustrates the narrative intensity of religious scenes, reflecting the same emotional depth found in the central image.",
+    "w5": "Carducho presents the foundational subject of the Passion, reinforcing the importance of the cross as a central motif.",
+    "w6": "Escalante expands the scope of the room to include biblical history, showing how sacred stories were interpreted through the Spanish aesthetic."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w03",
+  "source": "painting n03",
+  "keys": [
+   "c24e3a64ab274f7ac",
+   "ce8739c76078d15d2",
+   "c23c78708626bca62",
+   "cc7ade2d9a0e7d990",
+   "ca208f036bd3edbd0",
+   "ca1c9a6f59707e56e"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1750-1799",
+     "predicted_genre": "Animal",
+     "motifs_seen": "dog, hat, horse, landscape trees"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Philips Wouwerman",
+     "title_en": "Falconers setting out on a Hunt",
+     "title_es": "Partida de cetrería",
+     "date": 1664,
+     "school": "Dutch",
+     "genre": "Landscape",
+     "catalogued_subjects": "escultura",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Herman van Lin",
+     "title_en": "Cavalry Battle",
+     "title_es": "Choque de caballería",
+     "date": 1650,
+     "catalogued_subjects": "espada; armadura; casco de combate; bandera",
+     "motifs": [
+      "sword",
+      "armour",
+      "coat of arms flag"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Jacques Courtois",
+     "title_es": "Lucha por la posesión de una fortaleza",
+     "date": 1650,
+     "school": "Other",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Francisco Antolínez",
+     "title_en": "The Flight into Egypt",
+     "title_es": "La Huida a Egipto",
+     "date": 1675,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w5",
+     "artist": "Eugenio Lucas Velázquez",
+     "title_es": "Tercio de varas",
+     "date": 1850,
+     "school": "Spanish",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Pieter Meulener",
+     "title_en": "Cavalry battle",
+     "title_es": "Combate de caballería",
+     "date": 1644,
+     "school": "Flemish",
+     "catalogued_subjects": "espada",
+     "motifs": [
+      "sword"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Horses and Riders: Movement in European Painting",
+   "wall_text": "This exhibition examines the recurring presence of the horse and its rider in European art from the seventeenth to the nineteenth century. Whether in the context of hunting, military conflict, or daily life, the animal serves as a central element for artists to convey energy, status, and narrative tension. By bringing together diverse traditions, this selection highlights how painters across different regions utilized similar compositions to capture the dynamic relationship between humanity and the natural world. The central work anchors this dialogue, demonstrating the enduring appeal of the equine form in Spanish painting.\n\nAs you move through the room, observe how artists like Wouwerman and Meulener use horses to define the atmosphere of their landscapes and battle scenes. Compare the fluid movement in Falconers setting out on a Hunt with the structured intensity found in Cavalry battle by Meulener and the dramatic compositions of Courtois.",
+   "why": {
+    "w1": "Wouwerman depicts the elegance of the hunt, providing a peaceful counterpart to the military scenes in the room.",
+    "w2": "Van Lin illustrates the chaos of combat, highlighting the role of the horse in historical military engagements.",
+    "w3": "Courtois shows a struggle for a fortress, emphasizing the intensity and scale of mounted conflict.",
+    "w4": "Antolínez introduces a religious narrative, showing the horse as a mode of transport in a quiet, sacred journey.",
+    "w5": "Lucas Velázquez connects these earlier traditions to the Spanish nineteenth-century interest in equestrian spectacle and local customs.",
+    "w6": "Meulener presents a cavalry battle, reinforcing the theme of movement and conflict shared by many works in this space."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w04",
+  "source": "painting n04",
+  "keys": [
+   "ced764d3d266bbd1e",
+   "c6e99447922de2756",
+   "c0087835664eb6ca1",
+   "c2cc3235ce6f5ac6f",
+   "c2656d0929396bfa9",
+   "c4615be1524f739b6"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1850 and later",
+     "predicted_genre": "Genre scene",
+     "motifs_seen": "none"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Anonymous",
+     "title_es": "Martirio de los santos Plácido, Flavia, Eutiquio y Victorino",
+     "date": 1550,
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Luca Giordano",
+     "title_es": "La prudente Abigail",
+     "date": 1696,
+     "school": "Italian",
+     "catalogued_subjects": "pan; armadura; casco de combate",
+     "motifs": [
+      "armour",
+      "bread food"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Andrea Vaccaro",
+     "title_en": "Meeting of Isaac and Rebeca",
+     "title_es": "Encuentro de Isaac y Rebeca",
+     "date": 1650,
+     "school": "Italian",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Luca Giordano",
+     "title_es": "El cántico de la profetisa María",
+     "date": 1687,
+     "school": "Italian",
+     "catalogued_subjects": "Miriam; tambor; cabra; perro",
+     "motifs": [
+      "dog"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Massimo Stanzione",
+     "title_es": "Predicación del Bautista en el desierto",
+     "date": 1634,
+     "school": "Italian",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Luca Giordano",
+     "title_es": "Riña de muchachos",
+     "date": 1694,
+     "school": "Italian",
+     "catalogued_subjects": "naipe",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Narrative and Form: The Art of Staging",
+   "wall_text": "This exhibition explores how artists construct visual narratives by focusing on the interplay between human figures and their surroundings. By bringing together works from different periods and traditions, this selection examines the methods used to convey complex stories through gesture, composition, and the careful arrangement of objects. The central painting serves as a focal point for this investigation, inviting viewers to consider how genre scenes and historical narratives share a common language of visual expression.\n\nAs you move through the room, notice how the artists balance dynamic action with moments of stillness. In the work by Giordano titled The Canticle of the Prophetess Miriam, the inclusion of animals adds a layer of naturalistic detail to a grand scene. Similarly, the composition of Stanzione’s Preaching of the Baptist in the Desert demonstrates how landscape elements can frame a central subject to guide the viewer's attention.",
+   "why": {
+    "w1": "This religious work provides a historical counterpoint to the central painting through its structured approach to multi-figure composition.",
+    "w2": "Giordano uses specific objects like armor and bread to ground his narrative in a tangible, material reality.",
+    "w3": "Vaccaro’s depiction of this encounter highlights the importance of gesture and interaction in defining the emotional core of a scene.",
+    "w4": "Giordano integrates incidental details like a dog to create a sense of atmosphere within a larger historical narrative.",
+    "w5": "Stanzione utilizes the surrounding environment to emphasize the isolation and focus of the primary figure in his composition.",
+    "w6": "This genre scene by Giordano shows how everyday activities and simple props can define the character of a work."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w05",
+  "source": "painting n05",
+  "keys": [
+   "ccec167ed18d522ed",
+   "c0907b322c0024a9c",
+   "c17e943ba2c8bf85e",
+   "c579cfbf634cd2298",
+   "c0784f3aa3068c8f3",
+   "c1c50ad59aaf0824a"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1850 and later",
+     "predicted_genre": "History",
+     "motifs_seen": "architecture, ship"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Hendrick Jacobsz. Dubbels",
+     "title_en": "The Port of Amsterdam in Winter",
+     "title_es": "El puerto de Amsterdam en invierno",
+     "date": 1660,
+     "school": "Dutch",
+     "genre": "Landscape",
+     "catalogued_subjects": "transporte acuático",
+     "motifs": [
+      "ship"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w2",
+     "artist": "Mariano Ramón Sánchez",
+     "title_es": "Vista de Barcelona por el Este",
+     "date": 1787,
+     "school": "Spanish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w3",
+     "artist": "Gaspar van Eyck",
+     "title_en": "Marine Painting",
+     "title_es": "Marina",
+     "date": 1649,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w4",
+     "artist": "Jan Peeters",
+     "title_en": "Port by the Sea",
+     "title_es": "Un puerto de mar",
+     "date": 1640,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "catalogued_subjects": "puerto; mar; barco de vela; faro; bote de remo; varón; bote; embarcación de vela",
+     "motifs": [
+      "ship"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w5",
+     "artist": "Francisco de Goya",
+     "title_en": "The Meadow of San Isidro",
+     "title_es": "La pradera de San Isidro",
+     "date": 1788,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "guitarra; Vellocino de oro; carruaje",
+     "motifs": [
+      "musical instrument",
+      "order insignia"
+     ],
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w6",
+     "artist": "Zacarías González Velázquez",
+     "title_es": "Pescadores junto a un puerto",
+     "date": 1785,
+     "school": "Spanish",
+     "catalogued_subjects": "bote",
+     "motifs": [
+      "ship"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Harbors and Horizons: Visions of Maritime Life",
+   "wall_text": "This exhibition explores the enduring relationship between humanity and the sea through depictions of ports and coastal life. From the frozen waterways of Northern Europe to the sunlit Spanish coast, these works illustrate how maritime spaces have served as vital centers for trade, travel, and cultural exchange. By placing diverse historical perspectives side by side, we examine the evolution of landscape painting and the role of the port as a bridge between the land and the vast, unpredictable ocean.\n\nAs you move through the room, consider the different ways artists capture the scale of architectural structures against the expanse of water. Observe the frozen stillness in Dubbels’ The Port of Amsterdam in Winter, the detailed coastal activity in Peeters’ Port by the Sea, and the terrestrial gathering depicted in Goya’s The Meadow of San Isidro, which provides a contrast to the maritime themes.",
+   "why": {
+    "w1": "Dubbels shows how the port environment transforms under winter conditions, providing a cold contrast to the other maritime scenes.",
+    "w2": "Sánchez presents a topographical view of Barcelona, grounding the exhibition in a specific Spanish coastal location.",
+    "w3": "Van Eyck captures the open sea, emphasizing the vastness of the water beyond the confines of the port.",
+    "w4": "Peeters highlights the busy infrastructure of a harbor, showing the interaction between vessels and the built environment.",
+    "w5": "Goya depicts a terrestrial scene that offers a thematic counterpoint to the maritime focus of the surrounding works.",
+    "w6": "González Velázquez focuses on the human element of the harbor, depicting local figures working near their boats."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w06",
+  "source": "painting n06",
+  "keys": [
+   "cb508114a31532a4d",
+   "c16ab450170d033f7",
+   "cba057b109f77d66b",
+   "ccf11f41c5bf0bb0b",
+   "cd10410db712f6060",
+   "c9b077af7e6d3df36"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1650-1699",
+     "predicted_genre": "Religious",
+     "motifs_seen": "angel, armour, landscape trees, skull"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Giacomo Cavedone",
+     "title_en": "The Adoration of the Shepherds",
+     "date": 1628,
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús",
+     "motifs": [
+      "christ child"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Andrea Vaccaro",
+     "title_es": "San Cayetano ante la Sagrada Familia",
+     "date": 1660,
+     "school": "Italian",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Antonio del Castillo y Saavedra",
+     "title_en": "The Adoration of the Shepherds",
+     "title_es": "Adoración de los pastores",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús",
+     "motifs": [
+      "christ child"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Juan Carreño de Miranda",
+     "title_en": "Saint Anne teaching the Virgin to read",
+     "title_es": "Santa Ana enseñando a leer a la Virgen",
+     "date": 1676,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "libro",
+     "motifs": [
+      "book"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Francisco Rizi",
+     "title_es": "Adoración de los Reyes Magos",
+     "date": 1663,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús",
+     "motifs": [
+      "christ child"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Juan Antonio Frías y Escalante",
+     "title_es": "La Sagrada Familia",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Virgen María; Niño Jesús; José de Nazaret",
+     "motifs": [
+      "christ child",
+      "virgin mary"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Sacred Devotion: Spanish Religious Painting of the Seventeenth Century",
+   "wall_text": "This exhibition explores the visual language of faith in seventeenth-century Spain. The works displayed demonstrate how artists navigated religious narratives through composition and light to engage the viewer in personal contemplation. By focusing on themes of childhood, family, and divine adoration, these painters sought to translate complex theological concepts into accessible imagery that resonated with the spiritual life of the period. This selection highlights the stylistic diversity found within the Spanish school and its contemporaries during this era.\n\nAs you walk through the room, observe how the artists use subtle gestures and expressions to convey emotional depth in their religious scenes. Notice the interplay of light and shadow in The Adoration of the Shepherds by Castillo and the gentle domesticity depicted in Saint Anne teaching the Virgin to read by Carreño. Finally, examine the central anonymous painting, which introduces motifs of armor and mortality that contrast with the surrounding scenes of holy devotion.",
+   "why": {
+    "w1": "Cavedone provides a parallel in composition and subject matter to the central painting, emphasizing the tradition of devotional imagery.",
+    "w2": "Vaccaro adds an Italian perspective to the exhibition, showing how international influences integrated with local Spanish religious practices.",
+    "w3": "Castillo offers a distinct Spanish interpretation of the adoration theme, reinforcing the focus on the infant Christ found in the central work.",
+    "w4": "Carreño shifts the focus to domestic instruction, providing a narrative contrast to the adoration scenes through the depiction of reading.",
+    "w5": "Rizi expands the scope of the room by presenting the adoration of the Magi, adding complexity to the central theme of holy childhood.",
+    "w6": "Escalante illustrates the Holy Family, grounding the exhibition in the core figures of religious devotion common to the seventeenth century."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w07",
+  "source": "painting n07",
+  "keys": [
+   "cd285d2e7e3e5e40f",
+   "c458db6acb75ebafb",
+   "c1a8d6c405b01df46",
+   "c400b3a5fa627ff31",
+   "c3edbdba7004dc083",
+   "cc1a5d3931dbd063a"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1650-1699",
+     "predicted_genre": "Religious",
+     "motifs_seen": "angel, christ, nude"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Francisco Camilo",
+     "title_es": "Cristo yacente",
+     "date": 1647,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Annibale Carracci",
+     "title_en": "Venus and a Satyr",
+     "title_es": "Venus y un sátiro",
+     "date": 1592,
+     "school": "Italian",
+     "genre": "Mythological",
+     "catalogued_subjects": "vino; sátiro; Venus",
+     "motifs": [
+      "wine vessel"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Pedro Pablo Rubens",
+     "title_en": "Rape of Hippodamia",
+     "title_es": "El rapto de Hipodamía",
+     "date": 1637,
+     "school": "Flemish",
+     "genre": "Mythological",
+     "catalogued_subjects": "espada; lanza; fuente; mesa",
+     "motifs": [
+      "sword",
+      "table",
+      "lance spear",
+      "architecture"
+     ],
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Tiziano",
+     "title_en": "Danaë",
+     "title_es": "Dánae recibiendo la lluvia de oro",
+     "date": 1562,
+     "school": "Italian",
+     "genre": "Mythological",
+     "catalogued_subjects": "Dánae; desnudo; ombligo; decúbito; sentado; rubio; melena; pendiente; pulsera; cama; almohada; perro; anciano; vestido; delantal; cofia; ropaje; cielo; nube; ax",
+     "motifs": [
+      "dog",
+      "nude"
+     ],
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Pedro Pablo Rubens",
+     "title_en": "Diana and Callisto",
+     "title_es": "Diana y Calisto",
+     "date": 1635,
+     "school": "Flemish",
+     "genre": "Mythological",
+     "catalogued_subjects": "Calisto; desnudo; arma; gema; Diana",
+     "motifs": [
+      "sword",
+      "jewellery",
+      "nude"
+     ],
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Cornelis de Vos",
+     "title_en": "The four Seasons",
+     "title_es": "Las Cuatro Estaciones",
+     "date": 1625,
+     "school": "Flemish",
+     "catalogued_subjects": "vino",
+     "motifs": [
+      "wine vessel"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Divine and Mortal: The Body in Art",
+   "wall_text": "This exhibition explores the representation of the human form across religious and mythological subjects during the seventeenth century. By placing the central anonymous Spanish painting alongside works from the Italian and Flemish traditions, the display examines how artists used the nude figure to convey both spiritual vulnerability and physical vitality. The selection highlights a shared visual language that transcends regional boundaries, emphasizing the importance of posture, gesture, and anatomical detail in communicating complex narratives to the viewer.  As you move through the room, observe how the delicate treatment of the nude in the central work finds echoes in the classical compositions of Tiziano and the dynamic scenes of Rubens. Note the contrast between the solemnity of Camilo's Cristo yacente and the mythological narratives found in the works of Carracci and de Vos, which invite a reflection on the evolving role of the human body in art.",
+   "why": {
+    "w1": "Camilo provides a somber religious counterpart to the central painting, focusing on the vulnerability of the human body in death.",
+    "w2": "Carracci introduces mythological themes, showing how the human figure interacts with symbolic objects like wine vessels to establish a narrative.",
+    "w3": "Rubens uses complex architectural settings and action-oriented compositions to contrast with the quieter, more intimate focus of the central religious work.",
+    "w4": "Tiziano displays a canonical approach to the reclining nude, setting a standard for how the human form was idealized in European painting.",
+    "w5": "Rubens demonstrates the use of jewellery and weapons as attributes to define the status and narrative role of the nude figure.",
+    "w6": "De Vos offers a Flemish perspective on allegorical subjects, providing a broader context for the symbolic motifs present in the other works."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w08",
+  "source": "painting n08",
+  "keys": [
+   "c7ea3cc93a01ff2cb",
+   "cd150273c3039320b",
+   "c99b1525b60ff460e",
+   "c6451bc8cfa7bd4df",
+   "cd3c86af4ab883f98",
+   "c76fad8fdcf6e817e"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Flemish",
+     "predicted_period": "1600-1649",
+     "predicted_genre": "Mythological",
+     "motifs_seen": "architecture, armour, dog, horse, lance spear, landscape trees"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Aniello Falcone",
+     "title_es": "Combate entre turcos y cristianos",
+     "date": 1647,
+     "school": "Italian",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "David Teniers el Joven",
+     "title_es": "Proezas de Reinaldo frente a los egipcios",
+     "date": 1629,
+     "school": "Flemish",
+     "catalogued_subjects": "Rinaldo; armadura; escudo; espada",
+     "motifs": [
+      "sword",
+      "armour",
+      "coat of arms flag"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Jusepe Leonardo",
+     "title_en": "The Liberation of Brisach",
+     "title_es": "Socorro de Brisach",
+     "date": 1634,
+     "school": "Spanish",
+     "genre": "History",
+     "catalogued_subjects": "armadura; arma de fuego; cañón; casco de combate; escudo; espada; lanza; bandera; Duque de Feria",
+     "motifs": [
+      "sword",
+      "armour",
+      "coat of arms flag",
+      "lance spear",
+      "firearm"
+     ],
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Juan de la Corte",
+     "title_en": "The Turks abandon the outskirts of Vienna in 1532",
+     "title_es": "Los turcos abandonan las cercanías de Viena (1532)",
+     "date": 1650,
+     "school": "Spanish",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Francisco Camilo",
+     "title_en": "The Apostle Saint James or Saint James the Moor Slayer",
+     "title_es": "El Apóstol Santiago a caballo o Santiago Matamoros",
+     "date": 1649,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Santiago Matamoros",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Luca Giordano",
+     "title_en": "The taking of a stronghold",
+     "title_es": "Toma de una plaza fuerte",
+     "date": 1697,
+     "school": "Italian",
+     "genre": "History",
+     "catalogued_subjects": "armadura; casco de combate",
+     "motifs": [
+      "armour"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Heroes and Conflict: The Language of Battle",
+   "wall_text": "This exhibition explores the visual representation of conflict in seventeenth-century European painting. Through a selection of works from the Spanish, Flemish, and Italian schools, the room examines how artists depicted the tensions of war, the presence of military equipment, and the dramatic narratives of historical and mythological encounters. By gathering diverse approaches to these themes, the display reflects the shared European interest in capturing the intensity and order of the battlefield during this period. The central work serves as a focal point for understanding these broader artistic concerns.\n\nAs you move through the space, observe how artists like Teniers and Leonardo utilize armour, lances, and banners to construct their compositions. Pay attention to the dynamic movement in the works of Falcone and Camilo, which highlight the role of the horse in battle scenes. Finally, consider the scale of historical events depicted by Corte and Giordano.",
+   "why": {
+    "w1": "Falcone illustrates the chaos of combat through a lens similar to the central mythological work.",
+    "w2": "Teniers provides a Flemish perspective on military dress and weaponry that complements the central painting.",
+    "w3": "Leonardo demonstrates how Spanish artists incorporated complex military motifs into large-scale historical compositions.",
+    "w4": "Corte offers a detailed depiction of a historical military withdrawal, echoing the architectural interests of the central work.",
+    "w5": "Camilo bridges the gap between religious iconography and the martial themes present elsewhere in the gallery.",
+    "w6": "Giordano provides a late seventeenth-century interpretation of the stronghold siege, showing the evolution of the genre."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w09",
+  "source": "painting n09",
+  "keys": [
+   "c45e4117538b5b75a",
+   "c50ff697888e66603",
+   "c4993da43a6eedd79",
+   "ceff9a912635c0d3c",
+   "c859af2670d621571",
+   "c6417fbbf7961fea2"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1600-1649",
+     "predicted_genre": "Religious",
+     "motifs_seen": "architecture, landscape trees, nude"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Ignatius van der Stock",
+     "title_en": "Landscape",
+     "title_es": "Paisaje",
+     "date": 1660,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Claudio de Lorena",
+     "title_en": "Setting out with the Herd",
+     "title_es": "La salida del rebaño",
+     "date": 1634,
+     "school": "Italian",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Claudio de Lorena",
+     "title_en": "Ford of a River",
+     "title_es": "Vado de un río",
+     "date": 1636,
+     "school": "Italian",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Claudio de Lorena",
+     "title_en": "Landscape with Tobias and the Angel",
+     "title_es": "Paisaje con Tobías y el Arcángel Rafael",
+     "date": 1604,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "Tobías; arcángel Rafael",
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Pieter Nicolaes Spierinckx",
+     "title_en": "Italian Landscape",
+     "title_es": "Paisaje de Italia",
+     "date": 1683,
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Francisco Collantes",
+     "title_en": "Landscape with Shepherds",
+     "title_es": "Paisaje con pastores",
+     "date": 1625,
+     "school": "Spanish",
+     "genre": "Landscape",
+     "catalogued_subjects": "carruaje",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Nature and Narrative: Religious Landscapes in Dialogue",
+   "wall_text": "This exhibition examines the intersection of landscape painting and religious narrative in the seventeenth century. The central work anchors the space, inviting a comparison between the natural world and the human figures that inhabit it. By placing religious subjects within expansive, detailed environments, artists of this period sought to ground spiritual themes in a tangible, earthly reality. The selection highlights how the depiction of trees, architecture, and open terrain serves to frame and elevate the emotional resonance of the scenes presented.\n\nAs you move through the room, observe how the play of light and the composition of the terrain create a sense of depth in these works. Notice the integration of human figures in works such as Landscape with Tobias and the Angel by Lorena and Landscape with Shepherds by Collantes. These paintings demonstrate the varied approaches to balancing natural elements with narrative focus.",
+   "why": {
+    "w1": "Van der Stock provides a detailed natural setting that emphasizes the importance of foliage and terrain in composing a balanced landscape.",
+    "w2": "Lorena demonstrates how the inclusion of animals and pastoral life adds a sense of scale and movement to a quiet, natural scene.",
+    "w3": "Lorena uses the river crossing to guide the viewer's eye through the composition and into the deeper distance of the landscape.",
+    "w4": "Lorena bridges the gap between religious storytelling and natural observation by placing biblical figures within a vast, atmospheric environment.",
+    "w5": "Spierinckx contributes an example of how the Italian landscape tradition influenced the broader European approach to painting natural scenery.",
+    "w6": "Collantes offers a Spanish perspective on landscape painting, showing how local traditions incorporated architectural motifs alongside pastoral figures."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w10",
+  "source": "painting n10",
+  "keys": [
+   "c06f972b246124e44",
+   "ca8987d80b3467f98",
+   "ca1510a37928ae7ab",
+   "c518f8299e16cb6d8",
+   "cd31c98c023ea45a7",
+   "c3edbdba7004dc083"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1650-1699",
+     "predicted_genre": "Religious",
+     "motifs_seen": "landscape trees, nude, skull"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Erasmus Quellinus II | Pedro Pablo Rubens",
+     "title_en": "The Death of Eurydice",
+     "title_es": "La muerte de Eurídice",
+     "date": 1630,
+     "school": "Flemish",
+     "genre": "Mythological",
+     "catalogued_subjects": "Orfeo; Eurídice; serpiente; lira; Eurídice",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Francisco Ignacio Ruiz de la Iglesia",
+     "title_es": "La Magdalena en el desierto",
+     "date": 1677,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "María Magdalena",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Alonso Cano",
+     "title_en": "The penitent Saint Jerome",
+     "title_es": "San Jerónimo penitente",
+     "date": 1660,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Jerónimo; cráneo; natural trumpet; crucifijo",
+     "motifs": [
+      "cross",
+      "skull",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Tommaso Salini",
+     "title_en": "Saint Peter freed by an Angel",
+     "title_es": "San Pedro liberado por un ángel",
+     "date": 1650,
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Anton van Dyck",
+     "title_en": "Diana and a Nymph Surprised by a Satyr",
+     "title_es": "Diana y una ninfa sorprendidas por un sátiro",
+     "date": 1624,
+     "school": "Flemish",
+     "genre": "Mythological",
+     "catalogued_subjects": "Diana; sátiro",
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Pedro Pablo Rubens",
+     "title_en": "Diana and Callisto",
+     "title_es": "Diana y Calisto",
+     "date": 1635,
+     "school": "Flemish",
+     "genre": "Mythological",
+     "catalogued_subjects": "Calisto; desnudo; arma; gema; Diana",
+     "motifs": [
+      "sword",
+      "jewellery",
+      "nude"
+     ],
+     "well_known": true,
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Solitude and Transformation: The Human Form",
+   "wall_text": "This exhibition explores the intersection of religious devotion and mythological narrative in seventeenth-century European painting. By placing the central anonymous work alongside established Flemish and Spanish masters, this display examines how artists used the human figure to convey complex states of isolation and spiritual or physical transition. These works share a common visual language, defined by dramatic lighting and the careful placement of figures within natural or desolate settings to evoke deep emotional resonance.\n\nAs you move through the room, notice how the artists manipulate the environment to frame their subjects. The nude figures in the works by Rubens and Van Dyck contrast with the austere penitence found in the paintings by Cano and Ruiz de la Iglesia. Observe the inclusion of symbolic objects like the skull in the work by Cano or the serpent in the composition by Quellinus and Rubens.",
+   "why": {
+    "w1": "The work by Quellinus and Rubens introduces the theme of sudden transformation through the dramatic narrative of Eurydice.",
+    "w2": "Ruiz de la Iglesia provides a Spanish perspective on solitude, echoing the contemplative atmosphere of the central painting.",
+    "w3": "Cano uses the skull and crucifix to emphasize the religious themes of mortality present in the central work.",
+    "w4": "Salini contributes a sense of divine intervention, diversifying the narrative range of the exhibition beyond personal penance.",
+    "w5": "Van Dyck offers a mythological counterpoint to the religious scenes, highlighting the shared focus on the human body.",
+    "w6": "Rubens displays the treatment of the nude figure, which serves as a visual anchor for the other works on display."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w11",
+  "source": "painting n11",
+  "keys": [
+   "c898dc6f5ec014102",
+   "cb070a9750158e429",
+   "c31424647e6935e1b",
+   "c902eefc740e4c9ce",
+   "cce2e7973064f9e4f",
+   "c7be04a314e5a3011"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1600-1649",
+     "predicted_genre": "Still life",
+     "motifs_seen": "bread food, table"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Luis Egidio Meléndez",
+     "title_es": "Bodegón con peros queso pan y recipientes",
+     "date": 1750,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "pan; cuenco",
+     "motifs": [
+      "bread food"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w2",
+     "artist": "Luis Egidio Meléndez",
+     "title_es": "Bodegón con granadas y manzanas cajas de dulces y otros recipientes",
+     "date": 1763,
+     "school": "Spanish",
+     "genre": "Still life",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w3",
+     "artist": "Luis Egidio Meléndez",
+     "title_en": "Still Life with Apricots Buns and Vessels",
+     "title_es": "Bodegón con albaricoques bollos y recipientes",
+     "date": 1763,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "Salvilla",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w4",
+     "artist": "Tomás Yepes",
+     "title_en": "Two Fruit Bowls on a table",
+     "title_es": "Dos fruteros sobre una mesa",
+     "date": 1642,
+     "school": "Spanish",
+     "catalogued_subjects": "mesa",
+     "motifs": [
+      "table"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w5",
+     "artist": "Juan de Arellano",
+     "title_en": "Still Life with Fruit",
+     "title_es": "Bodegón de frutas",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "fruta",
+     "motifs": [
+      "bread food"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w6",
+     "artist": "Pedro de Medina Valbuena",
+     "title_en": "Still Life with Apples, Walnuts and Sugar Cane",
+     "title_es": "Bodegón con manzanas, plato de nueces y caña de azúcar",
+     "date": 1645,
+     "school": "Spanish",
+     "genre": "Still life",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    }
+   ]
+  },
+  "draft": {
+   "title": "The Daily Table: Spanish Still Life Painting",
+   "wall_text": "This exhibition explores the tradition of Spanish still life painting during the seventeenth and eighteenth centuries. By focusing on humble objects and everyday food, these artists elevated domestic items to the subject of serious artistic inquiry. The works gathered here demonstrate a consistent interest in texture, light, and the quiet arrangement of household goods, reflecting broader cultural values regarding simplicity and the material world in Spain.\n\nAs you move through the room, notice how different artists approach the depiction of tabletop surfaces and pantry items. The central anonymous painting establishes a theme of basic sustenance that resonates across the other works. You will see how Meléndez organizes vessels and fruit with precise attention to form, while Yepes emphasizes the structural presence of the table itself. Consider the varied ways these painters use composition to bring order to the domestic sphere.",
+   "why": {
+    "w1": "Meléndez illustrates the meticulous arrangement of simple pantry staples like bread and cheese in a domestic setting.",
+    "w2": "Meléndez expands the variety of the display by incorporating sweetmeats and fruit, showing a different facet of Spanish still life.",
+    "w3": "Meléndez provides a refined example of how light interacts with vessels and baked goods to create a sense of tactile reality.",
+    "w4": "Yepes focuses on the table as a foundational element, echoing the central painting's reliance on furniture to anchor the composition.",
+    "w5": "Arellano introduces a more decorative approach to fruit, offering a contrast to the austere bread motifs found elsewhere.",
+    "w6": "Medina Valbuena adds variety to the room with his specific selection of walnuts and sugar cane alongside traditional fruit."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w12",
+  "source": "painting n12",
+  "keys": [
+   "c1a3622ba3448c30c",
+   "c604eeeb4624f6348",
+   "c5c98ec4157473c9e",
+   "c609f9792d082480a",
+   "ca796781c8e68102d",
+   "c36b5506aad28c5aa"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Italian",
+     "predicted_period": "1550-1599",
+     "predicted_genre": "Religious",
+     "motifs_seen": "architecture, christ child, virgin mary"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Michel Coxcie",
+     "title_en": "The Death of the Virgin",
+     "title_es": "La Muerte de la Virgen",
+     "date": 1560,
+     "school": "Flemish",
+     "genre": "Religious",
+     "catalogued_subjects": "nacimiento de la Virgen; libro",
+     "motifs": [
+      "book"
+     ],
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "Antonio Gómez Cros",
+     "title_es": "Episodio de la degollación de los inocentes",
+     "date": 1855,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "Andrea Sacchi",
+     "title_en": "The Birth of Saint John the Baptist",
+     "title_es": "Nacimiento de San Juan Bautista",
+     "date": 1628,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "Juan el Bautista",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Juan de Alfaro y Gámez",
+     "title_en": "The Assumption of the Virgin",
+     "title_es": "La Asunción de la Virgen",
+     "date": 1668,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "laúd; violín",
+     "motifs": [
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Girolamo Bonini",
+     "title_es": "El Nacimiento de la Virgen",
+     "date": 1675,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "Virgen María; Ana; San Joaquín",
+     "motifs": [
+      "virgin mary"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Alessandro Allori.",
+     "title_en": "The Holy Family of Cardinal Fernando de’ Medici",
+     "title_es": "Sagrada Familia y el cardenal Fernando de Medici",
+     "date": 1584,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "vaso; libro; mesa; Orbe",
+     "motifs": [
+      "book",
+      "sceptre orb",
+      "table",
+      "wine vessel"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Sacred Beginnings: Narrative and Devotion in Art",
+   "wall_text": "This exhibition explores the representation of sacred narratives through the lens of European religious painting. By placing an anonymous late sixteenth-century Italian work at the center, we examine how artists from different traditions and periods have approached the depiction of holy figures and their environments. The selection highlights the continuity of religious themes, focusing on the interplay between human experience and divine presence within the domestic or architectural settings common to these scenes.\n\nAs you move through the room, notice the diverse approaches to composition and detail. Observe the architectural clarity in the central anonymous painting, which finds a parallel in the domestic intimacy of Bonini’s work. Compare these to the symbolic elements in Allori’s Holy Family and the narrative breadth of Coxcie’s The Death of the Virgin, which demonstrate how religious stories were adapted to convey theological meaning through everyday objects and settings.",
+   "why": {
+    "w1": "Coxcie provides a Flemish perspective on the finality of life, contrasting with the birth and childhood themes found in the other paintings.",
+    "w2": "Gómez Cros introduces a dramatic shift in tone, depicting the intense emotional and historical weight of the Massacre of the Innocents.",
+    "w3": "Sacchi illustrates the tradition of recording the nativity, echoing the focus on infancy found in the central anonymous work.",
+    "w4": "Alfaro y Gámez incorporates musical motifs that add a layer of celestial harmony to the exhibition's religious narrative.",
+    "w5": "Bonini offers a detailed domestic scene of the Virgin's birth, emphasizing the human environment surrounding sacred figures.",
+    "w6": "Allori anchors the room with a complex arrangement of symbolic objects that define the status and sanctity of the Holy Family."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w13",
+  "source": "painting n13",
+  "keys": [
+   "c20d5c5b5fbcfd24e",
+   "c5c73817296cc8826",
+   "cdb2f4232a376169c",
+   "cc58260dd15f6e40b",
+   "c61f6c72cee9a18c2",
+   "c1488b0acc37daf1b"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1850 and later",
+     "predicted_genre": "Religious",
+     "motifs_seen": "architecture, candle, christ, cross"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Francisco Jover y Casanova",
+     "title_es": "Reposición de Colón",
+     "date": 1881,
+     "school": "Spanish",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w2",
+     "artist": "Vicente Carducho",
+     "title_en": "Saint Bruno’s Conversion before the Body of Diocrès",
+     "title_es": "La conversión de San Bruno ante el cadáver de Diocres",
+     "date": 1629,
+     "school": "Italian",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w3",
+     "artist": "Master of the Female Half-Lengths",
+     "title_en": "The Annunciation, the Nativity, and the Presentation in the Temple",
+     "title_es": "La Anunciación, la Natividad y la Presentación en el Templo",
+     "date": 1550,
+     "school": "Flemish",
+     "genre": "Religious",
+     "catalogued_subjects": "Anunciación; Presentación de Jesús en el Templo; Natividad; Biblia",
+     "motifs": [
+      "book"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w4",
+     "artist": "Benet Mercadé",
+     "title_es": "Últimos momento de Fray Charles Climaque",
+     "date": 1862,
+     "school": "Spanish",
+     "catalogued_subjects": "escultura; pintura",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w5",
+     "artist": "Pedro Rodríguez de Miranda",
+     "title_es": "Aprobación de la regla de la Orden de los Clérigos Menores",
+     "date": 1738,
+     "school": "Spanish",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    },
+    {
+     "id": "w6",
+     "artist": "Pedro Rodríguez de Miranda",
+     "title_es": "Profesión de votos de los padres Francisco Caracciolo y Agustín Adorno ante el vicario general de la diócesis de Nápoles",
+     "date": 1738,
+     "school": "Spanish",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "medium"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Sacred Spaces: Religious Narrative in Spanish Art",
+   "wall_text": "This exhibition examines the development of religious narrative through the lens of Spanish painting and its European influences. By placing works from the sixteenth to the nineteenth centuries in dialogue, the selection explores how artists used architecture, light, and human gesture to convey spiritual themes. The central painting serves as an anchor, inviting viewers to consider how traditional motifs like the cross and the candle have been interpreted across different periods. This arrangement highlights the continuity of devotional imagery and the evolving technical approaches to religious subjects within the Spanish tradition.\n\nAs you move through the room, observe the shift in focus from the detailed, multi-scene compositions of the sixteenth century to the more dramatic, singular moments depicted in later works. Note the use of light in Carducho’s Saint Bruno’s Conversion before the Body of Diocrès and the structural compositions found in Mercadé’s Últimos momento de Fray Charles Climaque.",
+   "why": {
+    "w1": "Jover y Casanova provides a nineteenth-century perspective on historical narrative that complements the room's focus on structured storytelling.",
+    "w2": "Carducho demonstrates the use of dramatic lighting and somber atmosphere to heighten the emotional impact of a religious scene.",
+    "w3": "The Master of the Female Half-Lengths introduces a complex, multi-panel narrative style that contrasts with the singular focus of later religious works.",
+    "w4": "Mercadé brings a nineteenth-century sensibility to the depiction of monastic life, echoing the room's overarching interest in religious devotion.",
+    "w5": "Rodríguez de Miranda illustrates the formal institutional aspects of religious orders through clear, architectural composition.",
+    "w6": "This work by Rodríguez de Miranda reinforces the theme of religious ceremony and the importance of public declarations of faith."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w14",
+  "source": "painting n14",
+  "keys": [
+   "c8adcda3d8452ec5b",
+   "c34b36c893f749226",
+   "caf0b12a26f294496",
+   "cd118a9eedc0cd1d4",
+   "c1078afe5c4e95875",
+   "cad7455b8a178122d"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a painting the user brought",
+    "that_painting": {
+     "title": "unknown (a photo the user uploaded)",
+     "artist": "unknown",
+     "predicted_school": "Spanish",
+     "predicted_period": "1600-1649",
+     "predicted_genre": "Religious",
+     "motifs_seen": "architecture, hat"
+    }
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Juan Correa de Vivar",
+     "title_es": "El profeta Jeremías",
+     "date": 1534,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w2",
+     "artist": "José de Ribera",
+     "title_en": "St. Andrew",
+     "title_es": "San Andrés",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Andrés el Apóstol; verdadera cruz de San Andrés; mesa; pescado; old man",
+     "motifs": [
+      "table",
+      "bread food"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w3",
+     "artist": "José de Ribera",
+     "title_en": "Saint Simon",
+     "title_es": "San Simón",
+     "date": 1630,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "libro",
+     "motifs": [
+      "book"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w4",
+     "artist": "Cristóbal García Salmerón",
+     "title_es": "San Simón",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w5",
+     "artist": "Cristóbal García Salmerón",
+     "title_es": "San Bartolomé",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    },
+    {
+     "id": "w6",
+     "artist": "Anonymous",
+     "title_en": "Saint Peter weeping",
+     "title_es": "Las lágrimas de San Pedro",
+     "date": 1650,
+     "genre": "Religious",
+     "catalogued_subjects": "Pedro; libro; llave",
+     "motifs": [
+      "book"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "likely_same_hand_as_starting_painting": false,
+     "visual_similarity_to_starting_painting": "high"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Sacred Figures: Spanish Religious Art",
+   "wall_text": "This exhibition explores the tradition of religious portraiture in seventeenth-century Spain. Through the depiction of saints and prophets, these works highlight the focus on human emotion and spiritual devotion that defined the period. The selection brings together images that emphasize the presence of historical figures within architectural or domestic settings, reflecting a common approach to sacred narratives during this era of artistic production.\n\nAs you move through the room, observe how each artist portrays the individual character of their subject. In St. Andrew, Ribera uses physical objects like a table and bread to anchor the figure in reality. Similarly, the anonymous Saint Peter weeping utilizes symbols such as a book and a key to convey narrative depth. These pieces invite a closer look at the interaction between sacred identity and the material world.",
+   "why": {
+    "w1": "Correa de Vivar provides a foundational example of prophetic portraiture that aligns with the visual language of the central painting.",
+    "w2": "Ribera incorporates everyday objects like bread and a table to bring a tangible, human quality to the figure of Saint Andrew.",
+    "w3": "Ribera uses the motif of a book to suggest the intellectual and spiritual life of Saint Simon.",
+    "w4": "García Salmerón offers a distinct interpretation of Saint Simon, demonstrating the variety of approaches to religious iconography in the seventeenth century.",
+    "w5": "García Salmerón presents Saint Bartholomew to expand the gallery of holy figures represented in the exhibition.",
+    "w6": "This anonymous work uses the key and book to ground the emotional state of Saint Peter in recognizable religious symbolism."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w15",
+  "source": "idea: The penitent Magdalene",
+  "keys": [
+   "cc7a9f87ffd81cf5a",
+   "ca8987d80b3467f98",
+   "c063c7c491b626ebd",
+   "ca4d1f0dfe48799ce",
+   "c76e326ec1578b8ad",
+   "c37b7c4d1dbb534fc"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "“Magdalene”"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Andrea Vaccaro",
+     "title_en": "Penitent Magdalene",
+     "title_es": "Magdalena penitente",
+     "date": 1650,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "María Magdalena",
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w2",
+     "artist": "Francisco Ignacio Ruiz de la Iglesia",
+     "title_es": "La Magdalena en el desierto",
+     "date": 1677,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "María Magdalena",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w3",
+     "artist": "Bartolomé Esteban Murillo",
+     "title_en": "Penitent Magdalen",
+     "title_es": "Magdalena penitente",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "María Magdalena; cráneo; laúd; violín; libro; cruz",
+     "motifs": [
+      "book",
+      "cross",
+      "skull",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w4",
+     "artist": "José de Ribera",
+     "title_en": "Penitent Magdalene",
+     "title_es": "María Magdalena en el desierto",
+     "date": 1641,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "María Magdalena; remordimiento"
+    },
+    {
+     "id": "w5",
+     "artist": "Luca Giordano",
+     "title_en": "Penitent Mary Magdalene",
+     "title_es": "La Magdalena penitente",
+     "date": 1660,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "María Magdalena; mujer; melena; cabeza ósea; libro; Mortificación de la carne",
+     "motifs": [
+      "book"
+     ]
+    },
+    {
+     "id": "w6",
+     "artist": "Pedro Núñez de Villavicencio",
+     "title_es": "La Piedad con la Magdalena",
+     "date": 1675,
+     "school": "Spanish",
+     "genre": "Religious",
+     "lesser_known": "no Wikipedia article in any language"
+    }
+   ]
+  },
+  "draft": {
+   "title": "The Penitent Magdalene: Solitude and Devotion",
+   "wall_text": "The figure of Mary Magdalene occupies a central place in the history of European art. As a symbol of repentance and conversion, she provided artists with a profound subject for exploring human emotion and spiritual reflection. This exhibition brings together various interpretations of the saint in the wilderness, highlighting how painters from the Spanish and Italian schools approached themes of solitude, penance, and divine grace. Through these depictions, the Magdalene is transformed from a biblical figure into a meditative presence, inviting viewers to consider the quiet intensity of her isolation and the sincerity of her devotion.\n\nAs you walk through the room, observe the subtle differences in the treatment of the saint in works by Vaccaro, Ribera, and Murillo. Notice how each artist utilizes distinct motifs, such as the skull, the book, or the cross, to deepen the narrative of her spiritual journey.",
+   "why": {
+    "w1": "As the centrepiece, this work anchors the exhibition by offering a refined Italian perspective on the saint's solitary devotion.",
+    "w2": "This painting illustrates the specific Spanish tradition of placing the saint within the harsh, barren landscape of the desert.",
+    "w3": "Murillo incorporates symbolic objects like the skull, lute, and violin to provide a complex visual meditation on mortality and faith.",
+    "w4": "Ribera emphasizes the raw, psychological weight of remorse, grounding the figure in a somber and deeply human reality.",
+    "w5": "Giordano captures the physical toll of penance, using the book and skull to underscore the saint's commitment to ascetic life.",
+    "w6": "This work expands the narrative by placing the Magdalene within a larger scene of piety, connecting her individual grief to the collective mourning."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w16",
+  "source": "idea: Spanish still lifes",
+  "keys": [
+   "c31424647e6935e1b",
+   "c368ed3bdea47d194",
+   "cccff35acd50ea265",
+   "c29c8e76a7324ed3b",
+   "ca4604200649e1921",
+   "caad931fa55c1c329"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "Spanish · Still life"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Luis Egidio Meléndez",
+     "title_en": "Still Life with Apricots Buns and Vessels",
+     "title_es": "Bodegón con albaricoques bollos y recipientes",
+     "date": 1763,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "Salvilla",
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w2",
+     "artist": "Luis Egidio Meléndez",
+     "title_en": "Limes, a Box of Jelly, butterfly and recipients",
+     "title_es": "Bodegón con limas, caja de jalea, mariposa y recipientes",
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "cuenco; Salvilla"
+    },
+    {
+     "id": "w3",
+     "artist": "Tomás Yepes",
+     "title_en": "Delft Fruit Bowl and two Vases of Flowers",
+     "title_es": "Frutero de Delft y dos floreros",
+     "date": 1642,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "mesa",
+     "motifs": [
+      "table"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w4",
+     "artist": "Luis Egidio Meléndez",
+     "title_en": "Still Life with Plate of Apricots and Morello Cherries",
+     "title_es": "Bodegón con plato de albaricoques y guindas",
+     "date": 1773,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "fuente",
+     "motifs": [
+      "architecture"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w5",
+     "artist": "Pedro de Camprobín",
+     "title_en": "Basket with Peaches and Plums",
+     "title_es": "Cesto con melocotones y ciruelas",
+     "date": 1654,
+     "school": "Spanish",
+     "genre": "Still life",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w6",
+     "artist": "Juan van der Hamen",
+     "title_en": "Still Life with Fruit and Vegetables",
+     "title_es": "Bodegón de frutas y hortalizas",
+     "date": 1623,
+     "school": "Spanish",
+     "genre": "Still life",
+     "catalogued_subjects": "fruta",
+     "motifs": [
+      "bread food"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Natural Order: The Spanish Still Life",
+   "wall_text": "The Spanish still life tradition focuses on the quiet arrangement of everyday objects. These compositions elevate humble items through precise observation and a rigorous study of light. By isolating fruit, vessels, and food on simple surfaces, artists invite viewers to contemplate the textures and forms of the material world. This selection explores how different generations of painters approached the arrangement of domestic goods, balancing careful structure with a naturalistic representation of their subjects.\n\nAs you move through the room, observe how Yepes and Van der Hamen organize fruit and flowers to create a sense of depth on a table. In contrast, look at the works by Meléndez, which emphasize the individual character of each object through refined lighting and clear spatial placement. These paintings highlight the enduring appeal of the genre in Spanish art, showing a consistent dedication to the beauty found in simple, daily life.",
+   "why": {
+    "w1": "This central work demonstrates the precise lighting and careful arrangement that define the artist's mature approach to still life painting.",
+    "w2": "The inclusion of specific containers and a butterfly adds a narrative layer to the study of light on varied surfaces.",
+    "w3": "This work represents the earlier tradition of arranging fruit and flowers in a balanced, decorative manner on a table.",
+    "w4": "The architectural backdrop in this painting provides a different context for the presentation of fruit compared to the other works.",
+    "w5": "This basket of fruit offers a focused study on natural forms, contributing to the room's exploration of domestic subject matter.",
+    "w6": "The variety of food items presented here showcases the early seventeenth-century interest in capturing the diversity of natural produce."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w17",
+  "source": "idea: Saints and skulls",
+  "keys": [
+   "c7bb102b905b29fa6",
+   "c284a2eb079fb3fef",
+   "c205304fa17866bd9",
+   "c40e1131c1533c975",
+   "c69f431c26c24398a",
+   "ca1510a37928ae7ab"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "Religious · with skull"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Alonso del Arco",
+     "title_en": "Saint William of Aquitaine",
+     "title_es": "San Guillermo de Aquitania",
+     "date": 1650,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "arma; cráneo; Guillermo I de Tolosa",
+     "motifs": [
+      "sword",
+      "skull"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w2",
+     "artist": "Antonio de Pereda",
+     "title_en": "Saint Francis of Assisi in the Portiuncula",
+     "title_es": "San Francisco de Asís en la Porciúncula",
+     "date": 1664,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "cráneo; libro; crucifijo",
+     "motifs": [
+      "book",
+      "cross",
+      "skull"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w3",
+     "artist": "Parrasio Micheli",
+     "title_en": "The dead Christ venerated by Pius V",
+     "title_es": "Cristo yacente adorado por el papa Pío V",
+     "date": 1572,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "cráneo; martillo; cáliz; Jesús de Nazaret; Pío V; ángel",
+     "motifs": [
+      "skull",
+      "angel",
+      "christ",
+      "wine vessel"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w4",
+     "artist": "Anton van Dyck",
+     "title_en": "Saint Francis of Assisi in Ecstasy",
+     "title_es": "San Francisco de Asís en éxtasis",
+     "date": 1629,
+     "school": "Flemish",
+     "genre": "Religious",
+     "catalogued_subjects": "cráneo; libro; crucifijo",
+     "motifs": [
+      "book",
+      "cross",
+      "skull"
+     ]
+    },
+    {
+     "id": "w5",
+     "artist": "Mattia Preti",
+     "title_en": "Christ in Glory with Saints",
+     "title_es": "Cristo en gloria con santos",
+     "date": 1660,
+     "genre": "Religious",
+     "catalogued_subjects": "cráneo; libro; mitra; báculo pastoral",
+     "motifs": [
+      "book",
+      "skull"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w6",
+     "artist": "Alonso Cano",
+     "title_en": "The penitent Saint Jerome",
+     "title_es": "San Jerónimo penitente",
+     "date": 1660,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Jerónimo; cráneo; natural trumpet; crucifijo",
+     "motifs": [
+      "cross",
+      "skull",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Memento Mori: The Skull in Religious Art",
+   "wall_text": "This exhibition examines the presence of the skull within religious painting. Across the seventeenth century, European artists frequently incorporated this motif to represent the transience of human life and the inevitability of death. By placing these objects alongside saints and sacred figures, painters invited viewers to reflect on mortality as an essential component of spiritual devotion. This room highlights how the skull serves as a bridge between the physical world and the promise of the afterlife.\n\nAs you move through the space, observe how different artists employ this symbol to ground their subjects in contemplative prayer. Notice the varied placement of the skull in the works of Pereda, Van Dyck, and Cano. Each painting demonstrates a unique approach to this memento mori tradition, balancing the weight of earthly decay with the hope of divine salvation found in religious practice.",
+   "why": {
+    "w1": "Arco uses the skull and sword to juxtapose the violent life of a soldier with the quiet contemplation of death.",
+    "w2": "Pereda places the skull alongside a crucifix and book to emphasize the humility and asceticism of Saint Francis.",
+    "w3": "As the centrepiece, Micheli’s work positions the skull at the feet of the dead Christ to underscore the theme of ultimate sacrifice.",
+    "w4": "Van Dyck depicts Saint Francis in ecstasy, using the skull to remind the viewer of the saint's focus on the eternal.",
+    "w5": "Preti includes a skull in this vision of Christ in glory to connect the earthly saints to the divine realm.",
+    "w6": "Cano portrays Saint Jerome with a skull to highlight the scholar's dedication to penitence and the study of mortality."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w18",
+  "source": "idea: Goya's portraits",
+  "keys": [
+   "ca286d35d40886244",
+   "c36efb5e00ba0cd94",
+   "c8daeb483f3282277",
+   "cafaccc8c70c25cba",
+   "c0b8dd2ac70e3d47d",
+   "ccc3ff3c2edd846e5"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "Portrait · by Francisco de Goya"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Francisco de Goya",
+     "title_en": "Portrait of Luis of Etruria",
+     "title_es": "Luis, rey de Etruria",
+     "date": 1800,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "1795–1820 in Western fashion; varón; Orden de San Jenaro; Vellocino de oro",
+     "motifs": [
+      "order insignia"
+     ],
+     "well_known": true,
+     "centrepiece": true
+    },
+    {
+     "id": "w2",
+     "artist": "Francisco de Goya",
+     "title_en": "Portrait of Infante Antonio Pascual of Spain (1755-1817)",
+     "title_es": "El infante Antonio Pascual",
+     "date": 1800,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "1795–1820 in Western fashion; varón; Orden de San Jenaro; Orden de Carlos III; Antonio Pascual de Borbón",
+     "motifs": [
+      "order insignia"
+     ],
+     "well_known": true
+    },
+    {
+     "id": "w3",
+     "artist": "Francisco de Goya",
+     "title_en": "Portrait of the Infante Carlos María Isidro of Spain",
+     "title_es": "El infante Carlos María Isidro",
+     "date": 1800,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "1795–1820 in Western fashion; Orden de San Jenaro; Orden de Carlos III; Vellocino de oro",
+     "motifs": [
+      "order insignia"
+     ],
+     "well_known": true
+    },
+    {
+     "id": "w4",
+     "artist": "Francisco de Goya",
+     "title_en": "Cardinal Luis María de Borbón y Vallabriga",
+     "title_es": "El cardenal don Luis María de Borbón y Vallabriga",
+     "date": 1801,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Orden de San Jenaro; Orden del Espíritu Santo; Orden de Carlos III; libro; crucifijo; Luis María de Borbón y Vallabriga",
+     "motifs": [
+      "book",
+      "cross",
+      "order insignia"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w5",
+     "artist": "Francisco de Goya",
+     "title_en": "Self-Portrait",
+     "title_es": "Autorretrato",
+     "date": 1815,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Francisco de Goya",
+     "well_known": true
+    },
+    {
+     "id": "w6",
+     "artist": "Francisco de Goya",
+     "title_en": "Self-portrait on Linen",
+     "date": 1794,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Francisco de Goya; pintura",
+     "well_known": true
+    }
+   ]
+  },
+  "draft": {
+   "title": "Goya: The Art of the Portrait",
+   "wall_text": "This exhibition explores the portraiture of Francisco de Goya through his depictions of the Spanish royal family and his own likeness. Goya served as a court painter, documenting the figures of his time with a focus on their rank and personal presence. These portraits illustrate how the artist balanced the formal requirements of royal representation with his own artistic development. By examining both commissioned works and private self-portraits, visitors can observe the evolution of his style and his approach to the human subject over several decades.\n\nAs you walk through the room, notice the recurring use of order insignia in the portraits of Luis of Etruria and the Infante Carlos María Isidro, which signify their status and social position. Contrast these formal depictions with the Self-Portrait, which offers a more direct and intimate view of the artist himself.",
+   "why": {
+    "w1": "This portrait serves as the central example of Goya's formal approach to depicting royal figures through specific dress and order insignia.",
+    "w2": "The portrait of the Infante Antonio Pascual demonstrates Goya's consistent method of using decorative orders to define the sitter's high social standing.",
+    "w3": "This work shows how Goya aligned the visual presentation of the Infante Carlos María Isidro with the established conventions of court portraiture.",
+    "w4": "The portrait of Cardinal Luis María de Borbón y Vallabriga introduces religious and intellectual attributes, such as a book and crucifix, to the display.",
+    "w5": "This self-portrait provides a late perspective on Goya's appearance, contrasting with the formal royal portraits presented elsewhere in the room.",
+    "w6": "This earlier self-portrait allows visitors to compare Goya's evolving technique and self-representation against his later works."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w19",
+  "source": "idea: Flemish landscapes",
+  "keys": [
+   "cdcb05d7dca213ec8",
+   "c315cfa5855a523f5",
+   "c989ae245db4805bc",
+   "c1e91f01998d27df7",
+   "c45e4117538b5b75a",
+   "cbe6720b0614fa126"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "Flemish · Landscape"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Jan Brueghel el Viejo",
+     "title_en": "Gypsy Gathering in a Wood",
+     "title_es": "Recua y gitanos en un bosque",
+     "date": 1612,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w2",
+     "artist": "Jan Brueghel el Viejo | Joos de Momper",
+     "title_en": "Landscape",
+     "title_es": "Paisaje",
+     "date": 1551,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "catalogued_subjects": "varón; mujer; mula; carretera; montaña; casa fortificada; caravana de mulas"
+    },
+    {
+     "id": "w3",
+     "artist": "Adriaen Frans Boudewyns",
+     "title_en": "Landscape with Shepherds",
+     "title_es": "Paisaje con pastores",
+     "date": 1683,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w4",
+     "artist": "Adriaen Frans Boudewyns",
+     "title_es": "Paisaje con pastores y ganado",
+     "date": 1683,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "catalogued_subjects": "transporte terrestre",
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w5",
+     "artist": "Ignatius van der Stock",
+     "title_en": "Landscape",
+     "title_es": "Paisaje",
+     "date": 1660,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w6",
+     "artist": "Lucas van Uden",
+     "title_es": "Paisaje",
+     "date": 1650,
+     "school": "Flemish",
+     "genre": "Landscape",
+     "lesser_known": "no Wikipedia article in any language"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Flemish Horizons: Landscapes of the Low Countries",
+   "wall_text": "Flemish landscape painting emerged as a distinct tradition that captured the diverse terrains of the Low Countries. These artists focused on the relationship between the natural world and human activity, often depicting rural life, travel, and the changing atmosphere of the countryside. This exhibition explores how these painters constructed their environments through careful observation and deliberate composition, emphasizing the harmony between figures and their surroundings. By prioritizing texture and light, these works reveal the evolving approach to nature during the seventeenth century.\n\nAs you move through the room, notice how different artists interpret the scale of the natural world. In Landscape with Shepherds by Boudewyns, the focus rests on the pastoral rhythm of daily life. In contrast, the collaboration between Brueghel and de Momper in Landscape highlights the architectural and mountainous elements of the terrain. Together, these works illustrate the variety within the Flemish tradition.",
+   "why": {
+    "w1": "Brueghel presents a wooded scene that emphasizes the integration of human figures within a dense, natural environment.",
+    "w2": "Brueghel and de Momper combine their skills to depict a vast, mountainous vista featuring a fortified house and a mule caravan.",
+    "w3": "Boudewyns captures the quiet interaction between shepherds and their surroundings, highlighting the pastoral aspect of the landscape genre.",
+    "w4": "As the centrepiece, this work by Boudewyns provides a detailed view of terrestrial transport and livestock within a broad, open landscape.",
+    "w5": "Van der Stock contributes a vision of the countryside that emphasizes the atmospheric qualities of the Flemish landscape.",
+    "w6": "Van Uden offers a perspective on the natural world that highlights the structural elements of the terrain."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w20",
+  "source": "idea: Music in painting",
+  "keys": [
+   "c609f9792d082480a",
+   "c636b97784cfa8a85",
+   "ce9a239a20b2e4e26",
+   "c2233a05c44ed0a7b",
+   "c89e3ff158b89c87f",
+   "c49962755ba3c965e"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "with musical instrument"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Juan de Alfaro y Gámez",
+     "title_en": "The Assumption of the Virgin",
+     "title_es": "La Asunción de la Virgen",
+     "date": 1668,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "laúd; violín",
+     "motifs": [
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w2",
+     "artist": "Luis González Velázquez",
+     "title_en": "The Vision in the Portiuncula",
+     "title_es": "La visión de la Porciúncula",
+     "date": 1760,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "instrumento musical; flauta de concierto",
+     "motifs": [
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w3",
+     "artist": "Joachim Wtewael",
+     "title_en": "Adoration of the Shepherds",
+     "title_es": "Adoración de los pastores",
+     "date": 1625,
+     "school": "Dutch",
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús; cestería; instrumento musical; cabra; asno; ovejero; Virgen María",
+     "motifs": [
+      "christ child",
+      "virgin mary",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w4",
+     "artist": "Vicente Carducho",
+     "title_en": "Musician Angels Appear to Saint Hugo of Lincoln",
+     "title_es": "Aparición de ángeles músicos a San Hugo de Lincoln",
+     "date": 1632,
+     "school": "Italian",
+     "genre": "Religious",
+     "catalogued_subjects": "laúd; libro; vela; báculo pastoral; mitra",
+     "motifs": [
+      "book",
+      "musical instrument",
+      "candle"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w5",
+     "artist": "Pedro Núñez del Valle",
+     "title_en": "The Adoration of the Magi",
+     "title_es": "La Adoración de los Magos",
+     "date": 1631,
+     "school": "Spanish",
+     "genre": "Religious",
+     "catalogued_subjects": "Niño Jesús; laúd",
+     "motifs": [
+      "christ child",
+      "musical instrument"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w6",
+     "artist": "Francisco de Goya",
+     "title_en": "A Pilgrimage to San Isidro",
+     "title_es": "La romería de San Isidro",
+     "date": 1821,
+     "school": "Spanish",
+     "genre": "Genre scene",
+     "catalogued_subjects": "guitarra",
+     "motifs": [
+      "musical instrument"
+     ],
+     "well_known": true
+    }
+   ]
+  },
+  "draft": {
+   "title": "Celestial Harmonies: Music in Sacred Art",
+   "wall_text": "This exhibition explores the presence of musical instruments within religious and narrative paintings. Across different centuries and schools, artists have incorporated instruments to signify divine joy, solemn contemplation, or the presence of the spiritual realm in earthly settings. By integrating these objects into traditional scenes, painters created a bridge between the physical world of the viewer and the transcendent themes of their subjects. The works selected demonstrate how music serves as a visual language to articulate devotion and celebration. As you move through the room, observe the variety of instruments depicted, from the lutes in Alfaro and Núñez del Valle to the flute in the central work by González Velázquez. Consider how the inclusion of music shifts the atmosphere of these compositions, whether in the intimate nativity scene by Wtewael or the processional energy captured by Goya.",
+   "why": {
+    "w1": "Alfaro depicts the Virgin accompanied by a lute and violin, linking musical motifs to the theme of the Assumption.",
+    "w2": "As the exhibition centrepiece, this work features a concert flute, highlighting the role of music in visionary religious experiences.",
+    "w3": "Wtewael includes musical instruments in this nativity scene to emphasize the joy surrounding the birth of the Christ child.",
+    "w4": "Carducho portrays angels with a lute, illustrating the connection between musical performance and divine revelation to Saint Hugo.",
+    "w5": "Núñez del Valle introduces a lute into the Adoration of the Magi, enriching the scene with a symbolic musical element.",
+    "w6": "Goya presents a guitar within a genre scene, contrasting the secular use of music with the sacred themes of the other works."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w21",
+  "source": "idea: Dogs",
+  "keys": [
+   "cf7fb9f5399e80c43",
+   "cea7254d31c8cc13b",
+   "c0f67220a8ee93891",
+   "c353cafb11bd365a5",
+   "cb357a3c8a80c193a",
+   "c1b2bf1c10886ed25"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "“dog”"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Paolo Veronese",
+     "title_en": "Venus and Adonis",
+     "title_es": "Venus y Adonis",
+     "date": 1580,
+     "school": "Italian",
+     "genre": "Mythological",
+     "catalogued_subjects": "Venus; Adonis; Eros; perro; paisaje; sueño; hombre vestido, mujer desnuda; Afrodita; mujer; cielo; nube; sentado; decúbito; de pie; medio rural; túnica; sandali",
+     "motifs": [
+      "dog",
+      "fan",
+      "landscape trees"
+     ],
+     "well_known": true
+    },
+    {
+     "id": "w2",
+     "artist": "Tiziano",
+     "title_en": "Venus and Adonis",
+     "title_es": "Venus y Adonis",
+     "date": 1554,
+     "school": "Italian",
+     "genre": "Mythological",
+     "catalogued_subjects": "hombre vestido, mujer desnuda; Adonis; Venus y Adonis; tiziano; Venus; mujer; desnudo; sentado; espalda; arco; carcaj; Perro de caza; Correa para animales; caza",
+     "motifs": [
+      "nude",
+      "landscape trees"
+     ],
+     "well_known": true
+    },
+    {
+     "id": "w3",
+     "artist": "Frans Snyders",
+     "title_en": "Dogs attacking a wild boar",
+     "title_es": "Jabalí acosado",
+     "date": 1637,
+     "school": "Flemish",
+     "genre": "Animal",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w4",
+     "artist": "Paul de Vos",
+     "title_en": "A Bull torn apart by Dogs",
+     "title_es": "Toro rendido por perros",
+     "date": 1637,
+     "school": "Flemish",
+     "genre": "Animal",
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w5",
+     "artist": "Frans Snyders",
+     "title_en": "A bull overpowered by dogs",
+     "date": 1638,
+     "school": "Flemish",
+     "genre": "Animal",
+     "catalogued_subjects": "Bos primigenius taurus; Perro de caza; árbol; arbusto",
+     "motifs": [
+      "landscape trees"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w6",
+     "artist": "Frans Snyders",
+     "title_en": "Dogs attacking a wild boar",
+     "title_es": "Jabalí acosado",
+     "date": 1628,
+     "school": "Flemish",
+     "genre": "Animal",
+     "lesser_known": "no Wikipedia article in any language"
+    }
+   ]
+  },
+  "draft": {
+   "title": "The Silent Companion: Dogs in Art",
+   "wall_text": "The dog has long served as an enduring presence in European painting, shifting roles from a domestic companion to a symbol of instinct and ferocity. This exhibition explores the duality of the canine figure, contrasting the calm, observant animals found in Italian mythological scenes with the dynamic, aggressive packs depicted by Flemish artists. While the mythological works treat the animal as a quiet witness to human drama, the Flemish hunting scenes elevate the dog to the central subject, capturing raw energy and the chaos of the natural world. By bringing these disparate traditions together, we examine how artists have utilized the physical presence of the dog to define space, tension, and narrative intent within their compositions.\n\nObserve the subtle placement of the hounds in the works by Veronese and Titian, then compare them to the intense, kinetic energy in the paintings by Snyders and de Vos.",
+   "why": {
+    "w1": "Veronese includes the dog as a quiet, domestic presence in his mythological scene, grounding the ethereal figures in a recognizable world.",
+    "w2": "Titian portrays the dog as a loyal hunting companion, highlighting the animal's connection to the narrative of the hunt.",
+    "w3": "Snyders shows the dog's role as an active participant in the struggle against wild prey, emphasizing movement and conflict.",
+    "w4": "De Vos illustrates the collective power of the pack, shifting the focus entirely to the animal's predatory behavior.",
+    "w5": "As the centrepiece, this work by Snyders demonstrates the full intensity of the animal struggle, serving as the focal point of the room.",
+    "w6": "Snyders provides a further study of animal anatomy and aggression, reinforcing the contrast between mythological stillness and natural violence."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ },
+ {
+  "id": "w22",
+  "source": "idea: Court portraits, 1600s",
+  "keys": [
+   "cf6968e4596bad770",
+   "ce17e5b552611767d",
+   "cbeee6792e0a5f5ab",
+   "ca6d300a4de4f9454",
+   "c46cc95dd3bd63c66",
+   "c8bdcb1d4faf80763"
+  ],
+  "facts": {
+   "room": {
+    "built_around": "a brief from the curator",
+    "brief": "Portrait · with order insignia · 1600–1699"
+   },
+   "works": [
+    {
+     "id": "w1",
+     "artist": "Bartolomé González y Serrano",
+     "title_es": "Felipe III rey de España sedente",
+     "date": 1615,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Felipe III de España; espada; Vellocino de oro; gema",
+     "motifs": [
+      "sword",
+      "order insignia",
+      "jewellery"
+     ],
+     "lesser_known": "no Wikipedia article in any language",
+     "centrepiece": true
+    },
+    {
+     "id": "w2",
+     "artist": "Diego Velázquez",
+     "title_en": "Philip IV in black suit",
+     "title_es": "Felipe IV (1623-1628)",
+     "date": 1625,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Felipe IV de España; black clothing; Vellocino de oro",
+     "motifs": [
+      "order insignia"
+     ],
+     "well_known": true
+    },
+    {
+     "id": "w3",
+     "artist": "Diego Velázquez",
+     "title_en": "Portrait of the Infante Don Carlos",
+     "title_es": "Retrato del infante Don Carlos",
+     "date": 1626,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Carlos de Austria y Austria; Vellocino de oro",
+     "motifs": [
+      "order insignia"
+     ],
+     "well_known": true
+    },
+    {
+     "id": "w4",
+     "artist": "Rodrigo de Villandrando",
+     "title_en": "Philip III",
+     "title_es": "Felipe III",
+     "date": 1608,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Felipe III de España; espada; Vellocino de oro",
+     "motifs": [
+      "sword",
+      "order insignia"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w5",
+     "artist": "Jan Brueghel el Viejo | Pedro Pablo Rubens",
+     "title_en": "Portrait of Archduke Albert of Austria",
+     "title_es": "El archiduque Alberto de Austria",
+     "date": 1615,
+     "school": "Flemish",
+     "genre": "Portrait",
+     "catalogued_subjects": "Alberto de Austria; Vellocino de oro; guante; Tervuren Castle; Portrait of Albert, archduke of Austria (1559-1621)",
+     "motifs": [
+      "order insignia"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    },
+    {
+     "id": "w6",
+     "artist": "Rodrigo de Villandrando",
+     "title_en": "Prince Philip and the Dwarf, Miguel Soplillo",
+     "title_es": "El príncipe Felipe y el enano Miguel Soplillo",
+     "date": 1620,
+     "school": "Spanish",
+     "genre": "Portrait",
+     "catalogued_subjects": "espada; Vellocino de oro; gema; sombrero",
+     "motifs": [
+      "sword",
+      "hat",
+      "order insignia",
+      "jewellery"
+     ],
+     "lesser_known": "no Wikipedia article in any language"
+    }
+   ]
+  },
+  "draft": {
+   "title": "Signs of Power: Portraits of the Habsburg Court",
+   "wall_text": "This exhibition examines the visual language of authority within the seventeenth-century Spanish court. Through a selection of portraits, the display highlights how monarchs and high-ranking figures utilized specific symbols to communicate their status, lineage, and political legitimacy. These works demonstrate the formal conventions employed by artists to document the presence of the ruling elite, emphasizing the importance of visual markers in defining the identity of the sitter within their social and historical context.\n\nAs you move through the room, observe how the inclusion of the Golden Fleece serves as a recurring emblem of dynastic prestige across different subjects. Compare the seated figure in the portrait by González y Serrano with the stark, formal presentation of Philip IV in black suit by Velázquez. Notice also the inclusion of swords and jewelry in works by Villandrando, which further underscore the military and material wealth associated with the depicted nobility.",
+   "why": {
+    "w1": "This portrait serves as the central example of how royal authority is conveyed through seated posture, weaponry, and the prominent display of the Golden Fleece.",
+    "w2": "Velázquez demonstrates a shift toward a more austere aesthetic while maintaining the Golden Fleece as an essential indicator of the king's royal status.",
+    "w3": "This portrait illustrates how the same insignia of the Golden Fleece was used to unify members of the royal family under one visual identity.",
+    "w4": "Villandrando presents an earlier interpretation of royal portraiture, emphasizing the sword and the Golden Fleece as primary symbols of the monarch's power.",
+    "w5": "This work provides a Flemish perspective on the shared European tradition of using the Golden Fleece to signify high political rank and authority.",
+    "w6": "This portrait shows how the insignia of the Golden Fleece and fine jewelry were used to distinguish the status of the young prince."
+   }
+  },
+  "status": "ok",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "pitch-v1"
+ }
+]

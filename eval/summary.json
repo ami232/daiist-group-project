@@ -1,0 +1,277 @@
+{
+  "components": {
+    "A1_embedding": {
+      "n_holdout": 154,
+      "same_artist_hit@5": 0.406,
+      "same_artist_hit@5_chance": 0.034,
+      "nn_same_genre": 0.708,
+      "nn_same_genre_chance": 0.316
+    },
+    "A2_motifs": {
+      "n_images": 46,
+      "statuses": {
+        "cached": 45,
+        "ok": 1
+      },
+      "micro_precision_vs_depicts": 0.261,
+      "micro_recall_vs_depicts": 0.82,
+      "micro_f1": 0.396,
+      "note": "Wikidata depicts is incomplete (absence is not proof), so precision is a lower bound."
+    },
+    "B_tabular_training": {
+      "n_collection": 3976,
+      "n_train": 3802,
+      "n_holdout": 174,
+      "classifiers": {
+        "school": {
+          "classes": [
+            "Dutch",
+            "Flemish",
+            "French",
+            "Italian",
+            "Other",
+            "Spanish"
+          ],
+          "n": 3491,
+          "cv_grouped_by_artist": {
+            "accuracy": 0.624,
+            "balanced_accuracy": 0.231,
+            "macro_f1": 0.236,
+            "ece_top_class": 0.051,
+            "accuracy_when_prob_ge_0.6": 0.73,
+            "share_prob_ge_0.6": 0.627
+          },
+          "majority_baseline": {
+            "label": "Spanish",
+            "accuracy": 0.62,
+            "balanced_accuracy": 0.167
+          },
+          "holdout": {
+            "n": 154,
+            "accuracy": 0.565,
+            "balanced_accuracy": 0.253
+          }
+        },
+        "period": {
+          "classes": [
+            "1500-1549",
+            "1550-1599",
+            "1600-1649",
+            "1650-1699",
+            "1700-1749",
+            "1750-1799",
+            "1800-1849",
+            "1850 and later",
+            "before 1500"
+          ],
+          "n": 3791,
+          "cv_grouped_by_artist": {
+            "accuracy": 0.454,
+            "balanced_accuracy": 0.376,
+            "macro_f1": 0.388,
+            "ece_top_class": 0.061,
+            "accuracy_when_prob_ge_0.6": 0.676,
+            "share_prob_ge_0.6": 0.275
+          },
+          "majority_baseline": {
+            "label": "1850 and later",
+            "accuracy": 0.232,
+            "balanced_accuracy": 0.111
+          },
+          "holdout": {
+            "n": 154,
+            "accuracy": 0.526,
+            "balanced_accuracy": 0.462
+          }
+        },
+        "genre": {
+          "classes": [
+            "Animal",
+            "Genre scene",
+            "History",
+            "Landscape",
+            "Mythological",
+            "Nude",
+            "Portrait",
+            "Religious",
+            "Still life"
+          ],
+          "n": 2757,
+          "cv_grouped_by_artist": {
+            "accuracy": 0.804,
+            "balanced_accuracy": 0.534,
+            "macro_f1": 0.564,
+            "ece_top_class": 0.018,
+            "accuracy_when_prob_ge_0.6": 0.881,
+            "share_prob_ge_0.6": 0.806
+          },
+          "majority_baseline": {
+            "label": "Religious",
+            "accuracy": 0.502,
+            "balanced_accuracy": 0.111
+          },
+          "holdout": {
+            "n": 154,
+            "accuracy": 0.818,
+            "balanced_accuracy": 0.658
+          }
+        }
+      },
+      "link_model": {
+        "n_pairs": 100000,
+        "n_anchors": 2000,
+        "positive_rate": 0.0406,
+        "roc_auc_oof": 0.67,
+        "pr_auc_oof": 0.092,
+        "pr_auc_cosine_only": 0.065,
+        "same_artist_hit@5_link": 0.604,
+        "same_artist_hit@5_cosine": 0.584,
+        "same_artist_hit@1_link": 0.308,
+        "hidden_min_prob": 0.12,
+        "hidden_precision_oof": 0.169,
+        "hidden_share_of_pairs_flagged": 0.0257,
+        "coefficients": {
+          "cosine": -0.17,
+          "rank_pct": -0.593,
+          "d_mean_L": -0.223,
+          "d_contrast": -0.202,
+          "d_chroma": 0.02,
+          "d_a": -0.293,
+          "d_b": -0.104,
+          "d_log_aspect": -0.259,
+          "motif_jaccard": 0.076,
+          "motif_known": 0.021
+        }
+      }
+    }
+  },
+  "end_to_end": {
+    "cases": 36,
+    "correct_decision_rate": 0.667,
+    "by_kind": {
+      "hard": {
+        "cases": 6,
+        "sent_to_review": 0.333,
+        "correct": 0.5,
+        "median_latency_s": 1.479,
+        "mean_cost_eur": 0.0
+      },
+      "normal": {
+        "cases": 20,
+        "sent_to_review": 0.45,
+        "correct": 0.65,
+        "median_latency_s": 1.293,
+        "mean_cost_eur": 0.0
+      },
+      "out_of_scope": {
+        "cases": 4,
+        "sent_to_review": 1.0,
+        "correct": 1.0,
+        "median_latency_s": 1.558,
+        "mean_cost_eur": 0.0
+      },
+      "review": {
+        "cases": 6,
+        "sent_to_review": 0.667,
+        "correct": 0.667,
+        "median_latency_s": 0.946,
+        "mean_cost_eur": 0.0
+      }
+    },
+    "paintings_normal_hard": {
+      "school_acc": 0.609,
+      "period_pm50y_acc": 0.538,
+      "period_exact_acc": 0.385,
+      "genre_acc": 0.885,
+      "same_artist_hit@5": 0.577,
+      "auto_handled_share": 0.577,
+      "auto_handled_school_and_period_acc": 0.533
+    },
+    "baseline_normal_hard": {
+      "school_acc": 0.565,
+      "period_pm50y_acc": 0.692,
+      "genre_acc": 0.615,
+      "same_artist_hit@5": 0.0,
+      "minutes_per_case": 45
+    }
+  },
+  "out_of_scope_rule": {
+    "threshold": 0.4,
+    "top_similarity_paintings_min": 0.458,
+    "top_similarity_paintings_p05": 0.61,
+    "top_similarity_non_paintings_max": 0.292
+  },
+  "review_rule": {
+    "threshold": 0.5,
+    "sweep": [
+      {
+        "threshold": 0.25,
+        "share_to_review": 0.0,
+        "acc_auto_handled": 0.429,
+        "acc_sent_to_review": null
+      },
+      {
+        "threshold": 0.3,
+        "share_to_review": 0.0,
+        "acc_auto_handled": 0.429,
+        "acc_sent_to_review": null
+      },
+      {
+        "threshold": 0.35,
+        "share_to_review": 0.029,
+        "acc_auto_handled": 0.441,
+        "acc_sent_to_review": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "share_to_review": 0.071,
+        "acc_auto_handled": 0.462,
+        "acc_sent_to_review": 0.0
+      },
+      {
+        "threshold": 0.45,
+        "share_to_review": 0.157,
+        "acc_auto_handled": 0.492,
+        "acc_sent_to_review": 0.091
+      },
+      {
+        "threshold": 0.5,
+        "share_to_review": 0.357,
+        "acc_auto_handled": 0.533,
+        "acc_sent_to_review": 0.24
+      },
+      {
+        "threshold": 0.55,
+        "share_to_review": 0.457,
+        "acc_auto_handled": 0.579,
+        "acc_sent_to_review": 0.25
+      },
+      {
+        "threshold": 0.6,
+        "share_to_review": 0.614,
+        "acc_auto_handled": 0.667,
+        "acc_sent_to_review": 0.279
+      },
+      {
+        "threshold": 0.65,
+        "share_to_review": 0.686,
+        "acc_auto_handled": 0.682,
+        "acc_sent_to_review": 0.312
+      },
+      {
+        "threshold": 0.7,
+        "share_to_review": 0.786,
+        "acc_auto_handled": 0.733,
+        "acc_sent_to_review": 0.345
+      }
+    ]
+  },
+  "cost_per_request": {
+    "latency_s_median": 1.53,
+    "latency_s_p95": 11.694,
+    "tokens_mean_uncached": 1353.1,
+    "eur_mean_uncached": 0.000424,
+    "eur_per_1000_requests": 0.424,
+    "note": "Cached Gemini answers cost 0; first-time numbers are the uncached ones."
+  }
+}

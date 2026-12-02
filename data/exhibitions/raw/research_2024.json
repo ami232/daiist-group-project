@@ -1,0 +1,1626 @@
+{
+  "period": "Exhibitions opened 2024-01-01 to 2024-12-31",
+  "exhibitions": [
+    {
+      "id": "van-haecht-gabinete-cornelis-van-der-geest",
+      "title_es": "El gabinete de arte de Cornelis van der Geest",
+      "title_en": "The Art Gallery of Cornelis van der Geest",
+      "start_date": "2024-03-01",
+      "end_date": "2026-02-22",
+      "planned_end_date": null,
+      "extended": null,
+      "building": "Villanueva",
+      "room": "Sala 28 (Galería Central)",
+      "format": "single_work",
+      "curators": [],
+      "description": "Temporary display of Willem van Haecht's 1628 painting of the Antwerp collector Cornelis van der Geest's picture gallery, lent by the Rubenshuis while the Antwerp museum is being renovated. The canvas shows a fictional visit by the Archdukes Albert and Isabel Clara Eugenia surrounded by dozens of depicted paintings and objects, and was hung next to Rubens's Adoration of the Magi.",
+      "themes": [
+        "collecting",
+        "gallery painting",
+        "Flemish Baroque",
+        "loan"
+      ],
+      "main_artists": [
+        "Willem van Haecht"
+      ],
+      "schools": [
+        "Flemish"
+      ],
+      "period_start_year": 1628,
+      "period_end_year": 1628,
+      "genres": [
+        "genre scene"
+      ],
+      "n_works_total": 1,
+      "n_paintings": 1,
+      "n_prado_works": 0,
+      "lenders": [
+        "Rubenshuis, Antwerp"
+      ],
+      "sponsors": [],
+      "works": [
+        {
+          "title": "El gabinete de arte de Cornelis van der Geest",
+          "artist": "Willem van Haecht",
+          "date": "1628",
+          "owner": "Rubenshuis, Antwerp",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": true,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission (displayed within the permanent collection).",
+      "sources": [
+        "https://masdearte.com/el-gabinete-de-arte-de-cornelis-van-der-geest-en-prestamo-temporal-en-el-museo-del-prado/",
+        "https://www.infobae.com/america/agencias/2024/03/01/el-prado-enriquece-su-pintura-flamenca-con-la-exposicion-temporal-de-un-cuadro-de-willem-van-haecht/",
+        "https://www.museodelprado.es/en/whats-on/exhibition/the-art-gallery-of-cornelis-van-der-geest/963527b7-37d1-b8b0-6549-63159935c7bb"
+      ],
+      "notes": "End date 2026-02-22 comes from a search-result snippet of the Prado listing (page itself not fetched); masdearte (1 Mar 2024) only says 'unos meses'. Long-term loan rather than a classic exhibition; the Prado lists it under exhibitions."
+    },
+    {
+      "id": "zurbaran-bodegon-norton-simon-obra-invitada",
+      "title_es": "La obra invitada. Francisco de Zurbarán, Bodegón con cidras, naranjas y rosa",
+      "title_en": "Guest work: Francisco de Zurbarán, Still Life with Citrons, Oranges and a Rose",
+      "start_date": "2024-03-19",
+      "end_date": "2024-06-30",
+      "planned_end_date": "2024-06-30",
+      "extended": false,
+      "building": "Villanueva",
+      "room": "Sala 10A",
+      "format": "single_work",
+      "curators": [],
+      "description": "Guest-work loan of Zurbarán's only signed and dated still life (1633) from the Norton Simon Foundation in Pasadena, its first showing in Spain. It was hung in the Zurbarán room alongside the Prado's own Zurbaráns of several genres, including the Agnus Dei and the still life with vessels.",
+      "themes": [
+        "still life",
+        "Spanish Golden Age",
+        "guest work",
+        "loan"
+      ],
+      "main_artists": [
+        "Francisco de Zurbarán"
+      ],
+      "schools": [
+        "Spanish"
+      ],
+      "period_start_year": 1633,
+      "period_end_year": 1633,
+      "genres": [
+        "still life"
+      ],
+      "n_works_total": 1,
+      "n_paintings": 1,
+      "n_prado_works": 0,
+      "lenders": [
+        "The Norton Simon Foundation, Pasadena"
+      ],
+      "sponsors": [
+        "Fundación Amigos del Museo del Prado"
+      ],
+      "works": [
+        {
+          "title": "Bodegón con cidras, naranjas y rosa (Still Life with Lemons, Oranges and a Rose)",
+          "artist": "Francisco de Zurbarán",
+          "date": "1633",
+          "owner": "The Norton Simon Foundation, Pasadena (F.1972.06.P)",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": true,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission.",
+      "sources": [
+        "https://www.periodicoavenida.com/?p=71336",
+        "https://www.periodicoavenida.com/?p=68421",
+        "https://www.moncloa.com/2023/12/26/arte-social-visibilizar-mujeres-2355793/",
+        "https://www.museodelprado.es/en/whats-on/exhibition/francisco-de-zurbaran-still-life-with-citrons/fcd85cd8-c1bf-0e1d-4593-b64b8540257a",
+        "https://www.ucm.es/master-arte-espanol/file/240320-programa-coloquio-zurbaran-20-marzo-2024"
+      ],
+      "notes": "Start date: press release dated 19 March 2024; a search snippet of the Prado listing gives 18.03.2024 - 30.06.2024. Javier Portús (head of Spanish painting to 1800) directed the associated colloquium on 20 March 2024; curator of the display itself not stated in sources. State indemnity granted by Orden CLT/132/2024 (BOE-A-2024-3261)."
+    },
+    {
+      "id": "prado-en-femenino-ii",
+      "title_es": "El Prado en femenino II. Promotoras artísticas de las colecciones del Museo (1602-1700)",
+      "title_en": "The Female Perspective II. Women Art Patrons of the Museo del Prado (1602-1700)",
+      "start_date": "2024-05-08",
+      "end_date": "2024-09-08",
+      "planned_end_date": "2024-09-08",
+      "extended": false,
+      "building": "Villanueva",
+      "room": "Itinerary across 18 permanent-collection rooms",
+      "format": "collection_display",
+      "curators": [
+        "Noelia García Pérez"
+      ],
+      "description": "Second edition of the gender-perspective itinerary through the permanent collection, this time on women who commissioned, collected or donated works now in the Prado between Isabel de Borbón and Mariana de Neoburgo, closing with Christina of Sweden. 34 works in four sections were marked with new labels across 18 rooms, several of them brought out of storage or restored.",
+      "themes": [
+        "women patrons",
+        "collecting history",
+        "gender",
+        "Habsburg court",
+        "itinerary"
+      ],
+      "main_artists": [
+        "Diego Velázquez",
+        "Juan Carreño de Miranda",
+        "Tintoretto",
+        "Jan Brueghel the Elder",
+        "Albrecht Dürer"
+      ],
+      "schools": [
+        "Spanish",
+        "Italian",
+        "Flemish",
+        "German"
+      ],
+      "period_start_year": null,
+      "period_end_year": null,
+      "genres": [
+        "portrait",
+        "religious",
+        "mythology",
+        "sculpture"
+      ],
+      "n_works_total": 34,
+      "n_paintings": null,
+      "n_prado_works": 34,
+      "lenders": [],
+      "sponsors": [],
+      "works": [
+        {
+          "title": "La reina Isabel de Borbón a caballo",
+          "artist": "Diego Velázquez",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Judit y Holofernes",
+          "artist": "Tintoretto",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Retratos de Mariana de Austria",
+          "artist": "Juan Carreño de Miranda",
+          "date": "c. 1671-1677",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Los archiduques de caza",
+          "artist": "Jan Brueghel the Elder",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Adán",
+          "artist": "Albrecht Dürer",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Eva",
+          "artist": "Albrecht Dürer",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission; itinerary through permanent collection rooms; covered by the 5 EUR audioguide.",
+      "sources": [
+        "https://vivirediciones.es/vivir-ultima-hora/el-prado-en-femenino-consagra-la-imagen-del-poder-femenino-en-el-xvii/",
+        "https://www.polifemo.com/libros/el-prado-en-femenino-ii-promotoras-artisticas-de-las-colecciones-del-museo-1602-1700/286994/",
+        "https://www.museodelprado.es/en/whats-on/exhibition/the-female-perspective-ii/649edef3-b71f-726e-afb1-a8403fb8cbc1",
+        "https://boe.es/boe/dias/2024/05/29/pdfs/BOE-A-2024-10836.pdf",
+        "https://etheriamagazine.com/articulos/avance-exposiciones-museo-prado-2024/"
+      ],
+      "notes": "Start: Prado listing (search snippet) 08.05.2024; publisher Polifemo says 6 May 2024; vivirediciones reports inauguration on 8 May 2024. n_prado_works assumed equal to total because it is a permanent-collection itinerary (not explicitly stated). Dürer's Adam and Eve are mentioned as linked to the itinerary (gift via Christina of Sweden to Felipe IV); inclusion inferred from the article. A BOE convenio (BOE-A-2024-10836) relates to the itinerary's activities; sponsor not identified."
+    },
+    {
+      "id": "arte-y-transformaciones-sociales-1885-1910",
+      "title_es": "Arte y transformaciones sociales en España (1885-1910)",
+      "title_en": "Art and Social Change in Spain (1885-1910)",
+      "start_date": "2024-05-21",
+      "end_date": "2024-09-22",
+      "planned_end_date": "2024-09-22",
+      "extended": false,
+      "building": "Jerónimos",
+      "room": "All temporary exhibition rooms of the Jerónimos building (Salas A, B, C, D)",
+      "format": "major",
+      "curators": [
+        "Javier Barón"
+      ],
+      "description": "First exhibition devoted to Spanish 'social art' between 1885 and 1910, built around some twenty large naturalist canvases from the Prado's own holdings bought at the National Fine Arts Exhibitions. Nearly 300 paintings, sculptures, drawings, prints, photographs and early film were organised by theme (rural and industrial work, women's work, religion, illness and medicine, labour accidents, prostitution, emigration, marginality, strikes and anarchism, education, death), with small cabinets of works on paper and photography.",
+      "themes": [
+        "social realism",
+        "naturalism",
+        "19th century",
+        "labour",
+        "women",
+        "medicine",
+        "photography",
+        "modernity"
+      ],
+      "main_artists": [
+        "Joaquín Sorolla",
+        "Luis Jiménez Aranda",
+        "José Jiménez Aranda",
+        "Vicente Cutanda",
+        "Darío de Regoyos",
+        "Isidre Nonell",
+        "Pablo Picasso",
+        "Juan Gris",
+        "José Gutiérrez Solana",
+        "Ramon Casas",
+        "Santiago Rusiñol",
+        "Pablo Gargallo",
+        "Ignacio Zuloaga",
+        "Francisco Iturrino",
+        "Ricardo Baroja",
+        "Hermen Anglada-Camarasa",
+        "Evaristo Valle",
+        "Joaquim Sunyer",
+        "Julio Romero de Torres",
+        "Enrique Martínez Cubells",
+        "Ventura Álvarez Sala",
+        "Luis Menéndez Pidal",
+        "José Uría"
+      ],
+      "schools": [
+        "Spanish"
+      ],
+      "period_start_year": 1885,
+      "period_end_year": 1910,
+      "genres": [
+        "genre scene",
+        "history",
+        "sculpture",
+        "drawing",
+        "photography",
+        "portrait",
+        "landscape"
+      ],
+      "n_works_total": 300,
+      "n_paintings": null,
+      "n_prado_works": null,
+      "lenders": [
+        "Nearly 100 public and private lenders (not individually listed in sources found)",
+        "Museo Sorolla",
+        "Museo Pablo Gargallo, Zaragoza (2 works)"
+      ],
+      "sponsors": [
+        "Fundación BBVA (exclusive sponsor)"
+      ],
+      "works": [
+        {
+          "title": "Una huelga de obreros en Vizcaya",
+          "artist": "Vicente Cutanda",
+          "date": "1892",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": "P007793"
+        },
+        {
+          "title": "Una sala del hospital durante la visita del médico en jefe",
+          "artist": "Luis Jiménez Aranda",
+          "date": "1889",
+          "owner": null,
+          "prado_catalogue": null
+        },
+        {
+          "title": "Viernes Santo en Castilla",
+          "artist": "Darío de Regoyos",
+          "date": null,
+          "owner": null,
+          "prado_catalogue": null
+        },
+        {
+          "title": "La promesa. Asturias",
+          "artist": "Ventura Álvarez Sala",
+          "date": null,
+          "owner": null,
+          "prado_catalogue": null
+        },
+        {
+          "title": "Salus infirmorum",
+          "artist": "Luis Menéndez Pidal",
+          "date": null,
+          "owner": null,
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in the Prado general ticket (15 EUR general / 7.50 EUR reduced in 2024; free last two opening hours for general public); individual visits with timed entry slot (pase horario); groups by reservation. Source: Prado press dossier.",
+      "sources": [
+        "https://fbbva.es/wp-content/uploads/2024/07/NP_Arte_social.pdf",
+        "https://www.fbbva.es/wp-content/uploads/2025/07/memoria-fundacionbbva-2024.pdf",
+        "https://arquitecturaviva.com/articulos/el-prado-se-vuelca-con-el-realismo-social-en-una-de-sus-grandes-exposiciones-de-2024",
+        "https://etheriamagazine.com/articulos/avance-exposiciones-museo-prado-2024/",
+        "https://www.infobae.com/america/agencias/2024/09/23/el-museo-del-prado-ofrece-visitas-virtuales-gratuitas-a-cinco-exposiciones-temporales/",
+        "https://www.zaragoza.es/sede/portal/turismo/es-util/servicio/noticia/detail/331567",
+        "https://library.kab.ac.ug/Record/doaj-art-20fca27fcc0846d7ba26e1c711301036/Description"
+      ],
+      "notes": "Described by the Prado (Sept 2024, virtual-tour announcement syndicated by Europa Press) as 'la exposición más visitada de 2024', but no visitor figure was found. n_works_total=300 is the rounded 'casi 300' from the press release. Room letters A-D inferred from 'todas las salas de exposiciones temporales' (Jerónimos). Museo Pablo Gargallo loan from a Zaragoza city-council note found in search results (snippet only). Cutanda catalogue number P-7793 from the Fundación BBVA 2024 annual report caption. Associated free virtual tour published Sept 2024."
+    },
+    {
+      "id": "ecce-homo-caravaggio",
+      "title_es": "El Caravaggio perdido. El Ecce Homo desvelado",
+      "title_en": "The Lost Caravaggio: The Ecce Homo Unveiled",
+      "start_date": "2024-05-28",
+      "end_date": "2025-02-23",
+      "planned_end_date": "2024-10-13",
+      "extended": true,
+      "building": "Villanueva",
+      "room": "Sala 8A (special installation); planned move to Sala 7A after 13 Oct 2024",
+      "format": "single_work",
+      "curators": [],
+      "description": "Single-painting presentation of Caravaggio's rediscovered Ecce Homo (c. 1605-09), withdrawn from a Madrid auction in 2021, restored and lent by its new private owner for nine months. Shown in a dedicated darkened installation; the Prado then planned to move it next to its own Caravaggio, David with the Head of Goliath.",
+      "themes": [
+        "rediscovery",
+        "Caravaggio",
+        "Passion of Christ",
+        "loan",
+        "restoration"
+      ],
+      "main_artists": [
+        "Caravaggio"
+      ],
+      "schools": [
+        "Italian"
+      ],
+      "period_start_year": 1605,
+      "period_end_year": 1609,
+      "genres": [
+        "religious"
+      ],
+      "n_works_total": 1,
+      "n_paintings": 1,
+      "n_prado_works": 0,
+      "lenders": [
+        "Private collection (via Colnaghi)"
+      ],
+      "sponsors": [],
+      "works": [
+        {
+          "title": "Ecce Homo",
+          "artist": "Michelangelo Merisi da Caravaggio",
+          "date": "c. 1605-1609",
+          "owner": "Private collection",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": true,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission.",
+      "sources": [
+        "https://prnewswire.com/news-releases/museo-nacional-del-prado-presents-the-lost-caravaggio-ecce-homo-a-masterpiece-by-the-italian-painter-302155967.html",
+        "https://colnaghi.com/exhibitions/the-lost-caravaggio-the-ecce-homo-unveiled",
+        "https://www.museodelprado.es/en/whats-on/exhibition/the-lost-caravaggio-the-ecce-homo-unveiled/c5334d61-a3b0-d839-75aa-c33cae1e835b",
+        "https://www.eldebate.com/cultura/20240524/ecce-homo-caravaggio-descansa-museo-prado_199607.html"
+      ],
+      "notes": "Original press release: 28 May - 13 Oct 2024 in Sala 8A (other outlets gave 1 Oct or 29 Oct). Prado listing and Colnaghi (search snippets) give 28.05.2024 - 23.02.2025, so end_date reflects the extension; after 13 Oct it was reportedly to be moved to room 7A. A Nov 2025 Time Out piece says the painting later returned to the Prado (Sala 7) on a new loan, which is a separate display outside this period. No visitor figure found."
+    },
+    {
+      "id": "talento-interior-vigilantes",
+      "title_es": "Talento interior. Creaciones de vigilantes de sala del Museo del Prado",
+      "title_en": "Inner Talent: Works by the Prado's Gallery Attendants",
+      "start_date": null,
+      "end_date": "2024-07-14",
+      "planned_end_date": "2024-07-14",
+      "extended": false,
+      "building": "Villanueva",
+      "room": "Galería Jónica Sur (ground floor)",
+      "format": "other",
+      "curators": [],
+      "description": "Small show of artworks made by the museum's own gallery attendants, inspired by the Prado's sculpture collection rooms. It followed a similar staff exhibition held in the same gallery in 2020.",
+      "themes": [
+        "staff creativity",
+        "contemporary response",
+        "sculpture collection"
+      ],
+      "main_artists": [],
+      "schools": [
+        "Spanish"
+      ],
+      "period_start_year": 2024,
+      "period_end_year": 2024,
+      "genres": [],
+      "n_works_total": null,
+      "n_paintings": null,
+      "n_prado_works": 0,
+      "lenders": [],
+      "sponsors": [],
+      "works": [],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission.",
+      "sources": [
+        "https://www.timeout.es/madrid/es/noticias/el-museo-del-prado-expone-las-obras-de-sus-propios-trabajadores-durante-un-mes-061324",
+        "https://www.museodelprado.es/actualidad/noticia/el-museo-del-prado-presenta-una-seleccion-de/7ce29806-7d56-7550-1dd0-022eaf182f9e"
+      ],
+      "notes": "Known only from search-result snippets: Time Out article dated 13 June 2024 says it runs 'durante un mes' until 14 July. Exact opening date not found (likely mid-June 2024). Marginal for visitor modelling."
+    },
+    {
+      "id": "taller-de-rubens",
+      "title_es": "El taller de Rubens",
+      "title_en": "Rubens's Workshop",
+      "start_date": "2024-10-15",
+      "end_date": "2025-02-16",
+      "planned_end_date": "2025-02-16",
+      "extended": false,
+      "building": "Villanueva",
+      "room": "Sala 16B",
+      "format": "cabinet",
+      "curators": [
+        "Alejandro Vergara"
+      ],
+      "description": "Cabinet show next to the Central Gallery explaining how Rubens and his assistants shared the production of paintings, using some thirty works (mostly Prado canvases by Rubens, his workshop and collaborators, plus drawings and etchings) and a full-scale reconstruction of an Antwerp studio with easels, canvases, brushes, busts and books. A video reconstructs the making of Mercury and Argus.",
+      "themes": [
+        "workshop practice",
+        "attribution",
+        "Flemish Baroque",
+        "technical art history"
+      ],
+      "main_artists": [
+        "Peter Paul Rubens",
+        "Anthony van Dyck"
+      ],
+      "schools": [
+        "Flemish"
+      ],
+      "period_start_year": 1610,
+      "period_end_year": 1640,
+      "genres": [
+        "mythology",
+        "portrait",
+        "religious",
+        "drawing"
+      ],
+      "n_works_total": 30,
+      "n_paintings": null,
+      "n_prado_works": null,
+      "lenders": [
+        "Musée du Louvre, Paris",
+        "Two works from Rotterdam (lender not named; presumably Museum Boijmans Van Beuningen)"
+      ],
+      "sponsors": [
+        "Comunidad de Madrid (collaboration)"
+      ],
+      "works": [
+        {
+          "title": "Mercurio y Argos",
+          "artist": "Peter Paul Rubens and workshop",
+          "date": "1636-1639",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Aquiles descubierto por Ulises y Diomedes",
+          "artist": "Peter Paul Rubens and workshop (with Anthony van Dyck)",
+          "date": "c. 1617-1618",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Helena Fourment con sus hijos Clara Johanna y Frans",
+          "artist": "Peter Paul Rubens",
+          "date": "c. 1636",
+          "owner": "Musée du Louvre, Paris",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Saturno devorando a un hijo",
+          "artist": "Peter Paul Rubens",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Demócrito, el filósofo que ríe",
+          "artist": "Peter Paul Rubens",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Ana de Austria, reina de Francia",
+          "artist": "Peter Paul Rubens",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Ana de Austria, reina de Francia (copy)",
+          "artist": "Copyist after Rubens",
+          "date": null,
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission (inside the permanent collection).",
+      "sources": [
+        "https://www.elindependiente.com/tendencias/cultura/2024/10/14/los-dos-anos-de-trabajo-detras-de-el-taller-de-rubens-asi-se-crea-una-exposicion-en-el-museo-del-prado/",
+        "https://apollo-magazine.com/?p=1015855",
+        "https://www.meer.com/es/84708-el-taller-de-rubens",
+        "https://etheriamagazine.com/articulos/avance-exposiciones-museo-prado-2024/",
+        "https://www.moncloa.com/2023/12/26/arte-social-visibilizar-mujeres-2355793/",
+        "https://www.miciudadreal.es/2024/11/04/el-museo-nacional-del-prado-instala-el-taller-de-rubens-junto-a-la-galeria-central-en-la-sala-16-b-del-edificio-villanueva-hasta-el-16-de-febrero-de-2025/"
+      ],
+      "notes": "Size: El Independiente 'unos 30 cuadros'; meer 'más de 30 obras'; Apollo 'about 27, including paintings, drawings and etchings'. Only three loans (two from Rotterdam, one from the Louvre) per El Independiente, so roughly 27 works are Prado-owned (inferred, hence n_prado_works null). Early 2024 announcement (Etheria, Jan 2024) gave an end of 26 Feb 2025; actual end 16 Feb 2025. Room ~270 m2."
+    },
+    {
+      "id": "paseo-botanico-por-el-prado",
+      "title_es": "Un paseo botánico por el Prado",
+      "title_en": "A Botanical Stroll through the Prado",
+      "start_date": "2024-10-28",
+      "end_date": "2025-03-30",
+      "planned_end_date": "2025-03-30",
+      "extended": false,
+      "building": "Villanueva",
+      "room": "Itinerary across permanent-collection rooms",
+      "format": "collection_display",
+      "curators": [
+        "Eduardo Barba Gómez"
+      ],
+      "description": "Thematic itinerary through the permanent collection that identifies more than 40 plant species in 26 works, from a Roman sculpture to an early-18th-century canvas, devised by gardener and botanical researcher Eduardo Barba. It was accompanied by a publication and audioguide.",
+      "themes": [
+        "botany",
+        "plants",
+        "symbolism",
+        "itinerary"
+      ],
+      "main_artists": [
+        "Fra Angelico",
+        "Joachim Patinir",
+        "Diego Velázquez",
+        "Peter Paul Rubens",
+        "Titian",
+        "Francisco de Zurbarán",
+        "Juan de Flandes",
+        "Pieter Pourbus"
+      ],
+      "schools": [
+        "Italian",
+        "Flemish",
+        "Spanish"
+      ],
+      "period_start_year": null,
+      "period_end_year": null,
+      "genres": [
+        "religious",
+        "landscape",
+        "still life",
+        "mythology",
+        "sculpture"
+      ],
+      "n_works_total": 26,
+      "n_paintings": null,
+      "n_prado_works": 26,
+      "lenders": [],
+      "sponsors": [],
+      "works": [
+        {
+          "title": "Paisaje con el descanso en la huida a Egipto",
+          "artist": "Joachim Patinir",
+          "date": "1518-1520",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Anunciación",
+          "artist": "Fra Angelico",
+          "date": "c. 1426",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Tríptico de los santos Juanes",
+          "artist": "Pieter Pourbus the Elder",
+          "date": "1549",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Crucifixión",
+          "artist": "Juan de Flandes",
+          "date": "1509-1519",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission; covered by the 5 EUR audioguide.",
+      "sources": [
+        "https://www.meer.com/es/84710-un-paseo-botanico-por-el-prado",
+        "https://www.elindependiente.com/tendencias/cultura/2024/10/28/de-los-cipreses-de-velazquez-a-la-rosa-de-maria-tudor-el-gran-paseo-botanico-por-el-prado/amp/",
+        "https://www.museodelprado.es/en/whats-on/exhibition/a-botanical-stroll-through-the-prado/3f48df04-a1fb-d356-7ad5-56cbf5d3b2ce"
+      ],
+      "notes": "n_prado_works assumed = 26 (itinerary of permanent-collection works). Period spans a Roman sculpture to an early-18th-century painting (exact years not given)."
+    },
+    {
+      "id": "juramentos-de-papel-jose-de-madrazo",
+      "title_es": "Juramentos de papel. El pacto ciudadano en los dibujos de José de Madrazo",
+      "title_en": "Oaths on Paper: The Civic Pact in the Drawings of José de Madrazo",
+      "start_date": "2024-11-05",
+      "end_date": "2025-03-02",
+      "planned_end_date": "2025-03-02",
+      "extended": false,
+      "building": "Villanueva",
+      "room": "Sala 60",
+      "format": "works_on_paper",
+      "curators": [
+        "Carlos G. Navarro"
+      ],
+      "description": "Small drawings display of twelve sheets by the Neoclassical painter José de Madrazo from the Daza-Madrazo collection (acquired by the Prado in 2006), from anatomical studies to preparatory designs for history paintings such as The Death of Viriatus and The Destruction of Numantia. It traces how Madrazo used the motif of the oath as a symbol of the civic and political pact through changing regimes.",
+      "themes": [
+        "Neoclassicism",
+        "political iconography",
+        "history painting",
+        "drawings",
+        "19th century"
+      ],
+      "main_artists": [
+        "José de Madrazo"
+      ],
+      "schools": [
+        "Spanish"
+      ],
+      "period_start_year": 1807,
+      "period_end_year": 1821,
+      "genres": [
+        "drawing",
+        "history"
+      ],
+      "n_works_total": 12,
+      "n_paintings": 0,
+      "n_prado_works": 12,
+      "lenders": [],
+      "sponsors": [],
+      "works": [
+        {
+          "title": "Estudio de dos hombres abrazados por la espalda para La muerte de Viriato / Adornos",
+          "artist": "José de Madrazo",
+          "date": "c. 1807",
+          "owner": "Museo Nacional del Prado (Colección Daza-Madrazo)",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Estudio de hombre alzando una cadena y estudio de brazo empuñando una espada para La destrucción de Numancia",
+          "artist": "José de Madrazo",
+          "date": "c. 1821",
+          "owner": "Museo Nacional del Prado (Colección Daza-Madrazo)",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Estudio de desnudo masculino de perfil con un puñal en alto para La muerte de Viriato",
+          "artist": "José de Madrazo",
+          "date": "c. 1807",
+          "owner": "Museo Nacional del Prado (Colección Daza-Madrazo)",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La destrucción de Numancia (modellino/estudio)",
+          "artist": "José de Madrazo",
+          "date": "c. 1807",
+          "owner": "Museo Nacional del Prado (Colección Daza-Madrazo)",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in general admission.",
+      "sources": [
+        "https://www.meer.com/es/87041-juramentos-de-papel-dot-dot-dot",
+        "https://www.timeout.es/madrid/es/arte/juramentos-de-papel-el-pacto-ciudadano-en-los-dibujos-de-jose-de-madrazo",
+        "https://www.elespanol.com/madrid/ocio/20241206/museo-prado-abre-sabado-noche-gratis-poder-visitar-exposiciones-temporales/906659499_0.html"
+      ],
+      "notes": "Start: Prado listing 05.11.2024; text in meer/Time Out says open from 6 Nov. 12 works per meer (one press report mentioned ~300 drawings, which is the size of the Daza-Madrazo collection, not the show). Date range of works from the drawings named (c. 1807-c. 1821)."
+    },
+    {
+      "id": "darse-la-mano-escultura-y-color",
+      "title_es": "Darse la mano. Escultura y color en el Siglo de Oro",
+      "title_en": "Hand in Hand: Sculpture and Colour in the Spanish Golden Age",
+      "start_date": "2024-11-19",
+      "end_date": "2025-03-02",
+      "planned_end_date": "2025-03-02",
+      "extended": false,
+      "building": "Jerónimos",
+      "room": "Salas A y B",
+      "format": "major",
+      "curators": [
+        "Manuel Arias Martínez"
+      ],
+      "description": "Major show on Spanish polychrome sculpture of the 16th-18th centuries and its partnership with painting, arguing that colour was what made devotional images persuasive. About a hundred works - carved and painted wood figures by Berruguete, Juni, Becerra, Gregorio Fernández, Martínez Montañés, Mena, La Roldana and Salzillo, alongside paintings and prints that copy or emulate sculpture and polychrome classical marbles - in seven sections ending with procession and trompe-l'oeil altar paintings. It premiered five recent Prado acquisitions, including Berruguete's Good and Bad Thief and Juan de Mesa's St John the Baptist.",
+      "themes": [
+        "polychrome sculpture",
+        "Spanish Golden Age",
+        "Counter-Reformation",
+        "devotion",
+        "processions",
+        "recent acquisitions"
+      ],
+      "main_artists": [
+        "Alonso Berruguete",
+        "Gregorio Fernández",
+        "Juan de Juni",
+        "Gaspar Becerra",
+        "Juan Martínez Montañés",
+        "Pedro de Mena",
+        "Luisa Roldán",
+        "Francisco Salzillo",
+        "Alonso Cano",
+        "Juan de Mesa",
+        "Damián Forment",
+        "Luis Salvador Carmona",
+        "Claudio Coello",
+        "Juan Carreño de Miranda",
+        "Francisco de Goya",
+        "Peter Paul Rubens"
+      ],
+      "schools": [
+        "Spanish",
+        "Italian",
+        "Flemish",
+        "French",
+        "Roman (classical)",
+        "Hispanic American"
+      ],
+      "period_start_year": -100,
+      "period_end_year": 1815,
+      "genres": [
+        "sculpture",
+        "religious",
+        "drawing",
+        "mythology"
+      ],
+      "n_works_total": 95,
+      "n_paintings": 35,
+      "n_prado_works": 41,
+      "lenders": [
+        "Alba de Tormes (Salamanca), Museo Carmus “Santa Teresa de Jesús en Alba de Tormes”. Monasterio de la Anunciación de Nuestra Señora del Carmen, sepulcro de santa Teresa de Jesús",
+        "Astorga (León), catedral de Astorga",
+        "Barcelona, Museu Nacional d’Art de Catalunya. Legado de Francesc Cambó, 1949",
+        "Berlanga de Duero (Soria), Obispado de Osma-Soria, colegiata de Santa María del Mercado",
+        "Bilbao, Museo de Bellas Artes. Donación de doña Blanca, doña Begoña y doña Aránzazu Alzola de la Sota, 2002",
+        "Catedral Metropolitana de Granada",
+        "Catedral de Astorga (León), retablo mayor",
+        "Catedral de Santo Domingo de la Calzada (La Rioja), retablo mayor",
+        "Catedral de Sevilla",
+        "Colección BBVA",
+        "Colección Masaveu",
+        "Florencia, Galleria degli Uffizi",
+        "Granada, Archidiócesis de Granada, iglesia de los Santos Justo y Pastor",
+        "Granada, Museo de Bellas Artes",
+        "Madrid, Biblioteca Nacional de España",
+        "Madrid, Carteia Fine Arts",
+        "Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",
+        "Madrid, colección Granados",
+        "Madrid, colección particular",
+        "Madrid, convento de las Trinitarias Descalzas",
+        "Monforte de Lemos (Lugo), monasterio de Santa Clara",
+        "Montilla (Córdoba), Diócesis de Córdoba, parroquia de Santiago Apóstol",
+        "Murcia, Real y Muy Ilustre Cofradía de Nuestro Padre Jesús Nazareno",
+        "Murcia, parroquia de Santa Eulalia",
+        "Museo de Guadalajara",
+        "Nava del Rey (Valladolid), Clarisas Capuchinas",
+        "Nápoles, Museo Archeologico Nazionale di Napoli",
+        "París, Musée du Louvre, en depósito en Agen, Musée des Beaux-Arts d’Agen",
+        "París, Musée du Louvre, en depósito en Montpellier, Musée Fabre",
+        "Patrimonio Nacional, Colecciones Reales. Madrid, Real Monasterio de la Encarnación",
+        "Patrimonio Nacional, Colecciones Reales. San Lorenzo de El Escorial (Madrid), Real Monasterio",
+        "Real Sitio de San Ildefonso (Segovia), Hermandad de la Real Esclavitud del Santísimo Cristo del Perdón y de la Virgen de la Soledad, iglesia de Nuestra Señora del Rosario",
+        "Roma, Fondazione Dino ed Ernesta Santarelli",
+        "San Bernardo, Valbuena de Duero (Valladolid), parroquia Asunción de Nuestra Señora",
+        "Sevilla, Museo de Bellas Artes",
+        "Valencia, Patronos de la Fundación del Cristo del Rescate",
+        "Valladolid, Museo Nacional de Escultura",
+        "Valladolid, Museo Nacional de Escultura, en depósito en Museo de Burgos",
+        "Valladolid, iglesia parroquial de Santiago Apóstol, retablo de la Epifanía",
+        "Vicenza, Diócesis de Vicenza, parroquia de Santa Maria ai Servi, oratorio de San Nicola",
+        "Zamora, Madres Clarisas, convento del Corpus Christi"
+      ],
+      "sponsors": [
+        "Fundación AXA"
+      ],
+      "works": [
+        {
+          "title": "Venus tipo Lovatelli con idolillo",
+          "artist": "Taller pompeyano",
+          "date": "Siglo I d. C",
+          "owner": "Nápoles, Museo Archeologico Nazionale di Napoli",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Esculturas pintadas de Diana y Apolo",
+          "artist": "Taller pompeyano",
+          "date": "Siglo I a. C",
+          "owner": "Nápoles, Museo Archeologico Nazionale di Napoli",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Deucalión y Pirra crean el género humano",
+          "artist": "Pedro Pablo Rubens",
+          "date": "1636-37",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Vaca",
+          "artist": "Taller romano",
+          "date": "40-100 d. C",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Dédalo talla la vaca de Pasifae",
+          "artist": "Jean Lemaire",
+          "date": "h. 1642",
+          "owner": "París, Musée du Louvre, en depósito en Agen, Musée des Beaux-Arts d’Agen",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Atenea Partenos",
+          "artist": "Taller romano, réplica de un original de Fidias",
+          "date": "h. 130-150 d. C y siglo XVIII",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cabeza de Serapis",
+          "artist": "Taller romano",
+          "date": "Segunda mitad del siglo II d. C.",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Pigmalión enamorado de su estatua",
+          "artist": "Jean Raoux",
+          "date": "1717",
+          "owner": "París, Musée du Louvre, en depósito en Montpellier, Musée Fabre",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Putto dormido",
+          "artist": "Tommaso Fedele",
+          "date": "h. 1640",
+          "owner": "Roma, Fondazione Dino ed Ernesta Santarelli",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Meleagro",
+          "artist": "Taller romano y Giovanni Battista de Bianchi",
+          "date": "Siglo I d. C. y 1581 (cabeza y añadidos)",
+          "owner": "Nápoles, Museo Archeologico Nazionale di Napoli",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Mujer oriental o Semíramis",
+          "artist": "Taller romano",
+          "date": "Siglo XVII",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo crucificado del cardenal Belluga",
+          "artist": "Taller siciliano",
+          "date": "Principios del siglo XVIII",
+          "owner": "Murcia, parroquia de Santa Eulalia",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de Valvanera",
+          "artist": "Taller castellano",
+          "date": "1702",
+          "owner": "Astorga (León), catedral de Astorga",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de Valvanera",
+          "artist": "Anónimo español",
+          "date": "Primer tercio del siglo XVIII",
+          "owner": "Colección BBVA",
+          "prado_catalogue": null
+        },
+        {
+          "title": "El milagro de Córdoba",
+          "artist": "Francesco Maffei",
+          "date": "1655",
+          "owner": "Vicenza, Diócesis de Vicenza, parroquia de Santa Maria ai Servi, oratorio de San Nicola",
+          "prado_catalogue": null
+        },
+        {
+          "title": "El milagro del Cristo del Rescate en Argel",
+          "artist": "Jerónimo Jacinto de Espinosa",
+          "date": "1623",
+          "owner": "Valencia, Patronos de la Fundación del Cristo del Rescate",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo del Grao de Valencia",
+          "artist": "Andrés Marzo",
+          "date": "h. 1650",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Sor Francisca Dorotea",
+          "artist": "Bartolomé Esteban Murillo",
+          "date": "h. 1674",
+          "owner": "Catedral de Sevilla",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La lactación de san Bernardo",
+          "artist": "Alonso Cano",
+          "date": "1645-52 y 1657-60",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo abrazando a san Bernardo",
+          "artist": "Francisco Ribalta",
+          "date": "1625-27",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen del Sagrario abraza a su imagen en la catedral de Toledo",
+          "artist": "Eugenio Cajés",
+          "date": "h. 1615",
+          "owner": "Madrid, Biblioteca Nacional de España",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen del Pino",
+          "artist": "José Rodríguez de la Oliva (dib.) y Manuel Salvador Carmona (grab.), a partir de una escultura de Jorge Fernández",
+          "date": "1768",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de la Paz",
+          "artist": "Antonio Ponz",
+          "date": "h. 1772",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen del Sagrario de la catedral de Toledo",
+          "artist": "Anónimo español (?)",
+          "date": "1750-1800",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen se aparece al cartujo Juan Fort",
+          "artist": "Vicente Carducho",
+          "date": "1632",
+          "owner": "Museo Nacional del Prado, en depósito en Rascafría (Madrid), monasterio de Santa María de El Paular",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Dios Padre pintando a la Inmaculada",
+          "artist": "José García Hidalgo",
+          "date": "h. 1690",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La creación de Eva",
+          "artist": "Pietro Facchetti, a partir de Francesco Salviati",
+          "date": "Despues de 1554",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de Atocha",
+          "artist": "Juan Carreño de Miranda",
+          "date": "h. 1680",
+          "owner": "Museo Nacional del Prado, en depósito en Museo de Historia de Madrid",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Inmaculada Concepción",
+          "artist": "Gregorio Fernández",
+          "date": "h. 1630",
+          "owner": "Monforte de Lemos (Lugo), monasterio de Santa Clara",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Santo Cristo de Burgos",
+          "artist": "Mateo Cerezo el Viejo",
+          "date": "1626-75",
+          "owner": "Valladolid, Museo Nacional de Escultura, en depósito en Museo de Burgos",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo atado a la columna",
+          "artist": "Gregorio Fernández",
+          "date": "h. 1619",
+          "owner": "Patrimonio Nacional, Colecciones Reales. Madrid, Real Monasterio de la Encarnación",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San José con el Niño",
+          "artist": "Alonso Cano (escultor y policromador) y Pedro de Mena y Medrano (¿escultor?)",
+          "date": "1653-57",
+          "owner": "Granada, Museo de Bellas Artes",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San José con el Niño",
+          "artist": "Alonso Cano",
+          "date": "h. 1645",
+          "owner": "Colección Masaveu",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San José con el Niño",
+          "artist": "Manuel Salvador Carmona, a partir de Alonso Cano",
+          "date": "1763",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San José con el Niño",
+          "artist": "Manuel Salvador Carmona, a partir de Alonso Cano",
+          "date": "1763",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San José con el Niño",
+          "artist": "José de Ribera",
+          "date": "1630-35",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Verdadero retrato de Jesús Nazareno del hospital de México",
+          "artist": "Atribuido a Nicolás Guzmán",
+          "date": "Último tercio del siglo XVII",
+          "owner": "Madrid, Carteia Fine Arts",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen adorada y policromada por ángeles",
+          "artist": "Anónimo italiano",
+          "date": "h. 1600",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de los Desamparados de Valencia",
+          "artist": "Anónimo español",
+          "date": "1650-1700",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de los Reyes de la catedral de Sevilla",
+          "artist": "Hendrik Causé",
+          "date": "1680-1700",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Virgen Dolorosa",
+          "artist": "Taller germánico",
+          "date": "h. 1500-10",
+          "owner": "Museo Nacional del Prado, en depósito en Madrid, Universidad Complutense",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Lucas Evangelista",
+          "artist": "Damián Forment (escultor) y Andrés de Melgar (policromador)",
+          "date": "1537-41",
+          "owner": "Catedral de Santo Domingo de la Calzada (La Rioja), retablo mayor",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Buen y mal ladrón",
+          "artist": "Alonso Berruguete",
+          "date": "Segundo tercio del siglo XVI",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Juan Bautista y el banquero Diego de la Haya",
+          "artist": "Alonso Berruguete",
+          "date": "1537",
+          "owner": "Valladolid, iglesia parroquial de Santiago Apóstol, retablo de la Epifanía",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Juan Bautista",
+          "artist": "Juan de Juni (escultor) y Juan Tomás Celma (policromador)",
+          "date": "1551-70",
+          "owner": "Valladolid, Museo Nacional de Escultura",
+          "prado_catalogue": null
+        },
+        {
+          "title": "María Magdalena",
+          "artist": "Juan de Juni (escultor) y Juan Tomás Celma (policromador)",
+          "date": "1551-70",
+          "owner": "Valladolid, Museo Nacional de Escultura",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Santo Tomás",
+          "artist": "Gaspar Becerra (escultor); Gaspar de Hoyos y Gaspar de Palencia (policromadores)",
+          "date": "1558-62 (talla) y 1570-79 (policromía)",
+          "owner": "Catedral de Astorga (León), retablo mayor",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Judas Tadeo (?)",
+          "artist": "Gaspar Becerra (escultor), Gaspar de Hoyos y Gaspar de Palencia (h. 1531- 1590) (policromadores)",
+          "date": "1558-62 (talla) y 1570-75 (policromía)",
+          "owner": "Catedral de Astorga (León), retablo mayor",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Sagrada Familia",
+          "artist": "Gregorio Fernández (escultor) y Diego Valentín Díaz (¿policromador?)",
+          "date": "h. 1615",
+          "owner": "San Bernardo, Valbuena de Duero (Valladolid), parroquia Asunción de Nuestra Señora",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Santo Domingo de Guzmán",
+          "artist": "Juan Martínez Montañés (escultor) y Francisco Pacheco (policromador)",
+          "date": "1605-9",
+          "owner": "Sevilla, Museo de Bellas Artes",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo de las Penas",
+          "artist": "Hermanos García",
+          "date": "Primer tercio del siglo XVII",
+          "owner": "Granada, Archidiócesis de Granada, iglesia de los Santos Justo y Pastor",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de Belén",
+          "artist": "Pedro de Mena",
+          "date": "h. 1675",
+          "owner": "Madrid, colección Granados",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La transverberación de santa Teresa",
+          "artist": "Giacomo Colombo",
+          "date": "1726",
+          "owner": "Madrid, convento de las Trinitarias Descalzas",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Calvario",
+          "artist": "Taller guatemalteco",
+          "date": "Segundo tercio del siglo XVIII",
+          "owner": "Berlanga de Duero (Soria), Obispado de Osma-Soria, colegiata de Santa María del Mercado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Los primeros pasos de Jesús",
+          "artist": "Luisa Roldán, La Roldana",
+          "date": "h. 1692-1704",
+          "owner": "Museo de Guadalajara",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen Dolorosa",
+          "artist": "Cristóbal Ramos",
+          "date": "1751-1800",
+          "owner": "Valladolid, Museo Nacional de Escultura",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Juan Bautista",
+          "artist": "Juan de Mesa",
+          "date": "1623-27",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo crucificado",
+          "artist": "Juan Sánchez Cotán",
+          "date": "1603-5",
+          "owner": "Granada, Museo de Bellas Artes",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Ceres",
+          "artist": "Taller romano",
+          "date": "90-110 d. C",
+          "owner": "Florencia, Galleria degli Uffizi",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Orfeo y Eurídice",
+          "artist": "Pedro Pablo Rubens y taller",
+          "date": "1636-38",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de la Soledad",
+          "artist": "Atribuido a Sebastián Herrera Barnuevo",
+          "date": "h. 1665",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de la Soledad en su retablo",
+          "artist": "Matías de Irala",
+          "date": "1726",
+          "owner": "Madrid, Biblioteca Nacional de España",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Nuestra Señora de la Soledad en sus andas",
+          "artist": "Matías de Irala",
+          "date": "1753 (?)",
+          "owner": "Madrid, Biblioteca Nacional de España",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo del Consuelo del cementerio de la parroquial de San Sebastián de Madrid",
+          "artist": "Matías de Irala",
+          "date": "1729",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen del Mayor Dolor",
+          "artist": "Nicolás Carrasco",
+          "date": "1743",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de la Soledad",
+          "artist": "Alonso Cano",
+          "date": "1650",
+          "owner": "Catedral Metropolitana de Granada",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de la Soledad",
+          "artist": "Luis Salvador Carmona",
+          "date": "1745-50",
+          "owner": "Real Sitio de San Ildefonso (Segovia), Hermandad de la Real Esclavitud del Santísimo Cristo del Perdón y de la Virgen de la Soledad, iglesia de Nuestra Señora del Rosario",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen de la Soledad y el alma cristiana",
+          "artist": "Anónimo castellano",
+          "date": "1704",
+          "owner": "Zamora, Madres Clarisas, convento del Corpus Christi",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Extraña devoción!, Desastre 66",
+          "artist": "Francisco de Goya",
+          "date": "1814-15",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Esta no lo es menos, Desastre 67",
+          "artist": "Francisco de Goya",
+          "date": "1814-15",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Procesión de disciplinantes",
+          "artist": "Francisco de Goya",
+          "date": "1808-12",
+          "owner": "Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Estandarte procesional con escena de la Natividad",
+          "artist": "Neri di Bicci",
+          "date": "1452-92",
+          "owner": "Barcelona, Museu Nacional d’Art de Catalunya. Legado de Francesc Cambó, 1949",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo de la tabla",
+          "artist": "Taller español",
+          "date": "h. 1550 (Cristo) y h. 1680-1700 (cruz)",
+          "owner": "Montilla (Córdoba), Diócesis de Córdoba, parroquia de Santiago Apóstol",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Proyecto para el paso procesional de la Flagelación de Cristo",
+          "artist": "Alejandro Carnicero",
+          "date": "1716-30",
+          "owner": "Madrid, Biblioteca Nacional de España",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Proyecto para el paso procesional de la Oración en el huerto",
+          "artist": "Anónimo español",
+          "date": "Siglo XVIII",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Sed tengo",
+          "artist": "Gregorio Fernández",
+          "date": "1612-16",
+          "owner": "Valladolid, Museo Nacional de Escultura",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Escena de la vida de las santas Justa y Rufina",
+          "artist": "Taller romanista",
+          "date": "h. 1600",
+          "owner": "Madrid, colección particular",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Fernando",
+          "artist": "Pedro Roldán(escultor) y Luisa de Valdés (policromadora)",
+          "date": "h. 1671",
+          "owner": "Catedral de Sevilla",
+          "prado_catalogue": null
+        },
+        {
+          "title": "San Juan Evangelista",
+          "artist": "Francisco Salzillo",
+          "date": "1756",
+          "owner": "Murcia, Real y Muy Ilustre Cofradía de Nuestro Padre Jesús Nazareno",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Proyecto de retablo para una Virgen",
+          "artist": "Gabriel Navarro",
+          "date": "1780-1800",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Proyecto de retablo para una Virgen",
+          "artist": "Anónimo",
+          "date": "Siglo XVIII",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Proyecto de retablo para la Virgen de la Merced (?)",
+          "artist": "Anónimo español",
+          "date": "Siglo XVIII",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo yacente",
+          "artist": "Atribuido a Diego de Urbina a partir de Gaspar Becerra",
+          "date": "1569",
+          "owner": "Museo Nacional del Prado, en depósito en Segovia, monasterio de Santa María de El Parral",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo yacente",
+          "artist": "Gregorio Fernández (escultor), Diego de la Peña y Jerónimo de Calabria (policromadores)",
+          "date": "1625-30",
+          "owner": "Museo Nacional del Prado, en depósito en Valladolid, Museo Nacional de Escultura",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Santa Rosa de Lima",
+          "artist": "Claudio Coello",
+          "date": "1683",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Santo Domingo de Guzmán",
+          "artist": "Claudio Coello",
+          "date": "h. 1685",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen del Carmen impone el escapulario a san Simón Stock",
+          "artist": "Gabriel Antonio Corvoysier, a partir de Juan Sánchez Barba",
+          "date": "1697",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "La Virgen con el Niño y donantes",
+          "artist": "Pedro Anastasio Bocanegra",
+          "date": "1650-1700",
+          "owner": "Bilbao, Museo de Bellas Artes. Donación de doña Blanca, doña Begoña y doña Aránzazu Alzola de la Sota, 2002",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo de Ocaña",
+          "artist": "Luca Giordano",
+          "date": "h. 1695",
+          "owner": "Patrimonio Nacional, Colecciones Reales. San Lorenzo de El Escorial (Madrid), Real Monasterio",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo crucificado",
+          "artist": "Juan Carreño de Miranda",
+          "date": "1660-70",
+          "owner": "Museo Nacional del Prado",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo de la Victoria",
+          "artist": "Sebastián de Herrera Barnuevo",
+          "date": "h. 1650",
+          "owner": "Alba de Tormes (Salamanca), Museo Carmus “Santa Teresa de Jesús en Alba de Tormes”. Monasterio de la Anunciación de Nuestra Señora del Carmen, sepulcro de santa Teresa de Jesús",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo del Perdón",
+          "artist": "Luis Salvador Carmona",
+          "date": "1756",
+          "owner": "Nava del Rey (Valladolid), Clarisas Capuchinas",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Cristo del Perdón con Dios Padre y el Espíritu Santo",
+          "artist": "Francisco Camilo",
+          "date": "h. 1650",
+          "owner": "Madrid, colección Granados",
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in the Prado general ticket (15 EUR general / 7.50 EUR reduced in 2024; free last two opening hours for general public); individual visits with timed entry slot (pase horario); groups by reservation. Source: Prado press dossier. Free entry at 'El Prado de noche' on 7 Dec 2024 (20:30-23:30).",
+      "sources": [
+        "https://calcular-seguro.axa.es/documents/d/axa/np-expo_darse-la-mano_fundacionaxa",
+        "https://www.moncloa.com/2023/12/26/arte-social-visibilizar-mujeres-2355793/",
+        "https://www.elespanol.com/madrid/ocio/20241206/museo-prado-abre-sabado-noche-gratis-poder-visitar-exposiciones-temporales/906659499_0.html",
+        "https://www.timeout.es/madrid/es/noticias/la-nueva-exposicion-del-siglo-de-oro-en-el-museo-del-prado-muestra-por-primera-vez-varias-esculturas-al-publico-111924",
+        "https://www.museodelprado.es/en/resource/hand-in-hand/133f7c0d-51b3-9517-efca-69d9a9d43598"
+      ],
+      "notes": "Works list parsed from the 95-number checklist in the Prado/Fundación AXA press dossier dated 18 Nov 2024 (catalogue numbers 2-3 and 44-45 are pairs). The dossier text says five new acquisitions are shown, including Joseph of Arimathea and Nicodemus from a late-medieval Castilian Descent, which do not appear in the checklist, so works_list_complete=false (real total probably ~97, 'casi un centenar de esculturas' per the dossier text vs ~100 works in total per catalogue blurb). n_paintings counts oil/tempera/mural items (35); 39 are sculptures; the rest are drawings and prints. n_prado_works=41 counts checklist items owned by the Prado (including Prado works on deposit elsewhere). Press presentation 18 Nov 2024; opened to public 19 Nov 2024 (catalogue publication date 19 Nov). period_start_year -100 reflects 1st-century BC Pompeian frescoes. Prado catalogue numbers not in dossier."
+    },
+    {
+      "id": "sigmar-polke-afinidades-desveladas",
+      "title_es": "Sigmar Polke. Afinidades desveladas",
+      "title_en": "Sigmar Polke. Affinities Revealed",
+      "start_date": "2024-11-26",
+      "end_date": "2025-03-16",
+      "planned_end_date": "2025-03-16",
+      "extended": false,
+      "building": "Jerónimos",
+      "room": "Salas C y D",
+      "format": "medium",
+      "curators": [
+        "Gloria Moure"
+      ],
+      "description": "First solo show in Madrid of the German artist Sigmar Polke (1941-2010), exploring his lifelong dialogue with Goya through around forty paintings, photographs, drawings, objects and films. The starting point was Polke's 1982 encounter with Goya's Las viejas (Time and the Old Women) in Lille, shown in Spain for the first time together with its X-ray.",
+      "themes": [
+        "contemporary art",
+        "dialogue with Goya",
+        "German postwar art",
+        "photography",
+        "technical experimentation"
+      ],
+      "main_artists": [
+        "Sigmar Polke",
+        "Francisco de Goya"
+      ],
+      "schools": [
+        "German",
+        "Spanish"
+      ],
+      "period_start_year": 1810,
+      "period_end_year": 2010,
+      "genres": [
+        "photography",
+        "drawing",
+        "genre scene"
+      ],
+      "n_works_total": 40,
+      "n_paintings": null,
+      "n_prado_works": null,
+      "lenders": [
+        "Palais des Beaux-Arts de Lille"
+      ],
+      "sponsors": [
+        "Fundación Amigos del Museo del Prado",
+        "Ayuntamiento de Madrid (collaboration)"
+      ],
+      "works": [
+        {
+          "title": "Las viejas o El Tiempo",
+          "artist": "Francisco de Goya",
+          "date": "1810-1812",
+          "owner": "Palais des Beaux-Arts, Lille",
+          "prado_catalogue": null
+        },
+        {
+          "title": "Untitled (Goya)",
+          "artist": "Sigmar Polke",
+          "date": "c. 1984",
+          "owner": null,
+          "prado_catalogue": null
+        },
+        {
+          "title": "This is how you sit correctly (after Goya and Max Ernst)",
+          "artist": "Sigmar Polke",
+          "date": "1982",
+          "owner": null,
+          "prado_catalogue": null
+        }
+      ],
+      "works_list_complete": false,
+      "reported_visitors": null,
+      "visitors_is_final": null,
+      "visitors_as_of": null,
+      "visitors_source": null,
+      "ticketing_notes": "Included in the Prado general ticket (15 EUR general / 7.50 EUR reduced in 2024; free last two opening hours for general public); individual visits with timed entry slot (pase horario); groups by reservation. Source: Prado press dossier. Free entry at 'El Prado de noche' on 7 Dec 2024.",
+      "sources": [
+        "https://guiadelocio.es/madrid/plan/sigmar-polke-afinidades-desveladas-en-el-museo-del-prado/",
+        "https://www.vozpopuli.com/altavoz/cultura/el-prado-sigmar-polke.html",
+        "https://www.davidzwirner.com/news/2024/polke-goya",
+        "https://thediplomatinspain.com/2025/03/13/prosigue-en-el-museo-del-prado-sigmar-polke-afinidades-desveladas",
+        "https://www.museodelprado.es/en/resource/sigmar-polke/f8350fcc-a3f0-d4ba-2bcc-4f5ba0f1ac05"
+      ],
+      "notes": "Size: 'cuarenta piezas' (Vozpópuli) vs 'más de cuarenta piezas de Polke' (Guía del Ocio). Announced in Dec 2023 under the provisional title 'Polke/Goya'. Polke work titles come from a search snippet of the Prado listing. Prado-owned Goya works (prints/drawings) may have been included but none confirmed."
+    }
+  ],
+  "excluded": [
+    "El espejo perdido. Judíos y conversos en la España medieval - opened at the Prado 10 Oct 2023 (closed 14 Jan 2024); its 2024 leg was at MNAC Barcelona (23 Feb-26 May 2024). Belongs to 2023.",
+    "REVERSOS - opened Nov 2023, closed 3 Mar 2024. Belongs to 2023.",
+    "Los marcos del Museo del Prado (itinerary) - running until end of March 2024; opened before 2024.",
+    "El Prado en las calles, Almería (23 Feb-31 Mar 2024, Fundación Iberdrola) - outdoor reproductions.",
+    "Ages of Splendor. A History of Spain in the Museo del Prado (Shanghai, 327,663 visitors) - travelling show abroad.",
+    "XIX. El siglo del retrato (national touring show, 102,551 visitors in 2024) - travelling show.",
+    "El arte que conecta (national touring show, 100,622 visitors in 2024) - travelling show.",
+    "Michel-Ange Houasse, Ofrenda a Baco at Museo Vivanco (15 Apr-12 May 2024) - Prado loan shown elsewhere."
+  ],
+  "yearly_notes": "2024 attendance: 3,457,057 visitors at the Madrid site (record; +6.6% vs 3,241,263 in 2023 per Europa Press/Infobae; El Independiente says ~62,000 more than 2023, and The Objective earlier gave 3,337,550 for 2023, so the 2023 base differs by source). Including shows outside Madrid: 3,987,893 (530,836 off-site). Free-entry visitors 1,459,026 (~45%; EXIT Media says >60% in free slots - conflicting). Daily average 9,580 (provisional as of early Dec 2024); busiest month May (~327,000); busiest day 18 May (14,497). Most-visited exhibitions: the Prado described 'Arte y transformaciones sociales en España (1885-1910)' as 'la exposición más visitada de 2024' (Sept 2024 Europa Press note on virtual tours), but no figure was published in the sources found. EXIT Media (7 Jan 2025) credited 'El espejo perdido', 'Reversos' and 'Arte y transformaciones sociales' as draws, without figures. The Jan 2025 year-end press coverage (Europa Press, Infobae, El Independiente, Time Out, masdearte) gave per-exhibition figures only for touring shows outside Madrid. The Art Newspaper's 2024 museum survey lists the Prado at ~3.46m (top 15); its 2024 exhibition rankings were not retrievable. Context: Veronese (2025) drew 225,026 visitors and was called the most visited show since the 2019 Bicentenary, implying no 2024 show exceeded that.",
+  "search_log": "Searched (WebSearch, ~45 queries) Spanish/English press for the 2024 programme (Moncloa.com, Etheria Magazine Jan 2024 previews), each exhibition's dates/room/size, closing visitor figures, the Jan 2025 attendance release and The Art Newspaper survey. Fetched press dossiers: Fundación AXA 'Darse la mano' PDF (full 95-number checklist parsed), Fundación BBVA 'Arte social' PDF and FBBVA Memoria 2024 (no visitor figure). museodelprado.es was never fetched (only search snippets used). Time Out, todoestaenmadrid, artnet and diario.madrid.es returned 403. The shared WebSearch budget ran out before Prado catalogue numbers (P-numbers) could be looked up for Rubens/Zurbarán/Darse la mano works, and before further checks for any small 2024 displays not found (e.g. other 'obra invitada' slots, Sala 60 shows before November 2024)."
+}

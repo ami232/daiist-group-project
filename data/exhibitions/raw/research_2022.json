@@ -1,0 +1,1736 @@
+{
+ "period": "2022-01-01 to 2022-12-31 (exhibitions opened at the Prado's Madrid site)",
+ "exhibitions": [
+  {
+   "id": "goya-san-bernardino-bocetos-2022",
+   "title_es": "San Bernardino de Siena de Goya. Bocetos de la Fundación Tatiana Pérez de Guzmán el Bueno",
+   "title_en": "Goya, San Bernardino de Siena: Sketches from the Fundación Tatiana Pérez de Guzmán el Bueno",
+   "start_date": "2022-02-15",
+   "end_date": "2023-02-19",
+   "planned_end_date": "2023-02-19",
+   "extended": false,
+   "building": "Villanueva",
+   "room": "Sala 34",
+   "format": "cabinet",
+   "curators": [
+    "Gudrun Maurer"
+   ],
+   "description": "A year-long display of two oil sketches Goya made in 1781-82 for his altarpiece of Saint Bernardino of Siena preaching before Alfonso V of Aragon, painted for San Francisco el Grande in Madrid. Both sketches, lost track of for a century, were restored at the Prado and hung among the museum's own religious works by Goya; the second, more finished sketch was shown publicly for the first time. Photographs of a lost larger sketch and of the final altarpiece, and Goya letters to Martín Zapater rotated in four turns, documented the creative process.",
+   "themes": [
+    "oil sketches",
+    "creative process",
+    "royal commission",
+    "restoration",
+    "Goya"
+   ],
+   "main_artists": [
+    "Francisco de Goya"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1781,
+   "period_end_year": 1782,
+   "genres": [
+    "religious"
+   ],
+   "n_works_total": null,
+   "n_paintings": 2,
+   "n_prado_works": null,
+   "lenders": [
+    "Fundación Tatiana Pérez de Guzmán el Bueno"
+   ],
+   "sponsors": [
+    "Fundación Tatiana Pérez de Guzmán el Bueno"
+   ],
+   "works": [
+    {
+     "title": "La predicación de san Bernardino de Siena ante Alfonso V de Aragón (first sketch)",
+     "artist": "Francisco de Goya",
+     "date": "1781-1782",
+     "owner": "Fundación Tatiana Pérez de Guzmán el Bueno",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La predicación de san Bernardino de Siena ante Alfonso V de Aragón (second, more finished sketch)",
+     "artist": "Francisco de Goya",
+     "date": "1781-1782",
+     "owner": "Fundación Tatiana Pérez de Guzmán el Bueno",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Letters to Martín Zapater (8 of 19 letters shown in four rotations)",
+     "artist": "Francisco de Goya",
+     "date": "1781-1783",
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.museodelprado.es/en/whats-on/exhibition/goya-san-bernardino-de-siena-sketches-from-the/abaadef4-e5c6-d3c9-3e49-3ed34ac0e240 (search snippet only)",
+    "https://fundaciongoyaenaragon.es/eng/obra/predicacion-de-san-bernardino-de-siena-boceto-1/113",
+    "https://www.elindependiente.com/tendencias/cultura/2022/02/16/majas-y-venus-las-mujeres-de-goya-y-tiziano-juntas-en-la-reordenacion-del-museo-del-prado"
+   ],
+   "notes": "Opened alongside the February 2022 rehang of the Goya rooms (Majas next to Titian's Venus). Owner of the Zapater letters not stated in sources consulted. Catalogue by Gudrun Maurer (2022)."
+  },
+  {
+   "id": "annibale-carracci-capilla-herrera-2022",
+   "title_es": "Annibale Carracci. Los frescos de la capilla Herrera",
+   "title_en": "Annibale Carracci: The Frescoes from the Herrera Chapel",
+   "start_date": "2022-03-08",
+   "end_date": "2022-06-12",
+   "planned_end_date": "2022-06-12",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Sala C",
+   "format": "medium",
+   "curators": [
+    "Andrés Úbeda de los Cobos"
+   ],
+   "description": "Reunited for the first time since their removal in the 1830s the surviving fresco fragments from the Herrera chapel in Santiago de los Españoles, Rome, designed by Annibale Carracci and largely executed by Francesco Albani with Badalocchio and Lanfranco. Seven fragments belong to the Prado (newly restored) and nine to the MNAC; they were shown with the oil altarpiece from Rome, preparatory drawings, prints of lost fragments and royal funeral books depicting the church interior. The Madrid installation used six dark-walled rooms leading the visitor from the chapel exterior up to the lantern.",
+   "themes": [
+    "fresco",
+    "restoration",
+    "reunited ensemble",
+    "Roman Baroque",
+    "classicism",
+    "Spain in Rome"
+   ],
+   "main_artists": [
+    "Annibale Carracci",
+    "Francesco Albani",
+    "Sisto Badalocchio",
+    "Giovanni Lanfranco"
+   ],
+   "schools": [
+    "Italian"
+   ],
+   "period_start_year": 1590,
+   "period_end_year": 1864,
+   "genres": [
+    "religious",
+    "drawing"
+   ],
+   "n_works_total": null,
+   "n_paintings": 17,
+   "n_prado_works": 7,
+   "lenders": [
+    "Museu Nacional d'Art de Catalunya (deposit of the Reial Acadèmia Catalana de Belles Arts de Sant Jordi)",
+    "Iglesia Nacional Española de Santiago y Montserrat, Rome",
+    "Royal Collection Trust",
+    "Colección Carmen Thyssen-Bornemisza",
+    "Städel Museum",
+    "Biblioteca Nacional de España"
+   ],
+   "sponsors": [
+    "Fundación Amigos del Museo del Prado",
+    "Ayuntamiento de Madrid (collaboration)"
+   ],
+   "works": [
+    {
+     "title": "San Francisco",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000076"
+    },
+    {
+     "title": "Santiago el Mayor",
+     "artist": "Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000077"
+    },
+    {
+     "title": "San Lorenzo",
+     "artist": "Annibale Carracci",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000078"
+    },
+    {
+     "title": "San Diego de Alcalá recibe limosna",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002798"
+    },
+    {
+     "title": "San Diego de Alcalá recibe el hábito franciscano",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002908"
+    },
+    {
+     "title": "La refacción milagrosa",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002909"
+    },
+    {
+     "title": "San Diego salva al muchacho dormido en el horno",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002910"
+    },
+    {
+     "title": "Asunción de la Virgen",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Los Apóstoles alrededor del sepulcro vacío de la Virgen",
+     "artist": "Annibale Carracci and Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Curación de un joven ciego",
+     "artist": "Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Milagro de las rosas",
+     "artist": "Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Pedro",
+     "artist": "Francesco Albani or Giovanni Lanfranco",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Pablo",
+     "artist": "Francesco Albani or Giovanni Lanfranco",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Predicación de san Diego",
+     "artist": "Sisto Badalocchio",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Aparición de san Diego en su sepulcro",
+     "artist": "Giovanni Lanfranco",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Padre Eterno",
+     "artist": "Francesco Albani",
+     "date": "1604-1605",
+     "owner": "Museu Nacional d'Art de Catalunya",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Diego de Alcalá intercede por Diego Enríquez de Herrera",
+     "artist": "Annibale Carracci with artists of his circle",
+     "date": "c. 1606",
+     "owner": "Iglesia Nacional Española de Santiago y Montserrat, Rome",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Plaza Navona",
+     "artist": "Gaspar van Wittel",
+     "date": "1699",
+     "owner": "Colección Carmen Thyssen-Bornemisza (on deposit at Museo Nacional Thyssen-Bornemisza)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Studies for the Herrera chapel (several drawings)",
+     "artist": "Annibale Carracci and workshop",
+     "date": "c. 1590-1605",
+     "owner": "Royal Collection Trust",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Diego de Alcalá recibe el hábito franciscano (drawing)",
+     "artist": "Annibale Carracci",
+     "date": "c. 1604-1605",
+     "owner": "Städel Museum",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Jerónimo (etching after the lost fresco)",
+     "artist": "Simon Guillain",
+     "date": "1646",
+     "owner": "Biblioteca Nacional de España",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Royal funeral books (exequias) printed in Rome, 1725-1789",
+     "artist": "various",
+     "date": "1725-1789",
+     "owner": "Biblioteca Nacional de España",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 65690,
+   "visitors_is_final": true,
+   "visitors_as_of": "2022-06-12",
+   "visitors_source": "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.metalocus.es/es/noticias/el-museo-nacional-del-prado-presenta-annibale-carracci-los-frescos-de-la-capilla-herrera",
+    "https://www.museunacional.cat/sites/default/files/dossier_de_prensa_carracci_0.pdf",
+    "https://boe.es/boe/dias/2022/06/16/pdfs/BOE-A-2022-10028.pdf",
+    "https://www.artribune.com/?p=766652"
+   ],
+   "notes": "Travelled to MNAC Barcelona (8 Jul-9 Oct 2022) and Palazzo Barberini, Rome (17 Nov 2022-5 Feb 2023; Memoria loans appendix says 16 Nov). Non-Prado works and lenders taken from the MNAC-venue checklist (37 items); drawings rotated between venues, so the exact Madrid checklist and total count were not found. Prado catalogue numbers for the 7 frescoes from the Memoria 2022 loans appendix. Period end 1864 reflects a periodical (El arte en España) in the MNAC checklist; the frescoes date 1604-1605."
+  },
+  {
+   "id": "pradilla-esplendor-ocaso-2022",
+   "title_es": "Francisco Pradilla (1848-1921), esplendor y ocaso de la pintura de historia en España",
+   "title_en": "Francisco Pradilla (1848-1921): The Splendour and Decline of History Painting in Spain",
+   "start_date": "2022-03-21",
+   "end_date": "2022-10-23",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Sala 60",
+   "format": "collection_display",
+   "curators": [
+    "Javier Barón"
+   ],
+   "description": "A small display drawn entirely from the Prado's holdings, marking the centenary of the death of Francisco Pradilla, the most acclaimed Spanish history painter of the late nineteenth century. It traced his history painting from an early copy and the first idea for Juana la Loca to late anecdotal scenes of Juana in Tordesillas and a royal baptism procession, adding a watercolour, a reproductive print and a late self-portrait; several works were restored for the occasion. The large Juana la Loca remained in its usual place in room 75 as a complement.",
+   "themes": [
+    "history painting",
+    "centenary",
+    "19th century",
+    "Juana la Loca",
+    "restoration"
+   ],
+   "main_artists": [
+    "Francisco Pradilla"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1871,
+   "period_end_year": 1918,
+   "genres": [
+    "history",
+    "portrait",
+    "drawing"
+   ],
+   "n_works_total": 8,
+   "n_paintings": null,
+   "n_prado_works": 8,
+   "lenders": [],
+   "sponsors": [
+    "Ramón y Cajal Abogados"
+   ],
+   "works": [
+    {
+     "title": "El cadáver de Beatrice Cenci (copy after Lorenzo Vallés)",
+     "artist": "Francisco Pradilla",
+     "date": "1871",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008314"
+    },
+    {
+     "title": "La reina doña Juana la Loca en los adarves del castillo de la Mota",
+     "artist": "Francisco Pradilla",
+     "date": "1876",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007797"
+    },
+    {
+     "title": "Doña Juana la Loca (reproductive engraving)",
+     "artist": "Bartolomé Maura after Francisco Pradilla",
+     "date": "1881",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Caballo árabe del conde Bobrinski",
+     "artist": "Francisco Pradilla",
+     "date": "1880",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P005683"
+    },
+    {
+     "title": "La reina doña Juana la Loca, recluida en Tordesillas, con su hija, la infanta doña Catalina (version 1906)",
+     "artist": "Francisco Pradilla",
+     "date": "1906",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007493"
+    },
+    {
+     "title": "La reina doña Juana la Loca, recluida en Tordesillas, con su hija, la infanta doña Catalina (version 1907)",
+     "artist": "Francisco Pradilla",
+     "date": "1907",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007600"
+    },
+    {
+     "title": "Cortejo del bautizo del príncipe don Juan, hijo de los Reyes Católicos, por las calles de Sevilla",
+     "artist": "Francisco Pradilla",
+     "date": "1910",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007601"
+    },
+    {
+     "title": "El dux Marino Faliero (watercolour)",
+     "artist": "Francisco Pradilla",
+     "date": "1883",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato",
+     "artist": "Francisco Pradilla",
+     "date": "1918",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004586"
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.museodelprado.es/en/whats-on/exhibition/francisco-pradilla-1848-1921-the-splendour-and/f0192505-a29d-0faa-45d5-5e7a405e839a (search snippet only)",
+    "https://arthive.com/exhibitions/6340 (search snippet only)",
+    "https://19thc-artworldwide.org/spring24/ginger-reviews-francisco-pradilla-1848-1921-mas-que-un-pintor-de-historia (search snippet only)"
+   ],
+   "notes": "Part of the programme 'Presentación de colecciones del siglo XIX' in room 60. Memoria ficha and Prado web: 21 Mar-23 Oct 2022; Memoria narrative says it opened 22 Mar and stayed 'until November'. Memoria says eight works but its ficha mentions nine items (including print G2724 and drawing D06383); it also gives P7797 both for the Juana la Loca sketch (shown in room 75) and for the Castillo de la Mota first idea, so that number is uncertain. Not to be confused with the larger Pradilla centenary show at the Museo de Historia de Madrid (14 Dec 2022-14 May 2023)."
+  },
+  {
+   "id": "esencia-de-un-cuadro-olfativa-2022",
+   "title_es": "La esencia de un cuadro. Una exposición olfativa",
+   "title_en": "The Essence of a Painting: An Olfactory Exhibition",
+   "start_date": "2022-04-04",
+   "end_date": "2022-07-17",
+   "planned_end_date": "2022-07-03",
+   "extended": true,
+   "building": "Villanueva",
+   "room": "Sala 83",
+   "format": "single_work",
+   "curators": [
+    "Alejandro Vergara",
+    "Gregorio Sola"
+   ],
+   "description": "An installation built around Jan Brueghel the Elder and Rubens's The Sense of Smell, in which visitors could smell ten fragrances created by a Puig perfumer for flowers and objects depicted in the picture, released by AirParfum diffusers with Samsung touch screens. The painting was singled out on a black panel while the other four Senses of the series hung on another wall of the room, with texts on the botanical and perfume culture of the Brussels court of Isabel Clara Eugenia and Albert.",
+   "themes": [
+    "senses",
+    "perfume",
+    "technology",
+    "multisensory",
+    "Flemish Baroque"
+   ],
+   "main_artists": [
+    "Jan Brueghel the Elder",
+    "Peter Paul Rubens"
+   ],
+   "schools": [
+    "Flemish"
+   ],
+   "period_start_year": 1617,
+   "period_end_year": 1618,
+   "genres": [
+    "mythology",
+    "still life"
+   ],
+   "n_works_total": 5,
+   "n_paintings": 5,
+   "n_prado_works": 5,
+   "lenders": [],
+   "sponsors": [
+    "Samsung (technology sponsor)",
+    "Puig",
+    "Fundación Academia del Perfume"
+   ],
+   "works": [
+    {
+     "title": "El Olfato",
+     "artist": "Jan Brueghel the Elder and Peter Paul Rubens",
+     "date": "1617-1618",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001396"
+    },
+    {
+     "title": "Los cinco sentidos: companion panel",
+     "artist": "Jan Brueghel the Elder (and Rubens)",
+     "date": "1617-1618",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001394"
+    },
+    {
+     "title": "Los cinco sentidos: companion panel",
+     "artist": "Jan Brueghel the Elder",
+     "date": "1617-1618",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001395"
+    },
+    {
+     "title": "Los cinco sentidos: companion panel",
+     "artist": "Jan Brueghel the Elder",
+     "date": "1617-1618",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001397"
+    },
+    {
+     "title": "Los cinco sentidos: companion panel",
+     "artist": "Jan Brueghel the Elder",
+     "date": "1617-1618",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001398"
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported). A resolution of 25 Apr 2022 gave free museum access to holders of invitations issued for this exhibition (Memoria 2022).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://news.samsung.com/es/el-museo-nacional-del-prado-propone-por-primera-vez-una-relacion-olfativa-con-la-pintura",
+    "https://www.elindependiente.com/tendencias/2022/04/10/oler-la-esencia-de-un-cuadro-una-exposicion-inedita-en-el-prado-para-recordar-la-obra-de-brueghel-y-rubens/",
+    "https://graziamagazine.com/es/articles/la-esencia-de-un-cuadro-la-primera-exposicion-del-museo-del-prado-que-propone-una-relacion-olfativa-con-la-pintura/"
+   ],
+   "notes": "Press at opening gave 4 Apr-3 Jul 2022; Memoria 2022 gives 4 Apr-17 Jul, so an extension is likely (extended=True inferred from that difference). The Memoria lists the four companion panels only by number (P1394, P1395, P1397, P1398) without saying which sense each is."
+  },
+  {
+   "id": "paret-2022",
+   "title_es": "Paret",
+   "title_en": "Paret",
+   "start_date": "2022-05-24",
+   "end_date": "2022-08-21",
+   "planned_end_date": "2022-08-21",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Salas A y B",
+   "format": "major",
+   "curators": [
+    "Gudrun Maurer"
+   ],
+   "description": "The Prado's first monographic exhibition on Luis Paret y Alcázar (1746-1799), the refined and inventive contemporary of Goya whose court career was cut short by exile to Puerto Rico and continued in Bilbao. Nine chronological sections brought together most of his known paintings and an outstanding group of drawings: early Madrid genre scenes, bird drawings for the Infante don Luis, intimate portraits and all four self-portraits, Bilbao religious works, erotic and classical subjects, views of Cantabrian ports, the Viana chapel canvases and late allegories and the Oath of Allegiance of Ferdinand VII. Several works were restored for the show.",
+   "themes": [
+    "monographic",
+    "18th century",
+    "court life",
+    "genre painting",
+    "drawings",
+    "rediscovery",
+    "landscape views",
+    "restoration"
+   ],
+   "main_artists": [
+    "Luis Paret y Alcázar",
+    "Francisco de Goya"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1766,
+   "period_end_year": 1799,
+   "genres": [
+    "genre scene",
+    "portrait",
+    "religious",
+    "landscape",
+    "mythology",
+    "drawing"
+   ],
+   "n_works_total": 82,
+   "n_paintings": null,
+   "n_prado_works": 29,
+   "lenders": [
+    "Real Academia de Bellas Artes de San Fernando",
+    "Museo Lázaro Galdiano",
+    "Musée Goya, Castres",
+    "Museo Nacional de Bellas Artes de La Habana",
+    "Patrimonio Nacional",
+    "Colección Abelló",
+    "Biblioteca Nacional de España",
+    "Musée du Louvre",
+    "Museo de Bellas Artes de Bilbao",
+    "Museo Diocesano de Arte Sacro, Bilbao",
+    "Museo de San Juan, Puerto Rico",
+    "Parroquia de Santa María, Viana (Navarra)",
+    "private collections"
+   ],
+   "sponsors": [
+    "Fundación AXA"
+   ],
+   "works": [
+    {
+     "title": "Baile en máscara",
+     "artist": "Luis Paret y Alcázar",
+     "date": "c. 1767",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La tienda de Geniani",
+     "artist": "Luis Paret y Alcázar",
+     "date": "1772",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Puerta del Sol",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional de Bellas Artes de La Habana",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Carlos III comiendo ante su corte",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002422"
+    },
+    {
+     "title": "Una cebra (drawing)",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Autorretrato en el estudio",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007701"
+    },
+    {
+     "title": "Autorretrato vestido de azul",
+     "artist": "Luis Paret y Alcázar",
+     "date": "c. 1780",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "María de las Nieves Micaela Fourdinier, esposa del pintor",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P003250"
+    },
+    {
+     "title": "Las hijas de Paret",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "private collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La circunspección de Diógenes",
+     "artist": "Luis Paret y Alcázar",
+     "date": "1780",
+     "owner": "Real Academia de Bellas Artes de San Fernando",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Triunfo del Amor sobre la Guerra",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo de Bellas Artes de Bilbao",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Escena de la alta sociedad",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "private collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Escena de la baja vida",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "private collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Joven dormida en una hamaca",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008114"
+    },
+    {
+     "title": "Escena de tocador",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P002991"
+    },
+    {
+     "title": "Vista de Bermeo",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo de Bellas Artes de Bilbao",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Vista de Bermeo (pietre dure copy)",
+     "artist": "after Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La aparición del ángel a Zacarías",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Parroquia de Santa María, Viana (Navarra)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Visitación de la Virgen a santa Isabel",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Parroquia de Santa María, Viana (Navarra)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegoría de Galicia (Cinco Gremios Mayores series)",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008278"
+    },
+    {
+     "title": "La jura de Fernando VII como príncipe de Asturias",
+     "artist": "Luis Paret y Alcázar",
+     "date": "1791",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Preparatory drawing for La jura de Fernando VII",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": "Musée du Louvre",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El Jardín Botánico desde el Paseo del Prado (unfinished)",
+     "artist": "Luis Paret y Alcázar",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Painting on the theme of Hannibal (Goya's competition work from Italy)",
+     "artist": "Francisco de Goya",
+     "date": "1771",
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 51124,
+   "visitors_is_final": true,
+   "visitors_as_of": "2022-08-21",
+   "visitors_source": "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://enfilade18thc.com/2022/05/29/",
+    "https://vivirediciones.es/?p=121601",
+    "https://www.artribune.com/?p=812646",
+    "https://ceskegalerie.cz/en/vystavy/4215/paret (search snippet only)"
+   ],
+   "notes": "Memoria 2022: 79 works by Paret plus two copies of his works and one Goya (82 total), 29 from the Prado; press reports spoke of about 80 works. EFE/vivirediciones gave 25 May as opening; the Prado and Memoria give 24 May (press inauguration 23 May). The pietre dure Vista de Bermeo is Prado O0506 (decorative arts number, not a P number) and the zebra drawing is D05534. Catalogue edited by Gudrun Maurer (288 pp.). Carlos III comiendo ante su corte (P2422), Autorretrato en el estudio (P7701) and Escena de tocador (P2991) come from the Memoria list of Paret works restored in 2022 (the Memoria says Prado Paret works were restored for the show); their presence in the show is inferred, not confirmed."
+  },
+  {
+   "id": "parreno-quinta-del-sordo-2022",
+   "title_es": "La Quinta del Sordo. Philippe Parreno",
+   "title_en": "La Quinta del Sordo. Philippe Parreno",
+   "start_date": "2022-06-03",
+   "end_date": "2022-09-04",
+   "planned_end_date": "2022-09-04",
+   "extended": false,
+   "building": "Villanueva",
+   "room": "Sala 64-65",
+   "format": "other",
+   "curators": [
+    "Isabela Mora",
+    "Sam Keller",
+    "Andrés Úbeda"
+   ],
+   "description": "A 40-minute film by the contemporary artist Philippe Parreno that evokes Goya's vanished country house outside Madrid and the Black Paintings that covered its walls, made with ultra-high-speed cameras and a 3D acoustic reconstruction of the house. The room that normally holds Goya's Second and Third of May was turned into an intimate cinema near the Black Paintings, with timed screenings introduced by a musician and synchronised lighting effects.",
+   "themes": [
+    "contemporary art",
+    "film",
+    "Goya",
+    "Black Paintings",
+    "immersive installation"
+   ],
+   "main_artists": [
+    "Philippe Parreno"
+   ],
+   "schools": [
+    "French"
+   ],
+   "period_start_year": 2021,
+   "period_end_year": 2021,
+   "genres": [
+    "film"
+   ],
+   "n_works_total": 1,
+   "n_paintings": 0,
+   "n_prado_works": 0,
+   "lenders": [
+    "Fondation Beyeler (co-organiser)"
+   ],
+   "sponsors": [
+    "Acciona Cultura (production)"
+   ],
+   "works": [
+    {
+     "title": "La Quinta del Sordo (film, c. 40 min)",
+     "artist": "Philippe Parreno",
+     "date": "2021",
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Screenings several times a day (Mon-Sat 10:30, 12:30, 14:15, 16:45, 18:30; Sun/holidays 10:30, 12:30, 14:30, 17:00) per Memoria 2022; access with museum admission per sources found.",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://vivirediciones.es/?p=148294",
+    "https://www.artribune.com/?p=805714",
+    "https://estherschipper.com/exhibitions/1073-la-quinta-del-sordo-philippe-parreno/introduction (search snippet only)"
+   ],
+   "notes": "During the screenings El 2 de mayo de 1808 (P000748) and El 3 de mayo de 1808 (P000749) were moved to room 75 to hang with Velázquez's Las lanzas (P001172). Esther Schipper gallery gave 3 Jun-3 Sep; Airmail listed 21 Jul-4 Sep; Memoria and Prado give 3 Jun-4 Sep. Film date 2021 per Pinault Collection/Haus der Kunst listings (search snippets)."
+  },
+  {
+   "id": "reflejos-del-cosmos-itinerario-2022",
+   "title_es": "Reflejos del cosmos en el Museo del Prado (itinerario)",
+   "title_en": "Reflections of the Cosmos in the Museo del Prado (itinerary)",
+   "start_date": "2022-07-11",
+   "end_date": "2022-10-16",
+   "planned_end_date": "2022-10-16",
+   "extended": false,
+   "building": "Villanueva",
+   "room": "Salas 10A, 17, 20, 23, 29, 37, 51A, 55A, 56A, 56B, 78, 79 y 83",
+   "format": "collection_display",
+   "curators": [
+    "Montserrat Villar"
+   ],
+   "description": "A themed route through about twenty works on permanent display, conceived by a CSIC astrophysicist, showing how changing scientific views of the sky (the flat-Earth myth, gods identified with stars and constellations, the imperfect Moon revealed by the telescope) left traces in painting. It was supported by a booklet and audio guide in Spanish and English and later published as a volume of the Prado's Itinerarios series.",
+   "themes": [
+    "astronomy",
+    "science and art",
+    "itinerary",
+    "permanent collection"
+   ],
+   "main_artists": [
+    "Joachim Patinir",
+    "Peter Paul Rubens",
+    "Bartolomé Esteban Murillo",
+    "Francisco de Zurbarán",
+    "Giovanni Battista Tiepolo",
+    "Jan Brueghel the Elder",
+    "Giovanni dal Ponte"
+   ],
+   "schools": [
+    "Spanish",
+    "Flemish",
+    "Italian"
+   ],
+   "period_start_year": null,
+   "period_end_year": null,
+   "genres": [
+    "religious",
+    "mythology",
+    "allegory"
+   ],
+   "n_works_total": 20,
+   "n_paintings": null,
+   "n_prado_works": 20,
+   "lenders": [],
+   "sponsors": [
+    "American Friends of the Prado Museum",
+    "The Arthur and Holly Magill Foundation"
+   ],
+   "works": [
+    {
+     "title": "Saturno devorando a un hijo",
+     "artist": "Peter Paul Rubens",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Inmaculada Concepción",
+     "artist": "Giovanni Battista Tiepolo",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Vista (Los cinco sentidos)",
+     "artist": "Jan Brueghel the Elder (and Rubens)",
+     "date": "1617",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Las siete artes liberales",
+     "artist": "Giovanni dal Ponte",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.csic.es/sites/default/files/d7/noticias/12julio2022cosmosprado.pdf (search snippet only)",
+    "https://www.artribune.com/?p=812646",
+    "https://www.timeout.es/madrid/es/noticias/el-prado-invita-a-descubrir-el-cosmos-en-sus-obras-071122 (title only)"
+   ],
+   "notes": "Itinerary through the permanent collection, not a separate show. CSIC and Memoria give 20 works; the later Prado publication speaks of 21. Artribune attributes the Inmaculada to 'Rubens or Tiepolo' ambiguously; Tiepolo per its description of the Moon detail."
+  },
+  {
+   "id": "reni-hipomenes-atalanta-restaurado-2022",
+   "title_es": "Presentación de Hipómenes y Atalanta, restaurado",
+   "title_en": "Hippomenes and Atalanta by Guido Reni, after restoration",
+   "start_date": "2022-09-29",
+   "end_date": "2022-11-10",
+   "planned_end_date": null,
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Galería Central (special wall at the start of sala 28)",
+   "format": "single_work",
+   "curators": [
+    "Almudena Sánchez (restorer)"
+   ],
+   "description": "Guido Reni's Hippomenes and Atalanta, one of the Prado's most iconic Italian pictures, was shown on a specially built aubergine-coloured wall in the Central Gallery after a nine-month restoration that removed yellowed varnish and revealed two later strips, now hidden by a new frame. It hung there for six weeks before travelling to the Städel Museum's Guido Reni exhibition in Frankfurt (which later came to Madrid in 2023).",
+   "themes": [
+    "restoration",
+    "framing",
+    "mythology",
+    "Italian Baroque"
+   ],
+   "main_artists": [
+    "Guido Reni"
+   ],
+   "schools": [
+    "Italian"
+   ],
+   "period_start_year": 1618,
+   "period_end_year": 1619,
+   "genres": [
+    "mythology"
+   ],
+   "n_works_total": 1,
+   "n_paintings": 1,
+   "n_prado_works": 1,
+   "lenders": [],
+   "sponsors": [
+    "Fundación Iberdrola España",
+    "American Friends of the Prado Museum / Fundación American Express (new frame, Enmarcando el Prado)"
+   ],
+   "works": [
+    {
+     "title": "Hipómenes y Atalanta",
+     "artist": "Guido Reni",
+     "date": "1618-1619",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P003090"
+    }
+   ],
+   "works_list_complete": true,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.que.es/2022/09/28/museo-prado-restaura-luminosidad-hipomenes-atalanta-es-obras-mas-importante-museo/",
+    "https://fundacioniberdrolaespana.org/en/press-room/after-its-recent-restoration-the-museo-nacional-del-prado-presents-guido-renis-hippomenes-and-atalanta-in-a-unique-setting",
+    "https://www.artribune.com/?p=832374"
+   ],
+   "notes": "Press presentation 28 Sep 2022. Memoria groups it under 'presentaciones singulares en las salas de exposición permanente'."
+  },
+  {
+   "id": "marques-de-santillana-imagenes-y-letras-2022",
+   "title_es": "El marqués de Santillana. Imágenes y letras",
+   "title_en": "The Marquis of Santillana: Words and Images",
+   "start_date": "2022-10-04",
+   "end_date": "2023-01-08",
+   "planned_end_date": "2023-01-08",
+   "extended": false,
+   "building": "Villanueva",
+   "room": "Sala 57",
+   "format": "cabinet",
+   "curators": [
+    "Joan Molina Figueras"
+   ],
+   "description": "Built around Jorge Inglés's Altarpiece of the Joys of the Virgin, commissioned in 1455 by Íñigo López de Mendoza, first Marquis of Santillana, this show presented for the first time together the paintings and illuminated manuscripts he commissioned. It explored his early taste for the new Netherlandish pictorial language, his humanist library of classical texts translated in Italy, and how such patronage served noble prestige; a parallel display on his library was held at the Biblioteca Nacional de España.",
+   "themes": [
+    "patronage",
+    "manuscripts",
+    "humanism",
+    "Hispano-Flemish painting",
+    "15th century",
+    "bibliophilia"
+   ],
+   "main_artists": [
+    "Jorge Inglés"
+   ],
+   "schools": [
+    "Spanish",
+    "Hispano-Flemish"
+   ],
+   "period_start_year": 1400,
+   "period_end_year": 1460,
+   "genres": [
+    "religious",
+    "manuscript",
+    "portrait"
+   ],
+   "n_works_total": null,
+   "n_paintings": 5,
+   "n_prado_works": null,
+   "lenders": [
+    "Biblioteca Nacional de España",
+    "Duque del Infantado (deposit at the Prado)",
+    "The Leiden Collection, New York",
+    "private collections"
+   ],
+   "sponsors": [
+    "Comunidad de Madrid (collaboration)",
+    "Biblioteca Nacional de España (co-organiser)"
+   ],
+   "works": [
+    {
+     "title": "Retablo de los Gozos de Santa María",
+     "artist": "Jorge Inglés",
+     "date": "1455",
+     "owner": "Duque del Infantado (on deposit at the Museo del Prado)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Jorge y el dragón",
+     "artist": "not stated in source",
+     "date": null,
+     "owner": "The Leiden Collection, New York",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Historia Gothica (manuscript)",
+     "artist": "Rodrigo Jiménez de Rada (author)",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.eldiario.es/castilla-la-mancha/innovador-marques-siglo-xv-conquistado-prado_1_9597411.amp.html",
+    "https://guiadelocio.es/madrid/plan/exposicion-el-marques-de-santillana-imagenes-y-letras/",
+    "https://www.museodelprado.es/en/whats-on/exhibition/the-marquis-of-santillana-words-and-images/aae5d09c-1160-5a58-d8fd-538c3c0dd1d9 (search snippet only)"
+   ],
+   "notes": "elDiario.es: the altarpiece plus four panels from private collections and eleven manuscripts from the Marquis's library (n_paintings=5 counts the altarpiece as one work); total checklist not found. Period years are approximate (Santillana 1398-1458; altarpiece 1455). Exhibition design by Silvia Sánchez (gaSSz). Artribune's January 2022 preview had announced it for May 2022."
+  },
+  {
+   "id": "otro-renacimiento-napoles-2022",
+   "title_es": "Otro Renacimiento. Artistas españoles en Nápoles a comienzos del Cinquecento",
+   "title_en": "The Other Renaissance: Spanish Artists in Naples in the Early Cinquecento",
+   "start_date": "2022-10-18",
+   "end_date": "2023-01-29",
+   "planned_end_date": "2023-01-29",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Salas A y B",
+   "format": "major",
+   "curators": [
+    "Andrea Zezza",
+    "Riccardo Naldi",
+    "Manuel Arias Martínez (institutional curator)"
+   ],
+   "description": "Explored how Spanish and Italian painters and sculptors in Naples, after its incorporation into the Spanish crown in 1503, carried the High Renaissance of Rome and Florence to southern Italy and then to Spain. Five sections, with a monumental design evoking Neapolitan architecture, moved from humanist Naples through Raphael's Madonna of the Fish as a local 'academy' to the return home of Ordóñez, Siloe, Machuca and Berruguete, the 'eagles' of the Spanish Renaissance. Co-organised with Capodimonte, where a second version opened in 2023.",
+   "themes": [
+    "Renaissance",
+    "cultural exchange",
+    "Spain and Italy",
+    "sculpture",
+    "Raphael's legacy"
+   ],
+   "main_artists": [
+    "Pedro Machuca",
+    "Alonso Berruguete",
+    "Diego de Siloe",
+    "Bartolomé Ordóñez",
+    "Pedro Fernández",
+    "Raphael",
+    "Andrea Ferrucci",
+    "Polidoro da Caravaggio",
+    "Girolamo Santacroce",
+    "Cesare da Sesto"
+   ],
+   "schools": [
+    "Spanish",
+    "Italian"
+   ],
+   "period_start_year": 1500,
+   "period_end_year": 1535,
+   "genres": [
+    "religious",
+    "sculpture",
+    "portrait",
+    "drawing",
+    "manuscript"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [
+    "Museo e Real Bosco di Capodimonte",
+    "Patrimonio Nacional (Real Biblioteca de El Escorial)",
+    "Biblioteca Apostolica Vaticana",
+    "Girona Cathedral",
+    "Burgos Cathedral",
+    "Parish church of Barbadillo de Herreros",
+    "Fondo Edifici di Culto (San Pietro Martire, Naples)",
+    "Seminario Arzobispal de Nápoles",
+    "private collections"
+   ],
+   "sponsors": [
+    "Fundación BBVA (exclusive sponsor)"
+   ],
+   "works": [
+    {
+     "title": "Sagrada Familia con Rafael, Tobías y san Jerónimo (La Virgen del pez)",
+     "artist": "Raphael",
+     "date": "1512-1513",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000297"
+    },
+    {
+     "title": "La Virgen y las ánimas del Purgatorio",
+     "artist": "Pedro Machuca",
+     "date": "1517",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Castello novo de Nápoles (drawing)",
+     "artist": "Francisco de Holanda",
+     "date": null,
+     "owner": "Patrimonio Nacional, Real Biblioteca de El Escorial",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Breviario-Misal de Fernando el Católico",
+     "artist": "Maestro del Retablo de Bolea",
+     "date": "c. 1506-1507",
+     "owner": "Biblioteca Apostolica Vaticana",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Retablo de santa Elena",
+     "artist": "Pedro Fernández and Antoni Norri",
+     "date": "1519-1521",
+     "owner": "Girona Cathedral",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Lamentación sobre Cristo muerto",
+     "artist": "Bartolomé Ordóñez",
+     "date": "c. 1517-1518",
+     "owner": "private collection",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Mateo y el ángel",
+     "artist": "Bartolomé Ordóñez",
+     "date": "c. 1514-1515",
+     "owner": "Fondo Edifici di Culto, San Pietro Martire, Naples",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Virgen anunciada",
+     "artist": "Polidoro da Caravaggio",
+     "date": "1527-1528",
+     "owner": "Museo e Real Bosco di Capodimonte",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Juan Bautista",
+     "artist": "Diego de Siloe",
+     "date": "c. 1520",
+     "owner": "Burgos Cathedral (Capilla de los Condestables)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Sebastián",
+     "artist": "Diego de Siloe",
+     "date": "c. 1525",
+     "owner": "Parish church, Barbadillo de Herreros (Burgos)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Juan Evangelista (from the tomb of Giovanni Battista Cicaro)",
+     "artist": "Andrea Ferrucci",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Bust of Giovanni Pontano (bronze)",
+     "artist": "not stated in source",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "San Sebastián (from the altarpiece of San Benito el Real)",
+     "artist": "Alonso Berruguete",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Alegorías de la Prudencia y la Justicia",
+     "artist": "Girolamo Santacroce",
+     "date": null,
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 54828,
+   "visitors_is_final": false,
+   "visitors_as_of": "2022-12-31",
+   "visitors_source": "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported). From a resolution of 11 Nov 2022, free entry to this exhibition during the last two opening hours (Memoria 2022). Exit surveys and indoor tracking were run in Salas A and B.",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.fbbva.es/noticias/otro-renacimiento-artistas-espanoles-en-napoles-a-comienzos-del-cinquecento",
+    "https://apollo-magazine.com/another-renaissance-museo-nacional-del-prado/",
+    "https://periodicoavenida.com/otro-renacimiento (search snippet only)",
+    "https://www.artribune.com/?p=766652"
+   ],
+   "notes": "Search snippets (periodicoavenida) put it at about 75 works including paintings, sculptures and books; official total not found. Final visitor figure (after 29 Jan 2023) not found; 54,828 is the count to 31 Dec 2022. Naples version 'Gli spagnoli a Napoli. Il Rinascimento meridionale' at Capodimonte, March-25 Jun 2023. Owners of the Ferrucci, Pontano bust, Berruguete and Santacroce works not confirmed (Berruguete's San Sebastián is from San Benito el Real, Valladolid; owner probably Museo Nacional de Escultura, not verified)."
+  },
+  {
+   "id": "zobel-futuro-del-pasado-2022",
+   "title_es": "Zóbel. El futuro del pasado",
+   "title_en": "Zóbel: The Future of the Past",
+   "start_date": "2022-11-15",
+   "end_date": "2023-03-05",
+   "planned_end_date": "2023-03-05",
+   "extended": false,
+   "building": "Jerónimos",
+   "room": "Sala C (epilogue in Sala D)",
+   "format": "medium",
+   "curators": [
+    "Manuel Fontán del Junco",
+    "Felipe Pereda"
+   ],
+   "description": "A new reading of Fernando Zóbel (Manila 1924-Rome 1984), the abstract painter who saw modernity as a rediscovery of the old masters rather than a break with them. Guided by his sketchbooks, five sections traced his Harvard years, his calligraphic black paintings, his drawn 'conversations' with Prado masters such as Velázquez, Zurbarán and Goya, his photographic explorations of time, and his late landscapes; a documentary epilogue in Sala D presented his cosmopolitan life.",
+   "themes": [
+    "contemporary art",
+    "abstraction",
+    "sketchbooks",
+    "dialogue with old masters",
+    "Philippines",
+    "Spanish modernism"
+   ],
+   "main_artists": [
+    "Fernando Zóbel"
+   ],
+   "schools": [
+    "Spanish",
+    "Filipino"
+   ],
+   "period_start_year": 1946,
+   "period_end_year": 1984,
+   "genres": [
+    "abstract painting",
+    "drawing",
+    "photography"
+   ],
+   "n_works_total": 178,
+   "n_paintings": 42,
+   "n_prado_works": null,
+   "lenders": [
+    "Fundación Juan March (Museu Fundación Juan March, Palma; Archivo Fernando Zóbel)",
+    "Harvard Art Museums / Fogg Museum",
+    "Houghton Library, Harvard University",
+    "Ayala Foundation / Filipino collections",
+    "other Spanish, Filipino and North American collections"
+   ],
+   "sponsors": [
+    "Comunidad de Madrid (collaboration)",
+    "Ayala Foundation (catalogue)",
+    "Fundación Juan March (support)"
+   ],
+   "works": [
+    {
+     "title": "Autorretrato",
+     "artist": "Fernando Zóbel",
+     "date": "1952",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "The Dream of the Damsel",
+     "artist": "Fernando Zóbel",
+     "date": "1967",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "La vista XXVI",
+     "artist": "Fernando Zóbel",
+     "date": "1974",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Sketchbook no. 26 (study after Zurbarán and Rauschenberg)",
+     "artist": "Fernando Zóbel",
+     "date": "1962-1963",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Sketchbook no. 83, Harvard Yard",
+     "artist": "Fernando Zóbel",
+     "date": "1976",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Sketchbook no. 125 (Las hilanderas)",
+     "artist": "Fernando Zóbel",
+     "date": "1982",
+     "owner": null,
+     "prado_catalogue": null
+    },
+    {
+     "title": "Illustrations for García Lorca's Don Perlimplín",
+     "artist": "Fernando Zóbel",
+     "date": "1946",
+     "owner": null,
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": 30479,
+   "visitors_is_final": false,
+   "visitors_as_of": "2022-12-31",
+   "visitors_source": "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported). From a resolution of 11 Nov 2022, free entry during the last two opening hours (Memoria 2022).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.metalocus.es/es/noticias/ensenar-a-ver-y-aprender-a-ver-zobel-el-futuro-del-pasado",
+    "https://www.publimetro.com.mx/noticias/2022/11/14/el-museo-del-prado-reivindica-su-contemporaneidad-con-zobel-el-futuro-del-pasado-es-una-exposicion-valiente/ (search snippet only)",
+    "https://haa.fas.harvard.edu/news/professor-felipe-pereda-cocurates-exibition-zobel-future-past (search snippet only)"
+   ],
+   "notes": "178 items = 42 paintings + 51 sketchbooks + 85 drawings and works on paper (plus photographs, books and documents in the epilogue). Final visitor figure (after 5 Mar 2023) not found; 30,479 is the count to 31 Dec 2022."
+  },
+  {
+   "id": "prado-en-femenino-itinerario-2022",
+   "title_es": "El Prado en femenino. Promotoras artísticas de las colecciones del Museo del Prado (1451-1633) (itinerario)",
+   "title_en": "The Female Perspective: Women Art Patrons of the Museo del Prado (1451-1633) (itinerary)",
+   "start_date": "2022-12-14",
+   "end_date": "2023-04-09",
+   "planned_end_date": "2023-04-09",
+   "extended": false,
+   "building": "Villanueva",
+   "room": "Salas 27, 29, 41, 55, 55B, 56, 58, 78, 80 y 83; Claustro (Jerónimos)",
+   "format": "collection_display",
+   "curators": [
+    "Noelia García Pérez"
+   ],
+   "description": "An itinerary of 32 works highlighting the queens, regents and governors whose patronage and collecting shaped the royal collections now in the Prado, from the birth of Isabella the Catholic to the death of Isabel Clara Eugenia. After an introductory section of portraits of women patrons, it focused on Mary of Hungary and Isabel Clara Eugenia; some works came out of storage, busts were relocated and labels were rewritten to drop descriptions defining women through men. Documentaries were screened in the Jerónimos lecture hall.",
+   "themes": [
+    "women patrons",
+    "collecting",
+    "Habsburg court",
+    "gender perspective",
+    "itinerary",
+    "portraiture"
+   ],
+   "main_artists": [
+    "Peter Paul Rubens",
+    "Jan Brueghel the Elder",
+    "Titian",
+    "Juan Pantoja de la Cruz",
+    "Bartolomé González",
+    "Leone Leoni",
+    "Pompeo Leoni",
+    "Jacques Dubroeucq",
+    "Rogier van der Weyden",
+    "Joachim Beuckelaer"
+   ],
+   "schools": [
+    "Flemish",
+    "Italian",
+    "Spanish"
+   ],
+   "period_start_year": null,
+   "period_end_year": null,
+   "genres": [
+    "portrait",
+    "religious",
+    "sculpture",
+    "genre scene"
+   ],
+   "n_works_total": 32,
+   "n_paintings": null,
+   "n_prado_works": null,
+   "lenders": [],
+   "sponsors": [
+    "Instituto de las Mujeres, Ministerio de Igualdad"
+   ],
+   "works": [
+    {
+     "title": "La infanta Isabel Clara Eugenia",
+     "artist": "Peter Paul Rubens and Jan Brueghel the Elder",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001684"
+    },
+    {
+     "title": "El archiduque Alberto de Austria",
+     "artist": "Peter Paul Rubens and Jan Brueghel the Elder",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001683"
+    },
+    {
+     "title": "Juan Federico I de Sajonia",
+     "artist": "Titian",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P000533"
+    },
+    {
+     "title": "La reina Isabel de Valois",
+     "artist": "Juan Pantoja de la Cruz",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001030"
+    },
+    {
+     "title": "La reina Ana de Austria",
+     "artist": "Bartolomé González",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P001141"
+    },
+    {
+     "title": "Leonor de Austria (bust)",
+     "artist": "Jacques Dubroeucq",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "María de Hungría (bust)",
+     "artist": "Leone and Pompeo Leoni",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "El Descendimiento",
+     "artist": "Rogier van der Weyden",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Carlos V en la batalla de Mühlberg",
+     "artist": "Titian",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "Mercado",
+     "artist": "Joachim Beuckelaer",
+     "date": "1564",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    },
+    {
+     "title": "La Sagrada Familia rodeada de santos",
+     "artist": "Peter Paul Rubens",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.elindependiente.com/tendencias/cultura/2022/12/14/el-prado-recupera-a-sus-promotoras-el-museo-no-seria-la-megapotencia-que-conocemos-sin-ellas/amp/",
+    "https://www.finestresullarte.info/es/exposiciones/el-prado-dedica-una-exposicion-a-las-mujeres-que-contribuyeron-a-la-coleccion-del-museo"
+   ],
+   "notes": "Itinerary through the permanent collection (not a separate show). The busts of Leonor de Austria and María de Hungría are Prado sculptures E0259 and E0262 (E numbers, not P). Van der Weyden, Titian's Mühlberg, Beuckelaer and Rubens's Holy Family are cited by El Independiente as works on the route, but whether they are among the 32 itinerary stops is not confirmed. Spans 1451-1633 as historical frame; works' own dates not compiled."
+  },
+  {
+   "id": "sorolla-retratos-2022",
+   "title_es": "Retratos de Joaquín Sorolla (1863-1923) en el Museo del Prado",
+   "title_en": "Portraits by Joaquín Sorolla (1863-1923) in the Museo del Prado",
+   "start_date": "2022-12-22",
+   "end_date": "2023-06-18",
+   "planned_end_date": "2023-05-28",
+   "extended": null,
+   "building": "Villanueva",
+   "room": "Salas 60 y 60A (with Sala 62A as extension)",
+   "format": "collection_display",
+   "curators": [
+    "Javier Barón"
+   ],
+   "description": "For the centenary of Sorolla's death, 18 of the Prado's 23 works by the painter were gathered to trace his development as a portraitist between 1886 and 1913, including several restored pictures usually kept in storage. Sitters were mostly friends linked to the Institución Libre de Enseñanza: writers, doctors, diplomats, actresses and painters, often painted with echoes of Velázquez and El Greco. The newly acquired portrait of Manuel Bartolomé Cossío was shown for the first time next to the portrait of Francisco Giner de los Ríos lent by the Institución Libre de Enseñanza.",
+   "themes": [
+    "portraiture",
+    "centenary",
+    "Institución Libre de Enseñanza",
+    "new acquisition",
+    "restoration",
+    "19th-20th century"
+   ],
+   "main_artists": [
+    "Joaquín Sorolla"
+   ],
+   "schools": [
+    "Spanish"
+   ],
+   "period_start_year": 1886,
+   "period_end_year": 1913,
+   "genres": [
+    "portrait",
+    "photography"
+   ],
+   "n_works_total": null,
+   "n_paintings": null,
+   "n_prado_works": 18,
+   "lenders": [
+    "Institución Libre de Enseñanza / Fundación Giner de los Ríos"
+   ],
+   "sponsors": [],
+   "works": [
+    {
+     "title": "Manuel Bartolomé Cossío",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008428"
+    },
+    {
+     "title": "Francisco Giner de los Ríos",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Institución Libre de Enseñanza (Fundación Giner de los Ríos)",
+     "prado_catalogue": null
+    },
+    {
+     "title": "María Figueroa, vestida de menina",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007791"
+    },
+    {
+     "title": "Mercedes Mendeville, condesa de San Félix",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004650"
+    },
+    {
+     "title": "Ella J. Seligmann",
+     "artist": "Joaquín Sorolla",
+     "date": "1913",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008298"
+    },
+    {
+     "title": "María Teresa Moret",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004655"
+    },
+    {
+     "title": "María de los Ángeles Beruete y Moret, condesa viuda de Muguiro",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007979"
+    },
+    {
+     "title": "Jacinto Felipe Picón y Pardiñas",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004654"
+    },
+    {
+     "title": "El doctor Joaquín Decref",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004652"
+    },
+    {
+     "title": "Rafael Altamira",
+     "artist": "Joaquín Sorolla",
+     "date": "1886",
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007734"
+    },
+    {
+     "title": "Aureliano de Beruete y Moret, hijo",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007683"
+    },
+    {
+     "title": "El doctor Francisco Rodríguez Sandoval",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P003095"
+    },
+    {
+     "title": "Ramón Piña y Millet",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P007588"
+    },
+    {
+     "title": "La actriz María Guerrero como 'La dama boba'",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004647"
+    },
+    {
+     "title": "El pintor Aureliano de Beruete (Sala 62A)",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004646"
+    },
+    {
+     "title": "Juan Espina (Sala 62A)",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004651"
+    },
+    {
+     "title": "El pintor Antonio Gomar (Sala 62A)",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P004653"
+    },
+    {
+     "title": "Martín Rico (Sala 62A; acquired 2022)",
+     "artist": "Joaquín Sorolla",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": "P008388"
+    },
+    {
+     "title": "Cabinet card of Joaquín Sorolla (later replaced by a Christian Franzen platinotype)",
+     "artist": "Antonio García Peris",
+     "date": null,
+     "owner": "Museo Nacional del Prado",
+     "prado_catalogue": null
+    }
+   ],
+   "works_list_complete": false,
+   "reported_visitors": null,
+   "visitors_is_final": null,
+   "visitors_as_of": null,
+   "visitors_source": null,
+   "ticketing_notes": "Included in Prado general admission per sources found (no separate exhibition ticket reported).",
+   "sources": [
+    "Museo Nacional del Prado, Memoria de Actividades 2022 (NIPO 829-23-030-4), pp. 270-297 (exhibitions), 250-253 (itineraries), 294-296 (singular presentations), 390-391 (attendance); local copy /private/tmp/claude-501/-Users-jimenasanchezcurto--claude-spares-spare-22lrEg/70daf9f8-b0c7-4b10-89e7-8328102fea9b/scratchpad/exh/mem22/m22.pdf (download URL not recorded)",
+    "https://www.museodelprado.es/en/whats-on/exhibition/portraits-by-joaquin-sorolla-1863-1923-in-the/2f9c9749-54a2-b25b-4afb-932e76fdb8cf (search snippet only)",
+    "https://www.elindependiente.com/tendencias/2022/12/22/regresan-a-espana-dos-retratos-de-sorolla-exiliados-tras-la-guerra-civil/amp/ (search snippet only)",
+    "https://paintinginvalencia.com/2023/01/14/ahora-en-el-museo-del-prado-de-madrid-now-at-museo-del-prado-madrid"
+   ],
+   "notes": "Dates conflict: Memoria ficha 16 Dec 2022-28 May 2023; Memoria narrative says it opened to the public 22 Dec (press presentation 21 Dec); Prado web listing 21 Dec 2022-18 Jun 2023. start_date set to 22 Dec; end_date 18 Jun 2023 from the web listing and planned_end 28 May from the Memoria, which suggests an extension but this is not confirmed (extended=null). Part of the 'Presentación de colecciones del siglo XIX' programme. Photograph by Antonio García Peris is HF5699."
+  }
+ ],
+ "excluded": [
+  "Annibale Carracci. Los frescos de la capilla Herrera at MNAC Barcelona (8 Jul-9 Oct 2022) and Palazzo Barberini, Rome (17 Nov 2022-5 Feb 2023): later venues of the Prado show, not in Madrid.",
+  "Arte y mito. Los dioses del Prado (Prado Itinerante with Fundación 'la Caixa'): CaixaForum Lleida 16 Sep 2021-30 Jan 2022 (11,404 visitors) and CaixaForum Girona 3 Mar-28 Aug 2022 (25,794); travelling show (Memoria 2022).",
+  "Tocar el Prado / Touching the Prado: travelling accessible display, Museo de Málaga 5 May-3 Jul 2022 and Museu de Lleida 13 Sep-6 Nov 2022.",
+  "El Prado en las calles 2022: outdoor reproduction exhibitions abroad with AECID and embassies (three continents per Memoria 2022).",
+  "Galería Jónica Norte (opened 19 May 2022): permanent display of 56 classical and later sculptures, supported by American Friends of the Prado Museum / The Engh Foundation; a permanent installation, not a temporary exhibition.",
+  "Rehang of the Goya and Titian rooms (Feb 2022, Majas beside Titian's Venus), new Gothic rooms 51A-51B, Leonardesque and European naturalism rooms: permanent-collection reorganisations.",
+  "Transfiguración del Señor (Giulio Romano and G. F. Penni after Raphael), returned to sala 49 after Getty-funded structural restoration (Mar 2022): permanent re-installation, not presented as an exhibition.",
+  "Mercurio y Argos (Velázquez, P001175) re-framed under 'Enmarcando el Prado', presented 29 Nov 2022 in sala 15A: permanent re-presentation with no end date (Memoria lists it among 'presentaciones singulares').",
+  "Picasso exhibition announced for November 2022 in sala 9B: postponed; held as 'Picasso, El Greco y el cubismo analítico', 13 Jun-17 Sep 2023 (out of period).",
+  "'Exposición Vermeer del Rijksmuseum de Ámsterdam en el Aula Magna': listed only as a press event in the Memoria 2022; nature and dates not verified (possibly a digital or third-party display), so not included.",
+  "Exhibitions that opened in 2021 and closed in 2022 (Cuarenta años de amistad; El Hijo pródigo de Murillo; Leonardo y la copia de Mona Lisa; Tornaviaje): out of period, see yearly_notes."
+ ],
+ "yearly_notes": "ATTENDANCE 2022: The Prado reported 2,456,724 visits to its collections in 2022 (+115.43% vs 1,126,897 in 2021), of which 2,427,718 were at the Madrid site and 29,006 at travelling exhibitions elsewhere (Memoria 2022, p. 390). Press in January 2023 used the 2,456,724 figure (que.es, 7 Jan 2023; Artribune, Jan 2023); EFE (vivirediciones.es) used 2,427,718 (the Madrid-site figure). 360 opening days (closed 28-29 Jun for the NATO summit dinner); average 6,744 visitors/day; record day 29 Dec 2022 with 12,440 visitors; best week the last of December with 63,780. Busiest months: October, May and December (EFE). Ticket and add-on revenue 17,328,002 euros; 48.42% paid, 51.58% free. Foreign visitors 50.2% (vs 26.1% in 2021); USA 11.7%, Italy 5.2%, France 4.4%, Mexico 4.3%; Comunidad de Madrid 22.7% of visits. MOST-VISITED EXHIBITIONS: neither the January 2023 press coverage found (que.es, Artribune, EFE) nor the Memoria gives a ranking; the Prado's January press release text itself was not reachable (museodelprado.es blocked). From the Memoria 2022 per-exhibition figures, among shows opened in 2022: Carracci 65,690 (final, 8 Mar-12 Jun), Otro Renacimiento 54,828 (to 31 Dec, still open), Paret 51,124 (final), Zóbel 30,479 (to 31 Dec, still open). Shows opened in 2021 that closed in early 2022: Leonardo y la copia de Mona Lisa 86,012 (closed 23 Jan 2022, sala D), El Hijo pródigo de Murillo 83,329 (closed 23 Jan 2022, sala C), Tornaviaje. Arte iberoamericano en España 67,996 (closed 13 Feb 2022, salas A-B); Cuarenta años de amistad (sala 9) closed 16 Jan 2022, no figure. The Memoria states the museum inaugurated ten temporary exhibitions at its own site in 2022 (the ten main entries here, excluding the two itineraries and the Reni single-work presentation). No 2022 Prado exhibition figures were found from The Art Newspaper survey. CONTEXT: Benefactors of the 2022 programme were Fundación Amigos del Museo del Prado, Fundación AXA, Fundación 'la Caixa' (travelling shows) and Fundación BBVA; protectors Comunidad de Madrid, Ayuntamiento de Madrid and Samsung. From 11 Nov 2022 entry to Otro Renacimiento and Zóbel was free in the last two opening hours. On 5 Nov 2022 two climate activists glued themselves to the frames of Goya's Majas.",
+ "search_log": "Searched (WebSearch, ~45 queries) for the 2022 programme announcement (Artribune Jan 2022, EFE/vivirediciones), each exhibition by title, Casón/Jerónimos/drawing/obra invitada formats, restorations, and attendance releases (que.es, Artribune, EFE, The Art Newspaper). museodelprado.es pages were never fetched; only search-result snippets of them were used. The key source was a local copy of the Prado's Memoria de Actividades 2022 found in the shared scratchpad (exh/mem22/m22.pdf, NIPO 829-23-030-4; its download URL was not recorded by me), which gave rooms, dates, curators, sponsors, work counts, catalogue numbers and visitor figures. Fetched: Artribune 2022 preview and summer 2022 article, que.es attendance article, vivirediciones EFE pieces, MNAC Carracci press dossier PDF (checklist), BOE-A-2022-10028 (Carracci convenio), Enfilade (Paret), Metalocus (Carracci, Zóbel), FBBVA and Apollo (Otro Renacimiento), elDiario.es and Guía del Ocio (Santillana), El Independiente and Finestre sull'Arte (Prado en femenino). Wikidata SPARQL had no 2022 Prado exhibition items. The shared web-search budget ran out before closing-day searches for Otro Renacimiento, Zóbel, Santillana, Sorolla, Goya sketches and Prado en femenino (all closed in 2023), so their final visitor figures are missing; a 2023 Memoria or January 2024 press coverage would be the place to find them. Arthive pages returned HTTP 429."
+}

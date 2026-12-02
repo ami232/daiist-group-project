@@ -1,0 +1,862 @@
+exhibition_id,title,artist,date,owner,prado_catalogue,matched_qid,match,collection_key,work_wikipedia_articles
+reencuentro-2020,El Descendimiento,Rogier van der Weyden,,Museo Nacional del Prado,,,,,
+reencuentro-2020,La Anunciación,Fra Angelico,,Museo Nacional del Prado,,Q2378567,title+artist (jaccard 0.50),cf611eb701bbd6e60,13.0
+reencuentro-2020,Adán y Eva,Alberto Durero,,Museo Nacional del Prado,,,,,
+reencuentro-2020,Carlos V y el Furor,Leone y Pompeo Leoni,,Museo Nacional del Prado,,,,,
+reencuentro-2020,Carlos V en la batalla de Mühlberg,Tiziano,,Museo Nacional del Prado,,,,,
+reencuentro-2020,La rendición de Breda,Velázquez,,Museo Nacional del Prado,,Q1133420,title+artist (jaccard 0.67),cbddf7d76e5508e3d,37.0
+reencuentro-2020,La Gloria,Tiziano,,Museo Nacional del Prado,,Q5963585,title+artist (jaccard 1.00),c1a15de8bf7b9d903,7.0
+reencuentro-2020,El triunfo de la muerte,Pieter Bruegel el Viejo,,Museo Nacional del Prado,,Q644856,title+artist (jaccard 0.50),c08113df02b33fdc1,30.0
+reencuentro-2020,Saturno devorando a un hijo,Rubens,,Museo Nacional del Prado,,,,,
+reencuentro-2020,Saturno devorando a un hijo,Goya,,Museo Nacional del Prado,,,,,
+reencuentro-2020,San Jorge y el dragón,Rubens,,Museo Nacional del Prado,,Q3825684,title+artist (jaccard 0.50),c921ea8639e69a941,7.0
+invitadas-2020,Autorretrato,Aurelia Navarro,1908,Colección Dr. Pablo Navarro Holgado,,,,,
+invitadas-2020,Autorretrato,María Roësset Mosquera (MaRo),1912,Museo Nacional Centro de Arte Reina Sofía,,,,,
+invitadas-2020,La bestia humana,Antonio Fillol,1897,Museo Nacional del Prado,,Q59913052,title+artist (jaccard 0.50),c5025a31e08c62baf,0.0
+invitadas-2020,La esclava,Antonio María Fabrés y Costa,1886,,,,,,
+invitadas-2020,Crisálida,Pedro Sáenz Sáenz,1897,"Museo Nacional del Prado (formerly on deposit with the Army, Seville)",,Q60036768,title+artist (jaccard 1.00),,0.0
+invitadas-2020,El sátiro,Antonio Fillol,1906,,,,,,
+invitadas-2020,Falenas,Carlos Verger Fioretti,1920,,,,,,
+invitadas-2020,"Escena de familia (withdrawn; attributed to Concepción Mejía, actually by Adolfo Sánchez Megías)",Adolfo Sánchez Megías,,,,,,,
+greco-illescas-2020,San Ildefonso,El Greco,c. 1600,"Santuario de Nuestra Señora de la Caridad, Illescas",,,,,
+greco-illescas-2020,Four Marian canvases for the chapel (titles not confirmed in sources read),El Greco and Jorge Manuel,c. 1603,"Santuario de Nuestra Señora de la Caridad, Illescas",,,,,
+condesa-chinchon-restaurada-2020,La condesa de Chinchón,Francisco de Goya,1800,Museo Nacional del Prado,P007767,Q5177084,catalogue_number,ce853cfafd936f52b,11.0
+dosso-dossi-nueva-adquisicion-2021,Llegada de los troyanos a las islas Estrófades y ataque de las arpías,Dosso Dossi,,Museo Nacional del Prado,P008310,Q123737311,catalogue_number,c1be48b162951de6f,0.0
+dosso-dossi-nueva-adquisicion-2021,La bacanal de los andrios,Tiziano,1523-1526,Museo Nacional del Prado,P000418,Q3632485,catalogue_number,c4da491b18785fc8b,14.0
+dosso-dossi-nueva-adquisicion-2021,Ofrenda a Venus,Tiziano,,Museo Nacional del Prado,P000419,Q3743879,catalogue_number,c536cfb40f73714cc,12.0
+poesias-tiziano-copias-homenajes-2021,Diana y Acteón (copy after Titian),Juan Bautista Martínez del Mazo,,Museo Nacional del Prado,P000423,Q59675679,catalogue_number,,0.0
+poesias-tiziano-copias-homenajes-2021,Diana y Calisto (copy after Titian),Juan Bautista Martínez del Mazo,,Museo Nacional del Prado,P000424,Q59675794,catalogue_number,cea5a7dc9ec828e14,0.0
+poesias-tiziano-copias-homenajes-2021,El rapto de Europa (copy after Titian),Rubens,,Museo Nacional del Prado,,,,,
+poesias-tiziano-copias-homenajes-2021,Life-size photographic reproduction of Las hilanderas,(reproduction of Velázquez),,Museo Nacional del Prado,,,,,
+pasiones-mitologicas-2021,Diana y Acteón,Tiziano,1556-1559,"National Gallery, London & National Galleries of Scotland",,,,,
+pasiones-mitologicas-2021,Diana y Calisto,Tiziano,1556-1559,"National Gallery, London & National Galleries of Scotland",,,,,
+pasiones-mitologicas-2021,El rapto de Europa,Tiziano,1559-1562,"Isabella Stewart Gardner Museum, Boston",,,,,
+pasiones-mitologicas-2021,Perseo y Andrómeda,Tiziano,,"Wallace Collection, London",,,,,
+pasiones-mitologicas-2021,Dánae,Tiziano,,"Wellington Collection, Apsley House, London",,,,,
+pasiones-mitologicas-2021,Venus y Adonis,Tiziano,1554,Museo Nacional del Prado,P000422,Q603703,catalogue_number,cea7254d31c8cc13b,12.0
+pasiones-mitologicas-2021,La bacanal de los andrios,Tiziano,1523-1526,Museo Nacional del Prado,P000418,Q3632485,catalogue_number,c4da491b18785fc8b,14.0
+pasiones-mitologicas-2021,Venus besada por Cupido,Hendrick van den Broeck after Michelangelo,1550-1570,"Museo e Real Bosco di Capodimonte, Naples",,,,,
+pasiones-mitologicas-2021,Venus y Cupido,Alessandro Allori,,"Musée Fabre, Montpellier",,,,,
+pasiones-mitologicas-2021,Ninfas y sátiros,Rubens,c. 1615 / 1638-1640,Museo Nacional del Prado,P001666,Q27701586,catalogue_number,c2679b849a91282f2,2.0
+pasiones-mitologicas-2021,Las tres Gracias,Rubens,1630-1635,Museo Nacional del Prado,P001670,Q2268524,catalogue_number,c7b75f03a6b0d303b,17.0
+pasiones-mitologicas-2021,Venus y Adonis,Paolo Veronese,c. 1580,Museo Nacional del Prado,P000482,Q1988152,catalogue_number,cf7fb9f5399e80c43,13.0
+pasiones-mitologicas-2021,Perseo y Andrómeda,Paolo Veronese,1575-1580,"Musée des Beaux-Arts, Rennes",,,,,
+pasiones-mitologicas-2021,Las hilanderas (La fábula de Aracne),Velázquez,c. 1655-1660,Museo Nacional del Prado,P001173,Q984058,catalogue_number,c56ace65a9ddfdc56,29.0
+pasiones-mitologicas-2021,La caza de Meleagro,Nicolas Poussin,1634-1639,Museo Nacional del Prado,P002320,Q27700904,catalogue_number,c3f1c3d72ee7caa14,2.0
+pasiones-mitologicas-2021,Paisaje durante una tormenta con Píramo y Tisbe,Nicolas Poussin,,"Städel Museum, Frankfurt",,,,,
+pasiones-mitologicas-2021,Venus y Adonis,José de Ribera,1637,"Gallerie Nazionali d'Arte Antica, Rome",,,,,
+pasiones-mitologicas-2021,Venus en la fragua de Vulcano,Anton van Dyck,1630-1632,"Musée du Louvre, Paris",,,,,
+pasiones-mitologicas-2021,Venus del delfín (antique marble),Anonymous Roman,,Museo Nacional del Prado,,,,,
+marinus-reymerswale-2021,El cambista y su mujer,Marinus van Reymerswale,1539,Museo Nacional del Prado,P002567,Q27697905,catalogue_number,ce52d6e54f270aeae,2.0
+marinus-reymerswale-2021,San Jerónimo en su estudio,Marinus van Reymerswale,1533,Real Academia de Bellas Artes de San Fernando,,Q133892388,title+artist (jaccard 0.67),c02e026dd5b44da95,0.0
+marinus-reymerswale-2021,La vocación de san Mateo,Marinus van Reymerswale,c. 1530,Museo Nacional Thyssen-Bornemisza,,,,,
+marinus-reymerswale-2021,Los recaudadores de impuestos,Marinus van Reymerswale,c. 1530,"State Hermitage Museum, St Petersburg",,,,,
+legado-carmen-sanchez-2021,Alegoría de la Templanza,Alonso Berruguete,Italian period (c. 1510s),Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,San Francisco arrodillado en meditación,Mariana de la Cueva y Barradas,,Museo Nacional del Prado,P008274,Q59974590,catalogue_number,c68b169ab266b8d80,0.0
+legado-carmen-sanchez-2021,Virgen del Carmen imponiendo el escapulario a san Simón Stock,Gabriel Antonio Corvoysier,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,Retrato de caballero,Adriaen Thomasz Key,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,Autorretrato,Pedro de Campaña,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,La estigmatización de san Francisco,José del Castillo,,Museo Nacional del Prado,P008276,,,,
+legado-carmen-sanchez-2021,Obra del taller de François Clouet,Taller de François Clouet,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,"Los comuneros Padilla, Bravo y Maldonado en el patíbulo (replica)",Antonio Gisbert,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,Doña Blanca de Navarra entregada al captal de Buch,Eduardo Rosales,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,La reina doña Juana en los adarves del castillo de la Mota,Eduardo Rosales,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,Giuseppe Maria Ferdinando Dal Pozzo,José Aparicio,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,Sagrada Familia del roble (copy after the Prado painting),Luis Eusebi,,Museo Nacional del Prado,,,,,
+legado-carmen-sanchez-2021,Paisaje napolitano,Mariano Fortuny,,Museo Nacional del Prado,P008265,Q59974558,catalogue_number,,0.0
+obra-invitada-biombo-conquista-mexico-2021,Biombo de la Conquista de México y La muy noble y leal ciudad de México,"Anonymous, New Spain",late 17th century,Private collection (Herederos de Ramón Díez de Rivera),,,,,
+alonso-cano-diosa-juno-2021,La diosa Juno,Alonso Cano,,Museo Nacional del Prado,P008370,,,,
+alonso-cano-diosa-juno-2021,"Desnudo femenino (drawing, D006320)",Alonso Cano,,Museo Nacional del Prado,,,,,
+cuarenta-anos-amistad-famp-2021,Virgen de la granada,Fra Angelico,,Museo Nacional del Prado,P008233,Q22082602,catalogue_number,cb8882b922a7123e4,3.0
+cuarenta-anos-amistad-famp-2021,Aníbal vencedor contempla por primera vez Italia desde los Alpes,Francisco de Goya,1771,Museo Nacional del Prado,P008313,Q3825595,catalogue_number,c8d585fb99909c616,7.0
+cuarenta-anos-amistad-famp-2021,Retrato de un enano,Juan van der Hamen,c. 1626,Museo Nacional del Prado,P007065,Q27700034,catalogue_number,c2e8580e1e3230185,1.0
+cuarenta-anos-amistad-famp-2021,Felipe III,Diego Velázquez,c. 1627,"Museo Nacional del Prado (donated by American Friends of the Prado Museum, 2021)",P008374,Q107636043,catalogue_number,cc09e34cebceacbe0,0.0
+cuarenta-anos-amistad-famp-2021,Visita de la reina María Amalia de Sajonia al Arco de Trajano en Benevento,Antonio Joli,c. 1759,Museo Nacional del Prado,,,,,
+cuarenta-anos-amistad-famp-2021,"Concepción Serrano, después condesa de Santovenia",Eduardo Rosales,1871,Museo Nacional del Prado,,Q27780840,title+artist (jaccard 0.71),c23aa3ce608f829c2,0.0
+cuarenta-anos-amistad-famp-2021,La Inmaculada Concepción / Fragmento de carta (drawing),Bartolomé Esteban Murillo,c. 1662-1664,Museo Nacional del Prado,,,,,
+cuarenta-anos-amistad-famp-2021,Carta a Martín Zapater con dibujos de un corazón ardiente y dos pequeñas figuras,Francisco de Goya,1790,Museo Nacional del Prado,,,,,
+cuarenta-anos-amistad-famp-2021,Gorguera I,Blanca Muñoz,2007,Museo Nacional del Prado,,,,,
+cuarenta-anos-amistad-famp-2021,Drawing (donated 1984),José del Castillo,,Museo Nacional del Prado,,,,,
+hijo-prodigo-murillo-2021,"Parable of the Prodigal Son, series of six paintings",Bartolomé Esteban Murillo,c. 1660s,"National Gallery of Ireland, Dublin",,,,,
+hijo-prodigo-murillo-2021,El hijo pródigo recoge su legítima (reduction),Murillo,,Museo Nacional del Prado,P000997,Q27751256,catalogue_number,c7f5cd2886bab51d6,0.0
+hijo-prodigo-murillo-2021,La despedida del hijo pródigo (reduction),Murillo,,Museo Nacional del Prado,P000998,Q59710128,catalogue_number,c1b271c6d8cc47986,0.0
+hijo-prodigo-murillo-2021,La disipación del hijo pródigo (reduction),Murillo,,Museo Nacional del Prado,P000999,Q59710129,catalogue_number,c567edb481a96d5ee,0.0
+hijo-prodigo-murillo-2021,El hijo pródigo abandonado (reduction),Murillo,,Museo Nacional del Prado,P001000,Q59695549,catalogue_number,c9fe29d317f74cec6,0.0
+hijo-prodigo-murillo-2021,José y sus hermanos,Antonio del Castillo,,Museo Nacional del Prado,P000951,Q59710101,catalogue_number,cf8d7ab67b6bc0311,0.0
+hijo-prodigo-murillo-2021,José vendido por sus hermanos,Antonio del Castillo,,Museo Nacional del Prado,P000952,Q59710099,catalogue_number,c6f72dc2d6089498f,0.0
+hijo-prodigo-murillo-2021,La castidad de José,Antonio del Castillo,,Museo Nacional del Prado,P000953,Q59710097,catalogue_number,cbd9210e445ad9e76,0.0
+hijo-prodigo-murillo-2021,José explica los sueños del Faraón,Antonio del Castillo,,Museo Nacional del Prado,P000954,Q59710096,catalogue_number,c0221d4b74b6bec56,0.0
+hijo-prodigo-murillo-2021,El triunfo de José en Egipto,Antonio del Castillo,,Museo Nacional del Prado,P000955,Q59710102,catalogue_number,c62ec811b652340c1,0.0
+hijo-prodigo-murillo-2021,José ordena la prisión de Simeón,Antonio del Castillo,,Museo Nacional del Prado,P000956,Q27749613,catalogue_number,c0920f22299111cea,0.0
+hijo-prodigo-murillo-2021,Nombramiento de san Ambrosio como gobernador de Liguria y Emilia,Juan de Valdés Leal,,Museo Nacional del Prado,P007819,Q27752605,catalogue_number,c90b4e2282c12e31c,0.0
+hijo-prodigo-murillo-2021,La consagración de san Ambrosio como arzobispo,Juan de Valdés Leal,,Museo Nacional del Prado,P007820,Q59941238,catalogue_number,cad5b655a7f305a37,0.0
+hijo-prodigo-murillo-2021,San Ambrosio negando al emperador Teodosio la entrada en el templo,Juan de Valdés Leal,,Museo Nacional del Prado,P007821,Q59941239,catalogue_number,c36164843b9816ccf,0.0
+hijo-prodigo-murillo-2021,San Ambrosio absuelve al emperador Teodosio,Juan de Valdés Leal,,Museo Nacional del Prado,P007822,Q27752396,catalogue_number,c04ea0b18497b748e,0.0
+hijo-prodigo-murillo-2021,Scene from the life of St Ambrose,Juan de Valdés Leal,,Museo de Bellas Artes de Sevilla,,,,,
+hijo-prodigo-murillo-2021,The Prodigal Son (print series),Jacques Callot,,,,,,,
+leonardo-copia-mona-lisa-2021,La Gioconda (copy of the Mona Lisa),Leonardo's workshop,,Museo Nacional del Prado,P000504,Q2126369,catalogue_number,c94b495303f7946e7,14.0
+leonardo-copia-mona-lisa-2021,"Santa Ana, la Virgen y el Niño con el cordero (workshop version)",Leonardo's workshop,,"Hammer Museum, Los Angeles",,,,,
+leonardo-copia-mona-lisa-2021,Salvator Mundi (Ganay version),Leonardo's workshop,,Private collection,,,,,
+leonardo-copia-mona-lisa-2021,El Salvador adolescente,Leonardo circle,,Museo Lázaro Galdiano,,,,,
+leonardo-copia-mona-lisa-2021,El niño abrazando un cordero,Leonardo circle,,Fundación Casa de Alba,,,,,
+tornaviaje-2021,Santísima Trinidad,Miguel Cabrera,,"Franciscanas Clarisas, Monasterio de Santa Engracia, Olite",,,,,
+tornaviaje-2021,Santa Leocadia,Cristóbal de Villalpando,,Catedral de Jaén,,,,,
+tornaviaje-2021,Los Desposorios de la Virgen,Cristóbal de Villalpando,,Catedral de Jaén,,,,,
+tornaviaje-2021,San José,Juan Patricio Morlete Ruiz,,"Parroquia de Santa María la Real, Badajoz",,,,,
+tornaviaje-2021,Adoración de los pastores,Sebastián López de Arteaga,,"Monasterio de Concepcionistas Franciscanas Sor María Jesús de Ágreda, Soria",,,,,
+tornaviaje-2021,Retrato del arzobispo José de Pérez Lanciego y Eguiluz,Juan Rodríguez Juárez,,"Iglesia de Santa María de la Asunción, Viana (Arzobispado de Pamplona)",,,,,
+tornaviaje-2021,"Alegoría de la Inmaculada Concepción, la Orden de Carlos III y las Cuatro Partes del Mundo",José de Alcíbar,,Catedral de Cádiz,,,,,
+tornaviaje-2021,Divino Indiano (Cristo del Hospital de Jesús),Antonio de Torres,,"Carmelitas Descalzas, Monasterio de San José, Antequera",,,,,
+tornaviaje-2021,Nuestra Señora Santa María la Redonda,Antonio de Torres,,"Carmelitas Descalzas, Monasterio de San José, Antequera",,,,,
+tornaviaje-2021,Patrocinio de la Inmaculada sobre los hijos del virrey conde de Lemos,"Anonymous, Lima",,"Convento de la Purísima Concepción (Clarisas), Monforte de Lemos",,,,,
+tornaviaje-2021,"Retrato de doña Constanza de Luzán, primera marquesa de Villafuerte","Anonymous, Lima",,"Iglesia de la Sagrada Familia, Orduña",,,,,
+tornaviaje-2021,Don Gaspar Martín Vicario con su familia,Domingo Ortiz,,"Convento de Santa Teresa de Jesús, Valladolid",,,,,
+tornaviaje-2021,Virgen de Copacabana,Anonymous,,"Convento de Santa María de Jesús, Sevilla",,,,,
+tornaviaje-2021,"Quadro de Historia natural, civil y geográfica del Reyno del Perú",Louis Thiébaut and José Ignacio Lecuanda,1799,Museo Nacional de Ciencias Naturales (CSIC),,,,,
+tornaviaje-2021,Trinidad isomórfica (unspecified),Anonymous,,,,,,,
+extension-colecciones-siglo-xix-sala60-2021,Plaza Mayor de Segovia,Charles Cottet,,Museo Nacional del Prado,P008130,,,,
+extension-colecciones-siglo-xix-sala60-2021,Otoño en el bosque,René Ménard,,Museo Nacional del Prado,P008057,Q60049553,catalogue_number,,0.0
+extension-colecciones-siglo-xix-sala60-2021,Elinor Glyn (sketch),Philip de László,,Museo Nacional del Prado,P007141,Q60049343,catalogue_number,c847d2d2386560ed0,0.0
+extension-colecciones-siglo-xix-sala60-2021,Rincón de Brujas,Fernando Álvarez de Sotomayor,,Museo Nacional del Prado,P007992,Q59941445,catalogue_number,,0.0
+extension-colecciones-siglo-xix-sala60-2021,Pescadoras bretonas,Manuel Benedito,,Museo Nacional del Prado,P007708,Q59920591,catalogue_number,,0.0
+extension-colecciones-siglo-xix-sala60-2021,"Desnudo (sculpture, E001001)",Eva Aggerholm,,Museo Nacional del Prado,,,,,
+goya-san-bernardino-bocetos-2022,La predicación de san Bernardino de Siena ante Alfonso V de Aragón (first sketch),Francisco de Goya,1781-1782,Fundación Tatiana Pérez de Guzmán el Bueno,,,,,
+goya-san-bernardino-bocetos-2022,"La predicación de san Bernardino de Siena ante Alfonso V de Aragón (second, more finished sketch)",Francisco de Goya,1781-1782,Fundación Tatiana Pérez de Guzmán el Bueno,,,,,
+goya-san-bernardino-bocetos-2022,Letters to Martín Zapater (8 of 19 letters shown in four rotations),Francisco de Goya,1781-1783,,,,,,
+annibale-carracci-capilla-herrera-2022,San Francisco,Annibale Carracci and Francesco Albani,1604-1605,Museo Nacional del Prado,P000076,Q59489535,catalogue_number,c9132517830c8a62a,0.0
+annibale-carracci-capilla-herrera-2022,Santiago el Mayor,Francesco Albani,1604-1605,Museo Nacional del Prado,P000077,Q59489545,catalogue_number,c8a2842915e7d571c,0.0
+annibale-carracci-capilla-herrera-2022,San Lorenzo,Annibale Carracci,1604-1605,Museo Nacional del Prado,P000078,Q59489547,catalogue_number,c8c56ff201ba7e1e4,0.0
+annibale-carracci-capilla-herrera-2022,San Diego de Alcalá recibe limosna,Annibale Carracci and Francesco Albani,1604-1605,Museo Nacional del Prado,P002798,Q60048892,catalogue_number,c3f52d28f456b56b8,0.0
+annibale-carracci-capilla-herrera-2022,San Diego de Alcalá recibe el hábito franciscano,Annibale Carracci and Francesco Albani,1604-1605,Museo Nacional del Prado,P002908,Q60048895,catalogue_number,cdfe280c3886e81df,0.0
+annibale-carracci-capilla-herrera-2022,La refacción milagrosa,Annibale Carracci and Francesco Albani,1604-1605,Museo Nacional del Prado,P002909,Q60048894,catalogue_number,,0.0
+annibale-carracci-capilla-herrera-2022,San Diego salva al muchacho dormido en el horno,Annibale Carracci and Francesco Albani,1604-1605,Museo Nacional del Prado,P002910,Q60048886,catalogue_number,c8609e6c6db6d19df,0.0
+annibale-carracci-capilla-herrera-2022,Asunción de la Virgen,Annibale Carracci and Francesco Albani,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,Los Apóstoles alrededor del sepulcro vacío de la Virgen,Annibale Carracci and Francesco Albani,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,Curación de un joven ciego,Francesco Albani,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,Milagro de las rosas,Francesco Albani,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,San Pedro,Francesco Albani or Giovanni Lanfranco,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,San Pablo,Francesco Albani or Giovanni Lanfranco,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,Predicación de san Diego,Sisto Badalocchio,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,Aparición de san Diego en su sepulcro,Giovanni Lanfranco,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,Padre Eterno,Francesco Albani,1604-1605,Museu Nacional d'Art de Catalunya,,,,,
+annibale-carracci-capilla-herrera-2022,San Diego de Alcalá intercede por Diego Enríquez de Herrera,Annibale Carracci with artists of his circle,c. 1606,"Iglesia Nacional Española de Santiago y Montserrat, Rome",,,,,
+annibale-carracci-capilla-herrera-2022,Plaza Navona,Gaspar van Wittel,1699,Colección Carmen Thyssen-Bornemisza (on deposit at Museo Nacional Thyssen-Bornemisza),,,,,
+annibale-carracci-capilla-herrera-2022,Studies for the Herrera chapel (several drawings),Annibale Carracci and workshop,c. 1590-1605,Royal Collection Trust,,,,,
+annibale-carracci-capilla-herrera-2022,San Diego de Alcalá recibe el hábito franciscano (drawing),Annibale Carracci,c. 1604-1605,Städel Museum,,Q60048895,title+artist (jaccard 0.50),cdfe280c3886e81df,0.0
+annibale-carracci-capilla-herrera-2022,San Jerónimo (etching after the lost fresco),Simon Guillain,1646,Biblioteca Nacional de España,,,,,
+annibale-carracci-capilla-herrera-2022,"Royal funeral books (exequias) printed in Rome, 1725-1789",various,1725-1789,Biblioteca Nacional de España,,,,,
+pradilla-esplendor-ocaso-2022,El cadáver de Beatrice Cenci (copy after Lorenzo Vallés),Francisco Pradilla,1871,Museo Nacional del Prado,P008314,,,,
+pradilla-esplendor-ocaso-2022,La reina doña Juana la Loca en los adarves del castillo de la Mota,Francisco Pradilla,1876,Museo Nacional del Prado,P007797,Q59941243,catalogue_number,,0.0
+pradilla-esplendor-ocaso-2022,Doña Juana la Loca (reproductive engraving),Bartolomé Maura after Francisco Pradilla,1881,Museo Nacional del Prado,,,,,
+pradilla-esplendor-ocaso-2022,Caballo árabe del conde Bobrinski,Francisco Pradilla,1880,Museo Nacional del Prado,P005683,Q59843871,catalogue_number,,0.0
+pradilla-esplendor-ocaso-2022,"La reina doña Juana la Loca, recluida en Tordesillas, con su hija, la infanta doña Catalina (version 1906)",Francisco Pradilla,1906,Museo Nacional del Prado,P007493,Q19031505,catalogue_number,c6999096f89f78ff7,1.0
+pradilla-esplendor-ocaso-2022,"La reina doña Juana la Loca, recluida en Tordesillas, con su hija, la infanta doña Catalina (version 1907)",Francisco Pradilla,1907,Museo Nacional del Prado,P007600,Q59920476,catalogue_number,,0.0
+pradilla-esplendor-ocaso-2022,"Cortejo del bautizo del príncipe don Juan, hijo de los Reyes Católicos, por las calles de Sevilla",Francisco Pradilla,1910,Museo Nacional del Prado,P007601,Q27781462,catalogue_number,c079a9dae09c2eef8,0.0
+pradilla-esplendor-ocaso-2022,El dux Marino Faliero (watercolour),Francisco Pradilla,1883,Museo Nacional del Prado,,,,,
+pradilla-esplendor-ocaso-2022,Autorretrato,Francisco Pradilla,1918,Museo Nacional del Prado,P004586,Q59828483,catalogue_number,c96d7ea72ad70c93a,0.0
+esencia-de-un-cuadro-olfativa-2022,El Olfato,Jan Brueghel the Elder and Peter Paul Rubens,1617-1618,Museo Nacional del Prado,P001396,Q27016884,catalogue_number,cdea171e67f437afe,0.0
+esencia-de-un-cuadro-olfativa-2022,Los cinco sentidos: companion panel,Jan Brueghel the Elder (and Rubens),1617-1618,Museo Nacional del Prado,P001394,Q18642429,catalogue_number,c977f74a7fd98ec78,3.0
+esencia-de-un-cuadro-olfativa-2022,Los cinco sentidos: companion panel,Jan Brueghel the Elder,1617-1618,Museo Nacional del Prado,P001395,Q5826612,catalogue_number,cfb81e7108cca7b7f,1.0
+esencia-de-un-cuadro-olfativa-2022,Los cinco sentidos: companion panel,Jan Brueghel the Elder,1617-1618,Museo Nacional del Prado,P001397,Q27016914,catalogue_number,cd3feedcdd68bfa94,0.0
+esencia-de-un-cuadro-olfativa-2022,Los cinco sentidos: companion panel,Jan Brueghel the Elder,1617-1618,Museo Nacional del Prado,P001398,Q19961596,catalogue_number,c4a7a8be2adc1daeb,0.0
+paret-2022,Baile en máscara,Luis Paret y Alcázar,c. 1767,Museo Nacional del Prado,,,,,
+paret-2022,La tienda de Geniani,Luis Paret y Alcázar,1772,,,,,,
+paret-2022,La Puerta del Sol,Luis Paret y Alcázar,,Museo Nacional de Bellas Artes de La Habana,,,,,
+paret-2022,Carlos III comiendo ante su corte,Luis Paret y Alcázar,,Museo Nacional del Prado,P002422,Q27760349,catalogue_number,c18a1ecc0b4d5d585,0.0
+paret-2022,Una cebra (drawing),Luis Paret y Alcázar,,Museo Nacional del Prado,,,,,
+paret-2022,Autorretrato en el estudio,Luis Paret y Alcázar,,Museo Nacional del Prado,P007701,Q27766006,catalogue_number,cbaffbba35f0e8635,0.0
+paret-2022,Autorretrato vestido de azul,Luis Paret y Alcázar,c. 1780,,,,,,
+paret-2022,"María de las Nieves Micaela Fourdinier, esposa del pintor",Luis Paret y Alcázar,,Museo Nacional del Prado,P003250,Q27766018,catalogue_number,ca06240dca27b0cd3,0.0
+paret-2022,Las hijas de Paret,Luis Paret y Alcázar,,private collection,,,,,
+paret-2022,La circunspección de Diógenes,Luis Paret y Alcázar,1780,Real Academia de Bellas Artes de San Fernando,,,,,
+paret-2022,Triunfo del Amor sobre la Guerra,Luis Paret y Alcázar,,Museo de Bellas Artes de Bilbao,,,,,
+paret-2022,Escena de la alta sociedad,Luis Paret y Alcázar,,private collection,,,,,
+paret-2022,Escena de la baja vida,Luis Paret y Alcázar,,private collection,,,,,
+paret-2022,Joven dormida en una hamaca,Luis Paret y Alcázar,,Museo Nacional del Prado,P008114,Q27765997,catalogue_number,,0.0
+paret-2022,Escena de tocador,Luis Paret y Alcázar,,Museo Nacional del Prado,P002991,Q27765755,catalogue_number,c8c3456a1723dfb0f,0.0
+paret-2022,Vista de Bermeo,Luis Paret y Alcázar,,Museo de Bellas Artes de Bilbao,,,,,
+paret-2022,Vista de Bermeo (pietre dure copy),after Luis Paret y Alcázar,,Museo Nacional del Prado,,,,,
+paret-2022,La aparición del ángel a Zacarías,Luis Paret y Alcázar,,"Parroquia de Santa María, Viana (Navarra)",,,,,
+paret-2022,La Visitación de la Virgen a santa Isabel,Luis Paret y Alcázar,,"Parroquia de Santa María, Viana (Navarra)",,,,,
+paret-2022,Alegoría de Galicia (Cinco Gremios Mayores series),Luis Paret y Alcázar,,Museo Nacional del Prado,P008278,,,,
+paret-2022,La jura de Fernando VII como príncipe de Asturias,Luis Paret y Alcázar,1791,,,,,,
+paret-2022,Preparatory drawing for La jura de Fernando VII,Luis Paret y Alcázar,,Musée du Louvre,,,,,
+paret-2022,El Jardín Botánico desde el Paseo del Prado (unfinished),Luis Paret y Alcázar,,,,,,,
+paret-2022,Painting on the theme of Hannibal (Goya's competition work from Italy),Francisco de Goya,1771,,,,,,
+parreno-quinta-del-sordo-2022,"La Quinta del Sordo (film, c. 40 min)",Philippe Parreno,2021,,,,,,
+reflejos-del-cosmos-itinerario-2022,Saturno devorando a un hijo,Peter Paul Rubens,,Museo Nacional del Prado,,,,,
+reflejos-del-cosmos-itinerario-2022,Inmaculada Concepción,Giovanni Battista Tiepolo,,Museo Nacional del Prado,,Q5916308,title+artist (jaccard 0.50),cdbcf16d4a73ca721,11.0
+reflejos-del-cosmos-itinerario-2022,La Vista (Los cinco sentidos),Jan Brueghel the Elder (and Rubens),1617,Museo Nacional del Prado,,,,,
+reflejos-del-cosmos-itinerario-2022,Las siete artes liberales,Giovanni dal Ponte,,Museo Nacional del Prado,,Q27696875,title+artist (jaccard 0.50),,0.0
+reni-hipomenes-atalanta-restaurado-2022,Hipómenes y Atalanta,Guido Reni,1618-1619,Museo Nacional del Prado,P003090,Q16327457,catalogue_number,c03ef91fac79a782c,2.0
+marques-de-santillana-imagenes-y-letras-2022,Retablo de los Gozos de Santa María,Jorge Inglés,1455,Duque del Infantado (on deposit at the Museo del Prado),,,,,
+marques-de-santillana-imagenes-y-letras-2022,San Jorge y el dragón,not stated in source,,"The Leiden Collection, New York",,,,,
+marques-de-santillana-imagenes-y-letras-2022,Historia Gothica (manuscript),Rodrigo Jiménez de Rada (author),,,,,,,
+otro-renacimiento-napoles-2022,"Sagrada Familia con Rafael, Tobías y san Jerónimo (La Virgen del pez)",Raphael,1512-1513,Museo Nacional del Prado,P000297,Q2631335,catalogue_number,c2e980f87ab393dca,14.0
+otro-renacimiento-napoles-2022,La Virgen y las ánimas del Purgatorio,Pedro Machuca,1517,Museo Nacional del Prado,,Q27697591,title+artist (jaccard 0.50),c28ddcc733e96e245,0.0
+otro-renacimiento-napoles-2022,Castello novo de Nápoles (drawing),Francisco de Holanda,,"Patrimonio Nacional, Real Biblioteca de El Escorial",,,,,
+otro-renacimiento-napoles-2022,Breviario-Misal de Fernando el Católico,Maestro del Retablo de Bolea,c. 1506-1507,Biblioteca Apostolica Vaticana,,,,,
+otro-renacimiento-napoles-2022,Retablo de santa Elena,Pedro Fernández and Antoni Norri,1519-1521,Girona Cathedral,,,,,
+otro-renacimiento-napoles-2022,Lamentación sobre Cristo muerto,Bartolomé Ordóñez,c. 1517-1518,private collection,,,,,
+otro-renacimiento-napoles-2022,San Mateo y el ángel,Bartolomé Ordóñez,c. 1514-1515,"Fondo Edifici di Culto, San Pietro Martire, Naples",,,,,
+otro-renacimiento-napoles-2022,Virgen anunciada,Polidoro da Caravaggio,1527-1528,Museo e Real Bosco di Capodimonte,,,,,
+otro-renacimiento-napoles-2022,San Juan Bautista,Diego de Siloe,c. 1520,Burgos Cathedral (Capilla de los Condestables),,,,,
+otro-renacimiento-napoles-2022,San Sebastián,Diego de Siloe,c. 1525,"Parish church, Barbadillo de Herreros (Burgos)",,,,,
+otro-renacimiento-napoles-2022,San Juan Evangelista (from the tomb of Giovanni Battista Cicaro),Andrea Ferrucci,,,,,,,
+otro-renacimiento-napoles-2022,Bust of Giovanni Pontano (bronze),not stated in source,,,,,,,
+otro-renacimiento-napoles-2022,San Sebastián (from the altarpiece of San Benito el Real),Alonso Berruguete,,,,,,,
+otro-renacimiento-napoles-2022,Alegorías de la Prudencia y la Justicia,Girolamo Santacroce,,,,,,,
+zobel-futuro-del-pasado-2022,Autorretrato,Fernando Zóbel,1952,,,,,,
+zobel-futuro-del-pasado-2022,The Dream of the Damsel,Fernando Zóbel,1967,,,,,,
+zobel-futuro-del-pasado-2022,La vista XXVI,Fernando Zóbel,1974,,,,,,
+zobel-futuro-del-pasado-2022,Sketchbook no. 26 (study after Zurbarán and Rauschenberg),Fernando Zóbel,1962-1963,,,,,,
+zobel-futuro-del-pasado-2022,"Sketchbook no. 83, Harvard Yard",Fernando Zóbel,1976,,,,,,
+zobel-futuro-del-pasado-2022,Sketchbook no. 125 (Las hilanderas),Fernando Zóbel,1982,,,,,,
+zobel-futuro-del-pasado-2022,Illustrations for García Lorca's Don Perlimplín,Fernando Zóbel,1946,,,,,,
+prado-en-femenino-itinerario-2022,La infanta Isabel Clara Eugenia,Peter Paul Rubens and Jan Brueghel the Elder,,Museo Nacional del Prado,P001684,Q27699424,catalogue_number,caa1cd17844547db9,0.0
+prado-en-femenino-itinerario-2022,El archiduque Alberto de Austria,Peter Paul Rubens and Jan Brueghel the Elder,,Museo Nacional del Prado,P001683,Q27699400,catalogue_number,c46cc95dd3bd63c66,0.0
+prado-en-femenino-itinerario-2022,Juan Federico I de Sajonia,Titian,,Museo Nacional del Prado,P000533,Q27698003,catalogue_number,c4453ceacbe2c9576,0.0
+prado-en-femenino-itinerario-2022,La reina Isabel de Valois,Juan Pantoja de la Cruz,,Museo Nacional del Prado,P001030,Q27698896,catalogue_number,c6c5904f244c52247,0.0
+prado-en-femenino-itinerario-2022,La reina Ana de Austria,Bartolomé González,,Museo Nacional del Prado,P001141,Q27699399,catalogue_number,c770938076de02458,0.0
+prado-en-femenino-itinerario-2022,Leonor de Austria (bust),Jacques Dubroeucq,,Museo Nacional del Prado,,,,,
+prado-en-femenino-itinerario-2022,María de Hungría (bust),Leone and Pompeo Leoni,,Museo Nacional del Prado,,,,,
+prado-en-femenino-itinerario-2022,El Descendimiento,Rogier van der Weyden,,Museo Nacional del Prado,,,,,
+prado-en-femenino-itinerario-2022,Carlos V en la batalla de Mühlberg,Titian,,Museo Nacional del Prado,,,,,
+prado-en-femenino-itinerario-2022,Mercado,Joachim Beuckelaer,1564,Museo Nacional del Prado,,Q27698520,title+artist (jaccard 0.50),,0.0
+prado-en-femenino-itinerario-2022,La Sagrada Familia rodeada de santos,Peter Paul Rubens,,Museo Nacional del Prado,,Q27700110,title+artist (jaccard 0.50),c6adc10be8613b2a6,0.0
+sorolla-retratos-2022,Manuel Bartolomé Cossío,Joaquín Sorolla,,Museo Nacional del Prado,P008428,Q116259634,catalogue_number,c9f55b851fa680718,0.0
+sorolla-retratos-2022,Francisco Giner de los Ríos,Joaquín Sorolla,,Institución Libre de Enseñanza (Fundación Giner de los Ríos),,,,,
+sorolla-retratos-2022,"María Figueroa, vestida de menina",Joaquín Sorolla,,Museo Nacional del Prado,P007791,Q18644289,catalogue_number,cda5cc1c368fb6341,2.0
+sorolla-retratos-2022,"Mercedes Mendeville, condesa de San Félix",Joaquín Sorolla,,Museo Nacional del Prado,P004650,Q59828550,catalogue_number,c9bf62f536c87368f,0.0
+sorolla-retratos-2022,Ella J. Seligmann,Joaquín Sorolla,1913,Museo Nacional del Prado,P008298,,,,
+sorolla-retratos-2022,María Teresa Moret,Joaquín Sorolla,,Museo Nacional del Prado,P004655,Q27781337,catalogue_number,cbcecd90e7f9e1f6c,0.0
+sorolla-retratos-2022,"María de los Ángeles Beruete y Moret, condesa viuda de Muguiro",Joaquín Sorolla,,Museo Nacional del Prado,P007979,Q59941447,catalogue_number,cb522085cf25efb99,0.0
+sorolla-retratos-2022,Jacinto Felipe Picón y Pardiñas,Joaquín Sorolla,,Museo Nacional del Prado,P004654,Q59828551,catalogue_number,c3a21ca26bfd82dee,0.0
+sorolla-retratos-2022,El doctor Joaquín Decref,Joaquín Sorolla,,Museo Nacional del Prado,P004652,Q59828546,catalogue_number,c311cfad3e22150b7,0.0
+sorolla-retratos-2022,Rafael Altamira,Joaquín Sorolla,1886,Museo Nacional del Prado,P007734,Q59920585,catalogue_number,cac5d95b23054876e,0.0
+sorolla-retratos-2022,"Aureliano de Beruete y Moret, hijo",Joaquín Sorolla,,Museo Nacional del Prado,P007683,Q27781431,catalogue_number,cf9a4a05475120e87,0.0
+sorolla-retratos-2022,El doctor Francisco Rodríguez Sandoval,Joaquín Sorolla,,Museo Nacional del Prado,P003095,Q27781440,catalogue_number,c018bd8b1e84807b1,0.0
+sorolla-retratos-2022,Ramón Piña y Millet,Joaquín Sorolla,,Museo Nacional del Prado,P007588,Q59920441,catalogue_number,cb5e431d7d736e1eb,0.0
+sorolla-retratos-2022,La actriz María Guerrero como 'La dama boba',Joaquín Sorolla,,Museo Nacional del Prado,P004647,Q19266895,catalogue_number,c2b581cfc4cc202d0,2.0
+sorolla-retratos-2022,El pintor Aureliano de Beruete (Sala 62A),Joaquín Sorolla,,Museo Nacional del Prado,P004646,Q27781443,catalogue_number,cc221085f90001a18,2.0
+sorolla-retratos-2022,Juan Espina (Sala 62A),Joaquín Sorolla,,Museo Nacional del Prado,P004651,Q59828545,catalogue_number,c351b094810af475b,0.0
+sorolla-retratos-2022,El pintor Antonio Gomar (Sala 62A),Joaquín Sorolla,,Museo Nacional del Prado,P004653,Q59828547,catalogue_number,c9c571534e5d6e5d3,0.0
+sorolla-retratos-2022,Martín Rico (Sala 62A; acquired 2022),Joaquín Sorolla,,Museo Nacional del Prado,P008388,,,,
+sorolla-retratos-2022,Cabinet card of Joaquín Sorolla (later replaced by a Christian Franzen platinotype),Antonio García Peris,,Museo Nacional del Prado,,,,,
+frick-spanish-masterpieces-2023,Retrato de dama (María Martínez de Puga),Francisco de Goya,1824,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,Un oficial (¿Conde de Teba?),Francisco de Goya,1804?,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,La fragua,Francisco de Goya,1815-1820,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,"Don Pedro, duque de Osuna",Francisco de Goya,1790,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,San Jerónimo,El Greco,1590-1600,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,Purificación del templo (Expulsión de los mercaderes),El Greco,1600,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,Vincenzo Anastagi,El Greco,1575,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,Autorretrato,Bartolomé Esteban Murillo,,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,El rey Felipe IV de España (Felipe IV en Fraga),Diego Velázquez,1644,"The Frick Collection, New York",,,,,
+frick-spanish-masterpieces-2023,"El bufón don Diego de Acedo, el Primo",Diego Velázquez,1644,Museo Nacional del Prado,P001201,Q390713,catalogue_number,c1742d600edfbe9f1,9.0
+frick-spanish-masterpieces-2023,Nicolás Omazur,Bartolomé Esteban Murillo,1672,Museo Nacional del Prado,P003060,Q27753247,catalogue_number,c1ce5f26dfacef420,1.0
+guido-reni-2023,Asunción de la Virgen,Guido Reni,c. 1598-1599,"Städelscher Museums-Verein, Frankfurt",,Q59518932,title+artist (jaccard 0.67),cd563c2719d9a34d1,0.0
+guido-reni-2023,Cristo a la columna,Guido Reni,1604,"Städel Museum, Frankfurt",,,,,
+guido-reni-2023,David y Goliat,Guido Reni,c. 1606-1607,Arp Museum Bahnhof Rolandseck,,,,,
+guido-reni-2023,Salomé con la cabeza de san Juan Bautista,Guido Reni,c. 1639-1642,The Art Institute of Chicago,,,,,
+guido-reni-2023,El ángel apareciéndose a san Jerónimo,Guido Reni,c. 1638,Detroit Institute of Arts,,,,,
+guido-reni-2023,Santiago el Mayor,Guido Reni,c. 1636-1638,"Museum of Fine Arts, Boston",,,,,
+guido-reni-2023,Erígone,Guido Reni,c. 1634,Private collection,,,,,
+guido-reni-2023,Inmaculada Concepción,Guido Reni,1627,The Metropolitan Museum of Art,,,,,
+guido-reni-2023,Flagelación,Alessandro Algardi,,Madres Clarisas Capuchinas (Federación Inmaculada Concepción),,,,,
+guido-reni-2023,San Juan Bautista,Guido Reni,c. 1636,"Agustinas Recoletas, Convento de la Purísima, Salamanca",,,,,
+guido-reni-2023,El martirio de san Sebastián,José de Ribera,1616-1618,Archidiócesis de Sevilla,,Q27700984,title+artist (jaccard 0.50),c51b95cbbb34fd62b,1.0
+guido-reni-2023,David sosteniendo la cabeza de Goliat,Guido Reni,1600-1624,"Musée des Beaux-Arts, Orléans",,,,,
+guido-reni-2023,La unión del Dibujo y el Color,Guido Reni,c. 1620-1625,Musée du Louvre,,,,,
+guido-reni-2023,El triunfo de Job,Guido Reni,1636,État français / Drac Île-de-France (Notre-Dame de Paris),,,,,
+guido-reni-2023,Oración en el huerto,Guido Reni,,Musées de la Ville de Sens,,,,,
+guido-reni-2023,Caída de los gigantes (Júpiter abatiendo a los gigantes),Alessandro Algardi,1650-1654,Private collection,,,,,
+guido-reni-2023,Apolo y Marsias,Guido Reni,1620-1625,"Musée des Augustins, Toulouse",,,,,
+guido-reni-2023,El suicidio de Cleopatra,Guido Reni,c. 1639-1640,National Gallery of Ireland,,Q27700981,title+artist (jaccard 0.50),cc24077fae94ad1ae,1.0
+guido-reni-2023,Anunciación,Guido Reni,c. 1629,"Musei Civici, Pinacoteca civica",,,,,
+guido-reni-2023,San Juan Bautista en el desierto,Guido Reni,c. 1630,Private collection,,,,,
+guido-reni-2023,La matanza de los inocentes,Guido Reni,1611,Pinacoteca Nazionale di Bologna,,,,,
+guido-reni-2023,Flagelación,Guido Reni,1640-1642,Pinacoteca Nazionale di Bologna,,,,,
+guido-reni-2023,Madonna della Neve con santa Lucía y María Magdalena,Guido Reni,c. 1623,Gallerie degli Uffizi,,,,,
+guido-reni-2023,Hércules y la Hidra,Guido Reni,c. 1637-1640,Gallerie degli Uffizi,,,,,
+guido-reni-2023,Estudio de mujer,Guido Reni,,Gallerie degli Uffizi,,,,,
+guido-reni-2023,Estudio para el cuerpo de Susana,Guido Reni,,Gallerie degli Uffizi,,,,,
+guido-reni-2023,San Sebastián / Flagelación,Guido Reni,1623-1625,Gallerie degli Uffizi,,Q27699477,title+artist (jaccard 0.50),cb899beba38923ac2,2.0
+guido-reni-2023,Amor sacro y amor profano,Guido Reni,1622-1623,"Galleria Nazionale di Palazzo Spinola, Genoa",,,,,
+guido-reni-2023,Paisaje con putti (Baile campestre),Guido Reni,,Altomani & Sons,,,,,
+guido-reni-2023,Crucifixión,Guido Reni,1639,Gallerie Estensi,,,,,
+guido-reni-2023,Atalanta e Hipómenes,Guido Reni,c. 1630,Museo e Real Bosco di Capodimonte,,Q16327457,title+artist (jaccard 0.67),c03ef91fac79a782c,2.0
+guido-reni-2023,Caída de los gigantes,Guido Reni,1640-1642,"Musei Civici di Palazzo Mosca, Pesaro",,,,,
+guido-reni-2023,Lucrecia,Guido Reni,1625-1626,Private collection,,,,,
+guido-reni-2023,San Francisco rezando con dos ángeles,Guido Reni,c. 1631,"Galleria Colonna, Rome",,,,,
+guido-reni-2023,Ánima bienaventurada,Guido Reni,1640-1642,"Musei Capitolini, Pinacoteca Capitolina",,,,,
+guido-reni-2023,La circuncisión de Cristo,Guido Reni,1636,Arcidiocesi di Siena,,,,,
+guido-reni-2023,Ecce Homo,Guido Reni,c. 1639,"Fitzwilliam Museum, Cambridge",,,,,
+guido-reni-2023,La caída de Faetón,Guido Reni,1596-1600,National Galleries of Scotland,,,,,
+guido-reni-2023,La Coronación de la Virgen,Guido Reni,1595-1600,National Galleries of Scotland,,Q59518932,title+artist (jaccard 0.67),cd563c2719d9a34d1,0.0
+guido-reni-2023,Autorretrato,Guido Reni,c. 1602,Private collection,,,,,
+guido-reni-2023,San Juan Bautista en el desierto,Guido Reni,c. 1636-1637,Dulwich Picture Gallery,,,,,
+guido-reni-2023,La Coronación de la Virgen,Guido Reni,c. 1607,"The National Gallery, London",,Q59518932,title+artist (jaccard 0.67),cd563c2719d9a34d1,0.0
+guido-reni-2023,Susana y los viejos,Guido Reni,1622-1623,"The National Gallery, London",,,,,
+guido-reni-2023,Aseo de Venus,Guido Reni and studio,1620-1625,"The National Gallery, London",,,,,
+guido-reni-2023,Cabeza de Venus,Guido Reni,,"Ashmolean Museum, Oxford",,,,,
+guido-reni-2023,Susana y los viejos,Guido Reni,c. 1640,Private collection,,,,,
+guido-reni-2023,Baco y Ariadna,Guido Reni,1618-1619,Private collection,,,,,
+guido-reni-2023,Atalanta e Hipómenes,Guido Reni,c. 1618-1620s,Museo Nacional del Prado,P003090,Q16327457,catalogue_number,c03ef91fac79a782c,2.0
+guido-reni-2023,Abraham y los tres ángeles,Denys Calvaert,,Museo Nacional del Prado,,,,,
+guido-reni-2023,Hypnos (antique marble),Anonymous (Roman),,Museo Nacional del Prado,,,,,
+guido-reni-2023,Afrodita agachada (antique marble),Anonymous (Roman),,Museo Nacional del Prado,,,,,
+herrera-el-mozo-2023,El triunfo de san Hermenegildo,Francisco de Herrera el Mozo,1654,Museo Nacional del Prado,P000833,Q27749601,catalogue_number,c1e73cf00657be5cf,1.0
+herrera-el-mozo-2023,El sueño de san José,Francisco de Herrera el Mozo,c. 1660-1662,Museo Nacional del Prado,P008208,Q27750420,catalogue_number,c76a566eb972451fc,0.0
+herrera-el-mozo-2023,Un general de artillería (¿Diego de Quiroga Fajardo?),Francisco de Herrera el Mozo (formerly attributed to Francisco Rizi),c. 1665,Museo Nacional del Prado,P001127,Q16643777,catalogue_number,c9e2416ee11a64c03,3.0
+herrera-el-mozo-2023,Triunfo del Sacramento de la Eucaristía,Francisco de Herrera el Mozo,1656,"Archicofradía Sacramental del Sagrario, Catedral de Sevilla",,,,,
+herrera-el-mozo-2023,El sueño de san José,Francisco de Herrera el Mozo,1662,"Iglesia de San Sebastián, Aldeavieja",,Q27750420,title+artist (jaccard 0.50),c76a566eb972451fc,0.0
+herrera-el-mozo-2023,Cristo camino del Calvario,Francisco de Herrera el Mozo,1676-1677,"Museo Cerralbo, Madrid",,,,,
+herrera-el-mozo-2023,El vendedor de pescado,Francisco de Herrera el Mozo,,,,,,,
+herrera-el-mozo-2023,Los celos hacen estrellas (manuscript with stage-design watercolours),Francisco de Herrera el Mozo / Juan Vélez de Guevara,1673,"Österreichische Nationalbibliothek, Vienna",,,,,
+calderon-y-la-pintura-2023,Sísifo,Tiziano,1548-1549,Museo Nacional del Prado,P000426,Q6137282,catalogue_number,c220d588050858d3e,4.0
+calderon-y-la-pintura-2023,San Antonio Abad y san Pablo ermitaño,Diego Velázquez,c. 1634,Museo Nacional del Prado,P001169,Q3463660,catalogue_number,c28e04bef2e19c6cd,5.0
+calderon-y-la-pintura-2023,Isaac y Jacob,José de Ribera,1637,Museo Nacional del Prado,P001118,Q15906986,catalogue_number,c3d83380e6718e82e,6.0
+calderon-y-la-pintura-2023,Hércules lucha contra la hidra de Lerna,Francisco de Zurbarán,1634,Museo Nacional del Prado,P001249,Q5906551,catalogue_number,c5ec59aae67431d58,10.0
+sanchez-perrier-dibujos-2023,Febrero,Emilio Sánchez Perrier,1890,Museo Nacional del Prado,P006363,Q59858074,catalogue_number,c490c4b9ea888db0b,0.0
+sanchez-perrier-dibujos-2023,Vista de Venecia,Emilio Sánchez Perrier,,Museo Nacional del Prado,P007587,Q59920442,catalogue_number,,0.0
+sanchez-perrier-dibujos-2023,Paisaje de Gisors,Emilio Sánchez Perrier,,Museo Nacional del Prado,P004641,Q59828521,catalogue_number,,0.0
+sanchez-perrier-dibujos-2023,Vista del castillo de Alcalá de Guadaíra (drawing),Emilio Sánchez Perrier,,Museo Nacional del Prado,,,,,
+sanchez-perrier-dibujos-2023,"Vista de un río a su paso por Pontoise, Francia (drawing)",Emilio Sánchez Perrier,,Museo Nacional del Prado,,,,,
+picasso-el-greco-2023,San Simón,El Greco,,"Museo del Greco, Toledo",,,,,
+picasso-el-greco-2023,San Bartolomé,El Greco,,"Museo del Greco, Toledo",,,,,
+picasso-el-greco-2023,San Juan Evangelista,El Greco,,"Museo del Greco, Toledo",,,,,
+picasso-el-greco-2023,San Pablo,El Greco,,Private collection,,,,,
+picasso-el-greco-2023,Tocador de mandolina,Pablo Picasso,1911,Fondation Beyeler,,,,,
+picasso-el-greco-2023,Acordeonista,Pablo Picasso,1911,Solomon R. Guggenheim Museum,,,,,
+picasso-el-greco-2023,Hombre con clarinete,Pablo Picasso,1911-1912,Museo Nacional Thyssen-Bornemisza,,,,,
+picasso-el-greco-2023,El aficionado,Pablo Picasso,1912,Kunstmuseum Basel,,,,,
+eduardo-rosales-2023,"Don García Aznar, conde de Aragón",Eduardo Rosales,1857,Museo Nacional del Prado,P006406,Q59858291,catalogue_number,c021fecd2c6e69a8c,0.0
+eduardo-rosales-2023,Ofelia,Eduardo Rosales,c. 1865-1871,Museo Nacional del Prado,P004623,Q27780689,catalogue_number,cbd6eac8ac2090b0e,0.0
+eduardo-rosales-2023,Estigmatización de santa Catalina de Siena (copia),Eduardo Rosales,1862,Museo Nacional del Prado,P006608,Q59859171,catalogue_number,c732df476e2bebef4,0.0
+eduardo-rosales-2023,La muerte de la Cava,Eduardo Rosales,1860-1861,"Museo Nacional del Prado (gift of the Comisión del Siglo XIX, Fundación Amigos del Museo del Prado)",,,,,
+eduardo-rosales-2023,Paisaje,Eduardo Rosales,1872,Museo Nacional del Prado (recent acquisition),,,,,
+eduardo-rosales-2023,"María Isabel Manuel de Villena, IX condesa de la Granja de Rocamora",Eduardo Rosales,1865,"Museo Nacional del Prado (bequest of Araceli Cabañas Agrela, 2023)",,,,,
+eduardo-rosales-2023,Tobías y el ángel,Eduardo Rosales,1858-1863,Museo Nacional del Prado,P004620,Q27780250,catalogue_number,c2b5fdfed17dcc8b0,0.0
+espejo-perdido-2023,Auto de fe presidido por santo Domingo de Guzmán,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000618,Q5712368,catalogue_number,c9ede05810a536967,3.0
+espejo-perdido-2023,Santo Domingo y los albigenses,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000609,Q27697131,catalogue_number,cd67ab2d7b25a9af8,2.0
+espejo-perdido-2023,Santo Domingo resucita a un joven,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000610,Q27697135,catalogue_number,c170dc5a48520b2f5,0.0
+espejo-perdido-2023,Santo Domingo de Guzmán,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000616,Q27697228,catalogue_number,c0bd10475721d4bfa,0.0
+espejo-perdido-2023,San Pedro Mártir,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000617,Q27697229,catalogue_number,cf4f26fc8bd3eb391,0.0
+espejo-perdido-2023,San Pedro Mártir en oración,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000612,Q27697236,catalogue_number,c2f79022957c1a541,0.0
+espejo-perdido-2023,El milagro de la nube,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000611,Q27697230,catalogue_number,c9077809820a4fa50,0.0
+espejo-perdido-2023,La muerte de san Pedro Mártir,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000613,Q27697231,catalogue_number,c5f987c051d033297,0.0
+espejo-perdido-2023,Adoración del sepulcro de san Pedro Mártir,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000614,Q27697221,catalogue_number,c6fa9e07746b49853,0.0
+espejo-perdido-2023,Aparición de la Virgen a una comunidad de dominicos,Pedro Berruguete,c. 1491-1499,Museo Nacional del Prado,P000615,Q27697234,catalogue_number,ca74e1a86fb8f4bcb,0.0
+espejo-perdido-2023,La Circuncisión,Maestro de la Sisla,c. 1500,Museo Nacional del Prado,P001258,Q60048726,catalogue_number,c3316bb463f18ca82,0.0
+espejo-perdido-2023,Cristo de Piedad entre los profetas David y Jeremías,Diego de la Cruz,c. 1495-1500,Museo Nacional del Prado,P008125,Q27697233,catalogue_number,cbce0930a71875aa6,0.0
+espejo-perdido-2023,San Daniel,Maestro de Sant Jordi y la princesa,c. 1455-1460,"Museo Nacional del Prado (Pablo Bosch bequest, 1916)",,,,,
+espejo-perdido-2023,Cristo bendiciendo,Fernando Gallego,c. 1494-1496,Museo Nacional del Prado,P002647,Q27697219,catalogue_number,c0f8219dc45edd0a2,0.0
+espejo-perdido-2023,Cristo Varón de Dolores,Juan Sánchez de San Román,c. 1500,Museo Nacional del Prado,P007289,Q27697249,catalogue_number,cc189f4de6a2b39bb,0.0
+espejo-perdido-2023,Busto de Cristo (triptych),Antoniazzo Romano,c. 1495,Museo Nacional del Prado,P007097,Q27697142,catalogue_number,ccd8c73bb4e8ec1e8,0.0
+espejo-perdido-2023,Crucifixión (attic of the Retablo de la vida de la Virgen y de san Francisco),Nicolás Francés,c. 1445-1460,Museo Nacional del Prado,P002545,Q27696878,catalogue_number,c79782797528bcce0,0.0
+espejo-perdido-2023,El ángel apareciéndose a Zacarías,Domingo Ram,,The Metropolitan Museum of Art,,,,,
+espejo-perdido-2023,Hagadá Dorada (Golden Haggadah),Anonymous,,The British Library,,,,,
+espejo-perdido-2023,Cristo de la Cepa,Anonymous,c. 1400,Museo Diocesano y Catedralicio de Valladolid,,,,,
+espejo-perdido-2023,Cristo entre los doctores,"Catalan painter, follower of Bernat Martorell",c. 1420-1440,The Metropolitan Museum of Art,,,,,
+espejo-perdido-2023,Cristo ligado a la columna,Pedro Millán,c. 1487,Diputación Provincial de Segovia (Museo de Segovia),,,,,
+espejo-perdido-2023,Estatua yacente de Pedro de Arbués,Gil Morlanes el Viejo,c. 1487-1490,Cabildo Metropolitano de Zaragoza (La Seo),,,,,
+del-lapicero-al-buril-2023,Drawings for an unpublished etching after Las Meninas,Francisco de Goya,,,,,,,
+del-lapicero-al-buril-2023,Preparatory drawings for a self-portrait print,Francisco de Goya,,,,,,,
+del-lapicero-al-buril-2023,Los Caprichos (prints),Francisco de Goya,1799,,,,,,
+reversos-2023,La máscara vacía,René Magritte,1924,"Stiftung Kunstsammlung Nordrhein-Westfalen, Düsseldorf",,,,,
+reversos-2023,Eco. Devórame,José María Sicilia,2009,Private collection,,,,,
+reversos-2023,Interior con el caballete del pintor,Vilhelm Hammershøi,1910,"Statens Museum for Kunst, Copenhagen",,,,,
+reversos-2023,Artista en su estudio,Rembrandt,c. 1628,"Museum of Fine Arts, Boston",,,,,
+reversos-2023,Verso (Las Meninas),Vik Muniz,2018,Private collection,,,,,
+reversos-2023,Tela quemada 4,Joan Miró,1973,"Fundació Joan Miró, Barcelona",,,,,
+reversos-2023,Sin título II,Pablo Palazuelo,c. 2004,"Fundación Pablo Palazuelo, Madrid",,,,,
+reversos-2023,Assemblage amb graffiti,Antoni Tàpies,1972,"Fundación Telefónica, Madrid",,,,,
+reversos-2023,Polvo de La Transfiguración I (amanecer),Miguel Ángel Blanco,2020,Private collection,,,,,
+reversos-2023,Polvo de La Transfiguración II (crepúsculo),Miguel Ángel Blanco,2020,Private collection,,,,,
+reversos-2023,Polvo de La Transfiguración III (noche),Miguel Ángel Blanco,2020,Private collection,,,,,
+reversos-2023,Valmaseda (anverso) / Autorretrato (reverso),Darío de Regoyos,1895 / c. 1902,Museo de Bellas Artes de Asturias,,,,,
+reversos-2023,Que voyez-vous? La tempête sur la mer de Galilée. Rembrandt,Sophie Calle,2013,"Galerie Emmanuel Perrotin, Paris",,,,,
+reversos-2023,El gato goloso atravesando la tela para comerse los arenques,Louis-Léopold Boilly,c. 1800,Private collection,,,,,
+reversos-2023,Joven pintor en su estudio,Barent Fabritius,1655-1660,Musée du Louvre,,,,,
+reversos-2023,Retrato de un hombre / Paisaje con un naranjo (reverso),Anonymous Venetian,1493-1507,Musée du Louvre,,,,,
+reversos-2023,Autorretrato como pintor,Vincent van Gogh,1886,"Van Gogh Museum, Amsterdam",,,,,
+reversos-2023,Confiscación de los enseres de la galería de un marchante,François Bunel the Younger (attr.),1590,"Mauritshuis, The Hague",,,,,
+reversos-2023,Joven copiando un cuadro,Wallerant Vaillant,c. 1670,City of London (Guildhall Art Gallery),,,,,
+reversos-2023,Monja arrodillada,Martin van Meytens,c. 1731,"Nationalmuseum, Stockholm",,,,,
+reversos-2023,Cosimo I de' Medici,Bronzino,,Colección Abelló,,,,,
+reversos-2023,"Dos pescadores, uno con caña y otro sentado",Zacarías González Velázquez,1785,Museo Nacional del Prado (on deposit at the Cuartel General del Ejército),P003823,Q59826814,catalogue_number,c4d7b9beaafb66dbf,0.0
+van-haecht-gabinete-cornelis-van-der-geest,El gabinete de arte de Cornelis van der Geest,Willem van Haecht,1628,"Rubenshuis, Antwerp",,,,,
+zurbaran-bodegon-norton-simon-obra-invitada,"Bodegón con cidras, naranjas y rosa (Still Life with Lemons, Oranges and a Rose)",Francisco de Zurbarán,1633,"The Norton Simon Foundation, Pasadena (F.1972.06.P)",,,,,
+prado-en-femenino-ii,La reina Isabel de Borbón a caballo,Diego Velázquez,,Museo Nacional del Prado,,,,,
+prado-en-femenino-ii,Judit y Holofernes,Tintoretto,,Museo Nacional del Prado,,Q27698068,title+artist (jaccard 0.67),ca767a19eba504bba,0.0
+prado-en-femenino-ii,Retratos de Mariana de Austria,Juan Carreño de Miranda,c. 1671-1677,Museo Nacional del Prado,,,,,
+prado-en-femenino-ii,Los archiduques de caza,Jan Brueghel the Elder,,Museo Nacional del Prado,,,,,
+prado-en-femenino-ii,Adán,Albrecht Dürer,,Museo Nacional del Prado,,Q27697307,title+artist (jaccard 0.50),c3d31bad9fb970f4e,0.0
+prado-en-femenino-ii,Eva,Albrecht Dürer,,Museo Nacional del Prado,,Q27697311,title+artist (jaccard 0.50),cd4da70fb4feecc16,0.0
+arte-y-transformaciones-sociales-1885-1910,Una huelga de obreros en Vizcaya,Vicente Cutanda,1892,Museo Nacional del Prado,P007793,Q59941246,catalogue_number,cd15183114c500bbe,0.0
+arte-y-transformaciones-sociales-1885-1910,Una sala del hospital durante la visita del médico en jefe,Luis Jiménez Aranda,1889,,,Q59913414,title+artist (jaccard 1.00),,0.0
+arte-y-transformaciones-sociales-1885-1910,Viernes Santo en Castilla,Darío de Regoyos,,,,,,,
+arte-y-transformaciones-sociales-1885-1910,La promesa. Asturias,Ventura Álvarez Sala,,,,Q59859646,title+artist (jaccard 0.50),c211e9f889421dd57,0.0
+arte-y-transformaciones-sociales-1885-1910,Salus infirmorum,Luis Menéndez Pidal,,,,Q59843876,title+artist (jaccard 1.00),c685a1df99e9d3544,0.0
+ecce-homo-caravaggio,Ecce Homo,Michelangelo Merisi da Caravaggio,c. 1605-1609,Private collection,,Q125869859,title+artist (jaccard 1.00),cefaf9ad7b5839f24,6.0
+taller-de-rubens,Mercurio y Argos,Peter Paul Rubens and workshop,1636-1639,Museo Nacional del Prado,,,,,
+taller-de-rubens,Aquiles descubierto por Ulises y Diomedes,Peter Paul Rubens and workshop (with Anthony van Dyck),c. 1617-1618,Museo Nacional del Prado,,Q27699611,title+artist (jaccard 0.62),c9f8b05382b92fcfe,2.0
+taller-de-rubens,Helena Fourment con sus hijos Clara Johanna y Frans,Peter Paul Rubens,c. 1636,"Musée du Louvre, Paris",,,,,
+taller-de-rubens,Saturno devorando a un hijo,Peter Paul Rubens,,Museo Nacional del Prado,,,,,
+taller-de-rubens,"Demócrito, el filósofo que ríe",Peter Paul Rubens,,Museo Nacional del Prado,,,,,
+taller-de-rubens,"Ana de Austria, reina de Francia",Peter Paul Rubens,,Museo Nacional del Prado,,Q27699481,title+artist (jaccard 0.57),c027502bcb9c49a2e,0.0
+taller-de-rubens,"Ana de Austria, reina de Francia (copy)",Copyist after Rubens,,Museo Nacional del Prado,,Q27699481,title+artist (jaccard 0.50),c027502bcb9c49a2e,0.0
+paseo-botanico-por-el-prado,Paisaje con el descanso en la huida a Egipto,Joachim Patinir,1518-1520,Museo Nacional del Prado,,,,,
+paseo-botanico-por-el-prado,La Anunciación,Fra Angelico,c. 1426,Museo Nacional del Prado,,Q2378567,title+artist (jaccard 0.50),cf611eb701bbd6e60,13.0
+paseo-botanico-por-el-prado,Tríptico de los santos Juanes,Pieter Pourbus the Elder,1549,Museo Nacional del Prado,,,,,
+paseo-botanico-por-el-prado,La Crucifixión,Juan de Flandes,1509-1519,Museo Nacional del Prado,,Q5792320,title+artist (jaccard 0.50),c4167b5ba4f6198d5,3.0
+juramentos-de-papel-jose-de-madrazo,Estudio de dos hombres abrazados por la espalda para La muerte de Viriato / Adornos,José de Madrazo,c. 1807,Museo Nacional del Prado (Colección Daza-Madrazo),,,,,
+juramentos-de-papel-jose-de-madrazo,Estudio de hombre alzando una cadena y estudio de brazo empuñando una espada para La destrucción de Numancia,José de Madrazo,c. 1821,Museo Nacional del Prado (Colección Daza-Madrazo),,,,,
+juramentos-de-papel-jose-de-madrazo,Estudio de desnudo masculino de perfil con un puñal en alto para La muerte de Viriato,José de Madrazo,c. 1807,Museo Nacional del Prado (Colección Daza-Madrazo),,,,,
+juramentos-de-papel-jose-de-madrazo,La destrucción de Numancia (modellino/estudio),José de Madrazo,c. 1807,Museo Nacional del Prado (Colección Daza-Madrazo),,,,,
+darse-la-mano-escultura-y-color,Venus tipo Lovatelli con idolillo,Taller pompeyano,Siglo I d. C,"Nápoles, Museo Archeologico Nazionale di Napoli",,,,,
+darse-la-mano-escultura-y-color,Esculturas pintadas de Diana y Apolo,Taller pompeyano,Siglo I a. C,"Nápoles, Museo Archeologico Nazionale di Napoli",,,,,
+darse-la-mano-escultura-y-color,Deucalión y Pirra crean el género humano,Pedro Pablo Rubens,1636-37,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Vaca,Taller romano,40-100 d. C,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Dédalo talla la vaca de Pasifae,Jean Lemaire,h. 1642,"París, Musée du Louvre, en depósito en Agen, Musée des Beaux-Arts d’Agen",,,,,
+darse-la-mano-escultura-y-color,Atenea Partenos,"Taller romano, réplica de un original de Fidias",h. 130-150 d. C y siglo XVIII,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Cabeza de Serapis,Taller romano,Segunda mitad del siglo II d. C.,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Pigmalión enamorado de su estatua,Jean Raoux,1717,"París, Musée du Louvre, en depósito en Montpellier, Musée Fabre",,,,,
+darse-la-mano-escultura-y-color,Putto dormido,Tommaso Fedele,h. 1640,"Roma, Fondazione Dino ed Ernesta Santarelli",,,,,
+darse-la-mano-escultura-y-color,Meleagro,Taller romano y Giovanni Battista de Bianchi,Siglo I d. C. y 1581 (cabeza y añadidos),"Nápoles, Museo Archeologico Nazionale di Napoli",,,,,
+darse-la-mano-escultura-y-color,Mujer oriental o Semíramis,Taller romano,Siglo XVII,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Cristo crucificado del cardenal Belluga,Taller siciliano,Principios del siglo XVIII,"Murcia, parroquia de Santa Eulalia",,,,,
+darse-la-mano-escultura-y-color,La Virgen de Valvanera,Taller castellano,1702,"Astorga (León), catedral de Astorga",,,,,
+darse-la-mano-escultura-y-color,La Virgen de Valvanera,Anónimo español,Primer tercio del siglo XVIII,Colección BBVA,,,,,
+darse-la-mano-escultura-y-color,El milagro de Córdoba,Francesco Maffei,1655,"Vicenza, Diócesis de Vicenza, parroquia de Santa Maria ai Servi, oratorio de San Nicola",,,,,
+darse-la-mano-escultura-y-color,El milagro del Cristo del Rescate en Argel,Jerónimo Jacinto de Espinosa,1623,"Valencia, Patronos de la Fundación del Cristo del Rescate",,,,,
+darse-la-mano-escultura-y-color,Cristo del Grao de Valencia,Andrés Marzo,h. 1650,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Sor Francisca Dorotea,Bartolomé Esteban Murillo,h. 1674,Catedral de Sevilla,,,,,
+darse-la-mano-escultura-y-color,La lactación de san Bernardo,Alonso Cano,1645-52 y 1657-60,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Cristo abrazando a san Bernardo,Francisco Ribalta,1625-27,Museo Nacional del Prado,,Q27700100,title+artist (jaccard 0.50),ca5a5d628daaf21a2,2.0
+darse-la-mano-escultura-y-color,La Virgen del Sagrario abraza a su imagen en la catedral de Toledo,Eugenio Cajés,h. 1615,"Madrid, Biblioteca Nacional de España",,,,,
+darse-la-mano-escultura-y-color,La Virgen del Pino,"José Rodríguez de la Oliva (dib.) y Manuel Salvador Carmona (grab.), a partir de una escultura de Jorge Fernández",1768,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de la Paz,Antonio Ponz,h. 1772,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen del Sagrario de la catedral de Toledo,Anónimo español (?),1750-1800,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen se aparece al cartujo Juan Fort,Vicente Carducho,1632,"Museo Nacional del Prado, en depósito en Rascafría (Madrid), monasterio de Santa María de El Paular",,Q59843440,title+artist (jaccard 0.57),c63cd233b7d7c661d,0.0
+darse-la-mano-escultura-y-color,Dios Padre pintando a la Inmaculada,José García Hidalgo,h. 1690,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La creación de Eva,"Pietro Facchetti, a partir de Francesco Salviati",Despues de 1554,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de Atocha,Juan Carreño de Miranda,h. 1680,"Museo Nacional del Prado, en depósito en Museo de Historia de Madrid",,Q27752880,title+artist (jaccard 0.67),ca1fc5ad546192826,0.0
+darse-la-mano-escultura-y-color,La Inmaculada Concepción,Gregorio Fernández,h. 1630,"Monforte de Lemos (Lugo), monasterio de Santa Clara",,,,,
+darse-la-mano-escultura-y-color,Santo Cristo de Burgos,Mateo Cerezo el Viejo,1626-75,"Valladolid, Museo Nacional de Escultura, en depósito en Museo de Burgos",,,,,
+darse-la-mano-escultura-y-color,Cristo atado a la columna,Gregorio Fernández,h. 1619,"Patrimonio Nacional, Colecciones Reales. Madrid, Real Monasterio de la Encarnación",,,,,
+darse-la-mano-escultura-y-color,San José con el Niño,Alonso Cano (escultor y policromador) y Pedro de Mena y Medrano (¿escultor?),1653-57,"Granada, Museo de Bellas Artes",,,,,
+darse-la-mano-escultura-y-color,San José con el Niño,Alonso Cano,h. 1645,Colección Masaveu,,,,,
+darse-la-mano-escultura-y-color,San José con el Niño,"Manuel Salvador Carmona, a partir de Alonso Cano",1763,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,San José con el Niño,"Manuel Salvador Carmona, a partir de Alonso Cano",1763,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,San José con el Niño,José de Ribera,1630-35,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Verdadero retrato de Jesús Nazareno del hospital de México,Atribuido a Nicolás Guzmán,Último tercio del siglo XVII,"Madrid, Carteia Fine Arts",,,,,
+darse-la-mano-escultura-y-color,La Virgen adorada y policromada por ángeles,Anónimo italiano,h. 1600,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de los Desamparados de Valencia,Anónimo español,1650-1700,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de los Reyes de la catedral de Sevilla,Hendrik Causé,1680-1700,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Virgen Dolorosa,Taller germánico,h. 1500-10,"Museo Nacional del Prado, en depósito en Madrid, Universidad Complutense",,,,,
+darse-la-mano-escultura-y-color,San Lucas Evangelista,Damián Forment (escultor) y Andrés de Melgar (policromador),1537-41,"Catedral de Santo Domingo de la Calzada (La Rioja), retablo mayor",,,,,
+darse-la-mano-escultura-y-color,Buen y mal ladrón,Alonso Berruguete,Segundo tercio del siglo XVI,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,San Juan Bautista y el banquero Diego de la Haya,Alonso Berruguete,1537,"Valladolid, iglesia parroquial de Santiago Apóstol, retablo de la Epifanía",,,,,
+darse-la-mano-escultura-y-color,San Juan Bautista,Juan de Juni (escultor) y Juan Tomás Celma (policromador),1551-70,"Valladolid, Museo Nacional de Escultura",,,,,
+darse-la-mano-escultura-y-color,María Magdalena,Juan de Juni (escultor) y Juan Tomás Celma (policromador),1551-70,"Valladolid, Museo Nacional de Escultura",,,,,
+darse-la-mano-escultura-y-color,Santo Tomás,Gaspar Becerra (escultor); Gaspar de Hoyos y Gaspar de Palencia (policromadores),1558-62 (talla) y 1570-79 (policromía),"Catedral de Astorga (León), retablo mayor",,,,,
+darse-la-mano-escultura-y-color,San Judas Tadeo (?),"Gaspar Becerra (escultor), Gaspar de Hoyos y Gaspar de Palencia (h. 1531- 1590) (policromadores)",1558-62 (talla) y 1570-75 (policromía),"Catedral de Astorga (León), retablo mayor",,,,,
+darse-la-mano-escultura-y-color,La Sagrada Familia,Gregorio Fernández (escultor) y Diego Valentín Díaz (¿policromador?),h. 1615,"San Bernardo, Valbuena de Duero (Valladolid), parroquia Asunción de Nuestra Señora",,,,,
+darse-la-mano-escultura-y-color,Santo Domingo de Guzmán,Juan Martínez Montañés (escultor) y Francisco Pacheco (policromador),1605-9,"Sevilla, Museo de Bellas Artes",,,,,
+darse-la-mano-escultura-y-color,Cristo de las Penas,Hermanos García,Primer tercio del siglo XVII,"Granada, Archidiócesis de Granada, iglesia de los Santos Justo y Pastor",,,,,
+darse-la-mano-escultura-y-color,La Virgen de Belén,Pedro de Mena,h. 1675,"Madrid, colección Granados",,,,,
+darse-la-mano-escultura-y-color,La transverberación de santa Teresa,Giacomo Colombo,1726,"Madrid, convento de las Trinitarias Descalzas",,,,,
+darse-la-mano-escultura-y-color,Calvario,Taller guatemalteco,Segundo tercio del siglo XVIII,"Berlanga de Duero (Soria), Obispado de Osma-Soria, colegiata de Santa María del Mercado",,,,,
+darse-la-mano-escultura-y-color,Los primeros pasos de Jesús,"Luisa Roldán, La Roldana",h. 1692-1704,Museo de Guadalajara,,,,,
+darse-la-mano-escultura-y-color,La Virgen Dolorosa,Cristóbal Ramos,1751-1800,"Valladolid, Museo Nacional de Escultura",,,,,
+darse-la-mano-escultura-y-color,San Juan Bautista,Juan de Mesa,1623-27,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Cristo crucificado,Juan Sánchez Cotán,1603-5,"Granada, Museo de Bellas Artes",,,,,
+darse-la-mano-escultura-y-color,Ceres,Taller romano,90-110 d. C,"Florencia, Galleria degli Uffizi",,,,,
+darse-la-mano-escultura-y-color,Orfeo y Eurídice,Pedro Pablo Rubens y taller,1636-38,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de la Soledad,Atribuido a Sebastián Herrera Barnuevo,h. 1665,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de la Soledad en su retablo,Matías de Irala,1726,"Madrid, Biblioteca Nacional de España",,,,,
+darse-la-mano-escultura-y-color,Nuestra Señora de la Soledad en sus andas,Matías de Irala,1753 (?),"Madrid, Biblioteca Nacional de España",,,,,
+darse-la-mano-escultura-y-color,Cristo del Consuelo del cementerio de la parroquial de San Sebastián de Madrid,Matías de Irala,1729,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen del Mayor Dolor,Nicolás Carrasco,1743,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen de la Soledad,Alonso Cano,1650,Catedral Metropolitana de Granada,,,,,
+darse-la-mano-escultura-y-color,La Virgen de la Soledad,Luis Salvador Carmona,1745-50,"Real Sitio de San Ildefonso (Segovia), Hermandad de la Real Esclavitud del Santísimo Cristo del Perdón y de la Virgen de la Soledad, iglesia de Nuestra Señora del Rosario",,,,,
+darse-la-mano-escultura-y-color,La Virgen de la Soledad y el alma cristiana,Anónimo castellano,1704,"Zamora, Madres Clarisas, convento del Corpus Christi",,,,,
+darse-la-mano-escultura-y-color,"Extraña devoción!, Desastre 66",Francisco de Goya,1814-15,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,"Esta no lo es menos, Desastre 67",Francisco de Goya,1814-15,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Procesión de disciplinantes,Francisco de Goya,1808-12,"Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",,,,,
+darse-la-mano-escultura-y-color,Estandarte procesional con escena de la Natividad,Neri di Bicci,1452-92,"Barcelona, Museu Nacional d’Art de Catalunya. Legado de Francesc Cambó, 1949",,,,,
+darse-la-mano-escultura-y-color,Cristo de la tabla,Taller español,h. 1550 (Cristo) y h. 1680-1700 (cruz),"Montilla (Córdoba), Diócesis de Córdoba, parroquia de Santiago Apóstol",,,,,
+darse-la-mano-escultura-y-color,Proyecto para el paso procesional de la Flagelación de Cristo,Alejandro Carnicero,1716-30,"Madrid, Biblioteca Nacional de España",,,,,
+darse-la-mano-escultura-y-color,Proyecto para el paso procesional de la Oración en el huerto,Anónimo español,Siglo XVIII,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Sed tengo,Gregorio Fernández,1612-16,"Valladolid, Museo Nacional de Escultura",,,,,
+darse-la-mano-escultura-y-color,Escena de la vida de las santas Justa y Rufina,Taller romanista,h. 1600,"Madrid, colección particular",,,,,
+darse-la-mano-escultura-y-color,San Fernando,Pedro Roldán(escultor) y Luisa de Valdés (policromadora),h. 1671,Catedral de Sevilla,,,,,
+darse-la-mano-escultura-y-color,San Juan Evangelista,Francisco Salzillo,1756,"Murcia, Real y Muy Ilustre Cofradía de Nuestro Padre Jesús Nazareno",,,,,
+darse-la-mano-escultura-y-color,Proyecto de retablo para una Virgen,Gabriel Navarro,1780-1800,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Proyecto de retablo para una Virgen,Anónimo,Siglo XVIII,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Proyecto de retablo para la Virgen de la Merced (?),Anónimo español,Siglo XVIII,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,Cristo yacente,Atribuido a Diego de Urbina a partir de Gaspar Becerra,1569,"Museo Nacional del Prado, en depósito en Segovia, monasterio de Santa María de El Parral",,,,,
+darse-la-mano-escultura-y-color,Cristo yacente,"Gregorio Fernández (escultor), Diego de la Peña y Jerónimo de Calabria (policromadores)",1625-30,"Museo Nacional del Prado, en depósito en Valladolid, Museo Nacional de Escultura",,,,,
+darse-la-mano-escultura-y-color,Santa Rosa de Lima,Claudio Coello,1683,Museo Nacional del Prado,,Q59260191,title+artist (jaccard 1.00),c9d08fc07b3f1f65a,0.0
+darse-la-mano-escultura-y-color,Santo Domingo de Guzmán,Claudio Coello,h. 1685,Museo Nacional del Prado,,Q27753796,title+artist (jaccard 0.75),c71932f36b425ce3a,0.0
+darse-la-mano-escultura-y-color,La Virgen del Carmen impone el escapulario a san Simón Stock,"Gabriel Antonio Corvoysier, a partir de Juan Sánchez Barba",1697,Museo Nacional del Prado,,,,,
+darse-la-mano-escultura-y-color,La Virgen con el Niño y donantes,Pedro Anastasio Bocanegra,1650-1700,"Bilbao, Museo de Bellas Artes. Donación de doña Blanca, doña Begoña y doña Aránzazu Alzola de la Sota, 2002",,,,,
+darse-la-mano-escultura-y-color,Cristo de Ocaña,Luca Giordano,h. 1695,"Patrimonio Nacional, Colecciones Reales. San Lorenzo de El Escorial (Madrid), Real Monasterio",,,,,
+darse-la-mano-escultura-y-color,Cristo crucificado,Juan Carreño de Miranda,1660-70,Museo Nacional del Prado,,Q59843158,title+artist (jaccard 0.50),ce6e549428fd211d6,0.0
+darse-la-mano-escultura-y-color,Cristo de la Victoria,Sebastián de Herrera Barnuevo,h. 1650,"Alba de Tormes (Salamanca), Museo Carmus “Santa Teresa de Jesús en Alba de Tormes”. Monasterio de la Anunciación de Nuestra Señora del Carmen, sepulcro de santa Teresa de Jesús",,,,,
+darse-la-mano-escultura-y-color,Cristo del Perdón,Luis Salvador Carmona,1756,"Nava del Rey (Valladolid), Clarisas Capuchinas",,,,,
+darse-la-mano-escultura-y-color,Cristo del Perdón con Dios Padre y el Espíritu Santo,Francisco Camilo,h. 1650,"Madrid, colección Granados",,,,,
+sigmar-polke-afinidades-desveladas,Las viejas o El Tiempo,Francisco de Goya,1810-1812,"Palais des Beaux-Arts, Lille",,,,,
+sigmar-polke-afinidades-desveladas,Untitled (Goya),Sigmar Polke,c. 1984,,,,,,
+sigmar-polke-afinidades-desveladas,This is how you sit correctly (after Goya and Max Ernst),Sigmar Polke,1982,,,,,,
+el-greco-santo-domingo-el-antiguo,La Asunción de la Virgen,El Greco,1577-79,Art Institute of Chicago,,,,,
+el-greco-santo-domingo-el-antiguo,La Trinidad,El Greco,1577-79,Museo Nacional del Prado,P000824,Q6553555,catalogue_number,c76a8ffb63f5f6c00,9.0
+el-greco-santo-domingo-el-antiguo,San Benito,El Greco,1577-79,Museo Nacional del Prado,P000817,Q6118477,catalogue_number,c421734d1923427b9,6.0
+el-greco-santo-domingo-el-antiguo,San Juan Bautista,El Greco,1577-79,"Monasterio de Santo Domingo el Antiguo, Toledo",,,,,
+el-greco-santo-domingo-el-antiguo,San Juan Evangelista,El Greco,1577-79,"Monasterio de Santo Domingo el Antiguo, Toledo",,,,,
+el-greco-santo-domingo-el-antiguo,La Resurrección,El Greco,1577-79,"Monasterio de Santo Domingo el Antiguo, Toledo",,,,,
+el-greco-santo-domingo-el-antiguo,La Adoración de los pastores,El Greco,1577-79,Colección Fundación Botín,,Q1114913,title+artist (jaccard 0.50),c0c6e0a92a195a9e9,12.0
+el-greco-santo-domingo-el-antiguo,La Santa Faz,El Greco,1577-79,Private collection,,,,,
+rubens-martirio-de-san-andres,El martirio de San Andrés,Peter Paul Rubens,1639,"Fundación Carlos de Amberes, Madrid",,,,,
+jose-de-madrazo-cambio-de-forma,"Retrato de Josefa Tudó con sus hijos como Afrodita, Eros y Anteros adorando un busto de Manuel Godoy",José de Madrazo,,,,,,,
+paolo-veronese-1528-1588,Gian Matteo Giberti,Bernardino India,1550-90,"Madrid, Museo Nacional del Prado",P003259,Q59825365,catalogue_number,,0.0
+paolo-veronese-1528-1588,Valerio Belli,Rafael,h. 1517-20,Colección Abelló,,,,,
+paolo-veronese-1528-1588,"La Sagrada Familia, conocida como La Perla",Rafael,h. 1518,"Madrid, Museo Nacional del Prado",P000301,Q427390,catalogue_number,cee41914a3720ceb6,8.0
+paolo-veronese-1528-1588,"La Virgen y el Niño con santa Isabel, san Juan Bautista niño y santa Catalina",Paolo Veronese,h. 1560,"San Diego, Putnam Foundation, Timken Museum of Art, inv. 1956:001",,,,,
+paolo-veronese-1528-1588,La Sagrada Familia con Santos,"Atribuido a Battista Angolo del Moro (grab.), a partir de Parmigianino",1524-75,"Ámsterdam, Rijksmuseum, RP-P-2002-206",,,,,
+paolo-veronese-1528-1588,"La Virgen con el Niño, san Pedro y una santa mártir",Paolo Veronese,1555,"Vicenza, Museo Civico di Palazzo Chiericati, A 77",,,,,
+paolo-veronese-1528-1588,"Camilla Gonzaga, condesa de San Segundo, y sus hijos",Parmigianino y taller,1535-37,"Madrid, Museo Nacional del Prado",P000280,Q3937480,catalogue_number,cc49d2a5060fef9d3,6.0
+paolo-veronese-1528-1588,Retrato de mujer con un niño y un perro,Paolo Veronese,h. 1546-48,"París, Musée du Louvre, Département des Peintures",,,,,
+paolo-veronese-1528-1588,La Lamentación sobre Cristo muerto,Paolo Veronese,1546-49,"Verona, Museo di Castelvecchio",,,,,
+paolo-veronese-1528-1588,La conversión de María Magdalena,Paolo Veronese,h. 1548,"Londres, The National Gallery, Wynn Ellis Bequest, 1876",,,,,
+paolo-veronese-1528-1588,La unción de David,Paolo Veronese,h. 1550,"Viena, Kunsthistorisches Museum, Gemäldegalerie",,,,,
+paolo-veronese-1528-1588,"La basílica de Vicenza, en I quattro libri dell’architettura, Venecia, Dominico de’ Franceschi, h. 1549], libro III, p. 42v",Andrea Palladio,1570,"Madrid, Museo Nacional del Prado, Biblioteca, Cerv/618",,,,,
+paolo-veronese-1528-1588,La basílica de Majencio,Andrea Palladio,1540-50,"Londres, RIBA Collections",,,,,
+paolo-veronese-1528-1588,Retrato de hombre,Paolo Veronese,h. 1555,"Budapest, Szépművészeti Múzeum",,,,,
+paolo-veronese-1528-1588,La tentación de san Antonio,Paolo Veronese,1552-53,"Caen, Musée des Beaux-Arts de Caen, inv. 6",,,,,
+paolo-veronese-1528-1588,El martirio de santa Justina,Paolo Veronese,1556,"Padua, Musei Civici di Padova, Museo d’Arte Medioevale e Moderna, inv. 466",,,,,
+paolo-veronese-1528-1588,"La Virgen con el Niño, los santos Juan Bautista y Luis de Tolosa y los donantes Giovanni Bevilacqua Lazise y Lucrezia Malaspina (modello para la Pala Bevilacqua-Lazise)",Paolo Veronese,h. 1546-48,"Chatsworth, The Devonshire Collection",,,,,
+paolo-veronese-1528-1588,"La Virgen con el Niño, los santos Juan Bautista y Luis de Tolosa y los donantes Giovanni Bevilacqua Lazise y Lucrezia Malaspina (modello para la Pala Bevilacqua-Lazise)",Paolo Veronese,h. 1546-48,"Florencia, Gallerie degli Uffizi",,,,,
+paolo-veronese-1528-1588,"La Virgen con el Niño, los santos Juan Bautista y Luis de Tolosa y los donantes Giovanni Bevilacqua Lazise y Lucrezia Malaspina (Pala Bevilacqua-Lazise)",Paolo Veronese,h. 1546-48,"Verona, Museo di Castelvecchio",,,,,
+paolo-veronese-1528-1588,La resurrección de la hija de Jairo,Paolo Veronese,h. 1546,"París, Musée du Louvre, Département des Peintures",,,,,
+paolo-veronese-1528-1588,Estudios para El martirio de san Jorge,Paolo Veronese,1563,"Los Ángeles, The J. Paul Getty Museum",,,,,
+paolo-veronese-1528-1588,San Lucas Evangelista sentado en un paisaje y otros estudios Paolo Veronese,Paolo Veronese,1580-81,"Madrid, Museo Nacional del Prado",,,,,
+paolo-veronese-1528-1588,La Virgen y el Niño con seis ángeles músicos,Paolo Veronese,1583-84,"París, Musée du Louvre, Département des Arts graphiques",,,,,
+paolo-veronese-1528-1588,El triunfo de la Virtud sobre el Vicio,Paolo Veronese,h. 1582,"Viena, The Albertina Museum",,,,,
+paolo-veronese-1528-1588,"El triunfo de la Trinidad, conocido como La Gloria","Cornelis Cort, a partir de Tiziano",1566,"Madrid, Biblioteca Nacional de España",,,,,
+paolo-veronese-1528-1588,Alegoría de la Redención del mundo,Paolo Veronese,h. 1575,"Nueva York, The Metropolitan Museum of Art",,,,,
+paolo-veronese-1528-1588,San Mena,Paolo Veronese,1558-61,"Módena, Galleria Estense",,,,,
+paolo-veronese-1528-1588,La Magdalena y un ángel,Paolo Veronese,h. 1570,"Padua, Musei Civici di Padova, Museo d’Arte Medioevale e Moderna, legado Emo Capodilista (1864)",,,,,
+paolo-veronese-1528-1588,Magdalena penitente,Paolo Veronese,1583,"Madrid, Museo Nacional del Prado",P000498,Q27698867,catalogue_number,cb5db266941c152e0,1.0
+paolo-veronese-1528-1588,El martirio de san Mena,Paolo Veronese,h. 1580,"Madrid, Museo Nacional del Prado",P000497,Q27698570,catalogue_number,cca6dc34795789427,0.0
+paolo-veronese-1528-1588,El sacrificio de Isaac,Paolo Veronese,1585-88,"Madrid, Museo Nacional del Prado",P000500,Q27698853,catalogue_number,c178389fcab565efb,0.0
+paolo-veronese-1528-1588,Susana y los viejos,Paolo Veronese y taller,h. 1580,"Madrid, Museo Nacional del Prado",P000483,Q27698575,catalogue_number,c44e99b8e046e3f69,1.0
+paolo-veronese-1528-1588,La Justicia,Paolo Veronese,1551,"Castelfranco Véneto (Treviso), Parrocchia di Santa Maria Assunta e San Liberale",,,,,
+paolo-veronese-1528-1588,La Templanza,Paolo Veronese,1551,"Castelfranco Véneto (Treviso), Parrocchia di Santa Maria Assunta e San Liberale",,,,,
+paolo-veronese-1528-1588,La disputa con los doctores en el Templo,Paolo Veronese,h. 1550-56,"Madrid, Museo Nacional del Prado",P000491,Q5494602,catalogue_number,c8c355d6eba9f7034,6.0
+paolo-veronese-1528-1588,Cristo predicando en el Templo,Paolo Veronese,década de 1550,"Los Ángeles, The J. Paul Getty Museum",,,,,
+paolo-veronese-1528-1588,El Lavatorio,Jacopo Tintoretto,1548-49,"Madrid, Museo Nacional del Prado",P002824,Q75846,catalogue_number,c0db30102b285ad06,6.0
+paolo-veronese-1528-1588,La cena en casa de Simón,Paolo Veronese,h. 1556-60,"Turín, Musei Reali di Torino, Galleria Sabauda",,,,,
+paolo-veronese-1528-1588,Los peregrinos de Emaús,Paolo Veronese,1555,"París, Musée du Louvre, Département des Peintures",,,,,
+paolo-veronese-1528-1588,"Anfiteatro del foro Boario, en Torello Saraina, De origine et amplitudine civitatis Veronæ…, Verona, Antonio Putelleti, libro II, p. 18",Giovanni Battista Caroto,1540,"Madrid, Biblioteca Nacional de España",,,,,
+paolo-veronese-1528-1588,La cena en Emaús,Paolo Veronese,1565-70,"Róterdam, Collection Museum Boijmans Van Beuningen. Acquired with the collection of D.G. Van Beuningen, 1958",,,,,
+paolo-veronese-1528-1588,Jesús y el centurión,Paolo Veronese,h. 1571,"Madrid, Museo Nacional del Prado",P000492,Q27698554,catalogue_number,c0c2b74c770c37504,0.0
+paolo-veronese-1528-1588,La predicación de san Juan Bautista,Paolo Veronese,h. 1562,"Roma, Galleria Borghese",,,,,
+paolo-veronese-1528-1588,"Daniele Barbaro, patriarca de Aquilea",Tiziano,h. 1545,"Madrid, Museo Nacional del Prado",P000414,Q27697924,catalogue_number,c777807f992ba3b33,0.0
+paolo-veronese-1528-1588,Daniele Barbaro,Paolo Veronese,1556-60,"Ámsterdam, Rijksmuseum",,,,,
+paolo-veronese-1528-1588,"Portada de I dieci libri dell’architettura, de Marco Vitruvio Polión, traducidos por Daniele Barbaro (Venecia, Francesco Marcolini)",Edición impresa (entalladura),1556,"Madrid, Museo Nacional del Prado, Biblioteca, Cerv/742",,,,,
+paolo-veronese-1528-1588,"Portada de I quattro libri dell’architettura, de Andrea Palladio. Venecia,",Dominico de’ Franceschi (ed.),1570,"Madrid, Museo Nacional del Prado, Biblioteca, Cerv/618",,,,,
+paolo-veronese-1528-1588,La Anunciación,"Giovanni Jacopo Caraglio, a partir de Tiziano",1537-39,"Madrid, Biblioteca Nacional de España, INVENT/41043",,,,,
+paolo-veronese-1528-1588,La Anunciación,Paolo Veronese,h. 1555-56,"Florencia, Gallerie degli Uffizi",,,,,
+paolo-veronese-1528-1588,La Anunciación,Alessandro Vittoria,h. 1583,"Chicago, The Art Institute of Chicago, Edward E. Ayer Endowment in memory of Charles L. Hutchinson",,,,,
+paolo-veronese-1528-1588,La Anunciación,Paolo Veronese,1583,"Patrimonio Nacional, Colecciones Reales, Real Monasterio de San Lorenzo de El Escorial",,,,,
+paolo-veronese-1528-1588,Alessandro Vittoria,Paolo Veronese,h. 1580,"Nueva York, The Metropolitan Museum of Art, Gwynne Andrews Fund, 1946 (46.31)",,,,,
+paolo-veronese-1528-1588,San Bernabé curando al enfermo,Paolo Veronese,h. 1565-70,"Ruan, Musée des Beaux-Arts",,,,,
+paolo-veronese-1528-1588,La Adoración de los Magos,Paolo Veronese,h. 1573-74,"Vicenza, Musei Civici, iglesia de Santa Corona, capilla de San Giuseppe",,,,,
+paolo-veronese-1528-1588,Aguamanil y jofaina,Taller veneciano,h. 1580,"Londres, Victoria and Albert Museum, Dr. W. L. Hildburgh Bequest",,,,,
+paolo-veronese-1528-1588,Copa,Taller veneciano (?),1550-1600,"Londres, Victoria and Albert Museum, Wilfred Buckley Collection",,,,,
+paolo-veronese-1528-1588,"Cuchillo, tenedor y cuchara",Taller veneciano,siglo XVI,"Venecia, Fondazione Musei Civici di Venezia",,,,,
+paolo-veronese-1528-1588,Plato,Maestro Ludovico,1526-50,"Madrid, Museo Nacional de Artes Decorativas",,,,,
+paolo-veronese-1528-1588,Platos,Taller veneciano,h. 1560,"Madrid, Museo Nacional de Artes Decorativas",,,,,
+paolo-veronese-1528-1588,Orza con san Jerónimo,Taller veneciano,siglo XVI,"Madrid, Museo Lázaro Galdiano",,,,,
+paolo-veronese-1528-1588,Damasco rojo con decoración de granadas,Taller italiano,siglo XVI,"Lyon, Musée des Tissus et des Arts décoratifs",,,,,
+paolo-veronese-1528-1588,"Damasco con decoración de arabescos, follaje y granadas",Taller italiano,siglo XVI,"Lyon, Musée des Tissus et des Arts décoratifs",,,,,
+paolo-veronese-1528-1588,"Digestorum seu Pandectarum libri quinquaginta (Pandectas de Justiniano), vol. III, Núremberg, Gregor Haloander y Johann Petreius Encuadernación veneciana atribuida a Andrea di Lorenzo",Encuadernación veneciana atribuida a Andrea di Lorenzo,1529,"Patrimonio Nacional, Real Biblioteca del Monasterio de San Lorenzo de El Escorial",,,,,
+paolo-veronese-1528-1588,Alegoría con esfera armilar,Paolo Veronese,h. 1555-60,"Regione Piemonte, en depósito en el Museo del Paesaggio di Verbania, inv. 40297",,,,,
+paolo-veronese-1528-1588,Alegoría de la Escultura,Paolo Veronese,h. 1555-60,"Regione Piemonte, en depósito en el Museo del Paesaggio di Verbania, inv. 40296",,,,,
+paolo-veronese-1528-1588,Un joven de la familia Sanuto elige la Virtud frente al Vicio,Paolo Veronese,h. 1560,"Madrid, Museo Nacional del Prado",P000499,Q27698589,catalogue_number,c018c17037f418d78,0.0
+paolo-veronese-1528-1588,Marte y Venus con Cupido,Paolo Veronese,h. 1565-70,"Turín, Musei Reali di Torino, Galleria Sabauda, inv. 461",,,,,
+paolo-veronese-1528-1588,El rapto de Europa,Paolo Veronese,1575-80,"Venecia, Palazzo Ducale",,,,,
+paolo-veronese-1528-1588,Torso del Belvedere,Vaciado del original de Apolonio de Atenas (siglo II-I a. C.),h. 1900,"Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",,,,,
+paolo-veronese-1528-1588,Marte y Venus unidos por Amor,Paolo Veronese,década de 1570,"Nueva York, The Metropolitan Museum of Art, John Stewart Kennedy Fund, 1910 (10.189)",,,,,
+paolo-veronese-1528-1588,"Venus, Cupido y Marte",Paolo Veronese,h. 1580,"Edimburgo, National Galleries of Scotland. Transferred from the Royal Institution,",,,,,
+paolo-veronese-1528-1588,Cupido con dos perros,Paolo Veronese,1575-80,"Múnich, Bayerische Staatsgemäldesammlungen München - Alte Pinakothek",,,,,
+paolo-veronese-1528-1588,Venus y Adonis,Paolo Veronese,h. 1580,"Madrid, Museo Nacional del Prado",P000482,Q1988152,catalogue_number,cf7fb9f5399e80c43,13.0
+paolo-veronese-1528-1588,El niño de la oca,Vaciado del original de Boeto de Calcedonia (200-150 a. C.),finales del siglo XIX,"Madrid, Museo de la Real Academia de Bellas Artes de San Fernando",,,,,
+paolo-veronese-1528-1588,Céfalo y Procris,Paolo Veronese,h. 1580,"Estrasburgo, Musée des Beaux-Arts",,,,,
+paolo-veronese-1528-1588,Alegoría de la batalla de Lepanto,Paolo Veronese,h. 1572,"Venecia, Gallerie dell’Accademia",,,,,
+paolo-veronese-1528-1588,Moisés y la zarza ardiente,Paolo Veronese,1560-65,"Toscana, Ville e Residenze monumentali Fiorentine, Villa Medicea di Poggio a Caiano",,,,,
+paolo-veronese-1528-1588,La Resurrección,Paolo Veronese,h. 1570 (?),"Dresde, Staatliche Kunstsammlungen Dresden, Gemäldegalerie Alte Meister",,,,,
+paolo-veronese-1528-1588,La Crucifixión,Paolo Veronese,h. 1575,"París, Musée du Louvre, Département des Peintures",,,,,
+paolo-veronese-1528-1588,La Crucifixión con los dos ladrones y las Marías,Paolo Veronese,h. 1580,"Padua, Musei Civici di Padova, Museo d’Arte Medioevale e Moderna",,,,,
+paolo-veronese-1528-1588,San Antonio predicando a los peces,Paolo Veronese,h. 1580,"Roma, Galleria Borghese",,,,,
+paolo-veronese-1528-1588,"Estudios para Judith y Holofernes, David y Goliat, Moisés salvado de las aguas y otros (recto) / Estudios para la Resurrección de Lázaro y otras composiciones (verso)",Paolo Veronese,h. 1580,"Washington, D.C., National Gallery of Art, The Armand Hammer Collection 1987",,,,,
+paolo-veronese-1528-1588,Judith y Holofernes,Paolo Veronese,h. 1575-80,"Génova, Musei di Strada Nuova",,,,,
+paolo-veronese-1528-1588,Martirio y última comunión de santa Lucía,Paolo Veronese,h. 1585,"Washington, D.C., National Gallery of Art, Gift of The Morris and Gwendolyn Cafritz Foundation and Ailsa Mellon Bruce Fund, 1984.28.1",,,,,
+paolo-veronese-1528-1588,El buen samaritano,Paolo Veronese,1582-86,"Dresde, Staatliche Kunstsammlungen Dresden, Gemäldegalerie Alte Meister",,,,,
+paolo-veronese-1528-1588,Moisés salvado de las aguas,Paolo Veronese,h. 1580,"Madrid, Museo Nacional del Prado",P000502,Q6020780,catalogue_number,c71e067c9419ab8e0,5.0
+paolo-veronese-1528-1588,"Hércules, Deyanira y el centauro Neso",Paolo Veronese,h. 1586,"Viena, Kunsthistorisches Museum, Gemäldegalerie",,,,,
+paolo-veronese-1528-1588,Venus y Adonis,Paolo Veronese,h. 1586,"Viena, Kunsthistorisches Museum, Gemäldegalerie",,Q1988152,title+artist (jaccard 1.00),cf7fb9f5399e80c43,13.0
+paolo-veronese-1528-1588,Cristo en el huerto de los Olivos,Paolo Veronese,h. 1582-83,"Milán, Pinacoteca di Brera",,,,,
+paolo-veronese-1528-1588,La visión de santa Elena,Paolo Veronese,h. 1580,"Ciudad del Vaticano, Musei Vaticani",,,,,
+paolo-veronese-1528-1588,El milagro de san Pantaleón,Paolo Veronese,1588,"Venecia, iglesia de San Pantalon",,,,,
+paolo-veronese-1528-1588,Alegoría del nacimiento del infante don Fernando,Parrasio Micheli y Paolo Fiammingo,h. 1575,"Madrid, Museo Nacional del Prado",P000479,Q27698581,catalogue_number,c9acd3504ed67af77,0.0
+paolo-veronese-1528-1588,La Virgen y el Niño con santa Lucía y un santo mártir,Benedetto Veronese,ant. 1596,"Madrid, Museo Nacional del Prado",P000490,Q59681452,catalogue_number,,0.0
+paolo-veronese-1528-1588,Santa Águeda,Carletto Veronese,1590-93,"Madrid, Museo Nacional del Prado",P000480,Q59261643,catalogue_number,c1289166bfb763cb7,0.0
+paolo-veronese-1528-1588,Las bodas de Caná,Taller de Paolo Veronese,después de 1588,"Madrid, Museo Nacional del Prado",P000494,Q59676877,catalogue_number,,0.0
+paolo-veronese-1528-1588,La Anunciación,El Greco,1570-72,"Madrid, Museo Nacional del Prado",P000827,Q5965726,catalogue_number,cb2702391f5f9dc50,5.0
+paolo-veronese-1528-1588,La cena en casa de Leví,"Jan Saenredam, a partir de Paolo Veronese",1575-1607,"Ámsterdam, Rijksmuseum",,,,,
+paolo-veronese-1528-1588,"La Sagrada Familia con san Juan, santa Catalina y san Antonio","Agostino Carracci, a partir de Paolo Veronese",h. 1582,"Madrid, Biblioteca Nacional de España, INVENT/4657",,,,,
+paolo-veronese-1528-1588,La Asunción de la Virgen Annibale Carracci,Annibale Carracci,1588-90,"Madrid, Museo Nacional del Prado",P000075,Q4810381,catalogue_number,cdbc28b7a868f2ed9,8.0
+paolo-veronese-1528-1588,Cristo muerto sostenido por dos ángeles,Paolo Veronese,h. 1580,"Berlín, Staatliche Museen zu Berlin, Gemäldegalerie",,,,,
+paolo-veronese-1528-1588,La Lamentación sobre Cristo muerto,Pedro Pablo Rubens,1601-2,"Roma, Galleria Borghese",,,,,
+paolo-veronese-1528-1588,Cristo muerto sostenido por un ángel,Alonso Cano,1646-52,"Madrid, Museo Nacional del Prado",,Q27701852,title+artist (jaccard 0.62),cb54ebf7382b60939,0.0
+paolo-veronese-1528-1588,El archiduque Leopoldo Guillermo en su galería de pinturas en Bruselas,David Teniers II,1647-51,"Madrid, Museo Nacional del Prado",P001813,Q19939106,catalogue_number,c6e936258fe401c84,3.0
+reencuentro-cinco-anos-despues,Saturno,Peter Paul Rubens,1636-38,Museo Nacional del Prado,P001678,Q6122115,catalogue_number,cfdaa4489bc65ce23,11.0
+reencuentro-cinco-anos-despues,Saturno devorando a un hijo,Francisco de Goya,1820-23,Museo Nacional del Prado,P000763,Q1150997,catalogue_number,c2715cc4bcc4d9096,36.0
+tan-lejos-tan-cerca-guadalupe,Nuestra Señora de Guadalupe con cuatro apariciones,José Juárez,,"Monasterio de Concepcionistas Franciscanas, Ágreda (Soria)",,,,,
+antonio-munoz-degrain,Paisaje del Pardo al disiparse la niebla,Antonio Muñoz Degrain,1866,Museo Nacional del Prado,P004518,Q27780717,catalogue_number,c7aea56dca7fc5d70,0.0
+antonio-munoz-degrain,Recuerdos de Granada,Antonio Muñoz Degrain,1881,Museo Nacional del Prado,P004520,Q27781203,catalogue_number,c6244ccadd4fa65b9,0.0
+antonio-munoz-degrain,Vista de Granada y Sierra Nevada,Antonio Muñoz Degrain,h. 1915,Museo Nacional del Prado,P004519,Q59828335,catalogue_number,,0.0
+antonio-munoz-degrain,Antes de la boda,Antonio Muñoz Degrain,1882,Museo Nacional del Prado,P003779,Q27781195,catalogue_number,c1242cc793a10af26,0.0
+antonio-munoz-degrain,Los escuchas marroquíes,Antonio Muñoz Degrain,1879,Museo Nacional del Prado,P005621,Q59843683,catalogue_number,,0.0
+antonio-munoz-degrain,Jesús en el Tiberíades,Antonio Muñoz Degrain,1909,Museo Nacional del Prado,P007153,Q59913034,catalogue_number,c00e953f4e035aa89,0.0
+antonio-munoz-degrain,Rincón de un patio toledano,Antonio Muñoz Degrain,1904,Museo Nacional del Prado,P006754,Q59859443,catalogue_number,,0.0
+antonio-munoz-degrain,Interior del estudio de Muñoz Degrain en Valencia,Francisco Domingo Marqués,1867,Museo Nacional del Prado,P004484,Q59260309,catalogue_number,c548dda0100730b3a,0.0
+antonio-munoz-degrain,Estudio para Los amantes de Teruel (dibujo a lápiz),Antonio Muñoz Degrain,,,,,,,
+antonio-munoz-degrain,Discurso de ingreso en la Real Academia de Bellas Artes de San Fernando,Antonio Muñoz Degrain,1899,,,,,,
+juan-munoz-historias-del-arte,The Prompter,Juan Muñoz,,,,,,,
+juan-munoz-historias-del-arte,Staring at the Sea I,Juan Muñoz,,,,,,,
+juan-munoz-historias-del-arte,Die Winterreise,Juan Muñoz,,,,,,,
+juan-munoz-historias-del-arte,Après Degas (jaune),Juan Muñoz,,,,,,,
+juan-munoz-historias-del-arte,The Nature of Visual Illusion,Juan Muñoz,,,,,,,
+juan-munoz-historias-del-arte,Thirteen Laughing at Each Other (Trece riéndose unos de otros),Juan Muñoz,,,,,,,
+anton-raphael-mengs-1728-1779,Desnudo masculino,Antonio Raphael Mengs,h. 1772,"Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",,,,,
+anton-raphael-mengs-1728-1779,Desnudo masculino,Antonio Raphael Mengs,h. 1772,"Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",,,,,
+anton-raphael-mengs-1728-1779,Desnudo masculino,Antonio Raphael Mengs,h. 1772,"Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",,,,,
+anton-raphael-mengs-1728-1779,Epícteto,Antonio Raphael Mengs,1754-56,"Staatliche Kunsthalle Karlsruhe, Karlsruhe, (Alemania)",,,,,
+anton-raphael-mengs-1728-1779,Teresa Concordia Mengs,Antonio Raphael Mengs,1743,"Albertina Museum, Viena, (Austria)",,,,,
+anton-raphael-mengs-1728-1779,San Pascual Baylón adorando la Eucaristía,Antonio Raphael Mengs,h. 1774-75,"Albertina Museum, Viena, (Austria)",,,,,
+anton-raphael-mengs-1728-1779,Hércules Farnesio,Antonio Raphael Mengs,principios de la década de 1740,"Albertina Museum, Viena, (Austria)",,,,,
+anton-raphael-mengs-1728-1779,La infanta María Teresa de Nápoles,Antonio Raphael Mengs,1773,"KHM-Museumsverband, Viena, (Austria)",,,,,
+anton-raphael-mengs-1728-1779,Estudio para «La apoteosis de Trajano»,Antonio Raphael Mengs,h. 1769,"Statens Museum for Kunst, Copenhague, (Dinamarca)",,,,,
+anton-raphael-mengs-1728-1779,Retrato del rey Carlos III de España,Antonio Raphael Mengs,1765-66,"Statens Museum for Kunst, Copenhague, (Dinamarca)",,,,,
+anton-raphael-mengs-1728-1779,"Estudio preparatorio para el cuadro ""El Parnaso"" de Villa Albani-Torlonia, Roma",Antonio Raphael Mengs,"Rome, h. 1761","Museu Nacional d’Art de Catalunya, Barcelona, (España)",,,,,
+anton-raphael-mengs-1728-1779,Autorretrato,Antonio Raphael Mengs,h. 1760,"Fundación Casa de Alba, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,"Don Fernando de Silva Álvarez de Toledo, XII duque de Alba",Antonio Raphael Mengs,1774-76,"Fundación Casa de Alba, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,"Doña Mariana de Silva y Sarmiento, duquesa de Huéscar",Antonio Raphael Mengs,1774-76,"Fundación Casa de Alba, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,Cartón de «Las tres Gracias»,Antonio Raphael Mengs,h. 1763,"Fundación Casa de Alba, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,Cristo con la cruz a cuestas,Antonio Raphael Mengs,s. XVIII,"Colección privada, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,Antínoo como Osiris (busto),Formador romano,segunda mitad del s. XVIII,"Universidad Complutense de Madrid, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,Antínoo como Osiris (torso),Formador romano,segunda mitad del s. XVIII,"Universidad Complutense de Madrid, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,Antínoo como Osiris (piernas),Formador romano,segunda mitad del s. XVIII,"Universidad Complutense de Madrid, Madrid, (España)",,,,,
+anton-raphael-mengs-1728-1779,Retrato del cardenal Zelada,Antonio Raphael Mengs,1773,"Art Institute of Chicago, Chicago, (Estados Unidos)",,,,,
+anton-raphael-mengs-1728-1779,"Federico Cristian, príncipe de Sajonia",Antonio Raphael Mengs,1751,"J. Paul Getty Museum, Los Ángeles, (Estados Unidos)",,,,,
+anton-raphael-mengs-1728-1779,Retrato del papa Clemente XIII,Antonio Raphael Mengs,1759,"Colección privada, Espoleto, (Italia)",,,,,
+anton-raphael-mengs-1728-1779,Autorretrato,Antonio Raphael Mengs,1773,"Gallerie degli Uffizi, Florencia, (Italia)",,,,,
+anton-raphael-mengs-1728-1779,"Fernando y María Ana de Habsburgo-Lorena, archiduques de Austria",Antonio Raphael Mengs,s. XVIII,"Gallerie degli Uffizi, Florencia, (Italia)",,,,,
+anton-raphael-mengs-1728-1779,Autorretrato,Antonio Raphael Mengs,h. 1776,"Accademia Ligustica di Belle Arti, Génova, (Italia)",,,,,
+anton-raphael-mengs-1728-1779,Estudio de desnudo para un Telamón,Antonio Raphael Mengs,1776,"Accademia di Belle Arti di Brera, Milán, (Italia)",,,,,
+anton-raphael-mengs-1728-1779,Estudio de desnudo para un Telamón,Antonio Raphael Mengs,1776,"Accademia di Belle Arti di Brera, Milán, (Italia)",,,,,
+anton-raphael-mengs-1728-1779,Aparición del Niño Jesús a san Antonio de Padua,Antonio Raphael Mengs,1765,"English Heritage, Londres, (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,"John Montagu, Lord Brudenell, futuro marqués de Monthermer",Antonio Raphael Mengs,1758,"Buccleuch Living Heritage Trust, Northamptonshire, (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,"John Montagu, Lord Brudenell, futuro marqués de Monthermer",Pompeo Batoni,1758,"Buccleuch Living Heritage Trust, Northamptonshire, (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,Giuseppe Franchi con busto de Homero,Antonio Raphael Mengs,h. 1772-73,"Ashmolean Museum of Art and Archaeology, University of Oxford, Oxford (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,San Juan Bautista en el Desierto,Antonio Raphael Mengs,1761,"Colección privada, Reading, (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,Santa María Magdalena penitente,Antonio Raphael Mengs,1768-71,"Colección privada, Reading, (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,Octavio y Cleopatra,Antonio Raphael Mengs,1759-60,"The National Trust, Wiltshire, (Reino Unido)",,,,,
+anton-raphael-mengs-1728-1779,Júpiter y Ganímedes (fresco),Anton Raphael Mengs,,"Gallerie Nazionali di Arte Antica, Palazzo Barberini, Roma",,,,,
+anton-raphael-mengs-1728-1779,Lamentación sobre Cristo muerto,Anton Raphael Mengs,,"Patrimonio Nacional, Galería de las Colecciones Reales, Madrid",,,,,
+el-prado-en-femenino-iii-isabel-de-farnesio,Santa Ana dando una lección a la Virgen (boceto),Bartolomé Esteban Murillo,,Musée des Beaux-Arts de Pau,,,,,
+el-prado-en-femenino-iii-isabel-de-farnesio,Retrato de Isabel de Farnesio,Louis-Michel van Loo / Jean Ranc (source unclear),,Museo Nacional del Prado,,,,,
+el-prado-en-femenino-iii-isabel-de-farnesio,Apostolado,Peter Paul Rubens,,Museo Nacional del Prado,,,,,
+el-prado-en-femenino-iii-isabel-de-farnesio,San Sebastián,Guido Reni,,Museo Nacional del Prado,P000211,Q27699477,catalogue_number,cb899beba38923ac2,2.0
+el-prado-en-femenino-iii-isabel-de-farnesio,El sueño de Jacob,José de Ribera,,Museo Nacional del Prado,P001117,Q2052008,catalogue_number,ce2d7b60fcd09590f,19.0
+el-prado-en-femenino-iii-isabel-de-farnesio,Grupo de San Ildefonso,Anonymous (Roman),,Museo Nacional del Prado,,,,,
+el-prado-en-femenino-iii-isabel-de-farnesio,Fauno del cabrito,Anonymous (Roman),,Museo Nacional del Prado,,,,,
+el-prado-multiplicado-2026,Vista de la sala de la reina Isabel,J. Laurent y Cía,1892-1899,Museo Nacional del Prado,,,,,
+el-prado-multiplicado-2026,Noli me tangere (reproducción fotográfica),Hauser y Menet,1901,Museo Nacional del Prado,,,,,
+el-prado-multiplicado-2026,La Anunciación (reproducción fotográfica),Juan Laurent,1903,Museo Nacional del Prado,,,,,
+el-prado-multiplicado-2026,"San Antonio Abad y San Pablo, primer ermitaño (reproducción fotográfica)",Hauser y Menet,1901,Museo Nacional del Prado,,,,,
+universo-artista-ante-la-camara-2026,Artistas en el estudio del fotógrafo,Alonso Martínez y hermano,1857-1858,Museo Nacional del Prado,,,,,
+universo-artista-ante-la-camara-2026,Estudio de Federico de Madrazo en Madrid,Alfonso Roswag Nogier,1893,Museo Nacional del Prado,,,,,
+universo-artista-ante-la-camara-2026,Agustín Querol modelando el frontón de la Biblioteca Nacional,Conde de Polentinos (atr.),1902,Museo Nacional del Prado,,,,,
+universo-artista-ante-la-camara-2026,María Luisa de la Riva Muñoz en su estudio de París,Anónimo,c. 1900,Museo Nacional del Prado,,,,,
+universo-artista-ante-la-camara-2026,Cecilio Pla en su estudio con Mariano Miguel,Anónimo,1910,Museo Nacional del Prado,,,,,
+universo-artista-ante-la-camara-2026,Mariano Benlliure con Federico García Sanchiz en el estudio del escultor,Cristóbal Portillo,1932,Museo Nacional del Prado,,,,,
+el-cuadro-del-hambre-2026,El año del hambre de Madrid,José Aparicio,1818,Museo Nacional del Prado,P003924,Q59826836,catalogue_number,cc88a7c9591f877c2,0.0
+a-la-manera-de-italia-2026,Leges Palatinae,Jaime III de Mallorca (comitente),s. XIV,Bibliothèque Royale de Belgique,,,,,
+a-la-manera-de-italia-2026,Cod. Heb. 37: Moreh nevukhim,Maimónides (texto),1347,Royal Danish Library,,,,,
+a-la-manera-de-italia-2026,Cáliz,Andrea di Petruccio,s. XIV,"Catedral del Salvador, Ávila",,,,,
+a-la-manera-de-italia-2026,Patena,Andrea di Petruccio,s. XIV,"Catedral del Salvador, Ávila",,,,,
+a-la-manera-de-italia-2026,Ángel ceroferario del sepulcro de Santa Eulàlia,Lupo di Francesco,1327-1339,Catedral de Barcelona,,,,,
+a-la-manera-de-italia-2026,Historias de san Onofre,Francesc Serra,1350-1360,Catedral de Barcelona,,,,,
+a-la-manera-de-italia-2026,Arqueta de San Severo,Taller de Baldassare Embriachi,c. 1400,Catedral de Barcelona,,,,,
+a-la-manera-de-italia-2026,Santa Eulàlia,Giuliano di Nofri,1431-1435,Catedral de Barcelona,,,,,
+a-la-manera-de-italia-2026,Ángel ceroferario del sepulcro de Santa Eulàlia (pareja),Lupo di Francesco,1327-1339,Catedral de Barcelona,,,,,
+a-la-manera-de-italia-2026,Cristo recibe el alma de San Esteban,Obrador de Ferrer y Arnau Bassa,c. 1340-1350,"Colección particular, Barcelona",,,,,
+a-la-manera-de-italia-2026,Gamaliel revela al sacerdote Luciano...,Obrador de Ferrer y Arnau Bassa,c. 1340-1350,"Colección particular, Barcelona",,,,,
+a-la-manera-de-italia-2026,Tabla central del retablo de San Jaime,Ferrer y Arnau Bassa,1347,Arquebisbat de Barcelona,,,,,
+a-la-manera-de-italia-2026,Anunciación y Reyes de la Epifanía,Círculo de Ferrer y Arnau Bassa,c. 1347-1360,Museu Nacional d'Art de Catalunya,,,,,
+a-la-manera-de-italia-2026,San Matías,Taller de los hermanos Serra,c. 1360,Museu Nacional d'Art de Catalunya,,,,,
+a-la-manera-de-italia-2026,Disputa de san Esteban con los judíos,Círculo de Ferrer y Arnau Bassa,c. 1340-1360,Museu Nacional d'Art de Catalunya,,,,,
+a-la-manera-de-italia-2026,Retablo de San Marcos y San Aniano,Arnau Bassa,1346,"Basílica de Santa Maria de la Seu, Manresa",,,,,
+a-la-manera-de-italia-2026,Frontal de altar de la Pasión,Geri di Lapo,c. 1357,"Basílica de Santa Maria de la Seu, Manresa",,,,,
+a-la-manera-de-italia-2026,Liber sextus Decretalium cum apparatu Ioannis Andreae,Lippo Vanni (iluminador),s. XIV,Bisbat de Vic (Arxiu i Biblioteca Episcopal),,,,,
+a-la-manera-de-italia-2026,Verónica con la Santa Faz de María,Jaume Cabrera,primer cuarto s. XV,Museu Episcopal de Vic,,,,,
+a-la-manera-de-italia-2026,Compartimento central del retablo de los santos Bartolomé y Bernardo de Claraval,Pere Serra,c. 1395,Museu Episcopal de Vic,,,,,
+a-la-manera-de-italia-2026,Cristo atado a la columna y Piedad,Maestro de la Piedad (¿Esteve Rovira?),,Museo de Bellas Artes de Bilbao,,,,,
+a-la-manera-de-italia-2026,Retablo de los siete gozos de la Virgen María,Pere Nicolau,c. 1398,Museo de Bellas Artes de Bilbao,,,,,
+a-la-manera-de-italia-2026,San Miguel Arcángel,Círculo de Gherardo Starnina (atr.),s. XIV,"Iglesia de la Inmaculada Concepción, Sot de Ferrer",,,,,
+a-la-manera-de-italia-2026,Políptico de la Virgen de la Leche,Pedro de Córdoba,2.ª mitad s. XIV,Cabildo Catedral de Córdoba,,,,,
+a-la-manera-de-italia-2026,Cruz de los esmaltes,Pere Bernéç,c. 1357-1360,Catedral de Girona,,,,,
+a-la-manera-de-italia-2026,Gabriel,Giovanni d'Agostino (?),c. 1350-1375,Santuario de Lluc,,,,,
+a-la-manera-de-italia-2026,Virgen (Anunciación),Giovanni d'Agostino (?),c. 1350-1375,Santuario de Lluc,,,,,
+a-la-manera-de-italia-2026,Santa Clara de Asís,Maestro de Santa Clara,c. 1325-1330,"Monasterio de Santa Clara, Palma",,,,,
+a-la-manera-de-italia-2026,Crucifixión de San Francisco,Maestro de la Pasión de Mallorca,c. 1290-1305,"Monasterio de Santa Clara, Palma",,,,,
+a-la-manera-de-italia-2026,Pala de la Pasión,"Anónimo, taller de Italia central",1300-1315,Catedral de Mallorca,,,,,
+a-la-manera-de-italia-2026,Tabla de la Crucifixión,Anónimo (intervenciones atr. a Arnau Bassa y Ramon Destorrents),1343-1358,Museo de Mallorca,,,,,
+a-la-manera-de-italia-2026,Retablo de Santa Quiteria,Joan Loert (atr.),c. 1346,Museo de Mallorca,,,,,
+a-la-manera-de-italia-2026,Retablo de la Virgen de la Leche,Barnaba da Modena,c. 1372,Catedral de Murcia,,,,,
+a-la-manera-de-italia-2026,Retablo de Santa Lucía,Barnaba da Modena,c. 1394,Catedral de Murcia,,,,,
+a-la-manera-de-italia-2026,Crucifixión,Antonio da Siena,c. 1350,Museo de Bellas Artes de Asturias,,,,,
+a-la-manera-de-italia-2026,El Juicio Final,Maestro de Avignon,c. 1360-1375,Gobierno de Navarra,,,,,
+a-la-manera-de-italia-2026,San Fructuoso,Seguidor de Tino di Camaino,c. 1334-1337,Catedral de Tarragona,,,,,
+a-la-manera-de-italia-2026,Santa Tecla,Seguidor de Tino di Camaino,c. 1334-1337,Catedral de Tarragona,,,,,
+a-la-manera-de-italia-2026,Santa Isabel de Hungría,Seguidor de Tino di Camaino,c. 1334-1337,Catedral de Tarragona,,,,,
+a-la-manera-de-italia-2026,San Luis de Francia,Seguidor de Tino di Camaino,c. 1334-1337,Catedral de Tarragona,,,,,
+a-la-manera-de-italia-2026,San Luis de Toulouse,Seguidor de Tino di Camaino,c. 1334-1337,Catedral de Tarragona,,,,,
+a-la-manera-de-italia-2026,San Bartolomé,Anónimo (¿Antonio Veneziano?),finales s. XIV,Catedral de Toledo,,,,,
+a-la-manera-de-italia-2026,San Juan Evangelista,Anónimo (¿Antonio Veneziano?),finales s. XIV,Catedral de Toledo,,,,,
+a-la-manera-de-italia-2026,Flagelación y camino al Gólgota,Gherardo Starnina,c. 1396-1397,Parroquia de El Collado-Alpuente,,,,,
+a-la-manera-de-italia-2026,Lamentación y sepultura,Gherardo Starnina,c. 1396-1397,Parroquia de El Collado-Alpuente,,,,,
+a-la-manera-de-italia-2026,Relicario de la Verónica de la Virgen,Bartomeu Coscollà (atr.),c. 1397,Catedral de Valencia,,,,,
+a-la-manera-de-italia-2026,San Clemente y santa Marta,Gonçal Peris Sarrià,c. 1412,Catedral de Valencia,,,,,
+a-la-manera-de-italia-2026,Arqueta de reliquias de Calixto III,Taller de los Embriachi,c. 1425,Catedral de Valencia,,,,,
+a-la-manera-de-italia-2026,Retablo de san Julián el Hospitalario y santa Lucía,Jaume y Pere Serra,s. XIV,"Canonesas del Santo Sepulcro, Zaragoza",,,,,
+a-la-manera-de-italia-2026,Madonna and Child,Gherardo Starnina,c. 1400,Cleveland Museum of Art,,,,,
+a-la-manera-de-italia-2026,La piedra de la unción,Miguel Alcañiz,c. 1395-1425,Hispanic Society of America,,,,,
+a-la-manera-de-italia-2026,Casulla con escenas de la Biblia,Anónimo,s. XIV-XV,Hispanic Society of America,,,,,
+a-la-manera-de-italia-2026,"Políptico con escenas de la vida de Cristo, de la Virgen y santos",Taller de Ferrer Bassa,c. 1345-1350,Morgan Library & Museum,,,,,
+a-la-manera-de-italia-2026,Dios reprende a Adán y Eva,Bartolomeu Robio,c. 1362,Fine Arts Museums of San Francisco,,,,,
+a-la-manera-de-italia-2026,San Pablo,Ramon Destorrents,s. XIV,Commune de Lille (Palais des Beaux-Arts),,,,,
+a-la-manera-de-italia-2026,San Mateo,Ramon Destorrents,s. XIV,Commune de Lille (Palais des Beaux-Arts),,,,,
+a-la-manera-de-italia-2026,San Judas,Ramon Destorrents,s. XIV,Commune de Lille (Palais des Beaux-Arts),,,,,
+a-la-manera-de-italia-2026,Lampas con adorno de animales,Anónimo,2.ª mitad s. XIV,Musées des Tissus et des Arts Décoratifs de Lyon,,,,,
+a-la-manera-de-italia-2026,Lampas con adorno de perros,Anónimo,s. XIV-XV,Musées des Tissus et des Arts Décoratifs de Lyon,,,,,
+a-la-manera-de-italia-2026,Psalterium cantuariense,Anónimo,s. XIII,Bibliothèque nationale de France,,,,,
+a-la-manera-de-italia-2026,Innocentii Papae IV,Anónimo,s. XIV,Bibliothèque nationale de France,,,,,
+a-la-manera-de-italia-2026,Lamentación sobre Cristo muerto,Anónimo toscano,1400-1450,Musée du Louvre,,,,,
+a-la-manera-de-italia-2026,Sacramento de los santos óleos,Anónimo,s. XV,Montpascal Art Foundation,,,,,
+a-la-manera-de-italia-2026,"Madonna con el Niño, San Juan Bautista, San Nicolás y ángeles",Gherardo Starnina,c. 1405-1410,"Galleria dell'Accademia, Florencia",,,,,
+a-la-manera-de-italia-2026,San Nicolás de Bari resucita a un niño,Ambrogio Lorenzetti,c. 1327-1332,Gallerie degli Uffizi,,,,,
+a-la-manera-de-italia-2026,Santa Catalina,Anónimo francés,s. XV,Gallerie degli Uffizi,,,,,
+a-la-manera-de-italia-2026,Músico,Anónimo francés,s. XV,Gallerie degli Uffizi,,,,,
+a-la-manera-de-italia-2026,San Miguel Arcángel,Anónimo francés,s. XV,Gallerie degli Uffizi,,,,,
+a-la-manera-de-italia-2026,Fragmento de tejido rectangular con esquinas redondeadas,Manufactura sículo-árabe o española,2.ª mitad s. XIV,Museo del Bargello,,,,,
+a-la-manera-de-italia-2026,Fragmento de tejido con el borde superior recortado,Manufactura española,finales s. XIV-principios s. XV,Museo del Bargello,,,,,
+a-la-manera-de-italia-2026,Virgen con el Niño,Lupo di Francesco,c. 1320-1330,Direzione regionale Musei nazionali Toscana,,Q27690138,title+artist (jaccard 0.50),c7bd1a23da7e2138d,0.0
+a-la-manera-de-italia-2026,Factura de terciopelos y tafetanes,Anónimo,1408,Archivio di Stato di Prato,,,,,
+a-la-manera-de-italia-2026,Altar-relicario de Nuestra Señora de la Humildad,Francesco di Vannuccio,c. 1380,Fondazione Monte dei Paschi di Siena,,,,,
+a-la-manera-de-italia-2026,Tríptico,Maestro toledano de la capilla de San Blas,c. 1400-1415,"Colección particular, Venecia",,,,,
+a-la-manera-de-italia-2026,San Juan Evangelista,Francesc Serra,c. 1360,National Museum in Krakow,,,,,
+a-la-manera-de-italia-2026,Santiago Apóstol,Francesc Serra,c. 1360,National Museum in Krakow,,,,,
+a-la-manera-de-italia-2026,Santa Ana y la Virgen,Ramon Destorrents (con Ferrer y Arnau Bassa),c. 1350,"Museu Nacional de Arte Antiga, Lisboa",,,,,
+a-la-manera-de-italia-2026,Coronación de la Virgen; Trinidad; Virgen con el Niño y donantes; Crucifixión; Apóstoles,Barnaba da Modena,1374,"The National Gallery, London",,,,,
+a-la-manera-de-italia-2026,Altar portátil de Roberto de Anjou,Seguidor de Tino di Camaino,c. 1330,Moravian Gallery in Brno,,,,,
+prado-siglo-xxi-2026,Frontal de Solanllong. Pantocrátor con el Tetramorfos,Maestro de Lluçà / anónimo catalán,1200-1210,Museo Nacional del Prado (donación Várez Fisa),P008119,Q27690142,catalogue_number,,0.0
+prado-siglo-xxi-2026,Torso de Afrodita,Anónimo romano,s. I a.C.-I d.C.,Museo Nacional del Prado (donación Claudio Bravo),,,,,
+prado-siglo-xxi-2026,El vino de la fiesta de San Martín,Pieter Bruegel el Viejo,1566-1567,Museo Nacional del Prado (adquirido 2010),P008040,Q1198007,catalogue_number,c7b8e70b8cbb84af0,15.0
+prado-siglo-xxi-2026,La resurrección de Lázaro,José de Ribera,,Museo Nacional del Prado,P007768,Q27699403,catalogue_number,caf36607d4b51c25d,1.0
+prado-siglo-xxi-2026,San Francisco en oración,Francisco de Zurbarán,,Museo Nacional del Prado,P008207,Q27750513,catalogue_number,c009e77b9894c0d0a,2.0
+prado-siglo-xxi-2026,Ferdinando Brandani,Diego Velázquez,,Museo Nacional del Prado,P007858,Q3220297,catalogue_number,c02b5c597aeb4fcae,4.0
+prado-siglo-xxi-2026,Retrato de niña con paloma,Simon Vouet,,Museo Nacional del Prado (micromecenazgo),,,,,
+prado-siglo-xxi-2026,Oratorio de san Jerónimo penitente,Anónimo,,Museo Nacional del Prado (micromecenazgo),,,,,
+valeriano-becquer-cuadros-de-costumbres-2026,Interior de una casa de un pueblo de Aragón cuando la familia se reúne por la tarde a tomar el chocolate,Valeriano Domínguez Bécquer,1866,Museo Nacional del Prado,P007336,Q59913417,catalogue_number,,0.0
+valeriano-becquer-cuadros-de-costumbres-2026,El presente. Fiesta mayor en Moncayo (Aragón) la víspera del santo patrono,Valeriano Domínguez Bécquer,1866,Museo Nacional del Prado,P004237,Q59827132,catalogue_number,cfba9f79e9d75ab54,0.0
+valeriano-becquer-cuadros-de-costumbres-2026,El baile. Costumbres populares de la provincia de Soria,Valeriano Domínguez Bécquer,1866,Museo Nacional del Prado,P004234,Q27780671,catalogue_number,cf8f88d5024e450f0,1.0
+valeriano-becquer-cuadros-de-costumbres-2026,Un leñador en las cercanías de Burgo de Osma,Valeriano Domínguez Bécquer,1866,Museo Nacional del Prado,P004236,Q27780685,catalogue_number,c56ccd91a9e7180e7,0.0
+valeriano-becquer-cuadros-de-costumbres-2026,Hilandera en las cercanías de Burgo de Osma,Valeriano Domínguez Bécquer,1866,Museo Nacional del Prado,P004238,Q27780721,catalogue_number,c8545062743f29f3c,0.0
+valeriano-becquer-cuadros-de-costumbres-2026,La fuente de la ermita (Costumbres del valle de Amblés en la provincia de Ávila),Valeriano Domínguez Bécquer,1867,Museo Nacional del Prado,P003300,Q59825399,catalogue_number,,0.0
+valeriano-becquer-cuadros-de-costumbres-2026,Aldeana del valle de Amblés (Tipos y costumbres de la provincia de Ávila) [young woman with offerings; identification probable],Valeriano Domínguez Bécquer,1867,Museo Nacional del Prado,P006787,Q59859479,catalogue_number,c955ce272c76bfbfc,0.0
+valeriano-becquer-cuadros-de-costumbres-2026,Tipo del valle de Amblés [man before a wine shop; identification probable],Valeriano Domínguez Bécquer,1867,Museo Nacional del Prado,P006007,Q59856463,catalogue_number,,0.0
+cristina-de-suecia-pasion-por-la-escultura-2026,Ariadna dormida (conocida como Cleopatra en el s. XVII),Anónimo romano,,Museo Nacional del Prado,,,,,
+cristina-de-suecia-pasion-por-la-escultura-2026,Tratado de la pintura dedicado a la reina Cristina,Leonardo da Vinci (texto),,,,,,,
+la-ingenieria-en-el-prado-2026,El puente de Molins de Rey,Mariano Ramón Sánchez,,Museo Nacional del Prado,P002919,Q27766336,catalogue_number,cbe01bd2f6855d0d2,0.0
+la-ingenieria-en-el-prado-2026,Puente de Martorell,Mariano Ramón Sánchez,,Museo Nacional del Prado,P002922,Q59772872,catalogue_number,,0.0
+la-ingenieria-en-el-prado-2026,El Tránsito de la Virgen,Andrea Mantegna,,Museo Nacional del Prado,,Q959537,title+artist (jaccard 0.50),ce00ee4b47f34f5a8,13.0
+la-ingenieria-en-el-prado-2026,La pradera de San Isidro,Francisco de Goya,1788,Museo Nacional del Prado,P000750,Q3788057,catalogue_number,c0784f3aa3068c8f3,6.0
+la-ingenieria-en-el-prado-2026,Luis XIV,Hyacinthe Rigaud,,Museo Nacional del Prado,P002343,Q27754874,catalogue_number,c4e067e879168dada,0.0
+la-ingenieria-en-el-prado-2026,La Gioconda (copia del taller de Leonardo),Taller de Leonardo da Vinci,,Museo Nacional del Prado,P000504,Q2126369,catalogue_number,c94b495303f7946e7,14.0
+la-ingenieria-en-el-prado-2026,Vista de Zaragoza,Juan Bautista Martínez del Mazo,,Museo Nacional del Prado,,Q6163987,title+artist (jaccard 1.00),cea09b2167afc1280,2.0
+la-ingenieria-en-el-prado-2026,Díptico con 42 vistas monumentales de ciudades españolas,Genaro Pérez Villaamil,,Museo Nacional del Prado,P008065,Q27766920,catalogue_number,,0.0
+rilke-y-el-arte-espanol-2026,La cucaña,Francisco de Goya,1808-1812,"Alte Nationalgalerie, Berlin",,,,,
+rilke-y-el-arte-espanol-2026,Vista de Toledo,El Greco,c. 1599-1600,"The Metropolitan Museum of Art, New York",,,,,
+rilke-y-el-arte-espanol-2026,Picador gitano,Ignacio Zuloaga,1903,Museo de Bellas Artes de Bilbao,,,,,
+rilke-y-el-arte-espanol-2026,Saltimbanquis,Pablo Picasso,1905,"Agencia Pública Casa Natal Picasso, Málaga",,,,,
+rilke-y-el-arte-espanol-2026,La Inmaculada Concepción (Inmaculada Oballe),El Greco,1608-1613,"Parroquia de San Nicolás de Bari, Toledo",,,,,
+rilke-y-el-arte-espanol-2026,San Jerónimo,El Greco,1600-1610,"Musée Bonnat-Helleu, Bayonne",,,,,
+rilke-y-el-arte-espanol-2026,Supuesto retrato de Juan Alonso Pimentel de Herrera (duque de Benavente),El Greco,1590s,"Musée Bonnat-Helleu, Bayonne",,,,,
+rilke-y-el-arte-espanol-2026,Autorretrato con gafas,Francisco de Goya,c. 1800,"Musée Bonnat-Helleu, Bayonne",,,,,
+rilke-y-el-arte-espanol-2026,La enana doña Mercedes,Ignacio Zuloaga,1899,"Musée d'Orsay, Paris",,,,,
+rilke-y-el-arte-espanol-2026,Magdalena penitente,El Greco,c. 1576-1577,"Szépművészeti Múzeum, Budapest",,,,,
+rilke-y-el-arte-espanol-2026,Copia del Greco (El Expolio),Lou Albert-Lasard,,Musées de la Ville de Strasbourg,,,,,
+rilke-y-el-arte-espanol-2026,Barranco (España),Lou Albert-Lasard,,Musées de la Ville de Strasbourg,,,,,
+rilke-y-el-arte-espanol-2026,Montaña (España),Lou Albert-Lasard,,Musées de la Ville de Strasbourg,,,,,
+rilke-y-el-arte-espanol-2026,Retrato de Rainer Maria Rilke (punta seca),Lou Albert-Lasard,1926,Deutsches Literaturarchiv Marbach,,,,,
+rilke-y-el-arte-espanol-2026,"Corrida (In memoriam Montez, 1830) - manuscrito",Rainer Maria Rilke,1907-1908,Deutsches Literaturarchiv Marbach,,,,,
+rilke-y-el-arte-espanol-2026,La sexta elegía - manuscrito,Rainer Maria Rilke,1918,Deutsches Literaturarchiv Marbach,,,,,
+rilke-y-el-arte-espanol-2026,Galeradas de las Elegías de Duino,Rainer Maria Rilke,1922,Deutsches Literaturarchiv Marbach,,,,,
+rilke-y-el-arte-espanol-2026,La pequeña trilogía española - manuscrito,Rainer Maria Rilke,c. 1919-1920,Deutsches Literaturarchiv Marbach,,,,,
+rilke-y-el-arte-espanol-2026,Carta de Ignacio Zuloaga a Rilke desde París,Ignacio Zuloaga,1905-06-20,Deutsches Literaturarchiv Marbach,,,,,
+rilke-y-el-arte-espanol-2026,"Cartas y postales de Rilke desde Toledo, Sevilla, Ronda y Madrid (c. 12 piezas)",Rainer Maria Rilke,1912-1913,"Deutsches Literaturarchiv Marbach / Schweizerisches Literaturarchiv, Bern",,,,,
+rilke-y-el-arte-espanol-2026,Diez fotografías de Ronda con notas de Rilke,Anónimo,1913,"Schweizerisches Literaturarchiv, Bern",,,,,
+rilke-y-el-arte-espanol-2026,"Postales y fotografías de Ronda y Sevilla (13 piezas; Garzón, Linares, Masson, Beauchy, La Alianza...)",Varios,c. 1860-1920,"Colección Fernández Rivero, Málaga",,,,,
+hans-baldung-grien-2026,Armonía (Las tres Gracias),Hans Baldung Grien,c. 1541-1544,Museo Nacional del Prado,P002219,Q27697940,catalogue_number,cc5230c58fdbd1d18,2.0
+hans-baldung-grien-2026,Las Edades y la Muerte,Hans Baldung Grien,c. 1541-1544,Museo Nacional del Prado,P002220,Q4462828,catalogue_number,c9323b7a047c7a5c3,10.0
+hans-baldung-grien-2026,Las siete edades de la mujer,Hans Baldung Grien,,Museum der bildenden Künste Leipzig,,,,,
+hans-baldung-grien-2026,Las tres edades de la mujer y la Muerte,Hans Baldung Grien (?),,Musée des Beaux-Arts de Rennes,,,,,
+hans-baldung-grien-2026,La Muerte y la doncella,Hans Baldung Grien,,Kunstmuseum Basel,,,,,
+hans-baldung-grien-2026,Adán y Eva,Lucas Cranach el Viejo,,Museo Nacional Thyssen-Bornemisza,,,,,
+hans-baldung-grien-2026,El juicio de Paris,Lucas Cranach el Viejo,,Staatliche Kunsthalle Karlsruhe,,,,,
+hans-baldung-grien-2026,"La Muerte (Memento mori), escultura en madera",Anónimo español,,Catedral de Salamanca,,,,,
+mariana-de-austria-2026,Retrato ecuestre de Felipe IV,Luca Giordano (atr.),c. 1695,"Colección particular, Viena",,,,,
+mariana-de-austria-2026,Atlas sosteniendo el globo con retratos de Carlos II y Mariana de Austria,Francisco Herrera el Mozo,1668,"Albertina, Viena",,,,,
+mariana-de-austria-2026,Infante Baltasar Carlos,Diego Velázquez,1638-1639,"KHM, Viena",,Q59979674,title+artist (jaccard 0.50),cc5471e283e5c0f18,0.0
+mariana-de-austria-2026,El emperador Fernando III,Jan van den Hoecke,c. 1643,"KHM, Viena",,,,,
+mariana-de-austria-2026,Mariana de Austria con vestido rojo,Taller de Velázquez,1651-1661,"KHM, Viena",,,,,
+mariana-de-austria-2026,La reina Isabel de Borbón,Velázquez y taller,1631-1632,"KHM, Viena",,,,,
+mariana-de-austria-2026,"Doña Juana, princesa de Portugal, con un mastín",Alonso Sánchez Coello,1557,"KHM, Viena",,,,,
+mariana-de-austria-2026,"Doña Juana de Austria, princesa de Portugal",Alonso Sánchez Coello,c. 1557,Museo de Bellas Artes de Bilbao,,,,,
+mariana-de-austria-2026,Privilegio a Vilches con retrato de Mariana de Austria,Anónimo,1673,Museo de Historia de Madrid,,,,,
+mariana-de-austria-2026,Embarco de la reina Mariana de Austria en el puerto de Finale,Micco Spadaro,c. 1649,Fundación Banco Santander,,,,,
+mariana-de-austria-2026,Busto de dama (Mariana de Austria),Nicolás de Bussy (atr.),s. XVII,Fundación Casa de Alba,,,,,
+mariana-de-austria-2026,Venta de la jurisdicción de señoríos de Cazorla y otras villas,Andrés de Villarán,1669-1673,Archivo Diocesano de Toledo,,,,,
+mariana-de-austria-2026,"Apoteosis de la Virgen con Felipe IV, Mariana de Austria y Carlos II",Pietro del Po,c. 1662,Catedral de Toledo,,,,,
+mariana-de-austria-2026,La reina Mariana y su hijo Carlos II,Claudio Coello (atr.) / taller,1671,"Biblioteca Museu Víctor Balaguer, Vilanova i la Geltrú",,,,,
+mariana-de-austria-2026,Mariana de Austria,Juan Carreño de Miranda,1670-1679,Diputación Foral de Álava,,,,,
+mariana-de-austria-2026,Retrato de la reina Mariana de Austria,Diego Velázquez,c. 1656,"Meadows Museum, Dallas",,Q3212193,title+artist (jaccard 0.60),cb4213b4a1b0194df,9.0
+mariana-de-austria-2026,"Mariana de Austria, reina de España",Taller de Velázquez,c. 1656,"Ringling Museum, Sarasota",,Q3212193,title+artist (jaccard 0.60),cb4213b4a1b0194df,9.0
+mariana-de-austria-2026,Carro triunfal del Franco Condado,Anónimo,c. 1670,"Musée du Temps, Besançon",,,,,
+mariana-de-austria-2026,Retrato de María de Hungría,Anónimo (según Tiziano),s. XVI,"Musée des Arts Décoratifs, Paris",,,,,
+mariana-de-austria-2026,"Ana de Austria, reina de Francia",Charles y Henri Beaubrun,c. 1650,Château de Versailles,,Q60022203,title+artist (jaccard 0.57),ccfe207d3d4b6905d,0.0
+mariana-de-austria-2026,"Mariana de Austria, reina regente",Según Velázquez,s. XVII,Château de Versailles,,Q3212193,title+artist (jaccard 0.60),cb4213b4a1b0194df,9.0
+mariana-de-austria-2026,Ana de Austria y el Delfín Luis,Charles y Henri Beaubrun,1644-1645,Château de Versailles,,,,,
+mariana-de-austria-2026,Retrato de Catalina de Austria,Giovanni Caracca (Jan Kraeck),c. 1585,Comune di Saluzzo,,,,,
+mariana-de-austria-2026,Recepción del embajador Hieronymus van Beverningk por la reina regente,Caspar Netscher,c. 1671-1675,Rijksmuseum,,,,,
+mariana-de-austria-2026,"Mariana de Austria, reina de España",Claudio Coello (atr.),1683-1693,Bowes Museum,,,,,
+mariana-de-austria-2026,Retrato de Mariana de Austria (dibujo),Juan Carreño de Miranda,c. 1669,British Museum,,,,,
+mariana-de-austria-2026,La reina Mariana de Austria de luto,Juan Bautista Martínez del Mazo,c. 1666,"National Gallery, London",,,,,
+mariana-de-austria-2026,Retrato doble de Mariana de Austria y Carlos II con alegoría de España,Antonio de Pereda (atr.),c. 1665,"National Heritage Institute, Prague",,,,,
+mariana-de-austria-2026,Retrato de la infanta María Ana,Taller de Velázquez,1628-1630,Národní galerie v Praze,,,,,
