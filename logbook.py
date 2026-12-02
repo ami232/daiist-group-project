@@ -5,9 +5,9 @@ and the grading rely on them. You may add your own.
 Where the logs go:
 
 - Online, on Render, DATABASE_URL points to your free Postgres database (render.yaml
-  sets it). Each request is a row of the table `requests` and each 👍/👎 a row of
-  `feedback`, with the whole record as JSON, so fields you add are kept too. The
-  database survives restarts, sleeps and redeploys; the app's disk does not.
+  sets it). Each request is a row of the table `requests`, each 👍/👎 a row of
+  `feedback` and each teacher sign-off a row of `signoffs`, with the whole record
+  as JSON, so fields you add are kept too. The database survives restarts, sleeps and redeploys; the app's disk does not.
 - Everywhere else (your laptop, check.py, grading), or whenever LOG_DIR is set, logs
   are JSON-lines files in logs/, one per process.
 
@@ -40,7 +40,7 @@ REQUIRED_FIELDS = {
     "cost_eur": (int, float),
 }
 
-TABLES = ("requests", "feedback")
+TABLES = ("requests", "feedback", "signoffs")
 _run_id = uuid.uuid4().hex[:8]
 _lock = threading.Lock()
 
@@ -133,6 +133,16 @@ def log_feedback(request_id: str, value: int) -> None:
     })
 
 
+def log_signoff(request_id: str, review_arm: str | None, answers: int, referred: int, changed: int,
+                reward: float | None) -> None:
+    """The teacher signed off a paper: how many answers the review rule sent to review, how many proposals the
+    teacher changed, and the bandit's reward (exam_grader/bandit.py). Counts only, no marks or text."""
+    _write("signoffs", {
+        "id": request_id, "timestamp": datetime.now(timezone.utc).isoformat(), "review_arm": review_arm,
+        "answers": int(answers), "referred": int(referred), "changed": int(changed), "reward": reward,
+    })
+
+
 # --- Reading -------------------------------------------------------------------
 
 def _read(table: str) -> list[dict]:
@@ -165,6 +175,15 @@ def load() -> pd.DataFrame:
         latest = feedback.sort_values("timestamp").groupby("id")["feedback"].last()
         requests["feedback"] = requests["id"].map(latest)
     return requests.sort_values("timestamp").reset_index(drop=True)
+
+
+def load_signoffs() -> pd.DataFrame:
+    """Every signed-off paper once (a later sign-off of the same paper replaces the earlier one)."""
+    rows = pd.DataFrame(_read("signoffs"))
+    if rows.empty:
+        return rows
+    rows["timestamp"] = pd.to_datetime(rows["timestamp"], utc=True, format="ISO8601")
+    return rows.sort_values("timestamp").drop_duplicates("id", keep="last").reset_index(drop=True)
 
 
 def export(url: str) -> dict[str, int]:

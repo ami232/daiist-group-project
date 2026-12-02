@@ -1,91 +1,139 @@
-"""
-Your product's logic: the two components and how one feeds the other.
-
-Everything here is a PLACEHOLDER so the template runs end to end without any
-key: component A is a keyword "classifier" and component B a canned "writer".
-Replace both with your real components (or import them from your own modules)
-but keep what `run()` returns, because app.py, evaluate.py, main.py and
-check.py all read it:
-
-    run(raw_input) -> {
-        "input_summary": str,          # short, no personal data: it is logged
-        "features": {name: number},    # what the drift check watches
-        "outputs": {component: ...},   # each component's output, JSON-serialisable
-        "versions": {component: str},  # model and prompt versions
-        "review": bool,                # does this case go to a person?
-        "tokens": int,                 # tokens spent on this request (0 if none)
-        "cost_eur": float,             # cost of this request in euros
-    }
-
-`raw_input` is what the App tab's input gives you: text, or a file path if you
-switch the input to gr.Image / gr.File with type="filepath". The `input` column
-of eval/cases.csv uses the same convention.
-"""
-
+"""Course pipeline entry points for JSON handoffs and the team's PDF reader."""
+import json
+import os
+from functools import lru_cache
+from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
+from time import perf_counter
 
-VERSIONS = {
-    "component_a": "placeholder-keywords-v0",
-    "component_b": "placeholder-template-v0",
-}
+import env
+from exam_grader import precomputed
+from exam_grader.catalog import DATA
+from exam_grader.grading import Policy
+from exam_grader.integration import connect, file_sha256
+from exam_grader.retrieval import Index
 
-# Placeholder thresholds. Yours must be justified in REPORT.md.
-REVIEW_BELOW_CONFIDENCE = 0.6
+env.load_env()
+EXAMPLE = DATA / "vision-example.json"
+# "Try a sample paper": demo PDFs whose reading is stored in exam_grader/data/precomputed_reads, so they show the
+# real product the same way online and on a laptop, without loading the page reader. Four are full held-out exams
+# (masked) and c06 is a printed test page whose written answer Gemini grades live.
+_EVAL = Path(__file__).resolve().parent / "eval"
+SAMPLE_PAPERS = {name: _EVAL / "heldout" / "inputs" / f"{name}.pdf" for name in ("h46", "h50", "h43", "h47")}
+SAMPLE_PAPERS["c06"] = _EVAL / "inputs" / "c06.pdf"
+SAMPLE_PAPER = SAMPLE_PAPERS["h46"]
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
-_NEGATIVE = {"broken", "late", "missing", "wrong", "refund", "bad", "problem", "error"}
-_POSITIVE = {"thanks", "great", "perfect", "fine", "good", "works"}
+def final_after_lookup():
+    strategy = os.getenv("GRADE_PASSAGE_STRATEGY", "finalize")
+    if strategy not in {"finalize", "original"}:
+        raise ValueError("GRADE_PASSAGE_STRATEGY must be finalize or original.")
+    return strategy == "finalize"
+
+@lru_cache
+def resources():
+    design = os.getenv("GRADE_INDEX_DESIGN", "section")
+    has_vectors = (DATA / f"vectors-{design}.json").is_file()
+    mode = os.getenv("GRADE_RETRIEVAL_MODE", "auto")
+    if mode not in {"auto", "lexical", "semantic"}:
+        raise ValueError("GRADE_RETRIEVAL_MODE must be auto, lexical or semantic.")
+    ranking = os.getenv("GRADE_EVIDENCE_RANKING", "multipart")
+    if ranking not in {"multipart", "original"}:
+        raise ValueError("GRADE_EVIDENCE_RANKING must be multipart or original.")
+    index = Index(design=design, semantic=mode == "semantic" or (mode == "auto" and has_vectors), multipart=ranking == "multipart",
+                  teaching_notes=True)
+    agent = None
+    if os.getenv("GEMINI_API_KEY"):
+        from exam_grader.gemini import Gemini
+        rates = [os.getenv(name) for name in ("GRADE_INPUT_EUR_PER_M", "GRADE_OUTPUT_EUR_PER_M")]
+        agent = Gemini(model=os.getenv("GRADE_MODEL", DEFAULT_MODEL), input_eur_per_million=rates[0], output_eur_per_million=rates[1], finalize_lookup=final_after_lookup())
+    approved = {file_sha256(EXAMPLE)}
+    approved.update(os.getenv("GRADE_APPROVED_HASHES", "").lower().split())
+    return index, agent, frozenset(approved)
+
+def suggest_written(question_id, reading, index=None):
+    """Gemini's suggested mark for one written answer the reader held back, asked for when the teacher opens it.
+    It grades the uncertain reading with the same evidence checks as a proposal, and returns None when Gemini is
+    off. When the mark isn't backed by course evidence for every rubric point it still comes back, marked as unchecked.
+    Nothing is applied: the teacher still enters the mark."""
+    from exam_grader.catalog import KEY, QUESTIONS
+    from exam_grader.grading import checked, keep_as_suggestion
+    default_index, agent, _ = resources()
+    if agent is None or not reading.strip():
+        return None
+    index = index or default_index
+    hits = index.search(question_id, reading) or index.search(question_id)
+    if not hits:
+        return None
+    session = agent.open_session()
+    answer = session.grade(QUESTIONS[question_id], KEY[question_id], reading, hits)
+    visible = session.visible_evidence(hits) if hasattr(session, "visible_evidence") else hits
+    suggestion = keep_as_suggestion(checked(question_id, answer, visible, 1, reading), answer)
+    if suggestion.get("suggested_mark") is None:
+        return None
+    return dict(mark=suggestion["suggested_mark"], feedback=suggestion["suggested_feedback"],
+                citation=suggestion["suggested_citation"], checked=suggestion["suggested_checked"])
 
 
-def read_input(raw_input: str) -> str:
-    """Text as it is; for a file path, the file's text. Replace for images."""
-    path = Path(str(raw_input))
-    if len(str(raw_input)) < 300 and path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    return str(raw_input)
+def read_export(path):
+    if path.stat().st_size > 512_000:
+        raise ValueError("OCR export is too large.")
+    with path.open(encoding="utf-8-sig") as stream:
+        return json.load(stream)
 
+def run_views(raw_input, *, policy=None, evaluation_cache=None, course_index=None, written_exam=None, query_vectors=None):
+    path = Path(raw_input)
+    index, agent, approved = resources()
+    if course_index is not None:
+        index = course_index
+    if written_exam is not None:
+        questions = {item.question_id: item.question for item in written_exam.questions}
+        index = index.for_questions(questions, query_vectors, written_exam.exam_id)
+    if agent is not None and evaluation_cache is not None:
+        agent = agent.for_evaluation(evaluation_cache)
+    elif evaluation_cache is not None and evaluation_cache.read_only:
+        from exam_grader.gemini import Gemini
+        agent = Gemini(model=os.getenv("GRADE_MODEL", DEFAULT_MODEL), frozen_cache=evaluation_cache, finalize_lookup=final_after_lookup())
+    if path.suffix.lower() == ".json":
+        reader, version, input_type = read_export, "ocr-json-replay-v1", "ocr_export"
+    elif path.suffix.lower() == ".pdf":
+        module_name = os.getenv("GRADE_VISION_MODULE") or "exam_grader.vision_finetune"
+        if find_spec(module_name) is None:
+            reader = lambda _: {"schema_version":"vision.exam.v1", "exam_status":"unreadable", "answers":[]}
+            version, input_type = "vision-unavailable", "pdf_awaiting_reader"
+        else:
+            module = import_module(module_name)
+            reader, version, input_type = module.read_exam, module.VERSION, "pdf"
+            use_stored = not precomputed.reader_installed() or path.resolve() in SAMPLE_PAPERS.values()
+            if module_name == "exam_grader.vision_finetune" and use_stored:
+                # Online (Render, 512 MB) the page reader can't run: use the reading stored for this demo PDF.
+                stored = precomputed.lookup(path, version) if written_exam is None else None
+                if stored is None:
+                    reader = lambda _: {"schema_version":"vision.exam.v1", "exam_status":"unreadable", "answers":[]}
+                    version, input_type = "vision-offline", "pdf_awaiting_reader"
+                else:
+                    reader, version = (lambda _: stored), version + "/precomputed"
+            if written_exam is not None and input_type == "pdf" and hasattr(module, "read_selected_exam"):
+                from functools import partial
+                reader = partial(module.read_selected_exam, definition=written_exam.reader_definition)
+                version += "/selected-v3"
+    else:
+        raise ValueError("Choose an OCR JSON export or a PDF exam.")
+    started = perf_counter()
+    if policy is None and os.getenv("GRADE_POLICY_FILE"):
+        policy = Policy(**json.loads(Path(os.environ["GRADE_POLICY_FILE"]).read_text(encoding="utf-8-sig")))
+    if policy is None and written_exam is None:
+        policy = Policy(written_review_at_or_below=1)
+    result = connect(path, read_exam=reader, vision_version=version, index=index,
+                     agent=agent, approved_hashes=approved, policy=policy, reader_charges_possible=input_type == "pdf",
+                     written_exam=written_exam)
+    duration = perf_counter() - started
+    result["record"]["outputs"]["component_b"]["input_type"] = input_type
+    result["record"]["versions"]["rubric"] = written_exam.exam_id if written_exam else "mendeley-sf3kvjwknt-v1"
+    result["teacher"]["input_type"] = input_type
+    result["record"]["latency_s"] = round(duration, 4)
+    return result
 
-def input_features(text: str) -> dict[str, float]:
-    """Numbers that describe the input, for the drift check (lengths, brightness, language...)."""
-    words = text.split()
-    letters = [c for c in text if c.isalpha()]
-    return {
-        "n_words": float(len(words)),
-        "share_uppercase": sum(c.isupper() for c in letters) / len(letters) if letters else 0.0,
-    }
-
-
-def component_a(text: str) -> dict:
-    """PLACEHOLDER first component: label the input and say how sure it is."""
-    words = {w.strip(".,!?;:").lower() for w in text.split()}
-    negative, positive = len(words & _NEGATIVE), len(words & _POSITIVE)
-    if negative == positive:
-        return {"label": "unclear", "confidence": 0.5}
-    label = "complaint" if negative > positive else "no_issue"
-    confidence = 0.5 + 0.5 * abs(negative - positive) / (negative + positive)
-    return {"label": label, "confidence": round(confidence, 3)}
-
-
-def component_b(text: str, a: dict) -> dict:
-    """PLACEHOLDER second component: uses component A's output to write a reply."""
-    replies = {
-        "complaint": "We are sorry about the problem. We will contact you within 48 hours.",
-        "no_issue": "Thank you for your message. No action is needed.",
-        "unclear": "Thank you. A member of the team will review your message.",
-    }
-    return {"reply": replies[a["label"]], "tokens": 0}
-
-
-def run(raw_input: str) -> dict:
-    text = read_input(raw_input)
-    a = component_a(text)
-    b = component_b(text, a)
-    features = input_features(text) | {"confidence": a["confidence"]}
-    return {
-        "input_summary": text[:120],
-        "features": features,
-        "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS,
-        "review": a["confidence"] < REVIEW_BELOW_CONFIDENCE,
-        "tokens": b["tokens"],
-        "cost_eur": 0.0,
-    }
+def run(raw_input):
+    return run_views(raw_input)["record"]

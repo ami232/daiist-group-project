@@ -26,7 +26,7 @@ KINDS = {"normal": 1, "hard": 5, "review": 5, "out_of_scope": 3}  # minimum per 
 MIN_CASES, MIN_REFERENCE, MIN_SHIFTED, MIN_HUMAN_LABELS = 30, 30, 10, 20
 DRIFT_TIMEOUT = 900
 URL_TIMEOUT = 600
-SKIP_DIRS = {".git", ".venv", "logs", "logs_archive", "__pycache__", ".ipynb_checkpoints"}
+SKIP_DIRS = {".git", ".venv", "logs", "__pycache__", ".ipynb_checkpoints"}
 
 TOTAL_STEPS = 5
 

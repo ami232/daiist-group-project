@@ -1,13 +1,18 @@
-.DS_Store
 __pycache__/
-.venv/
-.pytest_cache/
-.ipynb_checkpoints/
 *.pyc
-
-# Local and exported logs, never in git
-logs/
-
-# Never commit your API keys
 .env
+.venv/
+exam_grader/data/.embedding-cache.*
+logs/
+logs_archive/
+.gradio/
+eval/private/
 
+# Gradio writes a type stub next to any module that defines a custom component
+desk_ui.pyi
+
+# Local tool output, never in git
+.claude/
+runs/
+.DS_Store
+.ipynb_checkpoints/
