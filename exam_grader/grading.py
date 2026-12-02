@@ -117,6 +117,29 @@ def checked_mark(q, response, hits, searches, *, guide=None):
     return row(q,"grounded_proposal",m,feedback=feedback,citation=cite,**fields) | {"deductions": positive_deductions}
 
 
+def raw_suggestion(response):
+    """Gemini's own mark and feedback, for when the evidence checks keep it from being a proposal. It is only ever
+    shown to the teacher as a suggestion, never applied, so it doesn't need every rubric point backed by a passage."""
+    if not isinstance(response, dict):
+        return None
+    m, f = response.get("mark"), response.get("feedback")
+    if type(m) not in (int, float) or m not in (0, .5, 1, 1.5, 2) or not isinstance(f, str) or not f.strip():
+        return None
+    return dict(mark=m, feedback=" ".join(f.split())[:350])
+
+
+def keep_as_suggestion(decision, response):
+    """Copy the mark the teacher should see as a suggestion onto an answer that stays in review. A checked mark
+    (one that passed the evidence rules) wins over Gemini's raw one."""
+    if decision["mark"] is not None:
+        decision.update(suggested_mark=decision["mark"], suggested_feedback=decision["feedback"],
+                        suggested_citation=decision["citation"], suggested_checked=True)
+    elif (raw := raw_suggestion(response)) is not None:
+        decision.update(suggested_mark=raw["mark"], suggested_feedback=raw["feedback"],
+                        suggested_citation=decision.get("citation"), suggested_checked=False)
+    return decision
+
+
 def checked(q, response, hits, searches, student_text="", *, custom_guide=None):
     """Require source-backed evidence for every criterion, including deductions."""
     decision = checked_mark(q, response, hits, searches, guide=custom_guide)
@@ -253,10 +276,9 @@ def grade_exam(payload, *, index=None, agent=None, policy=None, allow_remote=Fal
         except Exception:
             return held
         visible = session.visible_evidence(hits) if hasattr(session, "visible_evidence") else hits
-        suggestion = checked(q, answer, visible, 1, txt)
-        if suggestion["mark"] is not None:
-            held.update(suggested_mark=suggestion["mark"], suggested_feedback=suggestion["feedback"],
-                        suggested_citation=suggestion["citation"])
+        suggestion = keep_as_suggestion(checked(q, answer, visible, 1, txt), answer)
+        if suggestion.get("suggested_mark") is not None:
+            held.update({k: v for k, v in suggestion.items() if k.startswith("suggested_")})
             review_passages.setdefault(q, hits)
         return held
 
@@ -321,6 +343,7 @@ def grade_exam(payload, *, index=None, agent=None, policy=None, allow_remote=Fal
                            feedback="Matches a complete answer approved for this rubric.", **fields)
             decision.update(criterion_evidence=proof, criteria_needing_evidence=[], deductions=[])
             if p.written_review_at_or_below == 2:
+                keep_as_suggestion(decision, None)
                 decision.update(mark=None, status="review", reason="written_mark_review", candidate_mark=2)
             return decision
         if session is None:
@@ -343,6 +366,7 @@ def grade_exam(payload, *, index=None, agent=None, policy=None, allow_remote=Fal
         # Published partial-credit decisions vary. An unconfirmed zero must not
         # become an anchor for the teacher assessing the train/test explanation.
         if not custom and q == 22 and proposal["mark"] is not None and proposal["mark"] < 2:
+            keep_as_suggestion(proposal, answer)
             proposal.update(mark=None, status="review", reason="diagnosis_partial_review", deductions=[],
                             feedback="Teacher review. Check whether the answer identifies overfitting and "
                                      "explains why performance drops on unseen data. Decide partial credit "
@@ -352,8 +376,12 @@ def grade_exam(payload, *, index=None, agent=None, policy=None, allow_remote=Fal
                         and proposal["mark"] <= p.written_review_at_or_below)
         if below_cutoff:
             candidate = proposal["mark"]
+            keep_as_suggestion(proposal, answer)
             proposal.update(mark=None, status="review", reason="written_mark_review", candidate_mark=candidate,
                             feedback=f"Teacher check requested for the suggested {candidate:g}/2. " + proposal["feedback"])
+        elif proposal["mark"] is None:
+            # Gemini answered but its mark didn't pass the evidence checks: the teacher still sees it as a suggestion.
+            keep_as_suggestion(proposal, answer)
         return proposal
 
     out = [decide(q) for q in sorted(questions)]

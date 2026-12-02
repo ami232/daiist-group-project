@@ -63,10 +63,30 @@ class OnDemandSuggestions(unittest.TestCase):
         self.assertEqual(box, "")
         ask.assert_not_called()
 
-    def test_a_failed_suggestion_clears_the_loading_line(self):
+    def test_a_failed_suggestion_replaces_the_loading_line_with_a_note(self):
         with patch.object(app.pipeline, "suggest_written", side_effect=RuntimeError("quota")):
             app.fetch_suggestion(context(), 21)
-        self.assertEqual(app.suggestion_box(context(), 21), "")
+        box = app.suggestion_box(context(), 21)
+        self.assertNotIn("Getting a suggestion", box)
+        self.assertIn("couldn't get a suggestion", box)
+
+    def test_an_unchecked_suggestion_says_it_is_a_rough_guide(self):
+        with patch.object(app.pipeline, "suggest_written", return_value=dict(FOUND, checked=False)):
+            app.fetch_suggestion(context(), 21)
+        box = app.suggestion_box(context(), 21)
+        self.assertIn("We suggest 1.5/2", box)
+        self.assertIn("rough guide", box)
+
+    def test_a_low_mark_sent_to_review_shows_its_suggestion_straight_away(self):
+        held = context(suggestable=False)
+        held["referrals"][21].update(reader_unsure=False, suggestion=dict(
+            mark=1, feedback="Names labels only.", source="Notes", quote="", checked=True))
+        with patch.object(app.pipeline, "suggest_written") as ask:
+            box = app.question_view(held, 21)[1]
+        ask.assert_not_called()
+        self.assertIn("We suggest 1/2", box)
+        self.assertIn("We didn't give this mark ourselves", box)
+        self.assertNotIn("rough guide", box)
 
 
 if __name__ == "__main__":

@@ -55,9 +55,10 @@ def resources():
 def suggest_written(question_id, reading, index=None):
     """Gemini's suggested mark for one written answer the reader held back, asked for when the teacher opens it.
     It grades the uncertain reading with the same evidence checks as a proposal, and returns None when Gemini is
-    off or its mark is not backed by course evidence. Nothing is applied: the teacher still enters the mark."""
+    off. When the mark isn't backed by course evidence for every rubric point it still comes back, marked as unchecked.
+    Nothing is applied: the teacher still enters the mark."""
     from exam_grader.catalog import KEY, QUESTIONS
-    from exam_grader.grading import checked
+    from exam_grader.grading import checked, keep_as_suggestion
     default_index, agent, _ = resources()
     if agent is None or not reading.strip():
         return None
@@ -68,8 +69,11 @@ def suggest_written(question_id, reading, index=None):
     session = agent.open_session()
     answer = session.grade(QUESTIONS[question_id], KEY[question_id], reading, hits)
     visible = session.visible_evidence(hits) if hasattr(session, "visible_evidence") else hits
-    suggestion = checked(question_id, answer, visible, 1, reading)
-    return suggestion if suggestion["mark"] is not None else None
+    suggestion = keep_as_suggestion(checked(question_id, answer, visible, 1, reading), answer)
+    if suggestion.get("suggested_mark") is None:
+        return None
+    return dict(mark=suggestion["suggested_mark"], feedback=suggestion["suggested_feedback"],
+                citation=suggestion["suggested_citation"], checked=suggestion["suggested_checked"])
 
 
 def read_export(path):

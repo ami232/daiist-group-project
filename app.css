@@ -281,4 +281,5 @@ body { background: var(--paper); font-family: var(--sans); }
 .suggestion.loading { border-style: dashed; background: transparent; }
 .suggestion.loading p { color: var(--muted); margin: 0; animation: suggestion-pulse 1.6s ease-in-out infinite; }
 @keyframes suggestion-pulse { 50% { opacity: .45; } }
+.suggestion.loading.done p { animation: none; }
 #suggestion-box:empty, #suggestion-box .prose:empty { display: none; }

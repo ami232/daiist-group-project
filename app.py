@@ -260,15 +260,14 @@ def display(raw_input, library=None, course=BUILTIN, exam_state=None):
                 cite = item.get("suggested_citation") or {}
                 suggestion = dict(mark=item["suggested_mark"], feedback=item.get("suggested_feedback") or "",
                                   source=cite.get("title", "") + (f", p. {cite['page']}" if cite.get("page") else ""),
-                                  quote=cite.get("quote", ""))
-            # A written answer the reader held back can get a suggestion when the teacher opens it (fetch_suggestion).
+                                  quote=cite.get("quote", ""), checked=item.get("suggested_checked", True))
+            # A written answer Gemini never saw can get a suggestion when the teacher opens it (fetch_suggestion).
             suggestable = (not custom and 21 <= q <= 35 and q not in (32, 34) and len(item["readings"]) == 1
-                           and item["readings"][0].strip() != ""
-                           and item["reason"] in {"uncertain_question_id", "low_read_confidence"})
+                           and item["readings"][0].strip() != "" and item["reason"] in ASK_ON_OPEN)
             referrals[q] = dict(question=item["question"], reading=" | ".join(item["readings"]),
                                 key=key, rubric=rubric, sources=sources, passages=passages, action=action,
                                 reason=item["reason"].replace("_", " "), suggestion=suggestion,
-                                suggestable=suggestable)
+                                suggestable=suggestable, reader_unsure=item["reason"] in READER_UNSURE)
         marks.append([q, item["mark"]])
     count = teacher["review_count"]
     if teacher["input_type"] == "pdf_awaiting_reader":
@@ -311,6 +310,13 @@ def display(raw_input, library=None, course=BUILTIN, exam_state=None):
         context["crop_sha256"] = pipeline.file_sha256(raw_input)
     return status, evidence, marks, context, None
 
+# Review reasons where Gemini never graded the answer during grading, so the app asks when the teacher opens it.
+# (Answers Gemini did grade carry its mark already, see grading.keep_as_suggestion.)
+READER_UNSURE = {"uncertain_question_id", "low_read_confidence", "unassigned_answer"}
+ASK_ON_OPEN = READER_UNSURE | {"weak_retrieval", "provider_failure", "provider_disabled"}
+NO_SUGGESTION = ('<div class="suggestion loading done"><p>We couldn\'t get a suggestion for this answer, so the mark '
+                 'is up to you.</p></div>')
+
 _SUGGESTIONS = {}  # (request id, question) -> suggestion, so reopening a question doesn't ask Gemini again
 _SUGGESTION_LOCKS = defaultdict(threading.Lock)  # one Gemini call per question, even when two events ask at once
 LOADING = ('<div class="suggestion loading"><p>Getting a suggestion from the course notes, you can already read '
@@ -338,7 +344,7 @@ def on_demand_suggestion(context, question, item):
             _SUGGESTIONS[key] = None if found is None else dict(
                 mark=found["mark"], feedback=found.get("feedback") or "",
                 source=cite.get("title", "") + (f", p. {cite['page']}" if cite.get("page") else ""),
-                quote=cite.get("quote", ""))
+                quote=cite.get("quote", ""), checked=found.get("checked", True))
     return _SUGGESTIONS[key]
 
 
@@ -349,9 +355,13 @@ def suggestion_box(context, question):
     if not item:
         return ""
     key = (context.get("id"), question)
-    if wants_suggestion(context, item) and key not in _SUGGESTIONS:
-        return LOADING
-    return suggestion_html(item.get("suggestion") or _SUGGESTIONS.get(key), dict(context["limits"])[question])
+    if wants_suggestion(context, item):
+        if key not in _SUGGESTIONS:
+            return LOADING
+        if _SUGGESTIONS[key] is None:
+            return NO_SUGGESTION
+    return suggestion_html(item.get("suggestion") or _SUGGESTIONS.get(key), dict(context["limits"])[question],
+                           item.get("reader_unsure", True))
 
 
 def fetch_suggestion(context, question):
@@ -374,15 +384,19 @@ def prefetch_next(context, question, sheet):
         fetch_suggestion(context, waiting[0])
 
 
-def suggestion_html(suggestion, maximum):
-    """Gemini's suggested mark for an answer the reader held back: shown, never applied, so the teacher decides."""
+def suggestion_html(suggestion, maximum, reader_unsure=True):
+    """Gemini's suggested mark for an answer in review: shown, never applied, so the teacher decides."""
     if not suggestion:
         return ""
     quote = (f'<blockquote><p>{escape(suggestion["quote"])}</p><cite>{escape(suggestion["source"])}</cite></blockquote>'
              if suggestion.get("quote") else "")
+    why = ("This is based on the reading above, which the reader wasn't sure about, so check the paper before you "
+           "accept it." if reader_unsure else
+           "We didn't give this mark ourselves, so check it against the answer before you accept it.")
+    if not suggestion.get("checked", True):
+        why += " Not every point of the rubric could be matched to a passage of the notes, so take it as a rough guide."
     return (f'<div class="suggestion"><h4>We suggest {suggestion["mark"]:g}/{maximum:g}</h4>'
-            f'<p>{escape(suggestion["feedback"])}</p>{quote}<p class="suggestion-note">This is based on the reading above, '
-            'which the reader wasn\'t sure about, so check the paper before you accept it.</p></div>')
+            f'<p>{escape(suggestion["feedback"])}</p>{quote}<p class="suggestion-note">{why}</p></div>')
 
 
 def question_view(context, question):

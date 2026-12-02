@@ -203,6 +203,8 @@ class Contract(unittest.TestCase):
         self.assertEqual((proposed["reason"],proposed["mark"],proposed["candidate_mark"]),
                          ("written_mark_review",None,1.5))
         self.assertTrue(proposed["citation"] and proposed["deductions"])
+        # The held-back mark still reaches the teacher, as a suggestion only.
+        self.assertEqual((proposed["suggested_mark"], proposed["suggested_checked"]), (1.5, True))
         self.assertEqual((get(out,1)["mark"],get(out,23)["mark"],out["teacher"]["proposed_subtotal"]),(1,0,1))
         with self.assertRaises(ValueError):
             Policy(written_review_at_or_below=True)
@@ -222,6 +224,13 @@ class Contract(unittest.TestCase):
         self.assertEqual((held["reason"],held["mark"],held["suggested_mark"],agent.calls),
                          ("low_read_confidence",None,1.5,1))
         self.assertEqual(out["teacher"]["proposed_subtotal"],0)
+
+    def test_a_mark_without_full_evidence_stays_in_review_as_an_unchecked_suggestion(self):
+        out=result(a(21,"labels"),index=Search(),agent=Fake(criterion_evidence=[]),allow_remote=True)
+        held=get(out,21)
+        self.assertEqual((held["reason"],held["mark"]),("insufficient_evidence",None))
+        self.assertEqual(out["teacher"]["proposed_subtotal"],0)
+        self.assertEqual((held["suggested_mark"],held["suggested_checked"]),(1.5,False))
 
     def test_uncertain_question_number_gets_a_suggestion_but_no_mark(self):
         agent=Fake()
