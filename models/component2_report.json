@@ -1,0 +1,180 @@
+{
+ "n_photos": 1000,
+ "n_train": 768,
+ "n_test": 232,
+ "test_days": [
+  "2017-06-27",
+  "2017-06-28",
+  "2017-06-29",
+  "2017-06-30"
+ ],
+ "decision_threshold": 0.093,
+ "results": [
+  {
+   "model": "mean (no model)",
+   "features": "gemini + context",
+   "test_mae_pts": 27.17,
+   "cv_by_day_mae_pts": 21.87,
+   "cv_by_day_decision_accuracy": 0.613,
+   "test_decision_accuracy": 0.517,
+   "cv_by_day_regret_eur_m2": 0.0208,
+   "test_regret_eur_m2": 0.0259
+  },
+  {
+   "model": "linear (ridge)",
+   "features": "gemini + context",
+   "test_mae_pts": 17.44,
+   "cv_by_day_mae_pts": 18.55,
+   "cv_by_day_decision_accuracy": 0.69,
+   "test_decision_accuracy": 0.616,
+   "cv_by_day_regret_eur_m2": 0.0182,
+   "test_regret_eur_m2": 0.0282
+  },
+  {
+   "model": "linear (ridge)",
+   "features": "context only (no gemini)",
+   "test_mae_pts": 26.04,
+   "cv_by_day_mae_pts": 21.07,
+   "cv_by_day_decision_accuracy": 0.604,
+   "test_decision_accuracy": 0.517,
+   "cv_by_day_regret_eur_m2": 0.0227,
+   "test_regret_eur_m2": 0.0259
+  },
+  {
+   "model": "linear (ridge)",
+   "features": "gemini only",
+   "test_mae_pts": 18.24,
+   "cv_by_day_mae_pts": 20.07,
+   "cv_by_day_decision_accuracy": 0.613,
+   "test_decision_accuracy": 0.517,
+   "cv_by_day_regret_eur_m2": 0.0208,
+   "test_regret_eur_m2": 0.0259
+  },
+  {
+   "model": "random forest",
+   "features": "gemini + context",
+   "test_mae_pts": 16.31,
+   "cv_by_day_mae_pts": 20.67,
+   "cv_by_day_decision_accuracy": 0.659,
+   "test_decision_accuracy": 0.681,
+   "cv_by_day_regret_eur_m2": 0.0322,
+   "test_regret_eur_m2": 0.0236
+  },
+  {
+   "model": "random forest",
+   "features": "context only (no gemini)",
+   "test_mae_pts": 26.51,
+   "cv_by_day_mae_pts": 21.91,
+   "cv_by_day_decision_accuracy": 0.633,
+   "test_decision_accuracy": 0.504,
+   "cv_by_day_regret_eur_m2": 0.0269,
+   "test_regret_eur_m2": 0.046
+  },
+  {
+   "model": "random forest",
+   "features": "gemini only",
+   "test_mae_pts": 16.39,
+   "cv_by_day_mae_pts": 19.97,
+   "cv_by_day_decision_accuracy": 0.613,
+   "test_decision_accuracy": 0.517,
+   "cv_by_day_regret_eur_m2": 0.0208,
+   "test_regret_eur_m2": 0.0259
+  },
+  {
+   "model": "gradient boosting",
+   "features": "gemini + context",
+   "test_mae_pts": 16.52,
+   "cv_by_day_mae_pts": 20.38,
+   "cv_by_day_decision_accuracy": 0.667,
+   "test_decision_accuracy": 0.672,
+   "cv_by_day_regret_eur_m2": 0.0256,
+   "test_regret_eur_m2": 0.0237
+  },
+  {
+   "model": "gradient boosting",
+   "features": "context only (no gemini)",
+   "test_mae_pts": 26.05,
+   "cv_by_day_mae_pts": 21.67,
+   "cv_by_day_decision_accuracy": 0.626,
+   "test_decision_accuracy": 0.496,
+   "cv_by_day_regret_eur_m2": 0.0262,
+   "test_regret_eur_m2": 0.042
+  },
+  {
+   "model": "gradient boosting",
+   "features": "gemini only",
+   "test_mae_pts": 17.99,
+   "cv_by_day_mae_pts": 19.77,
+   "cv_by_day_decision_accuracy": 0.613,
+   "test_decision_accuracy": 0.517,
+   "cv_by_day_regret_eur_m2": 0.0208,
+   "test_regret_eur_m2": 0.0259
+  },
+  {
+   "model": "rule: always clean",
+   "features": "-",
+   "test_mae_pts": null,
+   "cv_by_day_mae_pts": null,
+   "cv_by_day_decision_accuracy": 0.613,
+   "test_decision_accuracy": 0.517,
+   "cv_by_day_regret_eur_m2": 0.0208,
+   "test_regret_eur_m2": 0.0259
+  },
+  {
+   "model": "rule: never clean",
+   "features": "-",
+   "test_mae_pts": null,
+   "cv_by_day_mae_pts": null,
+   "cv_by_day_decision_accuracy": 0.387,
+   "test_decision_accuracy": 0.483,
+   "cv_by_day_regret_eur_m2": 0.1882,
+   "test_regret_eur_m2": 0.2257
+  }
+ ],
+ "selected_by": "cv_by_day_decision_accuracy",
+ "provisional_model": "linear (ridge)",
+ "error_p80_pts": 25.66,
+ "learning_curve": [
+  {
+   "train_photos": 50,
+   "test_mae_pts": 18.76
+  },
+  {
+   "train_photos": 100,
+   "test_mae_pts": 17.97
+  },
+  {
+   "train_photos": 200,
+   "test_mae_pts": 18.02
+  },
+  {
+   "train_photos": 300,
+   "test_mae_pts": 17.57
+  },
+  {
+   "train_photos": 400,
+   "test_mae_pts": 17.46
+  },
+  {
+   "train_photos": 500,
+   "test_mae_pts": 17.39
+  },
+  {
+   "train_photos": 600,
+   "test_mae_pts": 17.46
+  },
+  {
+   "train_photos": 768,
+   "test_mae_pts": 17.44
+  }
+ ],
+ "feature_importance": {
+  "covered_fraction": 0.0649,
+  "n_spots": 0.0001,
+  "spread_one_area": 0.0005,
+  "spread_several_areas": -0.0013,
+  "label_soiled": 0.0302,
+  "irradiance": 0.0124,
+  "hour": -0.0
+ }
+}
