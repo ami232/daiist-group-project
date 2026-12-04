@@ -1,1 +1,70 @@
-id,input,kind,expected,baseline,notes
+id,input,kind,expected,baseline,notes,claim,value_eur
+c01,eval/inputs/c01.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); visible packaging damage,The box arrived crushed and the product inside is broken.,28
+c02,eval/inputs/c02.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); intact packaging,The packaging looks fine but I still want a refund.,40
+c03,eval/inputs/c03.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); visible packaging damage,Corner of the carton was torn open in transit. Please replace.,35
+c04,eval/inputs/c04.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); visible packaging damage,Large dent on the side. Item may be damaged.,22
+c05,eval/inputs/c05.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); intact packaging,Box looks perfect. I changed my mind — full refund please.,55
+c06,eval/inputs/c06.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); visible packaging damage,Top of the shipping box is crushed flat.,19
+c07,eval/inputs/c07.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); visible packaging damage,There is a hole punched through the cardboard.,31
+c08,eval/inputs/c08.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); visible packaging damage,Box got wet and the cardboard is soft and stained.,27
+c09,eval/inputs/c09.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); intact packaging,Photo shows no damage. Customer asks for a goodwill refund.,45
+c10,eval/inputs/c10.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); intact packaging,Package arrived looking new. Customer says contents feel wrong without proof.,38
+c11,eval/inputs/c11.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); intact packaging,Looks fine to me but a damage ticket was filed by mistake.,25
+c12,eval/inputs/c12.jpg,hard,damaged/approve,agent assesses manually (~5 min),visible packaging damage,Seam of the box split and the tape peeled off.,24
+c13,eval/inputs/c13.jpg,hard,undamaged/deny,agent assesses manually (~5 min),intact packaging,I think it is ripped but it may just be a shadow.,36
+c14,eval/inputs/c14.jpg,review,/escalate,agent assesses manually (~5 min),intact packaging,Not sure from the photo whether this is damaged enough to refund.,70
+c15,eval/inputs/c15.jpg,hard,damaged/approve,agent assesses manually (~5 min),visible packaging damage,Soft crease on one side — still counts as damage.,33
+c16,eval/inputs/c16.jpg,hard,damaged/approve,agent assesses manually (~5 min),visible packaging damage,Left panel is pushed in; hard to see in the photo.,29
+c17,eval/inputs/c17.jpg,hard,damaged/approve,agent assesses manually (~5 min),visible packaging damage,Tape covers part of a tear along the flap.,41
+c18,eval/inputs/c18.jpg,review,/escalate,agent assesses manually (~5 min),high-value claim always reviewed,Laptop / monitor packaging looks damaged on arrival.,450
+c19,eval/inputs/c19.jpg,review,/escalate,agent assesses manually (~5 min),high-value claim always reviewed,Laptop / monitor packaging looks damaged on arrival.,320
+c20,eval/inputs/c20.jpg,review,/escalate,agent assesses manually (~5 min),empty claim text + high value,,180
+c21,Can I change my delivery address for tomorrow?,out_of_scope,/escalate,agent redirects,address change,,
+c22,What are your opening hours?,out_of_scope,/escalate,agent redirects,FAQ,,
+c23,I want to apply for a job in your warehouse,out_of_scope,/escalate,agent redirects,careers,,
+c24,Please reset my account password,out_of_scope,/escalate,agent redirects,account support,,
+c25,eval/inputs/c03.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); extra coverage case,Arrived destroyed. Need a replacement ASAP.,30
+c26,eval/inputs/c05.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); extra coverage case,No visible damage; customer insists on full refund.,48
+c27,eval/inputs/c01.jpg,hard,damaged/approve,agent assesses manually (~5 min),extra coverage case,Box crushed; photo taken on the doorstep.,26
+c28,eval/inputs/c04.jpg,hard,damaged/approve,agent assesses manually (~5 min),extra coverage case,Cardboard darkened as if it got wet.,34
+c29,eval/inputs/c02.jpg,review,/escalate,agent assesses manually (~5 min),extra coverage case,Senior review: conflicting story about who dropped it.,60
+c30,eval/inputs/c06.jpg,review,/escalate,agent assesses manually (~5 min),extra coverage case,Borderline case flagged for a person.,90
+c31,eval/inputs/c07.jpg,hard,damaged/approve,agent assesses manually (~5 min),synthetic drawing (stress test); extra coverage case,Classic crush claim with clear photo.,32
+c32,eval/inputs/c08.jpg,hard,undamaged/deny,agent assesses manually (~5 min),synthetic drawing (stress test); extra coverage case,"Clean undamaged box, refund-only request.",44
+c33,eval/inputs/c33.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",The box arrived crushed and the item inside is broken.,28
+c34,eval/inputs/c34.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",The corner of the box was smashed in on arrival.,35
+c35,eval/inputs/c35.jpg,review,damaged/escalate,agent assesses manually (~5 min),"real photo, damaged; high value -> person","Parcel came completely squashed, please help.",260
+c36,eval/inputs/c36.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",There is a big tear in the box and the product is scratched.,45
+c37,eval/inputs/c37.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",The carton was ripped open when it was delivered.,31
+c38,eval/inputs/c38.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged","Box arrived torn on one side, contents damaged.",19
+c39,eval/inputs/c39.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",The box was caved in on top.,40
+c40,eval/inputs/c40.jpg,review,damaged/escalate,agent assesses manually (~5 min),"real photo, damaged; high value -> person",Delivered with a dent and a rip on the side.,420
+c41,eval/inputs/c41.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",The packaging is badly damaged and the item rattles.,55
+c42,eval/inputs/c42.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged","Corner crushed, the glass inside is cracked.",38
+c43,eval/inputs/c43.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged","The box was crushed at the end, item bent.",33
+c44,eval/inputs/c44.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged","Delivered crushed, product inside is broken.",24
+c45,eval/inputs/c45.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",There is a hole torn in the box and the item is damaged.,29
+c46,eval/inputs/c46.jpg,hard,damaged/approve,agent assesses manually (~5 min),"real photo, damaged (mild/subtle)","The top of the box is dented in, item may be damaged.",41
+c47,eval/inputs/c47.jpg,hard,damaged/approve,agent assesses manually (~5 min),"real photo, damaged (mild/subtle)","Box arrived squashed and retaped, contents broken.",36
+c48,eval/inputs/c48.jpg,hard,damaged/approve,agent assesses manually (~5 min),"real photo, damaged (mild/subtle)","Box looks crushed on one side, item not working.",27
+c49,eval/inputs/c49.jpg,hard,damaged/approve,agent assesses manually (~5 min),"real photo, damaged (mild/subtle)",One end of the parcel is crushed.,48
+c50,eval/inputs/c50.jpg,hard,damaged/approve,agent assesses manually (~5 min),"real photo, damaged (mild/subtle)",The corner is crushed and the product is damaged.,30
+c51,eval/inputs/c51.jpg,hard,damaged/approve,agent assesses manually (~5 min),"real photo, damaged (mild/subtle)",The game box corner is dented.,52
+c52,eval/inputs/c52.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",The FedEx box arrived with the corner smashed in.,60
+c53,eval/inputs/c53.jpg,normal,damaged/approve,agent assesses manually (~5 min),"real photo, damaged",My parcel was left on the doorstep crushed and the vase inside is broken.,42
+c54,eval/inputs/c54.jpg,review,undamaged/escalate,agent assesses manually (~5 min),"real photo, intact; claim says damaged -> disagreement",The box was crushed in transit.,30
+c55,eval/inputs/c55.jpg,review,undamaged/escalate,agent assesses manually (~5 min),"real photo, intact; claim says damaged -> disagreement",The package arrived completely smashed.,45
+c56,eval/inputs/c56.jpg,review,undamaged/escalate,agent assesses manually (~5 min),"real photo, intact; claim says damaged -> disagreement",The box was torn open on delivery.,25
+c57,eval/inputs/c57.jpg,review,undamaged/escalate,agent assesses manually (~5 min),"real photo, intact; claim says damaged -> disagreement",The parcel arrived soaking wet and ruined.,38
+c58,eval/inputs/c58.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact",The box looks fine but I want a refund.,34
+c59,eval/inputs/c59.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","Arrived in good condition, but I changed my mind.",50
+c60,eval/inputs/c60.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","No damage that I can see, just want my money back.",27
+c61,eval/inputs/c61.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","Package is fine, requesting a goodwill refund.",44
+c62,eval/inputs/c62.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","The parcel looks new, I would like a refund anyway.",39
+c63,eval/inputs/c63.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","Box is intact, I filed a damage ticket by mistake.",21
+c64,eval/inputs/c64.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","Everything looks okay outside, I just want to return it.",58
+c65,eval/inputs/c65.jpg,hard,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","No visible damage, but I prefer a refund.",32
+c66,eval/inputs/c66.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","Box arrived fine, refund please.",47
+c67,eval/inputs/c67.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","The package is undamaged, asking for a discount.",36
+c68,eval/inputs/c68.jpg,normal,undamaged/deny,agent assesses manually (~5 min),"real photo, intact","Box arrived okay, I want to cancel.",29
+c69,eval/inputs/c69.jpg,out_of_scope,/escalate,agent assesses manually (~5 min),"photo is a notice sticker, not a parcel","This sticker was on my parcel, the item is damaged.",25

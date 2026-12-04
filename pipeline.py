@@ -1,10 +1,12 @@
 """
-Your product's logic: the two components and how one feeds the other.
+Damage claim triage: the two components and how one feeds the other.
 
-Everything here is a PLACEHOLDER so the template runs end to end without any
-key: component A is a keyword "classifier" and component B a canned "writer".
-Replace both with your real components (or import them from your own modules)
-but keep what `run()` returns, because app.py, evaluate.py, main.py and
+Component A (vision.py): the Roboflow hosted model damaged-box-auh4b/1 labels
+the parcel photo damaged / undamaged with a confidence.
+Component B (decision.py): Gemini drafts approve / deny / escalate and the
+customer reply from A's output and the claim text.
+
+`run()` keeps the template's contract, because app.py, evaluate.py, main.py and
 check.py all read it:
 
     run(raw_input) -> {
@@ -17,75 +19,158 @@ check.py all read it:
         "cost_eur": float,             # cost of this request in euros
     }
 
-`raw_input` is what the App tab's input gives you: text, or a file path if you
-switch the input to gr.Image / gr.File with type="filepath". The `input` column
-of eval/cases.csv uses the same convention.
+`raw_input` is one string. Both photo-first and claim-first are accepted:
+
+    eval/inputs/c01.jpg                      a photo, no claim text
+    eval/inputs/c01.jpg | arrived crushed    a photo plus the claim text
+    arrived crushed | eval/inputs/c01.jpg    the same, claim text first
+    the box arrived crushed                  text only: no photo, so it goes to review
+
+In eval/cases.csv keep `input` a bare photo path and put the text in the `claim`
+column. check.py treats any input that starts with `eval/` as a file path and
+fails if that whole string is not a file (see eval/README.md).
 """
 
 from pathlib import Path
 
+import decision
+import vision
+
 VERSIONS = {
-    "component_a": "placeholder-keywords-v0",
-    "component_b": "placeholder-template-v0",
+    "component_a": vision.VERSION,
+    "component_b": decision.VERSION,  # overwritten per request with the model that answered
 }
 
-# Placeholder thresholds. Yours must be justified in REPORT.md.
-REVIEW_BELOW_CONFIDENCE = 0.6
-
-_NEGATIVE = {"broken", "late", "missing", "wrong", "refund", "bad", "problem", "error"}
-_POSITIVE = {"thanks", "great", "perfect", "fine", "good", "works"}
-
-
-def read_input(raw_input: str) -> str:
-    """Text as it is; for a file path, the file's text. Replace for images."""
-    path = Path(str(raw_input))
-    if len(str(raw_input)) < 300 and path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    return str(raw_input)
+# Review rule: a case goes to a person when ANY of these holds.
+# Why these values: REPORT.md, "Decision".
+REVIEW_BELOW_CONFIDENCE = 0.7   # component A is unsure (same 0.7 as in prompts/decision_v1.txt)
+REVIEW_ABOVE_VALUE_EUR = 100.0  # a wrong approval above this costs more than 40 agent reviews (~€2 each)
+# ...or there is no photo, the vision call failed, component B chose "escalate",
+# said the request is out of scope, or the LLM call failed.
 
 
-def input_features(text: str) -> dict[str, float]:
-    """Numbers that describe the input, for the drift check (lengths, brightness, language...)."""
-    words = text.split()
-    letters = [c for c in text if c.isalpha()]
-    return {
-        "n_words": float(len(words)),
-        "share_uppercase": sum(c.isupper() for c in letters) / len(letters) if letters else 0.0,
+def parse_input(raw_input: str) -> tuple[str | None, str]:
+    """One input string -> (photo path or None, claim text). See the module docstring."""
+    raw = str(raw_input).strip()
+    left, sep, right = raw.partition("|")
+    if sep and vision.is_image(left.strip()):
+        return left.strip(), right.strip()
+    claim, sep, photo = raw.rpartition("|")  # claim text first (the order check.py accepts)
+    if sep and vision.is_image(photo.strip()):
+        return photo.strip(), claim.strip()
+    if vision.is_image(raw):
+        return raw, ""
+    return None, raw
+
+
+def component_a(image_path: str | None) -> dict:
+    """Component A (vision.py). Never raises: no photo or a failed call become a reviewed case."""
+    if image_path is None:
+        return {"label": "no_photo", "confidence": 0.0}
+    try:
+        result = vision.classify(image_path)
+    except vision.VisionError as error:
+        return {"label": "vision_error", "confidence": 0.0, "error": str(error)}
+    keys = ("label", "confidence", "model_label", "version", "latency_s", "cached",
+            "tokens", "cost_eur", "damage_type", "severity", "fallback_reason")
+    out = {k: result[k] for k in keys if k in result}
+    return _apply_parcel_check(image_path, out)
+
+
+def _apply_parcel_check(image_path: str, a: dict) -> dict:
+    """Not a parcel photo -> label "not_a_parcel", confidence 0, so the case goes to a person.
+
+    The decision prompt treats a photo that is not a parcel as out of scope. If the
+    check itself is unavailable, A's answer is kept as it is (recorded as "unavailable").
+    """
+    check = vision.parcel_check(image_path)
+    a["version"] = f"{a.get('version', vision.VERSION)}+{vision.PARCEL_CHECK_VERSION}"
+    if check is None:
+        return a | {"parcel_check": "unavailable"}
+    a["tokens"] = int(a.get("tokens", 0)) + check["tokens"]
+    a["cost_eur"] = round(float(a.get("cost_eur", 0.0)) + check["cost_eur"], 6)
+    if check["is_parcel"]:
+        return a | {"parcel_check": "parcel"}
+    return a | {
+        "parcel_check": "not_a_parcel",
+        "label": "not_a_parcel",
+        "confidence": 0.0,
+        "model_label": f"{a.get('model_label', '')} (overridden: photo shows {check['seen']})",
+        "seen": check["seen"],
     }
 
 
-def component_a(text: str) -> dict:
-    """PLACEHOLDER first component: label the input and say how sure it is."""
-    words = {w.strip(".,!?;:").lower() for w in text.split()}
-    negative, positive = len(words & _NEGATIVE), len(words & _POSITIVE)
-    if negative == positive:
-        return {"label": "unclear", "confidence": 0.5}
-    label = "complaint" if negative > positive else "no_issue"
-    confidence = 0.5 + 0.5 * abs(negative - positive) / (negative + positive)
-    return {"label": label, "confidence": round(confidence, 3)}
+def component_b(claim_text: str, a: dict, claim_value_eur: float | None = None, style: str | None = None) -> dict:
+    """Component B (decision.py): Gemini drafts approve / deny / escalate and the customer reply from A's output.
+
+    use_cache: identical photo + text give the identical answer anyway (temperature 0),
+    and `main.py reference` and the evaluation re-run the same inputs often.
+
+    `style` is the reply style chosen by the bandit (bandit.py), or None for the
+    plain decision_v1 prompt (evaluation, drift demo, check.py).
+    """
+    return decision.decide(a, claim_text, claim_value_eur, use_cache=True, style=style)
 
 
-def component_b(text: str, a: dict) -> dict:
-    """PLACEHOLDER second component: uses component A's output to write a reply."""
-    replies = {
-        "complaint": "We are sorry about the problem. We will contact you within 48 hours.",
-        "no_issue": "Thank you for your message. No action is needed.",
-        "unclear": "Thank you. A member of the team will review your message.",
-    }
-    return {"reply": replies[a["label"]], "tokens": 0}
+def input_features(image_path: str | None, claim_text: str) -> dict[str, float]:
+    """Numbers that describe the input, for the drift check. Same keys for every request.
+
+    Only photo features (and A's confidence, added in run()): the reference set is
+    photos without claim text, so a text feature like word count would differ from
+    real cases by construction and make the drift alert fire on normal traffic.
+    """
+    photo = vision.features(image_path) if image_path else dict.fromkeys(vision.FEATURE_NAMES, 0.0)
+    return {"has_photo": 1.0 if image_path else 0.0, **photo}
 
 
-def run(raw_input: str) -> dict:
-    text = read_input(raw_input)
-    a = component_a(text)
-    b = component_b(text, a)
-    features = input_features(text) | {"confidence": a["confidence"]}
+def drift_features(raw_input: str) -> dict[str, float]:
+    """The same features as run(), without the Gemini calls (decision, parcel check).
+
+    None of the drift features depend on component B, so `main.py reference` and
+    `drift-demo` use this: free (Roboflow only, cached) and fast, instead of two
+    Gemini calls per input. A failed vision call counts as confidence 0, as in run().
+    """
+    image_path, claim = parse_input(raw_input)
+    confidence = 0.0
+    if image_path:
+        try:
+            confidence = vision.classify(image_path)["confidence"]
+        except vision.VisionError:
+            pass
+    return input_features(image_path, claim) | {"confidence": confidence}
+
+
+def needs_review(a: dict, b: dict, claim_value_eur: float | None = None) -> bool:
+    return (
+        float(a.get("confidence", 0.0)) < REVIEW_BELOW_CONFIDENCE
+        or (claim_value_eur is not None and claim_value_eur > REVIEW_ABOVE_VALUE_EUR)
+        or b["decision"] == "escalate"
+        or not b["in_scope"]
+        or "error" in b
+    )
+
+
+def run(
+    raw_input: str,
+    claim_text: str | None = None,
+    claim_value_eur: float | None = None,
+    style: str | None = None,
+) -> dict:
+    image_path, parsed_text = parse_input(raw_input)
+    claim = parsed_text if claim_text is None else claim_text
+    a = component_a(image_path)
+    b = component_b(claim, a, claim_value_eur, style=style)
+    usage = {k: b.pop(k) for k in ("tokens", "input_tokens", "output_tokens", "cost_eur", "latency_s")}
+    # Per-component usage stays in B's output (logged), for the cost and latency table in REPORT.md.
+    b["usage"] = usage
+    features = input_features(image_path, claim) | {"confidence": a["confidence"]}
+    photo_name = Path(image_path).name if image_path else "no photo"  # never the full (user) path
     return {
-        "input_summary": text[:120],
+        "input_summary": f"[{photo_name}] {claim}"[:120],
         "features": features,
         "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS,
-        "review": a["confidence"] < REVIEW_BELOW_CONFIDENCE,
-        "tokens": b["tokens"],
-        "cost_eur": 0.0,
+        "versions": VERSIONS | {"component_a": a.get("version", vision.VERSION), "component_b": b["version"]},
+        "review": needs_review(a, b, claim_value_eur),
+        "tokens": usage["tokens"] + int(a.get("tokens", 0)),
+        "cost_eur": round(usage["cost_eur"] + float(a.get("cost_eur", 0.0)), 6),
     }

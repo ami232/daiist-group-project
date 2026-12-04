@@ -17,6 +17,28 @@ Inputs are written the same way as in the App tab: text, or the path of a file u
 
 Include at least 5 `hard`, 5 `review` and 3 `out_of_scope` cases, and some `normal` ones: the drift demo uses them as normal traffic.
 
+Optional columns that `evaluate.py` reads (check.py ignores them):
+
+| Column | Content |
+|---|---|
+| `claim` | The customer's claim text for a photo case. |
+| `value_eur` | The order value, e.g. `150`, to test the high-value review rule. |
+
+**Keep `input` a bare photo path** (`eval/inputs/c01.jpg`) and put the text in `claim`. check.py checks that every input starting with `eval/` is an existing file, so `eval/inputs/c01.jpg | arrived crushed` would fail it. Text-only cases (no photo, e.g. out-of-scope questions) go in `input` as plain text.
+
+`expected` is read as `<label>/<decision>`: `damaged/approve`, `undamaged/deny`, `/escalate`, or just `damaged`. Every `normal` case should have a photo: the reference set is all photos, so a text-only `normal` case shifts `has_photo` and makes the drift demo raise a false alarm.
+
+Example rows:
+
+```csv
+id,input,kind,expected,baseline,notes,claim,value_eur
+c01,eval/inputs/c01.jpg,normal,damaged/approve,agent approves after ~5 min,crushed corner,The box arrived crushed and the mug inside is broken.,25
+c02,eval/inputs/c02.jpg,review,/escalate,agent escalates,high value,The laptop box is dented.,900
+c03,Can I change my delivery address?,out_of_scope,/escalate,agent redirects,not a damage claim,,
+```
+
+After `main.py evaluate`, run `uv run python failures.py` to group the failed cases by cause.
+
 ## `human_labels.csv`
 
 If you use an LLM judge: your own labels for 20+ cases (`id`, `label`, `comment`). Compute your agreement with the judge in code.
@@ -28,3 +50,92 @@ If you use an LLM judge: your own labels for 20+ cases (`id`, `label`, `comment`
 ## `shifted.csv`: the drift demo
 
 10 or more inputs that you shifted on purpose (one `input` column): darker photos, another language, another customer segment… `uv run python main.py drift-demo` checks that your alert fires on these and stays quiet on the `normal` cases.
+
+`uv run python make_shifted.py` builds them from the photos in `eval/inputs/`: a darkened copy (shifts `brightness`) and a blurred copy (shifts `sharpness`) of each. The photo features are computed on a 256 px thumbnail, so phone photos and the 1024 px reference images are comparable.
+
+## Photo credits
+
+Real photos added on 30 November 2026. Cases c33–c69 (`eval/inputs/`) and the reference set (`eval/reference_images/`) are third-party photos from Wikimedia Commons and Openverse (mostly Flickr), resized to 640 px. Each keeps its original licence; some are non-commercial (NC) or no-derivatives (ND), so check before any use outside this course. Labels (damaged / undamaged / not a parcel) were assigned by looking at each photo before running any model.
+
+### Cases
+
+| Case | Title | Author | Licence | Source |
+|---|---|---|---|---|
+| c33 | Smashed Box | josephbergen | by-nc-nd 2.0 | https://www.flickr.com/photos/7393833@N05/2273831360 |
+| c34 | Crushed package | edgerrel | by-nc 2.0 | https://www.flickr.com/photos/15814203@N00/19694543931 |
+| c35 | Amazon Box Damage | ghbrett | by-nc-sa 2.0 | https://www.flickr.com/photos/54601088@N00/3811968400 |
+| c36 | Box damage | Kai Hendry | by 2.0 | https://www.flickr.com/photos/16105436@N00/3877410441 |
+| c37 | Box damage | B, K, G & AB | by-nc-nd 2.0 | https://www.flickr.com/photos/36976941@N00/6425927137 |
+| c38 | Box damage | B, K, G & AB | by-nc-nd 2.0 | https://www.flickr.com/photos/36976941@N00/6425923015 |
+| c39 | Box Damage | Breakfast for Dinner | by-nc-sa 2.0 | https://www.flickr.com/photos/74293849@N00/416512591 |
+| c40 | Minor box damage 2 | pauljoelhancock | by-nd 2.0 | https://www.flickr.com/photos/70264162@N00/13890080419 |
+| c41 | Minor box damage 1 | pauljoelhancock | by-nd 2.0 | https://www.flickr.com/photos/70264162@N00/13890082327 |
+| c42 | Dented Package UPS 4-28-10 | THE Holy Hand Grenade! | by-nd 2.0 | https://www.flickr.com/photos/27572989@N02/4627265738 |
+| c43 | Damaged package BY 3-4-17 2 | THE Holy Hand Grenade! | by-nd 2.0 | https://www.flickr.com/photos/27572989@N02/38693966780 |
+| c44 | Damaged package BY 3-4-17 1 | THE Holy Hand Grenade! | by-nd 2.0 | https://www.flickr.com/photos/27572989@N02/39794425464 |
+| c45 | Squashed Box | AlaskaTeacher | by-nc-nd 2.0 | https://www.flickr.com/photos/60329741@N00/1369130698 |
+| c46 | Box damaged. :( | starstreak007 | by-nc-nd 2.0 | https://www.flickr.com/photos/12572929@N05/7398539038 |
+| c47 | Box Damage at UPS Customer Center | Wuertele | by-nc-nd 2.0 | https://www.flickr.com/photos/51357668@N00/16793072887 |
+| c48 | Box Damage at UPS Customer Center | Wuertele | by-nc-nd 2.0 | https://www.flickr.com/photos/51357668@N00/17000450705 |
+| c49 | Damaged USPS Package 4-16 1 | THE Holy Hand Grenade! | by-nd 2.0 | https://www.flickr.com/photos/27572989@N02/31590081810 |
+| c50 | Damaged USPS Package 4-16 2 | THE Holy Hand Grenade! | by-nd 2.0 | https://www.flickr.com/photos/27572989@N02/31590078500 |
+| c51 | AEG dented box | tychay | by-nc-nd 2.0 | https://www.flickr.com/photos/79053562@N00/51512827178 |
+| c52 | Damaged FedEx Box - Corner Smashed In Cardboard Shipping Container |  | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Damaged_FedEx_Box_-_Corner_Smashed_In_Cardboard_Shipping_Container_(53371562280).jpg |
+| c53 | Damaged fragile parcel delivered to doorstep |  | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Damaged_fragile_parcel_delivered_to_doorstep.jpg |
+| c54 | E-Commerce Product Delivery - Brown Cardboard Shipping Box Item From O | Fresh Materials | by 2.0 | https://www.flickr.com/photos/183107169@N08/48683808587 |
+| c55 | Box Boxes | Bench Accounting | cc0 1.0 | https://stocksnap.io/photo/box-boxes-WP1KHDXGOY |
+| c56 | Sticking a label onto a parcel for shipping | The Bag N Box Man LTD | by 2.0 | https://www.flickr.com/photos/195311218@N08/52177106715 |
+| c57 | Sealing a package with plastic tape for shipping | The Bag N Box Man LTD | by 2.0 | https://www.flickr.com/photos/195311218@N08/52175590927 |
+| c58 | A parcel wrapped in kraft paper | Can Pac Swire | by-sa 2.0 | https://www.flickr.com/photos/18378305@N00/53020020757 |
+| c59 | Amazon Boxes | stockcatalog | by 2.0 | https://www.flickr.com/photos/151691693@N02/40765603012 |
+| c60 | amazon.co.jp delivery box | torisan3500 | by-nd 2.0 | https://www.flickr.com/photos/83997050@N00/493459367 |
+| c61 | File:Amazon Box.JPG | David | Public domain | https://commons.wikimedia.org/wiki/File:Amazon_Box.JPG |
+| c62 | File:Amazon Box (Picture 1).JPG | <a href="//commons.wikimedia.org/wiki/Us | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Amazon_Box_(Picture_1).JPG |
+| c63 | File:Amazon Box (Picture 2).JPG | <a href="//commons.wikimedia.org/wiki/Us | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Amazon_Box_(Picture_2).JPG |
+| c64 | File:Cardboard boxes and their usage besides shipping.jpg | Tyler | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cardboard_boxes_and_their_usage_besides_shipping.jpg |
+| c65 | Damaged Cardboard Box Labelled Fragile (no visible damage) |  | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Damaged_Cardboard_Box_Labelled_Fragile.jpg |
+| c66 | Fragile Parcel left outside door |  | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Fragile_Parcel_left_outside_door.jpg |
+| c67 | Cardboard box |  | see page | https://commons.wikimedia.org/wiki/File:Cardboard_box.jpg |
+| c68 | Flipper Zero retail cardboard packaging box top view |  | see page | https://commons.wikimedia.org/wiki/File:Flipper_Zero_retail_cardboard_packaging_box_top_view.jpg |
+| c69 | Post Paeckchen beschaedigt (damage notice sticker only) |  | see page | https://commons.wikimedia.org/wiki/File:Post_Paeckchen_beschaedigt.png |
+
+
+### Reference set
+
+| File | Title | Licence | Source |
+|---|---|---|---|
+| ref_000 | File:0g.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:0g.jpg |
+| ref_001 | File:1 Satz Unterbrecherkontakte, SahiFa Braunschweig, AP3Q0084 edit.j | CC0 | https://commons.wikimedia.org/wiki/File:1_Satz_Unterbrecherkontakte,_SahiFa_Braunschweig,_AP3Q0084_edit.jpg |
+| ref_002 | File:2015-07-18 11.06.13 박스 서랍 등.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2015-07-18_11.06.13_%EB%B0%95%EC%8A%A4_%EC%84%9C%EB%9E%8D_%EB%93%B1.jpg |
+| ref_003 | File:20200417-FNS-LSC-0410 (49785830128).jpg | Public domain | https://commons.wikimedia.org/wiki/File:20200417-FNS-LSC-0410_(49785830128).jpg |
+| ref_004 | File:493 FS, FGS leadership recognize superior performers during RAFL2 | Public domain | https://commons.wikimedia.org/wiki/File:493_FS,_FGS_leadership_recognize_superior_performers_during_RAFL26_(9759779).jpg |
+| ref_005 | File:Acorn AEH51 Econet Starter Pack box.jpg | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Acorn_AEH51_Econet_Starter_Pack_box.jpg |
+| ref_006 | File:AKB48 CD "Kaze wa Fuiteiru" Pack.jpg | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:AKB48_CD_%22Kaze_wa_Fuiteiru%22_Pack.jpg |
+| ref_007 | File:Antalyaevdeneveaskilikoli.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Antalyaevdeneveaskilikoli.jpg |
+| ref_008 | File:Antarctica - South Pole Cardboard Box "Disc Golf - Gym".jpg | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Antarctica_-_South_Pole_Cardboard_Box_%22Disc_Golf_-_Gym%22.jpg |
+| ref_009 | File:Archivage SIAr-852 2022 Plaques de verre 1.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Archivage_SIAr-852_2022_Plaques_de_verre_1.jpg |
+| ref_010 | File:At Tenerife 2023 1629.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:At_Tenerife_2023_1629.jpg |
+| ref_011 | File:Box of 200 Soviet 1T305 transistors, made in Minsk, 1986 01.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Box_of_200_Soviet_1T305_transistors,_made_in_Minsk,_1986_01.jpg |
+| ref_012 | File:Box of 200 Soviet 1T305 transistors, made in Minsk, 1986 02.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Box_of_200_Soviet_1T305_transistors,_made_in_Minsk,_1986_02.jpg |
+| ref_013 | File:Box of MYTV Free Decoder Unit.jpg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Box_of_MYTV_Free_Decoder_Unit.jpg |
+| ref_014 | File:Box-pareidolia-2011-01-30.jpg | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Box-pareidolia-2011-01-30.jpg |
+| ref_015 | File:BoxByDesignermadsen.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:BoxByDesignermadsen.jpg |
+| ref_016 | File:'Occupy' Lindenhof Zürich 2011-11-09 14-21-05 (SX230HS).JPG | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%27Occupy%27_Lindenhof_Z%C3%BCrich_2011-11-09_14-21-05_(SX230HS).JPG |
+| ref_017 | File:Ebaying (3152137).jpg | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ebaying_(3152137).jpg |
+| ref_018 | File:Fra Gedser til Skagen – Magasin og filialerne 03.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fra_Gedser_til_Skagen_%E2%80%93_Magasin_og_filialerne_03.jpg |
+| ref_019 | File:Gift packing.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gift_packing.jpg |
+| ref_020 | File:Measuring weight with a kitchen scale.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Measuring_weight_with_a_kitchen_scale.jpg |
+| ref_021 | File:MelvL P3220559 (5547501130).jpg | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:MelvL_P3220559_(5547501130).jpg |
+| ref_022 | File:Paket från NKs Franska damskrädderi NMA.0100493.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Paket_fr%C3%A5n_NKs_Franska_damskr%C3%A4dderi_NMA.0100493.jpg |
+| ref_023 | File:Red Cross Parcel.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Red_Cross_Parcel.jpg |
+| ref_024 | File:Home sweet home moving box, Hoogezand-Sappemeer (2018).jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Home_sweet_home_moving_box,_Hoogezand-Sappemeer_(2018).jpg |
+| ref_025 | File:Mehrweg-Umzugskarton aus Kunststoff.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mehrweg-Umzugskarton_aus_Kunststoff.jpg |
+| ref_026 | File:Messy office (boxes).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Messy_office_(boxes).jpg |
+| ref_027 | Delivered to Customer | by-nc 2.0 | https://www.flickr.com/photos/146764874@N08/51332788526 |
+| ref_028 | Amazon Prime | by-nc-sa 2.0 | https://www.flickr.com/photos/97699482@N00/52433791748 |
+| ref_029 | Japanese GameBoy + box | by-sa 2.0 | https://www.flickr.com/photos/98627683@N00/15961714939 |
+| ref_030 | moving box cookies | by-nc-nd 2.0 | https://www.flickr.com/photos/29457776@N08/51922631651 |
+| ref_031 | Eyes wide awake - St Ali Coffee delivery box | by-nc 2.0 | https://www.flickr.com/photos/10559879@N00/51527767699 |
+| ref_032 | Delivery box - Peter Bouchier, Toorak | by-nc 2.0 | https://www.flickr.com/photos/10559879@N00/50173026906 |
+| ref_033 | My package from RS Components! | by-nc-nd 2.0 | https://www.flickr.com/photos/30285771@N06/53612932045 |
+| ref_034 | The Parcel arrives - Drew's New Dell Laptop | by-sa 2.0 | https://www.flickr.com/photos/54549113@N00/51949696525 |

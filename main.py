@@ -40,11 +40,11 @@ def read_inputs(path: Path, kind: str | None = None) -> list[str]:
 
 
 def features_of(inputs: list[str]) -> pd.DataFrame:
-    """Run each input through the pipeline (not logged) and keep its features."""
+    """The drift features of each input (not logged), without the Gemini calls: see pipeline.drift_features."""
     rows = []
     for i, raw in enumerate(inputs, 1):
         print(f"  {i}/{len(inputs)}", end="\r", flush=True)
-        rows.append(pipeline.run(raw)["features"])
+        rows.append(pipeline.drift_features(raw))
     return pd.DataFrame(rows)
 
 
@@ -75,7 +75,7 @@ def drift_demo() -> None:
         print(report.to_string(index=False))
         results[name] = bool(report["alert"].any())
 
-    print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > {monitor.NOISE_MULTIPLE} x the PSI expected by chance")
+    print(f"\nAlert rule: PSI > {monitor.PSI_ALERT} and > the {monitor.NULL_QUANTILE:.0%} permutation-test PSI (chance level)")
     print(f"normal inputs : {'ALERT (false alarm)' if results['normal'] else 'quiet'}")
     print(f"shifted inputs: {'ALERT' if results['shifted'] else 'quiet (missed)'}")
     if results["normal"] or not results["shifted"]:
